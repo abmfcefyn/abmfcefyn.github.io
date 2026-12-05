@@ -622,7 +622,7 @@ const bindApu = () => {
     nb.querySelectorAll('a[data-m]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); q.value = a.dataset.m; car.value = ''; q.dispatchEvent(new Event('input')); }));
   }).catch(() => {});
 };
-const TIPOS_APU = ['Resúmenes','Parciales y finales','Prácticos y guías','Libros y teóricos'];
+const TIPOS_APU = ['Resúmenes','Parciales y finales','Prácticos y guías','Libros y teóricos','Otros recursos'];
 const COMPARTIR = () => `<div class="fc gracias"><p><b>¡Gracias por sumar material a la Apunteca! 💙</b></p>
   <p>Cada resumen, parcial o guía que compartís le facilita la cursada a un montón de estudiantes de la FCEFyN. La Apunteca existe porque estudiantes como vos deciden compartir lo que tienen.</p>
   <p>Antes de publicarlo, <b>alguien del equipo revisa cada archivo</b> y lo ubica en la carpeta de su materia. Cuando esté disponible <b>te avisamos por mail</b>.</p></div>
