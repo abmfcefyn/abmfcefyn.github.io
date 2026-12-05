@@ -1,0 +1,1343 @@
+Ingeniería Química
+
+
+  Plan de Correlatividades
+
+Escuela de Ingeniería Química
+|‭‬
+
+
+
+
+                   ‭ANEXO II: Modificaciones en los Planes de‬
+                                ‭Correlatividades‬
+  ‭Tabla‬ ‭1:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Aeroespacial.‬
+
+‭AÑO‬        ‭SEMESTRE‬                  ‭ASIGNATURA‬                                   ‭CORRELATIVA/S‬
+
+                          ‭Matemática‬                                 ‭---‬
+‭CINEU‬         ‭CINEU‬   ‭Física y Química‬                           ‭---‬
+                          ‭Ambientación Universitaria‬                 ‭---‬
+                          ‭Introducción a la Ingeniería‬               ‭Ambientación Universitaria‬
+                          ‭Análisis Matemático 1‬                      ‭Matemática‬
+                  ‭1‬     ‭Sistemas de Representación‬                 ‭---‬
+                                                                       ‭Matemática‬
+                          ‭Química‬
+                                                                       ‭Física y Química‬
+      ‭1‬
+                          ‭Álgebra Lineal‬                             ‭Matemática‬
+                                                                       ‭Análisis Matemático 1‬
+                          ‭Física 1‬
+                  ‭2‬                                                  ‭Física y Química‬
+                          ‭Dibujo Técnico‬                             ‭Sistemas de Representación‬
+                          ‭Ciencias de Materiales‬                     ‭Química‬
+                                                                       ‭Análisis Matemático 1‬
+                          ‭Análisis Matemático 2‬
+                                                                       ‭Álgebra Lineal‬
+                                                                       ‭Álgebra Lineal‬
+                  ‭3‬     ‭Física 2‬
+                                                                       ‭Física 1‬
+                          ‭Probabilidad y Estadística‬                 ‭Análisis Matemático 1‬
+      ‭2‬                 ‭Estructuras Isostáticas‬                    ‭Física 1‬
+                          ‭Análisis Matemático 3‬                      ‭Análisis Matemático 2‬
+                                                                       ‭Física 1‬
+                          ‭Termodinámica‬
+                  ‭4‬                                                  ‭Probabilidad y Estadística‬
+                          ‭Mecánica de las Estructuras‬                ‭Estructuras Isostáticas‬
+                          ‭Tecnología Mecánica‬                        ‭Ciencias de Materiales‬
+                           ‭Aeronáutica General, Seminarios y‬
+                                                                       ‭Termodinámica‬
+                            ‭Aeropuertos‬
+                             ‭Electrotecnia y Electricidad‬            ‭Física 2‬
+                  ‭5‬     ‭Módulo de Inglés‬                           ‭10 asignaturas‬
+
+      ‭3‬                                                              ‭Análisis Matemático 3‬
+                          ‭Mecánica Racional‬
+                                                                       ‭Física 1‬
+                          ‭Teoría del Control‬                         ‭Electrotecnia y Electricidad‬
+                  ‭6‬     ‭Computación y Cálculo Numérico‬             ‭Análisis Matemático 1‬
+
+                                                                               IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                               página 1 de 22
+|‭‬
+
+
+
+
+                                                                       ‭Álgebra Lineal‬
+                                                                       ‭Termodinámica‬
+                          ‭Mecánica de los Fluidos‬
+                                                                       ‭Mecánica Racional‬
+                          ‭Mecanismos y Elementos de Máquinas‬ ‭Tecnología Mecánica‬
+
+                          ‭Cálculo Estructural 1‬                      ‭Mecánica de las Estructuras‬
+
+                          ‭Dinámica de los Gases 1‬                    ‭Mecánica de los Fluidos‬
+                                                                       ‭Mecánica de los Fluidos‬
+                  ‭7‬     ‭Aerodinámica 1‬                              ‭Aeronáutica General, Seminarios y‬
+                                                                         ‭Aeropuertos‬
+                          ‭Organización Industrial y Empresarial‬         ‭Mecanismos y Elementos de Máquinas‬
+                          ‭Asignatura Selectiva 1‬                     ‭Según Asignatura‬
+      ‭4‬                 ‭Asignatura Selectiva 2‬                     ‭Según Asignatura‬
+                                                                        ‭Aeronáutica General, Seminarios y‬
+                          ‭Propulsión‬                                   ‭Aeropuertos‬
+                                                                          ‭Mecanismos y Elementos de Máquinas‬
+                  ‭8‬                                                  ‭Aerodinámica 1‬
+                          ‭Instrumentos y Aviónica‬
+                                                                       ‭Teoría del Control‬
+                          ‭Cálculo Estructural 2‬                      ‭Cálculo Estructural 1‬
+                          ‭Mecánica del Vuelo‬                         ‭Aerodinámica 1‬
+                          ‭Cálculo Estructural 3‬                      ‭Cálculo Estructural 2‬
+                                                                        ‭Aeronáutica General, Seminarios y‬
+                          ‭Ingeniería de Diseño Asistido‬                ‭Aeropuertos‬
+                                                                          ‭Dibujo Técnico‬
+                  ‭9‬
+                                                                           ‭Aeronáutica General, Seminarios y‬
+                          ‭Sistemas y Equipos del Avión‬                    ‭Aeropuertos‬
+                                                                             ‭Electrotecnia y Electricidad‬
+                          ‭Asignatura Selectiva 3‬                     ‭Según Asignatura‬
+
+      ‭5‬                                                              ‭Propulsión‬
+                          ‭Proyecto y Construcción de Aviones‬
+                                                                       ‭Mecánica del Vuelo‬
+                                                                        ‭Aeronáutica General, Seminarios y‬
+                          ‭Ingeniería Económica y Legal‬                 ‭Aeropuertos.‬
+                 ‭10‬                                                     ‭Introducción a la Ingeniería‬
+                          ‭Higiene y Seguridad‬                        ‭Organización Industrial y Empresarial‬
+                                                                       ‭Instrumentos y Aviónica‬
+                          ‭Mantenimiento de Aeronaves‬
+                                                                       ‭Sistemas y Equipos del Avión‬
+                          ‭Práctica Profesional Integradora‬           ‭Tener 233 RTF en asignaturas aprobadas‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 2 de 22
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭2:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería en Agrimensura.‬
+
+‭AÑO‬        ‭SEMESTRE‬                   ‭ASIGNATURA‬                                ‭CORRELATIVA/S‬
+                           ‭Matemática‬                                                   ‭--------------‬
+‭CINEU‬         ‭CINEU‬    ‭Física y Química‬                                             ‭--------------‬
+                           ‭Ambientación Universitaria‬                                   ‭--------------‬
+                           ‭Introducción a la Ingeniería‬              ‭Ambientación Universitaria‬
+                           ‭Análisis Matemático 1‬                     ‭Matemática‬
+                  ‭1‬
+                           ‭Economía‬                                  ‭Matemática‬
+                           ‭Agrimensura y Geometría Territorial‬                            ‭-------------‬
+      ‭1‬                  ‭Algebra Lineal‬                            ‭Matemática‬
+                                                                       ‭Física y Química‬
+                           ‭Física 1‬
+                  ‭2‬                                                  ‭Análisis Matemático 1‬
+                           ‭Sistemas de Representación‬                                     ‭-------------‬
+                           ‭Elementos de la Construcción‬              ‭Economía‬
+                                                                       ‭Análisis Matemático 1‬
+                           ‭Análisis Matemático 2‬
+                                                                       ‭Algebra Lineal‬
+                           ‭Probabilidad y Estadística‬                ‭Análisis Matemático 1‬
+                  ‭3‬                                                  ‭Agrimensura y Geometría Territorial‬
+                           ‭Topografía 1 y Teoría de Errores‬
+                                                                       ‭Sistemas de Representación‬
+                                                                       ‭Economía‬
+                           ‭Información Rural y Agrológica‬
+                                                                       ‭Agrimensura y Geometría Territorial‬
+      ‭2‬
+                                                                       ‭Física 1‬
+                           ‭Física 2‬
+                                                                       ‭Álgebra Lineal‬
+                                                                       ‭Análisis Matemático 1‬
+                           ‭Computación y Cálculo Numérico‬
+                  ‭4‬                                                  ‭Algebra Lineal‬
+                                                                       ‭Probabilidad y Estadística‬
+                           ‭Topografía 2 e Hidrografía‬
+                                                                       ‭Topografía 1 y Teoría de Errores‬
+                           ‭Geografía Física‬                          ‭Agrimensura y Geometría Territorial‬
+                           ‭Agrimensura Legal 1‬                       ‭Agrimensura y Geometría Territorial‬
+                           ‭Diseño Cartográfico y Cartografía‬         ‭Topografía 2 e Hidrografía‬
+                  ‭5‬
+                           ‭Fotointerpretación y Teledetección‬        ‭Geografía Física‬
+                           ‭Módulo de Inglés‬                          ‭10 asignaturas‬
+                           ‭Agrimensura Legal 2‬                       ‭Agrimensura Legal 1‬
+      ‭3‬
+                                                                       ‭Computación y Cálculo Numérico‬
+                           ‭Geodesia‬
+                                                                       ‭Topografía 2 e Hidrografía‬
+                  ‭6‬
+                                                                       ‭Física 2‬
+                           ‭Fotogrametría‬
+                                                                       ‭Fotointerpretación y Teledetección‬
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 3 de 22
+|‭‬
+
+
+
+
+                           ‭Organización Industrial y Seguridad‬
+                                                                       ‭Elementos de la Construcción‬
+                            ‭Laboral‬
+                             ‭Agrimensura Legal 3‬                     ‭Agrimensura Legal 2‬
+                                                                       ‭Agrimensura Legal 2‬
+                           ‭Catastro‬
+                                                                       ‭Diseño Cartográfico y Cartografía‬
+                                                                       ‭Diseño Cartográfico y Cartografía‬
+                  ‭7‬      ‭Sistemas de Información Geográfica‬
+                                                                       ‭Fotogrametría‬
+                                                                       ‭Información Rural y Agrológica‬
+                           ‭Valuaciones 1‬                             ‭Elementos de la Construcción‬
+      ‭4‬                                                              ‭Probabilidad y Estadística‬
+                           ‭Georreferenciación y Límites‬              ‭Geodesia‬
+                            ‭Territoriales‬                            ‭Agrimensura Legal 3‬
+                           ‭Mensura‬                                   ‭Agrimensura Legal 3‬
+                  ‭8‬                                                  ‭Catastro‬
+                           ‭Valuaciones 2‬
+                                                                       ‭Valuaciones 1‬
+                           ‭Gestión de Proyectos e Impacto‬            ‭Sistemas de Información Geográfica‬
+                            ‭Ambiental‬                                ‭Organización Industrial y Seguridad Laboral‬
+                                                                       ‭Sistemas de Información Geográfica‬
+                           ‭Ordenamiento Territorial‬
+                                                                       ‭Catastro‬
+                                                                       ‭Fotogrametría‬
+                  ‭9‬      ‭Estudio y Trazados Especiales‬
+      ‭5‬                                                              ‭Geodesia‬
+                                                                       ‭Mensura‬
+                           ‭Práctica Profesional Supervisada‬
+                                                                       ‭Catastro‬
+                 ‭10º‬     ‭Trabajo Final‬                             ‭Todas las asignaturas‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 4 de 22
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭3:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Ambiental.‬
+
+
+      ‭AÑO‬   ‭SEMESTRE‬                  ‭ASIGNATURA‬                                    ‭CORRELATIVA/S‬
+                           ‭Ambientación Universitaria‬                ‭-----‬
+ ‭CINEU‬        ‭CINEU‬    ‭Física y Química‬                          ‭-----‬
+                           ‭Matemática‬                                ‭-----‬
+                           ‭Análisis Matemático 1‬                     ‭Matemática‬
+                           ‭Introducción a la Ingeniería‬              ‭Ambientación Universitaria‬
+                   ‭1‬                                                 ‭Matemática‬
+                           ‭Química‬
+                                                                       ‭Física y Química‬
+                           ‭Economía‬                                  ‭Matemática‬
+       ‭1‬
+                           ‭Álgebra Lineal‬                            ‭Matemática‬
+                                                                       ‭Física y Química‬
+                           ‭Física 1‬
+                   ‭2‬                                                 ‭Análisis Matemático 1‬
+                           ‭Sistemas de Representación‬                ‭-----‬
+                           ‭Módulo de Inglés‬                          ‭5 asignaturas‬
+                                                                       ‭Análisis Matemático 1‬
+                           ‭Análisis Matemático 2‬
+                                                                       ‭Álgebra Lineal‬
+                   ‭3‬     ‭Probabilidad y Estadística‬                ‭Análisis Matemático 1‬
+                           ‭Estática‬                                  ‭Física 1‬
+                           ‭Biología y Ambiente‬                       ‭Química‬
+       ‭2‬                                                             ‭Física 1‬
+                           ‭Física 2‬
+                                                                       ‭Álgebra Lineal‬
+                                                                       ‭Análisis Matemático 1‬
+                   ‭4‬     ‭Computación y Cálculo Numérico‬
+                                                                        ‭Álgebra Lineal‬
+                           ‭Química Orgánica‬                          ‭Química‬
+                           ‭Ingeniería Geológica y Geotécnica‬         ‭Física y Química‬
+                                                                       ‭Estática‬
+                           ‭Mecánica de las Estructuras‬
+                                                                       ‭Análisis Matemático 1‬
+                                                                       ‭Estática‬
+                           ‭Mecánica de Suelos y Rocas‬
+                                                                       ‭Ingeniería Geológica y Geotécnica‬
+                   ‭5‬
+                                                                       ‭Química Orgánica‬
+                           ‭Microbiología Ambiental‬
+                                                                       ‭Biología y Ambiente‬
+       ‭3‬
+                                                                       ‭Biología y Ambiente‬
+                           ‭Fundamentos de Ingeniería Ambiental‬
+                                                                       ‭Química Orgánica‬
+                           ‭Química y Física de los Procesos‬          ‭Física 2‬
+                            ‭Ambientales‬                              ‭Química‬
+                   ‭6‬
+                           ‭Topografía Básica‬                         ‭Matemática‬
+                                                                                 IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                                 página 5 de 22
+|‭‬
+
+
+
+
+                                                                       ‭Sistemas de Representación‬
+                                                                       ‭Física 1‬
+                           ‭Mecánica de los Fluidos‬
+                                                                       ‭Análisis Matemático 2‬
+                                                                       ‭Química‬
+                           ‭Termodinámica Química‬                     ‭Análisis Matemático 2‬
+                                                                       ‭Física 2‬
+                                                                       ‭Mecánica de los Fluidos‬
+                           ‭Hidrología y Procesos Hidráulicos‬
+                                                                       ‭Ingeniería Geológica y Geotécnica‬
+                   ‭7‬     ‭Ecología‬                                  ‭Microbiología Ambiental‬
+                           ‭Topografía Aplicada‬                       ‭Topografía Básica‬
+                           ‭Hormigón Armado‬                           ‭Mecánica de las Estructuras‬
+                                                                       ‭Química y Física de los Procesos‬
+                           ‭Higiene y Seguridad‬                        ‭Ambientales‬
+      ‭4‬
+                                                                       ‭Termodinámica Química‬
+                                                                       ‭Hidrología y Procesos Hidráulicos‬
+                           ‭Atmósfera y Energías Renovables‬
+                   ‭8‬                                                 ‭Fundamentos de Ingeniería Ambiental‬
+                                                                       ‭Fundamentos de Ingeniería Ambiental‬
+                           ‭Ingeniería Legal y Ética‬
+                                                                        ‭Introducción a la Ingeniería‬
+                                                                       ‭Ingeniería Geológica y Geotécnica‬
+                           ‭Geomorfología‬
+                                                                       ‭Topografía Aplicada‬
+                           ‭Tecnología, Ambiente y Sociedad‬           ‭Fundamentos de Ingeniería Ambiental‬
+                                                                       ‭Fundamentos de Ingeniería Ambiental‬
+                           ‭Ingeniería Sanitaria‬
+                                                                       ‭Hidrología y Procesos Hidráulicos‬
+                                                                       ‭Atmósfera y Energías Renovables‬
+                   ‭9‬
+                           ‭Gestión y Tecnologías Ambientales‬         ‭Química y Física de los Procesos‬
+                                                                        ‭Ambientales‬
+                           ‭Proyecto, Dirección de Obras y‬            ‭Economía‬
+      ‭5‬                   ‭Valuaciones‬                              ‭Ingeniería Legal y Ética‬
+                                                                       ‭Hidrología y Procesos Hidráulicos‬
+                           ‭Obras Hidráulicas‬
+                                                                       ‭Mecánica de Suelos y Rocas‬
+                                                                       ‭Fundamentos de Ingeniería Ambiental‬
+                           ‭Ingeniería Geoambiental‬
+                  ‭10‬                                                 ‭Mecánica de Suelos y Rocas‬
+                                                                       ‭Mecánica de Suelos y Rocas‬
+                           ‭Suelos y Ambiente‬
+                                                                       ‭Geomorfología‬
+                           ‭Práctica Supervisada‬                      ‭Tener aprobadas un 85% de las asignaturas‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 6 de 22
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭4:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Biomédica.‬
+‭AÑO‬ ‭SEMESTRE‬                        ‭ASIGNATURA‬                                    ‭CORRELATIVA/S‬
+                        ‭Ambientación Universitaria‬                 ‭---‬
+‭CINEU‬ ‭CINEU‬ ‭Física y Química‬                                   ‭-----‬
+                        ‭Matemática‬                                 ‭-----‬
+                        ‭Análisis Matemático 1‬                      ‭Matemática‬
+                                                                     ‭Física y Química‬
+                        ‭Química‬
+                ‭1‬                                                  ‭Matemática‬
+                                                                     ‭Ambientación Universitaria‬
+                        ‭Taller y Laboratorio‬
+                                                                     ‭Matemática‬
+      ‭1‬
+                        ‭Álgebra Lineal‬                             ‭Matemática‬
+                                                                     ‭Física y Química Análisis‬
+                        ‭Física 1‬
+                ‭2‬                                                  ‭Matemático 1‬
+                        ‭Química Orgánica y Biológica‬               ‭Química‬
+                        ‭Sistemas de Representación‬                 ‭-----‬
+                                                                     ‭Álgebra Lineal‬
+                        ‭Análisis Matemático 2‬
+                                                                     ‭Análisis Matemático 1‬
+                        ‭Anatomía para Ingenieros‬                   ‭Química Orgánica y Biológica‬
+                ‭3‬     ‭Estática y Resistencia de los Materiales‬ ‭Física 1‬
+                                                                     ‭Física 1‬
+                        ‭Física 2‬
+                                                                     ‭Álgebra Lineal‬
+      ‭2‬               ‭Módulo de Inglés‬                           ‭10 asignaturas‬
+                        ‭Análisis Matemático 3‬                      ‭Análisis Matemático 2‬
+                                                                     ‭Taller y Laboratorio‬
+                        ‭Electrónica‬
+                                                                     ‭Fìsica 2‬
+                ‭4‬
+                        ‭Histología para Ingenieros‬                 ‭Anatomía para Ingenieros‬
+                        ‭Informática y Cálculo Numérico‬             ‭Análisis Matemático 1‬
+                        ‭Probabilidad y Estadística‬                 ‭Análisis Matemático 1‬
+                                                                     ‭Taller y Laboratorio‬
+                        ‭Electrónica Digital 1‬
+                                                                     ‭Informática y Cálculo Numérico‬
+                        ‭Electrotecnia General y Máquinas‬
+                                                                     ‭Fìsica 2‬
+                ‭5‬      ‭Eléctricas‬
+                                                                     ‭Histología para Ingenieros‬
+                        ‭Fisiología Humana‬
+                                                                     ‭Fìsica 2‬
+                        ‭Señales y Sistemas‬                         ‭Análisis Matemático 3‬
+      ‭3‬                                                            ‭Fisiología Humana‬
+                        ‭Biomateriales‬
+                                                                     ‭Estática y Resistencia de los Materiales‬
+                        ‭Electrónica Digital 2‬                      ‭Electrónica Digital 1‬
+                ‭6‬     ‭Física Biomédica‬                           ‭Fisiología Humana‬
+                        ‭Ingeniería Económica y Legal‬               ‭Análisis Matemático 1‬
+                        ‭Teoría de Redes y Control‬                  ‭Electrotecnia General y Máquinas Eléctricas‬
+
+                                                                               IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                               página 7 de 22
+|‭‬
+
+
+
+
+                                                                     ‭Señales y Sistemas‬
+                                                                     ‭Electrónica‬
+                        ‭Electrónica Analógica‬
+                                                                     ‭Teoría de Redes y Control‬
+                                                                     ‭Biomateriales Física‬
+                        ‭Fisiopatología‬
+                                                                     ‭Biomédica‬
+                                                                     ‭Sistemas de Representación‬
+                ‭7‬     ‭Instalaciones Hospitalarias‬
+                                                                     ‭Electrotecnia General y Máquinas Eléctricas‬
+                                                                     ‭Análisis Matemático 3‬
+                        ‭Procesamiento de Señales‬                   ‭Informática y Cálculo Numérico‬
+                                                                     ‭Señales y Sistemas‬
+                        ‭Transductores y Sensores‬                   ‭Teoría de Redes y Control‬
+      ‭4‬                                                            ‭Análisis Matemático 2‬
+                        ‭Biomecánica‬                                ‭Estática y Resistencia de los Materiales‬
+                                                                     ‭Anatomía para Ingenieros‬
+                                                                     ‭Física 2‬
+                        ‭Imágenes en Medicina‬                       ‭Fisiología Humana‬
+                ‭8‬                                                  ‭Procesamiento de Señales‬
+                                                                     ‭Transductores y Sensores‬
+                        ‭Instrumentación Biomédica‬                  ‭Electrónica Analógica‬
+                                                                     ‭Electrónica Digital 2‬
+                                                                      ‭Adeudar como máximo una cantidad de‬
+                        ‭Práctica Profesional Supervisada‬
+                                                                       ‭materias equivalentes a 100 RTF‬
+                                                                        ‭Transductores y Sensores‬
+                        ‭Ingeniería en Rehabilitación‬               ‭Fisiopatología‬
+                                                                     ‭Biomecánica‬
+                                                                     ‭Instalaciones Hospitalarias‬
+                        ‭Ingeniería Hospitalaria‬                    ‭Imágenes en Medicina‬
+                ‭9‬                                                  ‭Instrumentación Biomédica‬
+                                                                     ‭Informática y Cálculo Numérico‬
+                        ‭Modelos y Simulaciones‬
+                                                                     ‭Probabilidad y Estadística‬
+      ‭5‬               ‭Selectiva 1‬                                ‭Según Selectiva‬
+                                                                     ‭Imágenes en Medicina‬
+                        ‭Radiaciones Ionizantes en Medicina‬
+                                                                     ‭Física Biomédica‬
+                                                                     ‭Ingeniería Económica y Legal‬
+                        ‭Higiene y Seguridad‬                        ‭Radiaciones Ionizantes en Medicina‬
+                                                                     ‭Ingeniería Hospitalaria‬
+               ‭10‬     ‭Seguridad y Normalización Biomédica‬        ‭Instrumentación Biomédica‬
+                        ‭Selectiva 2‬                                ‭Según Selectiva‬
+                                                                      ‭Haber aprobado una cantidad de materias‬
+                        ‭Proyecto Integrador‬
+                                                                       ‭equivalentes a 250 RTF (Excluyendo PPS)‬
+
+
+
+
+                                                                             IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                             página 8 de 22
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭5:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Civil.‬
+
+      ‭AÑO‬     ‭SEMESTRE‬                  ‭ASIGNATURA‬                                  ‭CORRELATIVA/S‬
+                             ‭Ambientación Universitaria‬              ‭-----‬
+      ‭CINEU‬     ‭CINEU‬    ‭Física y Química‬                        ‭-----‬
+                             ‭Matemática‬                              ‭-----‬
+                             ‭Análisis Matemático 1‬                   ‭Matemática‬
+                             ‭Introducción a la Ingeniería‬            ‭Ambientación Universitaria‬
+                    ‭1‬                                                ‭Matemática‬
+                             ‭Química‬
+                                                                       ‭Física y Química‬
+                             ‭Economía‬                                ‭Matemática‬
+        ‭1‬
+                             ‭Álgebra Lineal‬                          ‭Matemática‬
+                                                                       ‭Física y Química‬
+                             ‭Física 1‬
+                    ‭2‬                                                ‭Análisis Matemático 1‬
+                             ‭Sistemas de Representación‬              ‭-----‬
+                             ‭Módulo de Inglés‬                        ‭5 asignaturas‬
+                                                                       ‭Análisis Matemático 1‬
+                             ‭Análisis Matemático 2‬
+                                                                       ‭Álgebra Lineal‬
+                             ‭Probabilidad y Estadística‬              ‭Análisis Matemático 1‬
+                    ‭3‬
+                             ‭Estática‬                                ‭Física 1‬
+                                                                       ‭Matemática‬
+                             ‭Topografía Básica‬
+                                                                       ‭Sistemas de Representación‬
+        ‭2‬                                                            ‭Física 1‬
+                             ‭Física 2‬
+                                                                       ‭Álgebra Lineal‬
+                                                                       ‭Análisis Matemático 1‬
+                             ‭Computación y Cálculo Numérico‬
+                    ‭4‬                                                ‭Álgebra Lineal‬
+                                                                       ‭Estática‬
+                             ‭Mecánica de las Estructuras‬
+                                                                       ‭Análisis Matemático 2‬
+                             ‭Topografía Aplicada‬                     ‭Topografía Básica‬
+                             ‭Ingeniería Geológica y Geotécnica‬       ‭Física y Química‬
+                             ‭Planificación y Operación del‬           ‭Probabilidad y Estadística‬
+                              ‭Transporte‬                             ‭Economía‬
+                    ‭5‬                                                ‭Estática‬
+                             ‭Tecnología de los Materiales‬
+                                                                       ‭Química‬
+        ‭3‬                                                            ‭Física 1‬
+                             ‭Mecánica de los Fluidos‬
+                                                                       ‭Análisis Matemático 2‬
+                                                                       ‭Sistemas de Representación‬
+                             ‭Tecnología de la Construcción‬
+                                                                       ‭Tecnología de los Materiales‬
+                    ‭6‬
+                             ‭Análisis Estructural‬                    ‭Mecánica de las Estructuras‬
+                                                                                 IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                                 página 9 de 22
+|‭‬
+
+
+
+
+                                                                       ‭Estática‬
+                           ‭Mecánica de Suelos y Rocas‬
+                                                                       ‭Ingeniería Geológica y Geotécnica‬
+                           ‭Instalaciones Sanitarias y Eléctricas‬     ‭Física 2‬
+                                                                       ‭Mecánica de los Fluidos‬
+                           ‭Hidrología y Procesos Hidráulicos‬
+                                                                       ‭Ingeniería Geológica y Geotécnica‬
+                           ‭Instalaciones de Gas y‬                    ‭Química‬
+                            ‭Termomecánicas‬                           ‭Instalaciones Sanitarias y Eléctricas‬
+                   ‭7‬
+                                                                       ‭Química‬
+                           ‭Ingeniería y Gestión Ambiental‬
+                                                                       ‭Mecánica de los Fluidos‬
+                           ‭Diseño Arquitectónico‬                     ‭Tecnología de la Construcción‬
+                           ‭Elasticidad y Estructuras Laminares‬       ‭Análisis Estructural‬
+       ‭4‬                                                             ‭Planificación y Operación del Transporte‬
+                           ‭Diseño de Infraestructura del‬
+                                                                       ‭Hidrología y Procesos Hidráulicos‬
+                            ‭Transporte‬
+                                                                       ‭Topografía Aplicada‬
+                                                                       ‭Mecánica de las Estructuras‬
+                           ‭Hormigón Armado y Pretensado‬
+                   ‭8‬                                                 ‭Tecnología de los Materiales‬
+                           ‭Estructuras Metálicas y de Madera‬         ‭Análisis Estructural‬
+                                                                       ‭Topografía Aplicada‬
+                           ‭Ingeniería Legal y Ética‬                  ‭Diseño Arquitectónico‬
+                                                                       ‭Introducción a la Ingeniería‬
+                           ‭Construcción de Infraestructura del‬       ‭Diseño de Infraestructura del Transporte‬
+                            ‭Transporte‬                               ‭Mecánica de Suelos y Rocas‬
+                                                                       ‭Química‬
+                           ‭Ingeniería Sanitaria‬
+                                                                       ‭Hidrología y Procesos Hidráulicos‬
+                   ‭9‬
+                                                                       ‭Mecánica de Suelos y Rocas‬
+                           ‭Cimentaciones y Obras Geotécnicas‬
+                                                                       ‭Hormigón Armado y Pretensado‬
+                           ‭Proyecto, Dirección de Obras y‬            ‭Economía‬
+                            ‭Valuaciones‬                              ‭Ingeniería Legal y Ética‬
+       ‭5‬                                                             ‭Análisis Estructural‬
+                           ‭Diseño de Estructuras‬
+                                                                       ‭Hormigón Armado y Pretensado‬
+                                                                       ‭Hidrología y Procesos Hidráulicos‬
+                           ‭Obras Hidráulicas‬
+                                                                       ‭Mecánica de Suelos y Rocas‬
+                   ‭10‬                                                ‭Tecnología de la Construcción‬
+                           ‭Higiene y Seguridad‬
+                                                                       ‭Ingeniería Legal y Ética‬
+                                                                       ‭Diseño Arquitectónico‬
+                           ‭Planeamiento y Urbanismo‬
+                                                                       ‭Planificación y Operación del Transporte‬
+                           ‭Práctica Supervisada‬                      ‭Tener aprobadas un 85% de las asignaturas‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 10 de 22
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭6:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería en Computación.‬
+
+      ‭AÑO‬ ‭SEMESTRE‬                     ‭ASIGNATURA‬                                  ‭CORRELATIVA/S‬
+                           ‭Ambientación Universitaria‬                ‭-----‬
+      ‭CINEU‬    ‭CINEU‬   ‭Física y Química‬                          ‭—---‬
+                           ‭Matemática‬                                ‭—---‬
+                           ‭Fundamentos de Programación‬               ‭Matemática‬
+                                                                       ‭Ambientación Universitaria‬
+                           ‭Taller y Laboratorio‬
+                    ‭1‬                                                ‭Matemática‬
+                           ‭Análisis Matemático 1‬                     ‭Matemática‬
+                           ‭Estructuras Discretas‬                     ‭Matemática‬
+        ‭1‬                                                            ‭Estructuras Discretas‬
+                           ‭Algoritmos y Estructuras de Datos‬
+                                                                       ‭Fundamentos de Programación‬
+                           ‭Álgebra Lineal‬                            ‭Matemática‬
+                    ‭2‬
+                                                                       ‭Física y Química‬
+                           ‭Física 1‬
+                                                                       ‭Análisis Matemático 1‬
+                           ‭Módulo de Inglés‬                          ‭5 asignaturas‬
+                           ‭Programación Avanzada‬                     ‭Algoritmos y Estructuras de Datos‬
+                                                                       ‭Taller y Laboratorio‬
+                           ‭Electrónica Digital 1‬                     ‭Estructuras Discretas‬
+                                                                       ‭Fundamentos de Programación‬
+                    ‭3‬
+                                                                       ‭Física 1‬
+                           ‭Física 2‬
+                                                                       ‭Álgebra Lineal‬
+        ‭2‬                                                            ‭Análisis Matemático 1‬
+                           ‭Análisis Matemático 2‬
+                                                                       ‭Álgebra Lineal‬
+                           ‭Electrónica Digital 2‬                     ‭Electrónica Digital 1‬
+                                                                       ‭Taller y Laboratorio‬
+                           ‭Electrónica‬
+                    ‭4‬                                                ‭Física 2‬
+                           ‭Análisis Matemático 3‬                     ‭Análisis Matemático 2‬
+                           ‭Probabilidad y Estadística‬                ‭Análisis Matemático 1‬
+                           ‭Bases de Datos‬                            ‭Algoritmos y Estructuras de Datos‬
+                                                                       ‭Programación Avanzada‬
+                           ‭Ingeniería de Software y Hardware‬
+                                                                       ‭Electrónica Digital 2‬
+                    ‭5‬                                                ‭Programación Avanzada‬
+                           ‭Electrónica Digital 3‬
+                                                                       ‭Electrónica Digital 2‬
+        ‭3‬
+                                                                       ‭Análisis Matemático 3‬
+                           ‭Señales y Sistemas‬
+                                                                       ‭Física 2‬
+                           ‭Sistemas de Control 1‬                     ‭Señales y Sistemas‬
+                    ‭6‬    ‭Programación Concurrente y Paralela‬ ‭Programación Avanzada‬
+
+                                                                                 IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                                 página 11 de 22
+|‭‬
+
+
+
+
+                           ‭Redes de Computadoras‬                     ‭Electrónica Digital 2‬
+                           ‭Procesamiento de Señales‬                  ‭Señales y Sistemas‬
+                           ‭Calidad de Software y‬
+                                                                       ‭Ingeniería de Software y Hardware‬
+                            ‭Hardware-Software‬
+                    ‭7‬    ‭Sistemas Operativos‬                       ‭Programación Concurrente y Paralela‬
+                           ‭Sistemas Embebidos‬                        ‭Electrónica Digital 3‬
+                           ‭Inteligencia Artificial‬                   ‭Ingeniería de Software y Hardware‬
+        ‭4‬
+                           ‭Seguridad informática‬                     ‭Calidad de Software y Hardware-Software‬
+                                                                       ‭Redes de Computadores‬
+                           ‭Sistemas Distribuidos‬
+                    ‭8‬                                                ‭Sistemas Operativos‬
+                           ‭Arquitectura de Computadoras‬              ‭Sistemas Operativos‬
+                           ‭Sistemas de Control 2‬                     ‭Sistemas de Control 1‬
+                           ‭Sistemas Ciberfísicos‬                     ‭Sistemas de Control 2‬
+                           ‭Sistemas Informáticos‬                     ‭Seguridad informática‬
+                    ‭9‬
+                           ‭Selectiva 1‬                               ‭Según Selectiva‬
+                           ‭Selectiva 2‬                               ‭Según Selectiva‬
+        ‭5‬
+                           ‭Ingeniería Económica y Legal‬              ‭Ingeniería de Software y Hardware‬
+                           ‭Higiene y Seguridad‬                       ‭Calidad de Software y Hardware-Software‬
+                   ‭10‬
+                                                                       ‭Adeudar, como máximo, una cantidad de‬
+                           ‭Práctica Profesional Integradora‬
+                                                                        ‭materias equivalente a 50 RTF‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 12 de 22
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭7:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Electrónica.‬
+
+      ‭AÑO‬     ‭SEMESTRE‬                ‭ASIGNATURA‬                                   ‭CORRELATIVA/S‬
+                             ‭Ambientación Universitaria‬              ‭-----‬
+      ‭CINEU‬     ‭CINEU‬    ‭Física y Química‬                        ‭-----‬
+                             ‭Matemática‬                              ‭-----‬
+                             ‭Análisis Matemático 1‬                   ‭Matemática‬
+                                                                       ‭Matemática‬
+                             ‭Química‬
+                                                                       ‭Física y Química‬
+                    ‭1‬
+                             ‭Sistemas de Representación‬              ‭-----‬
+                                                                       ‭Ambientación Universitaria‬
+                             ‭Taller y Laboratorio‬
+        ‭1‬                                                            ‭Matemática‬
+                             ‭Álgebra Lineal‬                          ‭Matemática‬
+                                                                       ‭Física y Química‬
+                             ‭Física 1‬
+                    ‭2‬                                                ‭Análisis Matemático 1‬
+                             ‭Informática y Cálculo Numérico‬          ‭Análisis Matemático 1‬
+                             ‭Módulo de Inglés‬                        ‭5 asignaturas‬
+                                                                       ‭Análisis Matemático 1‬
+                             ‭Análisis Matemático 2‬
+                                                                       ‭Álgebra Lineal‬
+                                                                       ‭Taller y Laboratorio‬
+                    ‭3‬      ‭Electrónica Digital 1‬
+                                                                       ‭Informática y Cálculo Numérico‬
+                             ‭Informática Avanzada‬                    ‭Informática y Cálculo Numérico‬
+                             ‭Probabilidad y Estadística‬              ‭Análisis Matemático 1‬
+        ‭2‬
+                             ‭Análisis Matemático 3‬                   ‭Análisis Matemático 2‬
+                                                                       ‭Taller y Laboratorio‬
+                             ‭Dispositivos Electrónicos‬
+                                                                       ‭Física 1‬
+                    ‭4‬
+                             ‭Electrónica Digital 2‬                   ‭Electrónica Digital 1‬
+                                                                       ‭Física 1‬
+                             ‭Física 2‬
+                                                                       ‭Álgebra Lineal‬
+                                                                       ‭Informática Avanzada‬
+                             ‭Electrónica Digital 3‬
+                                                                       ‭Electrónica Digital 2‬
+                                                                       ‭Electrónica Digital 1‬
+                             ‭Mediciones Electrónicas‬
+                    ‭5‬                                                ‭Dispositivos Electrónicos‬
+                             ‭Señales y Sistemas‬                      ‭Análisis Matemático 3‬
+        ‭3‬
+                                                                       ‭Análisis Matemático 3‬
+                             ‭Teoría de Circuitos‬
+                                                                       ‭Física 2‬
+                                                                       ‭Dispositivos Electrónicos‬
+                             ‭Electrónica Analógica 1‬
+                    ‭6‬                                                ‭Teoría de Circuitos‬
+
+                                                                                 IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                                 página 13 de 22
+|‭‬
+
+
+
+
+                            ‭Sistemas de Computación‬                  ‭Electrónica Digital 3‬
+                            ‭Sistemas de Control 1‬                    ‭Teoría de Circuitos‬
+                                                                       ‭Física 2‬
+                            ‭Tecnología Electrónica‬
+                                                                       ‭Dispositivos Electrónicos‬
+                                                                       ‭Mediciones Electrónicas‬
+                            ‭Electrónica Analógica 2‬
+                                                                       ‭Electrónica Analógica 1‬
+                                                                       ‭Análisis Matemático 1‬
+                            ‭Ingeniería Económica y Legal‬
+                    ‭7‬                                                ‭Taller y Laboratorio‬
+                                                                       ‭Mediciones Electrónicas‬
+                            ‭Instalaciones Eléctricas‬
+        ‭4‬                                                            ‭Teoría de Circuitos‬
+                            ‭Sistemas de Comunicación‬                 ‭Señales y Sistemas‬
+                            ‭Campo Electromagnético‬                   ‭Teoría de Circuitos‬
+                            ‭Electrónica Analógica 3‬                  ‭Electrónica Analógica 2‬
+                    ‭8‬
+                            ‭Higiene y Seguridad‬                      ‭Ingeniería Económica y Legal‬
+                            ‭Sistemas de Control 2‬                    ‭Sistemas de Control 1‬
+                                                                       ‭Sistemas de Control 1‬
+                            ‭Electrónica Industrial‬
+                                                                       ‭Electrónica Analógica 3‬
+                    ‭9‬                                                ‭Electrónica Analógica 2‬
+                            ‭Ingeniería de Microondas‬
+                                                                       ‭Campo Electromagnético‬
+        ‭5‬                 ‭Selectiva 1‬                              ‭Según Selectiva‬
+                                                                       ‭Adeudar, como máximo, una cantidad de‬
+                            ‭Práctica Profesional Supervisada‬
+                                                                        ‭materias equivalente a 86 RTF‬
+                   ‭10‬     ‭Selectiva 2‬                              ‭Según Selectiva‬
+                                                                       ‭Adeudar, como máximo, una cantidad de‬
+                            ‭Proyecto Integrador‬
+                                                                        ‭materias equivalente a 33 RTF‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 14 de 22
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭8:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Electromecánica.‬
+       ‭AÑO‬    ‭SEMESTRE‬                  ‭ASIGNATURA‬                               ‭CORRELATIVA/S‬
+                             ‭Ambientación Universitaria‬              ‭---‬
+      ‭CINEU‬    ‭CINEU‬     ‭Física y Química‬
+                             ‭Matemática‬
+                             ‭Análisis Matemático 1‬                   ‭Matemática‬
+                             ‭Introducción a la Ingeniería‬            ‭Ambientación Universitaria‬
+                    ‭1‬                                                ‭Matemática‬
+                             ‭Química‬
+                                                                       ‭Física y Química‬
+                             ‭Sistemas de Representación‬
+        ‭1‬                  ‭Algebra lineal‬                          ‭Matemática‬
+                             ‭Dibujo Técnico‬                          ‭Sistemas de Representación‬
+                                                                       ‭Análisis Matemático 1‬
+                    ‭2‬      ‭Física 1‬
+                                                                       ‭Física y Química‬
+                                                                       ‭Introducción a la Ingeniería‬
+                             ‭Ingeniería Económica y Legal‬
+                                                                       ‭Análisis Matemático 1‬
+                                                                       ‭Análisis Matemático 1‬
+                             ‭Análisis Matemático 2‬
+                                                                       ‭Álgebra Lineal‬
+                             ‭Estructuras Isostáticas‬                 ‭Física 1‬
+                    ‭3‬                                                ‭Física 1‬
+                             ‭Física 2‬
+                                                                       ‭Álgebra Lineal‬
+                             ‭Módulo de Inglés‬                        ‭10 asignaturas‬
+        ‭2‬                  ‭Probabilidad y Estadística‬              ‭Análisis Matemático 1‬
+                             ‭Análisis Matemático 3‬                   ‭Análisis Matemático 2‬
+                                                                       ‭Álgebra Lineal‬
+                             ‭Computación y Cálculo Numérico‬
+                                                                       ‭Análisis Matemático 1‬
+                    ‭4‬
+                                                                       ‭Física 2‬
+                             ‭Electrotecnia General‬
+                                                                       ‭Análisis Matemático 2‬
+                             ‭Mecánica de las Estructuras‬             ‭Estructuras Isostáticas‬
+                                                                       ‭Química‬
+                             ‭Ciencias de los Materiales‬
+                                                                       ‭Física 1‬
+                             ‭Electrónica Aplicada‬                    ‭Electrotecnia General‬
+                    ‭5‬                                                ‭Estructuras Isostáticas‬
+                             ‭Mecánica Racional‬
+                                                                       ‭Análisis Matemático 3‬
+        ‭3‬
+                                                                       ‭Física 1‬
+                             ‭Termodinámica‬
+                                                                       ‭Análisis Matemático 2‬
+                                                                       ‭Electrotecnia General‬
+                             ‭Elementos y Equipos Eléctricos‬
+                    ‭6‬                                                ‭Ciencia de los Materiales‬
+
+
+                                                                               IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                               página 15 de 22
+|‭‬
+
+
+
+
+                                                                       ‭Mecánica de las Estructuras‬
+                            ‭Mecanismos y Elementos de‬
+                                                                       ‭Mecánica Racional‬
+                             ‭Máquinas‬
+                                                                       ‭Dibujo Técnico‬
+                                                                       ‭Electrónica Aplicada‬
+                            ‭Sistemas de Medición‬
+                                                                       ‭Probabilidad y Estadística‬
+                                                                       ‭Mecánica Racional‬
+                            ‭Teoría de Control‬                        ‭Electrónica Aplicada‬
+                                                                       ‭Computación y Cálculo Numérico‬
+                            ‭Cálculo Estructural 1‬                    ‭Mecánica de las Estructuras‬
+                            ‭Máquinas Eléctricas‬                      ‭Elementos y Equipos Eléctricos‬
+                    ‭7‬                                                ‭Termodinámica‬
+                            ‭Mecánica de los Fluidos‬
+                                                                       ‭Mecánica Racional‬
+                            ‭Organización Industrial y Empresarial‬ ‭Ingeniería Económica y Legal‬
+        ‭4‬                 ‭Cálculo Estructural 2‬                    ‭Cálculo Estructural 1‬
+                                                                       ‭Máquinas Eléctricas‬
+                            ‭Distribución de Energía Eléctrica‬
+                                                                       ‭Sistemas de Medición‬
+                    ‭8‬
+                                                                       ‭Mecánica de los Fluidos‬
+                            ‭Máquinas‬
+                                                                       ‭Mecanismos y Elementos de Máquinas‬
+                            ‭Sistemas de Control‬                      ‭Teoría de Control‬
+                                                                       ‭Máquinas Eléctricas‬
+                            ‭Generación de Energía‬
+                                                                       ‭Máquinas‬
+                            ‭Instalaciones Eléctricas 1‬               ‭Máquinas Eléctricas‬
+                    ‭9‬
+                            ‭Higiene y Seguridad‬                      ‭Organización Industrial y Empresarial‬
+                                                                       ‭Ciencias de los Materiales‬
+                            ‭Tecnología Mecánica‬
+        ‭5‬                                                            ‭Mecanismos y Elementos de Máquinas‬
+                            ‭Estaciones Transformadoras y‬
+                                                                       ‭Distribución de Energía Eléctrica‬
+                             ‭Transmisión de Energía Eléctrica‬
+                              ‭Instalaciones Eléctricas 2‬             ‭Instalaciones Eléctricas 1‬
+                   ‭10‬     ‭Práctica Profesional Integradora‬         ‭Adeudar menos de 80 RTF‬
+                                                                       ‭Calculo Estructural 2‬
+                            ‭Proyecto y Diseño Mecánico‬
+                                                                       ‭Tecnología Mecánica‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 16 de 22
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭9:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Industrial.‬
+       ‭AÑO‬ ‭SEMESTRE‬                    ‭ASIGNATURA‬                                       ‭CORRELATIVA/S‬
+
+                            ‭Matemática‬                                ‭- - - - - - - - -‬
+      ‭CINEU‬    ‭CINEU‬    ‭Física y Química‬                          ‭- - - - - - - - -‬
+                            ‭Ambientación Universitaria‬                ‭- - - - - - - - -‬
+                            ‭Sistemas de Representación‬                ‭- - - - - - - - -‬
+                            ‭Análisis Matemático 1‬                     ‭Matemática‬
+                    ‭1‬                                                 ‭Matemática‬
+                            ‭Química‬
+                                                                        ‭Física y Química‬
+                            ‭Introducción a la Ingeniería‬              ‭Ambientación Universitaria‬
+         ‭1‬                ‭Algebra Lineal‬                            ‭Matemática‬
+                                                                        ‭Física y Química‬
+                            ‭Física 1‬
+                                                                        ‭Análisis Matemático 1‬
+                    ‭2‬
+                            ‭Probabilidad y Estadística‬                ‭Análisis Matemático 1‬
+                                                                        ‭Análisis Matemático 1‬
+                            ‭Ingeniería Económica y Legal‬
+                                                                        ‭Introducción a la Ingeniería‬
+                    ‭3‬     ‭Organizaciones e Industrias‬               ‭Ingeniería Económica y Legal‬
+                                                                        ‭Análisis Matemático 1‬
+                    ‭3‬     ‭Análisis Matemático 2‬
+                                                                        ‭Algebra Lineal‬
+                                                                        ‭Algebra Lineal‬
+                    ‭3‬     ‭Física 2‬
+                                                                        ‭Física 1‬
+                                                                        ‭Química‬
+                    ‭3‬     ‭Materiales‬
+         ‭2‬                                                            ‭Física 1‬
+                            ‭Estudio del Trabajo‬                       ‭Organizaciones e Industrias‬
+                                                                        ‭Análisis Matemático 1‬
+                            ‭Computación y Cálculo Numérico‬
+                                                                        ‭Algebra Lineal‬
+                    ‭4‬
+                            ‭Electrotecnia e Instalaciones‬
+                                                                        ‭Física 2‬
+                             ‭Eléctricas‬
+                            ‭Estática y Resistencia de Materiales‬      ‭Materiales‬
+                            ‭Termotecnia e Instalaciones Térmicas‬ ‭Física 1‬
+                                                                        ‭Materiales‬
+                            ‭Procesos de Manufactura 1‬
+                                                                        ‭Estudio del Trabajo‬
+                    ‭5‬
+                            ‭Mecanismos y Elementos de‬
+                                                                        ‭Estática y Resistencia de Materiales‬
+                             ‭Máquinas‬
+         ‭3‬
+                            ‭Gestión de Empresas‬                       ‭Organizaciones e Industrias‬
+                                                                        ‭Gestión de Empresas‬
+                            ‭Gestión de Calidad‬
+                                                                        ‭Estudio del Trabajo‬
+                    ‭6‬
+                            ‭Higiene y Seguridad‬                       ‭Ingeniería Económica y Legal‬
+
+                                                                              IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                              página 17 de 22
+|‭‬
+
+
+
+
+                                                                        ‭Estudio del Trabajo‬
+                                                                         ‭Electrotecnia e Instalaciones Eléctricas‬
+                            ‭Mantenimiento Industrial‬
+                                                                        ‭Termotecnia e Instalaciones Térmicas‬
+
+                            ‭Planificación y Control de la‬             ‭Procesos de Manufactura 1‬
+                             ‭Producción‬                               ‭Gestión de Empresas‬
+                            ‭Costos Industriales‬                       ‭Planificación y Control de la Producción‬
+                                                                        ‭Probabilidad y Estadística‬
+                            ‭Investigación Operativa‬
+                                                                        ‭Computación y Cálculo Numérico‬
+                    ‭7‬
+                            ‭Relaciones Industriales‬                   ‭Gestión de Empresas‬
+                                                                        ‭Análisis Matemático 2‬
+                            ‭Mecánica de los Fluidos‬
+                                                                        ‭Termotecnia e Instalaciones Térmicas‬
+         ‭4‬
+                            ‭Mercadotecnia‬                             ‭Gestión de Empresas‬
+                            ‭Procesos de Manufactura 2‬                 ‭Procesos de Manufactura 1‬
+                            ‭Selectiva 1‬                               ‭Según Asignatura Selectiva‬
+                    ‭8‬
+                            ‭Módulo de Inglés‬                          ‭10 asignaturas.‬
+                            ‭Innovación Tecnológica en Ingeniería‬ ‭Gestión de empresas‬
+                             ‭Industrial‬
+                                                                    ‭Investigación Operativa‬
+                              ‭Formulación y Evaluación de‬          ‭Mercadotecnia‬
+                               ‭Proyectos Industriales‬               ‭Costos Industriales‬
+                                                                        ‭Gestión de Calidad‬
+                    ‭9‬     ‭Gestión y Tecnologías Ambientales‬
+                                                                        ‭Higiene y Seguridad‬
+                            ‭Logística‬                                 ‭Planificación y Control de la Producción‬
+         ‭5‬
+                            ‭Selectiva 2‬                               ‭Según Asignatura Selectiva‬
+                            ‭Gestión de Servicios‬                      ‭Mercadotecnia‬
+                            ‭Finanzas de Empresas‬                      ‭Costos Industriales‬
+                   ‭10‬
+                            ‭Selectiva 3‬                               ‭Según Asignatura Selectiva‬
+                            ‭Práctica Profesional Integradora‬          ‭70% de las asignaturas‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 18 de 22
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭10:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Mecánica.‬
+
+      ‭AÑO‬     ‭SEMESTRE‬                ‭ASIGNATURA‬                                  ‭CORRELATIVA/S‬
+                             ‭Ambientación Universitaria‬               ‭---‬
+      ‭CINEU‬    ‭CINEU‬     ‭Física y Química‬                         ‭---‬
+                             ‭Matemática‬                               ‭---‬
+                             ‭Análisis Matemático 1‬                    ‭Matemática‬
+                             ‭Introducción a la Ingeniería‬             ‭Ambientación Universitaria‬
+                    ‭1‬                                                 ‭Matemática‬
+                             ‭Química‬
+                                                                        ‭Física y Química‬
+                             ‭Sistemas de Representación‬
+        ‭1‬                  ‭Algebra lineal‬                           ‭Matemática‬
+                             ‭Dibujo Técnico‬                           ‭Sistemas de Representación‬
+                                                                        ‭Análisis Matemático 1‬
+                    ‭2‬      ‭Física 1‬
+                                                                        ‭Física y Química‬
+                                                                        ‭Introducción a la Ingeniería‬
+                             ‭Ingeniería Económica y Legal‬
+                                                                        ‭Análisis Matemático 1‬
+                                                                        ‭Análisis Matemático 1‬
+                             ‭Análisis Matemático 2‬
+                                                                        ‭Álgebra Lineal‬
+                             ‭Estructuras Isostáticas‬                  ‭Física 1‬
+                    ‭3‬                                                 ‭Física 1‬
+                             ‭Física 2‬
+                                                                        ‭Álgebra Lineal‬
+                             ‭Módulo de Inglés‬                         ‭Tener 10 asignaturas aprobadas‬
+        ‭2‬                  ‭Probabilidad y Estadística‬               ‭Análisis Matemático 1‬
+                             ‭Análisis Matemático 3‬                    ‭Análisis Matemático 2‬
+                                                                        ‭Álgebra Lineal‬
+                             ‭Computación y Cálculo Numérico‬
+                                                                        ‭Análisis Matemático 1‬
+                    ‭4‬
+                             ‭Electrotecnia General y Máquinas‬         ‭Física 2‬
+                              ‭Eléctricas‬                              ‭Análisis Matemático 2‬
+                             ‭Mecánica de las Estructuras‬              ‭Estructuras Isostáticas‬
+                                                                        ‭Química‬
+                             ‭Ciencias de los Materiales‬
+                                                                        ‭Física 1‬
+                                                                         ‭Electrotecnia General y Máquinas‬
+                             ‭Electrónica Aplicada‬
+                                                                          ‭Eléctricas‬
+                    ‭5‬                                                    ‭Estructuras Isostáticas‬
+        ‭3‬                  ‭Mecánica Racional‬
+                                                                        ‭Análisis Matemático 3‬
+                                                                        ‭Física 1‬
+                             ‭Termodinámica‬
+                                                                        ‭Análisis Matemático 2‬
+                    ‭6‬      ‭Mecánica de los Fluidos‬                  ‭Termodinámica‬
+
+
+                                                                                IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                                página 19 de 22
+|‭‬
+
+
+
+
+                                                                        ‭Mecánica Racional‬
+                                                                        ‭Mecánica de las Estructuras‬
+                             ‭Mecanismos y Elementos de‬
+                                                                        ‭Mecánica Racional‬
+                              ‭Máquinas‬
+                                                                        ‭Dibujo Técnico‬
+                             ‭Procesos de Manufactura 1‬                ‭Ciencias de los Materiales‬
+                                                                        ‭Mecánica Racional‬
+                             ‭Teoría de Control‬                        ‭Electrónica Aplicada‬
+                                                                        ‭Computación y Cálculo Numérico‬
+                             ‭Cálculo Estructural 1‬                    ‭Mecánica de las Estructuras‬
+                             ‭Procesos de Manufactura 2‬                ‭Procesos de Manufactura 1‬
+                    ‭7‬
+                             ‭Organización Industrial y Empresarial‬ ‭Ingeniería Económica y Legal‬
+                             ‭Sistemas de Control‬                      ‭Teoría de Control‬
+
+        ‭4‬                  ‭Cálculo Estructural 2‬                    ‭Cálculo Estructural 1‬
+                                                                         ‭Electrotecnia General y Máquinas‬
+                             ‭Instalaciones Eléctricas‬
+                                                                          ‭Eléctricas‬
+                    ‭8‬                                                    ‭Mecánica de los Fluidos‬
+                             ‭Sistemas Neumáticos e Hidráulicos‬
+                                                                        ‭Mecanismos y Elementos de Máquinas‬
+                             ‭Transferencia de Calor y Masa‬            ‭Mecánica de los Fluidos‬
+                                                                        ‭Cálculo Estructural 1‬
+                             ‭Diseño y Proyecto Mecánico 1‬
+                                                                        ‭Procesos de Manufactura 2‬
+                                                                        ‭Mecanismos y Elementos de Máquinas‬
+                    ‭9‬      ‭Máquinas‬
+                                                                        ‭Mecánica de los Fluidos‬
+                             ‭Higiene y Seguridad‬                      ‭Organización Industrial y Empresarial‬
+        ‭5‬                   ‭Vibraciones Mecánicas y Dinámicas‬
+                                                                        ‭Cálculo Estructural 2‬
+                               ‭de Máquinas‬
+                                                                        ‭Máquinas‬
+                             ‭Diseño y Proyecto Mecánico 2‬
+                                                                        ‭Diseño y Proyecto Mecánico 1‬
+                   ‭10‬
+                             ‭Gestión de Calidad‬                       ‭Organización Industrial y Empresarial‬
+                             ‭Práctica Profesional Integradora‬         ‭Adeudar menos de 80 RTF‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 20 de 22
+|‭‬
+
+
+
+
+‭Tabla‬ ‭11:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+ ‭Ingeniería Química.‬
+
+       ‭AÑO‬    ‭SEMESTRE‬                 ‭ASIGNATURA‬                                  ‭CORRELATIVA/S‬
+                              ‭Ambientación Universitaria‬              ‭---‬
+      ‭CINEU‬    ‭CINEU‬      ‭Matemática‬                              ‭---‬
+                              ‭Física y Química‬                        ‭---‬
+                              ‭Introducción a la Ingeniería‬            ‭Ambientación Universitaria‬
+                              ‭Análisis Matemático 1‬                   ‭Matemática‬
+                    ‭1‬                                                 ‭Matemática‬
+                              ‭Química General‬
+                                                                        ‭Física y Química‬
+                              ‭Sistemas de Representación‬
+        ‭1‬
+                              ‭Álgebra Lineal‬                          ‭Matemática‬
+                                                                        ‭Física y Química‬
+                              ‭Física 1‬
+                    ‭2‬                                                 ‭Análisis Matemático 1‬
+                              ‭Probabilidad y Estadística‬              ‭Análisis Matemático 1‬
+                               ‭Fundamentos de los Procesos‬
+                                                                        ‭Química General‬
+                                ‭Químicos‬
+                                                                        ‭Análisis Matemático 1‬
+                              ‭Análisis Matemático 2‬
+                                                                        ‭Álgebra Lineal‬
+                                                                        ‭Análisis Matemático 1‬
+                              ‭Computación y Cálculo Numérico‬
+                    ‭3‬                                                 ‭Álgebra Lineal‬
+                                                                        ‭Álgebra Lineal‬
+                              ‭Física 2‬
+                                                                        ‭Física 1‬
+        ‭2‬                   ‭Química Inorgánica‬                      ‭Fundamentos de los Procesos Químicos‬
+                              ‭Estática y Resistencia de Materiales‬ ‭Física 1‬
+                                                                        ‭Fundamentos de los Procesos Químicos‬
+                              ‭Termodinámica Química‬
+                                                                        ‭Análisis Matemático 2‬
+                    ‭4‬
+                                                                        ‭Probabilidad y Estadística‬
+                              ‭Química Analítica General‬
+                                                                        ‭Química Inorgánica‬
+                              ‭Química Orgánica‬                        ‭Fundamentos de los Procesos Químicos‬
+                              ‭Módulo de Inglés‬                        ‭10 materias regularizadas o aprobadas‬
+                              ‭Fenómenos de Transporte‬                 ‭Termodinámica Química‬
+                                                                        ‭Física 2‬
+                              ‭Química Física‬
+                    ‭5‬                                                 ‭Termodinámica Química‬
+                                                                        ‭Física 1‬
+        ‭3‬                   ‭Balance de Materia y Energía‬
+                                                                        ‭Computación y Cálculo Numérico‬
+                              ‭Química Analítica Instrumental y‬
+                                                                        ‭Química Analítica General‬
+                               ‭Aplicada‬
+                                ‭Gestión Institucional‬                 ‭Introducción a la Ingeniería‬
+                    ‭6‬       ‭Materiales de la Industria Química‬      ‭Estática y Resistencia de Materiales‬
+
+                                                                                IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                                página 21 de 22
+|‭‬
+
+
+
+
+                                                                        ‭Química Física‬
+                              ‭Microbiología Industrial y Aplicada‬     ‭Química Orgánica‬
+                                                                        ‭Sistemas de Representación‬
+                              ‭Operaciones Unitarias 1‬                 ‭Fenómenos de Transporte‬
+                                                                        ‭Balance de Materia y Energía‬
+                              ‭Química Orgánica de los Productos‬       ‭Química Analítica Instrumental y Aplicada‬
+                               ‭Naturales‬                              ‭Microbiología Industrial y Aplicada‬
+                              ‭Bromatología y Toxicología‬              ‭Microbiología Industrial y Aplicada‬
+                    ‭7‬                                                 ‭Sistemas de Representación‬
+                              ‭Operaciones Unitarias 2‬                 ‭Fenómenos de transporte‬
+                                                                        ‭Balance de Materia y Energía‬
+
+        ‭4‬                   ‭Higiene y Seguridad Industrial‬          ‭Operaciones Unitarias 1‬
+                               ‭Instrumental Industrial, Control y‬
+                                                                        ‭Física 2‬
+                                ‭Electrotecnia‬
+                              ‭Ingeniería de las Reacciones‬            ‭Fenómenos de Transporte‬
+                               ‭Químicas‬                               ‭Balance de Materia y Energía‬
+                    ‭8‬
+                              ‭Sistemas de Gestión de Calidad e‬        ‭Probabilidad y Estadística‬
+                               ‭Inocuidad‬                              ‭Bromatología y Toxicología‬
+                              ‭Mineralogía e industrias Extractivas‬    ‭Operaciones Unitarias 2‬
+                              ‭Gestión Empresarial‬                     ‭Gestión Institucional‬
+                                                                        ‭Operaciones Unitarias 1‬
+                              ‭Ingeniería de Procesos Industriales‬
+                                                                        ‭Operaciones Unitarias 2‬
+                               ‭1‬
+                                                                        ‭Ingeniería de las Reacciones Químicas‬
+                    ‭9‬
+                                                                        ‭Microbiología Industrial y Aplicada‬
+                              ‭Procesos Biotecnológicos‬                ‭Operaciones Unitarias 2‬
+                                                                        ‭Ingeniería de las Reacciones Químicas‬
+                              ‭Práctica Profesional Supervisada‬        ‭31 asignaturas aprobadas‬
+        ‭5‬                   ‭Proyecto Integrador‬                     ‭43 asignaturas aprobadas‬
+                                                                        ‭Materiales de la Industria Química‬
+                              ‭Ingeniería de Procesos Industriales‬      ‭Instrumental Industrial, Control y‬
+                               ‭2‬                                        ‭Electrotecnia‬
+                                                                           ‭Ingeniería de Procesos Industriales 1‬
+                    ‭10‬                                                    ‭Química Orgánica de los Productos‬
+                                                                             ‭Naturales‬
+                              ‭Gestión Ambiental‬
+                                                                              ‭Sistemas de Gestión de Calidad e‬
+                                                                               ‭Inocuidad‬
+                                                                                ‭Bromatología y Toxicología‬
+                              ‭Tecnología de los Alimentos‬
+                                                                        ‭Procesos Biotecnológicos‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 22 de 22
+                                                                Universidad Nacional de Córdoba
+                                                                             2024
+
+                                                                      Hoja Adicional de Firmas
+                                                                          Informe Gráfico
+
+Número: IF-2024-00783115-UNC-ME#FCEFYN
+
+                                                                                                         CORDOBA, CORDOBA
+                                                                                                  Martes 24 de Septiembre de 2024
+
+Referencia: cambios en planes de correlatividades.
+
+
+El documento fue importado por el sistema GEDO con un total de 22 pagina/s.
+
+Digitally signed by GDE UNC
+DN: cn=GDE UNC, c=AR, o=Universidad Nacional de Cordoba, ou=Prosecretaria de Informatica,
+serialNumber=CUIT 30546670623
+Date: 2024.09.24 15:05:47 -03'00'
+
+Ignacio David Sánchez
+Auxiliar Administrativo
+Mesa de Entradas Facultad de Ciencias Exactas, Físicas y Naturales
+Universidad Nacional de Córdoba
+
+
+
+
+                                                                                                         Digitally signed by GDE UNC
+                                                                                                         DN: cn=GDE UNC, c=AR, o=Universidad
+                                                                                                         Nacional de Cordoba, ou=Prosecretaria de
+                                                                                                         Informatica, serialNumber=CUIT 30546670623
+                                                                                                         Date: 2024.09.24 15:05:52 -03'00'
+

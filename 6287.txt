@@ -1,0 +1,126 @@
+Ingeniería Industrial
+
+
+   Plan de Correlatividades
+
+Escuela de Ingeniería Industrial
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭9:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Industrial.‬
+       ‭AÑO‬ ‭SEMESTRE‬                    ‭ASIGNATURA‬                                       ‭CORRELATIVA/S‬
+
+                            ‭Matemática‬                                ‭- - - - - - - - -‬
+      ‭CINEU‬    ‭CINEU‬    ‭Física y Química‬                          ‭- - - - - - - - -‬
+                            ‭Ambientación Universitaria‬                ‭- - - - - - - - -‬
+                            ‭Sistemas de Representación‬                ‭- - - - - - - - -‬
+                            ‭Análisis Matemático 1‬                     ‭Matemática‬
+                    ‭1‬                                                 ‭Matemática‬
+                            ‭Química‬
+                                                                        ‭Física y Química‬
+                            ‭Introducción a la Ingeniería‬              ‭Ambientación Universitaria‬
+         ‭1‬                ‭Algebra Lineal‬                            ‭Matemática‬
+                                                                        ‭Física y Química‬
+                            ‭Física 1‬
+                                                                        ‭Análisis Matemático 1‬
+                    ‭2‬
+                            ‭Probabilidad y Estadística‬                ‭Análisis Matemático 1‬
+                                                                        ‭Análisis Matemático 1‬
+                            ‭Ingeniería Económica y Legal‬
+                                                                        ‭Introducción a la Ingeniería‬
+                    ‭3‬     ‭Organizaciones e Industrias‬               ‭Ingeniería Económica y Legal‬
+                                                                        ‭Análisis Matemático 1‬
+                    ‭3‬     ‭Análisis Matemático 2‬
+                                                                        ‭Algebra Lineal‬
+                                                                        ‭Algebra Lineal‬
+                    ‭3‬     ‭Física 2‬
+                                                                        ‭Física 1‬
+                                                                        ‭Química‬
+                    ‭3‬     ‭Materiales‬
+         ‭2‬                                                            ‭Física 1‬
+                            ‭Estudio del Trabajo‬                       ‭Organizaciones e Industrias‬
+                                                                        ‭Análisis Matemático 1‬
+                            ‭Computación y Cálculo Numérico‬
+                                                                        ‭Algebra Lineal‬
+                    ‭4‬
+                            ‭Electrotecnia e Instalaciones‬
+                                                                        ‭Física 2‬
+                             ‭Eléctricas‬
+                            ‭Estática y Resistencia de Materiales‬      ‭Materiales‬
+                            ‭Termotecnia e Instalaciones Térmicas‬ ‭Física 1‬
+                                                                        ‭Materiales‬
+                            ‭Procesos de Manufactura 1‬
+                                                                        ‭Estudio del Trabajo‬
+                    ‭5‬
+                            ‭Mecanismos y Elementos de‬
+                                                                        ‭Estática y Resistencia de Materiales‬
+                             ‭Máquinas‬
+         ‭3‬
+                            ‭Gestión de Empresas‬                       ‭Organizaciones e Industrias‬
+                                                                        ‭Gestión de Empresas‬
+                            ‭Gestión de Calidad‬
+                                                                        ‭Estudio del Trabajo‬
+                    ‭6‬
+                            ‭Higiene y Seguridad‬                       ‭Ingeniería Económica y Legal‬
+
+                                                                              IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                              página 17 de 22
+|‭‬
+
+
+
+
+                                                                        ‭Estudio del Trabajo‬
+                                                                         ‭Electrotecnia e Instalaciones Eléctricas‬
+                            ‭Mantenimiento Industrial‬
+                                                                        ‭Termotecnia e Instalaciones Térmicas‬
+
+                            ‭Planificación y Control de la‬             ‭Procesos de Manufactura 1‬
+                             ‭Producción‬                               ‭Gestión de Empresas‬
+                            ‭Costos Industriales‬                       ‭Planificación y Control de la Producción‬
+                                                                        ‭Probabilidad y Estadística‬
+                            ‭Investigación Operativa‬
+                                                                        ‭Computación y Cálculo Numérico‬
+                    ‭7‬
+                            ‭Relaciones Industriales‬                   ‭Gestión de Empresas‬
+                                                                        ‭Análisis Matemático 2‬
+                            ‭Mecánica de los Fluidos‬
+                                                                        ‭Termotecnia e Instalaciones Térmicas‬
+         ‭4‬
+                            ‭Mercadotecnia‬                             ‭Gestión de Empresas‬
+                            ‭Procesos de Manufactura 2‬                 ‭Procesos de Manufactura 1‬
+                            ‭Selectiva 1‬                               ‭Según Asignatura Selectiva‬
+                    ‭8‬
+                            ‭Módulo de Inglés‬                          ‭10 asignaturas.‬
+                            ‭Innovación Tecnológica en Ingeniería‬ ‭Gestión de empresas‬
+                             ‭Industrial‬
+                                                                    ‭Investigación Operativa‬
+                              ‭Formulación y Evaluación de‬          ‭Mercadotecnia‬
+                               ‭Proyectos Industriales‬               ‭Costos Industriales‬
+                                                                        ‭Gestión de Calidad‬
+                    ‭9‬     ‭Gestión y Tecnologías Ambientales‬
+                                                                        ‭Higiene y Seguridad‬
+                            ‭Logística‬                                 ‭Planificación y Control de la Producción‬
+         ‭5‬
+                            ‭Selectiva 2‬                               ‭Según Asignatura Selectiva‬
+                            ‭Gestión de Servicios‬                      ‭Mercadotecnia‬
+                            ‭Finanzas de Empresas‬                      ‭Costos Industriales‬
+                   ‭10‬
+                            ‭Selectiva 3‬                               ‭Según Asignatura Selectiva‬
+                            ‭Práctica Profesional Integradora‬          ‭70% de las asignaturas‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 18 de 22
+

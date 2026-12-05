@@ -1,0 +1,135 @@
+Ingeniería Civil
+
+
+Plan de Correlatividades
+
+Escuela de Ingeniería Civil
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭5:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Civil.‬
+
+      ‭AÑO‬     ‭SEMESTRE‬                  ‭ASIGNATURA‬                                  ‭CORRELATIVA/S‬
+                             ‭Ambientación Universitaria‬              ‭-----‬
+      ‭CINEU‬     ‭CINEU‬    ‭Física y Química‬                        ‭-----‬
+                             ‭Matemática‬                              ‭-----‬
+                             ‭Análisis Matemático 1‬                   ‭Matemática‬
+                             ‭Introducción a la Ingeniería‬            ‭Ambientación Universitaria‬
+                    ‭1‬                                                ‭Matemática‬
+                             ‭Química‬
+                                                                       ‭Física y Química‬
+                             ‭Economía‬                                ‭Matemática‬
+        ‭1‬
+                             ‭Álgebra Lineal‬                          ‭Matemática‬
+                                                                       ‭Física y Química‬
+                             ‭Física 1‬
+                    ‭2‬                                                ‭Análisis Matemático 1‬
+                             ‭Sistemas de Representación‬              ‭-----‬
+                             ‭Módulo de Inglés‬                        ‭5 asignaturas‬
+                                                                       ‭Análisis Matemático 1‬
+                             ‭Análisis Matemático 2‬
+                                                                       ‭Álgebra Lineal‬
+                             ‭Probabilidad y Estadística‬              ‭Análisis Matemático 1‬
+                    ‭3‬
+                             ‭Estática‬                                ‭Física 1‬
+                                                                       ‭Matemática‬
+                             ‭Topografía Básica‬
+                                                                       ‭Sistemas de Representación‬
+        ‭2‬                                                            ‭Física 1‬
+                             ‭Física 2‬
+                                                                       ‭Álgebra Lineal‬
+                                                                       ‭Análisis Matemático 1‬
+                             ‭Computación y Cálculo Numérico‬
+                    ‭4‬                                                ‭Álgebra Lineal‬
+                                                                       ‭Estática‬
+                             ‭Mecánica de las Estructuras‬
+                                                                       ‭Análisis Matemático 2‬
+                             ‭Topografía Aplicada‬                     ‭Topografía Básica‬
+                             ‭Ingeniería Geológica y Geotécnica‬       ‭Física y Química‬
+                             ‭Planificación y Operación del‬           ‭Probabilidad y Estadística‬
+                              ‭Transporte‬                             ‭Economía‬
+                    ‭5‬                                                ‭Estática‬
+                             ‭Tecnología de los Materiales‬
+                                                                       ‭Química‬
+        ‭3‬                                                            ‭Física 1‬
+                             ‭Mecánica de los Fluidos‬
+                                                                       ‭Análisis Matemático 2‬
+                                                                       ‭Sistemas de Representación‬
+                             ‭Tecnología de la Construcción‬
+                                                                       ‭Tecnología de los Materiales‬
+                    ‭6‬
+                             ‭Análisis Estructural‬                    ‭Mecánica de las Estructuras‬
+                                                                                 IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                                 página 9 de 22
+|‭‬
+
+
+
+
+                                                                       ‭Estática‬
+                           ‭Mecánica de Suelos y Rocas‬
+                                                                       ‭Ingeniería Geológica y Geotécnica‬
+                           ‭Instalaciones Sanitarias y Eléctricas‬     ‭Física 2‬
+                                                                       ‭Mecánica de los Fluidos‬
+                           ‭Hidrología y Procesos Hidráulicos‬
+                                                                       ‭Ingeniería Geológica y Geotécnica‬
+                           ‭Instalaciones de Gas y‬                    ‭Química‬
+                            ‭Termomecánicas‬                           ‭Instalaciones Sanitarias y Eléctricas‬
+                   ‭7‬
+                                                                       ‭Química‬
+                           ‭Ingeniería y Gestión Ambiental‬
+                                                                       ‭Mecánica de los Fluidos‬
+                           ‭Diseño Arquitectónico‬                     ‭Tecnología de la Construcción‬
+                           ‭Elasticidad y Estructuras Laminares‬       ‭Análisis Estructural‬
+       ‭4‬                                                             ‭Planificación y Operación del Transporte‬
+                           ‭Diseño de Infraestructura del‬
+                                                                       ‭Hidrología y Procesos Hidráulicos‬
+                            ‭Transporte‬
+                                                                       ‭Topografía Aplicada‬
+                                                                       ‭Mecánica de las Estructuras‬
+                           ‭Hormigón Armado y Pretensado‬
+                   ‭8‬                                                 ‭Tecnología de los Materiales‬
+                           ‭Estructuras Metálicas y de Madera‬         ‭Análisis Estructural‬
+                                                                       ‭Topografía Aplicada‬
+                           ‭Ingeniería Legal y Ética‬                  ‭Diseño Arquitectónico‬
+                                                                       ‭Introducción a la Ingeniería‬
+                           ‭Construcción de Infraestructura del‬       ‭Diseño de Infraestructura del Transporte‬
+                            ‭Transporte‬                               ‭Mecánica de Suelos y Rocas‬
+                                                                       ‭Química‬
+                           ‭Ingeniería Sanitaria‬
+                                                                       ‭Hidrología y Procesos Hidráulicos‬
+                   ‭9‬
+                                                                       ‭Mecánica de Suelos y Rocas‬
+                           ‭Cimentaciones y Obras Geotécnicas‬
+                                                                       ‭Hormigón Armado y Pretensado‬
+                           ‭Proyecto, Dirección de Obras y‬            ‭Economía‬
+                            ‭Valuaciones‬                              ‭Ingeniería Legal y Ética‬
+       ‭5‬                                                             ‭Análisis Estructural‬
+                           ‭Diseño de Estructuras‬
+                                                                       ‭Hormigón Armado y Pretensado‬
+                                                                       ‭Hidrología y Procesos Hidráulicos‬
+                           ‭Obras Hidráulicas‬
+                                                                       ‭Mecánica de Suelos y Rocas‬
+                   ‭10‬                                                ‭Tecnología de la Construcción‬
+                           ‭Higiene y Seguridad‬
+                                                                       ‭Ingeniería Legal y Ética‬
+                                                                       ‭Diseño Arquitectónico‬
+                           ‭Planeamiento y Urbanismo‬
+                                                                       ‭Planificación y Operación del Transporte‬
+                           ‭Práctica Supervisada‬                      ‭Tener aprobadas un 85% de las asignaturas‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 10 de 22
+

@@ -1,0 +1,61 @@
+Anexo III: Tabla de correlatividades para la grilla de cursada plan 2025 de la
+Tecnicatura Universitaria en Sistemas Digitales
+
+   Año        Sem.               Espacio Curricular                     Correlativa
+
+   CINEU      CINEU   Ambientación Universitaria       -
+
+   CINEU      CINEU   Física y Química                 -
+
+   CINEU      CINEU   Matemática                       -
+
+     1          1     Análisis Matemático 1            Matemática
+
+     1          1     Sistemas de Representación       -
+
+                                                       Ambientación Universitaria
+     1          1     Taller y Laboratorio
+                                                       Matemática
+
+     1          2     Álgebra Lineal                   Matemática
+
+                                                       Análisis Matemático 1
+     1          2     Física 1
+                                                       Física y Química
+
+     1          2     Informática y Cálculo Numérico   Análisis Matemático 1
+
+                                                       Taller y Laboratorio
+     2          3     Electrónica Digital 1
+                                                       Informática y Cálculo Numérico
+
+     2          3     Informática Avanzada             Informática y Cálculo Numérico
+
+                                                       Física 1
+     2          3     Física 2
+                                                       Álgebra Lineal
+
+                                                       Taller y Laboratorio
+     2          4     Electrónica
+                                                       Física 2
+
+     2          4     Electrónica Digital 2            Electrónica Digital 1
+
+     1          4     Módulo de Inglés                 6 Materias aprobadas
+
+                                                       Electrónica Digital 2
+     3          5     Electrónica Digital 3
+                                                       Informática Avanzada
+
+                                                       Electrónica Digital 1
+     3          5     Mediciones Electrónicas
+                                                       Electrónica
+
+                                                       Tener Aprobadas el 50 % de las
+     3          6     Práctica Supervisada TUSD
+                                                       asignaturas de la carrera
+
+                                                       Física 2;
+     3          6     Tecnología Electrónica
+                                                       Electrónica
+

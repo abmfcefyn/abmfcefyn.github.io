@@ -1,0 +1,55 @@
+Universidad Nacional de Córdoba
+
+
+
+
+Tecnicatura Universitaria en
+Análisis Químico Industrial
+Correlatividades 2025
+Escuela de Ingeniería Química
+Anexo III: Tabla de correlatividades para la grilla de cursada plan 2025 de la
+Tecnicatura Universitaria en Análisis Químico Industrial
+
+ Año    Sem.               Espacio Curricular                           Correlativa
+CINEU   CINEU   Matemática                             -
+CINEU   CINEU   Física y Química                       -
+CINEU   CINEU   Ambientación Universitaria             -
+                                                       Matemática
+  1       1     Química General
+                                                       Física y Química
+  1       1     Análisis Matemático 1                  Matemática
+  1       1     Sistemas de Representación             -
+                Fundamentos de los Procesos
+  1       2                                            Química General
+                Químicos
+  1       2     Álgebra Lineal                         Matemática
+  1       2     Probabilidad y Estadística             Análisis Matemático 1
+  2       3     Química Inorgánica                     Fundamentos de los Procesos Químicos
+                                                       Análisis Matemático 1
+  2       3     Computación y Cálculo Numérico
+                                                       Álgebra Lineal
+                                                       Física y Química
+  2       3     Física 1
+                                                       Análisis Matemático 1
+
+                                                       Química Inorgánica
+  2       4     Química Analítica General
+                                                       Probabilidad y Estadística
+  2       4     Química Orgánica                       Fundamentos de los Procesos Químicos
+  2       4     Estática y Resistencia de Materiales   Física 1
+                                                       Física 1
+  3       5     Física 2
+                                                       Álgebra Lineal
+                Química Analítica Instrumental y
+  3       5                                            Química Analítica General
+                Aplicada
+  3       5     Módulo de Inglés                       10 materias aprobadas o regularizadas
+                                                       Estática y Resistencia de Materiales
+  3       6     Materiales de la industria Química
+                                                       Fundamentos de los Procesos Químicos
+  3       6     Microbiología Industrial y Aplicada    Química Orgánica
+  3       6     Gestión Institucional                  Ambientación Universitaria
+                                                       Química Orgánica,
+  3       6     Gestión Ambiental
+                                                       Sistemas de representación
+

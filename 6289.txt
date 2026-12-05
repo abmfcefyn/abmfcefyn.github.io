@@ -1,0 +1,133 @@
+Ingeniería Biomédica
+
+
+    Plan de Correlatividades
+
+ Escuela de Ingeniería Biomédica
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭4:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Biomédica.‬
+‭AÑO‬ ‭SEMESTRE‬                        ‭ASIGNATURA‬                                    ‭CORRELATIVA/S‬
+                        ‭Ambientación Universitaria‬                 ‭---‬
+‭CINEU‬ ‭CINEU‬ ‭Física y Química‬                                   ‭-----‬
+                        ‭Matemática‬                                 ‭-----‬
+                        ‭Análisis Matemático 1‬                      ‭Matemática‬
+                                                                     ‭Física y Química‬
+                        ‭Química‬
+                ‭1‬                                                  ‭Matemática‬
+                                                                     ‭Ambientación Universitaria‬
+                        ‭Taller y Laboratorio‬
+                                                                     ‭Matemática‬
+      ‭1‬
+                        ‭Álgebra Lineal‬                             ‭Matemática‬
+                                                                     ‭Física y Química Análisis‬
+                        ‭Física 1‬
+                ‭2‬                                                  ‭Matemático 1‬
+                        ‭Química Orgánica y Biológica‬               ‭Química‬
+                        ‭Sistemas de Representación‬                 ‭-----‬
+                                                                     ‭Álgebra Lineal‬
+                        ‭Análisis Matemático 2‬
+                                                                     ‭Análisis Matemático 1‬
+                        ‭Anatomía para Ingenieros‬                   ‭Química Orgánica y Biológica‬
+                ‭3‬     ‭Estática y Resistencia de los Materiales‬ ‭Física 1‬
+                                                                     ‭Física 1‬
+                        ‭Física 2‬
+                                                                     ‭Álgebra Lineal‬
+      ‭2‬               ‭Módulo de Inglés‬                           ‭10 asignaturas‬
+                        ‭Análisis Matemático 3‬                      ‭Análisis Matemático 2‬
+                                                                     ‭Taller y Laboratorio‬
+                        ‭Electrónica‬
+                                                                     ‭Fìsica 2‬
+                ‭4‬
+                        ‭Histología para Ingenieros‬                 ‭Anatomía para Ingenieros‬
+                        ‭Informática y Cálculo Numérico‬             ‭Análisis Matemático 1‬
+                        ‭Probabilidad y Estadística‬                 ‭Análisis Matemático 1‬
+                                                                     ‭Taller y Laboratorio‬
+                        ‭Electrónica Digital 1‬
+                                                                     ‭Informática y Cálculo Numérico‬
+                        ‭Electrotecnia General y Máquinas‬
+                                                                     ‭Fìsica 2‬
+                ‭5‬      ‭Eléctricas‬
+                                                                     ‭Histología para Ingenieros‬
+                        ‭Fisiología Humana‬
+                                                                     ‭Fìsica 2‬
+                        ‭Señales y Sistemas‬                         ‭Análisis Matemático 3‬
+      ‭3‬                                                            ‭Fisiología Humana‬
+                        ‭Biomateriales‬
+                                                                     ‭Estática y Resistencia de los Materiales‬
+                        ‭Electrónica Digital 2‬                      ‭Electrónica Digital 1‬
+                ‭6‬     ‭Física Biomédica‬                           ‭Fisiología Humana‬
+                        ‭Ingeniería Económica y Legal‬               ‭Análisis Matemático 1‬
+                        ‭Teoría de Redes y Control‬                  ‭Electrotecnia General y Máquinas Eléctricas‬
+
+                                                                               IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                               página 7 de 22
+|‭‬
+
+
+
+
+                                                                     ‭Señales y Sistemas‬
+                                                                     ‭Electrónica‬
+                        ‭Electrónica Analógica‬
+                                                                     ‭Teoría de Redes y Control‬
+                                                                     ‭Biomateriales Física‬
+                        ‭Fisiopatología‬
+                                                                     ‭Biomédica‬
+                                                                     ‭Sistemas de Representación‬
+                ‭7‬     ‭Instalaciones Hospitalarias‬
+                                                                     ‭Electrotecnia General y Máquinas Eléctricas‬
+                                                                     ‭Análisis Matemático 3‬
+                        ‭Procesamiento de Señales‬                   ‭Informática y Cálculo Numérico‬
+                                                                     ‭Señales y Sistemas‬
+                        ‭Transductores y Sensores‬                   ‭Teoría de Redes y Control‬
+      ‭4‬                                                            ‭Análisis Matemático 2‬
+                        ‭Biomecánica‬                                ‭Estática y Resistencia de los Materiales‬
+                                                                     ‭Anatomía para Ingenieros‬
+                                                                     ‭Física 2‬
+                        ‭Imágenes en Medicina‬                       ‭Fisiología Humana‬
+                ‭8‬                                                  ‭Procesamiento de Señales‬
+                                                                     ‭Transductores y Sensores‬
+                        ‭Instrumentación Biomédica‬                  ‭Electrónica Analógica‬
+                                                                     ‭Electrónica Digital 2‬
+                                                                      ‭Adeudar como máximo una cantidad de‬
+                        ‭Práctica Profesional Supervisada‬
+                                                                       ‭materias equivalentes a 100 RTF‬
+                                                                        ‭Transductores y Sensores‬
+                        ‭Ingeniería en Rehabilitación‬               ‭Fisiopatología‬
+                                                                     ‭Biomecánica‬
+                                                                     ‭Instalaciones Hospitalarias‬
+                        ‭Ingeniería Hospitalaria‬                    ‭Imágenes en Medicina‬
+                ‭9‬                                                  ‭Instrumentación Biomédica‬
+                                                                     ‭Informática y Cálculo Numérico‬
+                        ‭Modelos y Simulaciones‬
+                                                                     ‭Probabilidad y Estadística‬
+      ‭5‬               ‭Selectiva 1‬                                ‭Según Selectiva‬
+                                                                     ‭Imágenes en Medicina‬
+                        ‭Radiaciones Ionizantes en Medicina‬
+                                                                     ‭Física Biomédica‬
+                                                                     ‭Ingeniería Económica y Legal‬
+                        ‭Higiene y Seguridad‬                        ‭Radiaciones Ionizantes en Medicina‬
+                                                                     ‭Ingeniería Hospitalaria‬
+               ‭10‬     ‭Seguridad y Normalización Biomédica‬        ‭Instrumentación Biomédica‬
+                        ‭Selectiva 2‬                                ‭Según Selectiva‬
+                                                                      ‭Haber aprobado una cantidad de materias‬
+                        ‭Proyecto Integrador‬
+                                                                       ‭equivalentes a 250 RTF (Excluyendo PPS)‬
+
+
+
+
+                                                                             IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                             página 8 de 22
+

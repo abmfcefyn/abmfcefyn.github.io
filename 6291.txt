@@ -1,0 +1,128 @@
+Ingeniería Electromecánica
+
+
+         Plan de Correlatividades
+
+Escuela de Ingeniería Mecánica-Electricista
+|‭‬
+
+
+
+
+  ‭Tabla‬ ‭8:‬ ‭Correlatividades‬ ‭correspondientes‬ ‭al‬ ‭Plan‬ ‭2025‬ ‭de‬
+   ‭Ingeniería Electromecánica.‬
+       ‭AÑO‬    ‭SEMESTRE‬                  ‭ASIGNATURA‬                               ‭CORRELATIVA/S‬
+                             ‭Ambientación Universitaria‬              ‭---‬
+      ‭CINEU‬    ‭CINEU‬     ‭Física y Química‬
+                             ‭Matemática‬
+                             ‭Análisis Matemático 1‬                   ‭Matemática‬
+                             ‭Introducción a la Ingeniería‬            ‭Ambientación Universitaria‬
+                    ‭1‬                                                ‭Matemática‬
+                             ‭Química‬
+                                                                       ‭Física y Química‬
+                             ‭Sistemas de Representación‬
+        ‭1‬                  ‭Algebra lineal‬                          ‭Matemática‬
+                             ‭Dibujo Técnico‬                          ‭Sistemas de Representación‬
+                                                                       ‭Análisis Matemático 1‬
+                    ‭2‬      ‭Física 1‬
+                                                                       ‭Física y Química‬
+                                                                       ‭Introducción a la Ingeniería‬
+                             ‭Ingeniería Económica y Legal‬
+                                                                       ‭Análisis Matemático 1‬
+                                                                       ‭Análisis Matemático 1‬
+                             ‭Análisis Matemático 2‬
+                                                                       ‭Álgebra Lineal‬
+                             ‭Estructuras Isostáticas‬                 ‭Física 1‬
+                    ‭3‬                                                ‭Física 1‬
+                             ‭Física 2‬
+                                                                       ‭Álgebra Lineal‬
+                             ‭Módulo de Inglés‬                        ‭10 asignaturas‬
+        ‭2‬                  ‭Probabilidad y Estadística‬              ‭Análisis Matemático 1‬
+                             ‭Análisis Matemático 3‬                   ‭Análisis Matemático 2‬
+                                                                       ‭Álgebra Lineal‬
+                             ‭Computación y Cálculo Numérico‬
+                                                                       ‭Análisis Matemático 1‬
+                    ‭4‬
+                                                                       ‭Física 2‬
+                             ‭Electrotecnia General‬
+                                                                       ‭Análisis Matemático 2‬
+                             ‭Mecánica de las Estructuras‬             ‭Estructuras Isostáticas‬
+                                                                       ‭Química‬
+                             ‭Ciencias de los Materiales‬
+                                                                       ‭Física 1‬
+                             ‭Electrónica Aplicada‬                    ‭Electrotecnia General‬
+                    ‭5‬                                                ‭Estructuras Isostáticas‬
+                             ‭Mecánica Racional‬
+                                                                       ‭Análisis Matemático 3‬
+        ‭3‬
+                                                                       ‭Física 1‬
+                             ‭Termodinámica‬
+                                                                       ‭Análisis Matemático 2‬
+                                                                       ‭Electrotecnia General‬
+                             ‭Elementos y Equipos Eléctricos‬
+                    ‭6‬                                                ‭Ciencia de los Materiales‬
+
+
+                                                                               IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                               página 15 de 22
+|‭‬
+
+
+
+
+                                                                       ‭Mecánica de las Estructuras‬
+                            ‭Mecanismos y Elementos de‬
+                                                                       ‭Mecánica Racional‬
+                             ‭Máquinas‬
+                                                                       ‭Dibujo Técnico‬
+                                                                       ‭Electrónica Aplicada‬
+                            ‭Sistemas de Medición‬
+                                                                       ‭Probabilidad y Estadística‬
+                                                                       ‭Mecánica Racional‬
+                            ‭Teoría de Control‬                        ‭Electrónica Aplicada‬
+                                                                       ‭Computación y Cálculo Numérico‬
+                            ‭Cálculo Estructural 1‬                    ‭Mecánica de las Estructuras‬
+                            ‭Máquinas Eléctricas‬                      ‭Elementos y Equipos Eléctricos‬
+                    ‭7‬                                                ‭Termodinámica‬
+                            ‭Mecánica de los Fluidos‬
+                                                                       ‭Mecánica Racional‬
+                            ‭Organización Industrial y Empresarial‬ ‭Ingeniería Económica y Legal‬
+        ‭4‬                 ‭Cálculo Estructural 2‬                    ‭Cálculo Estructural 1‬
+                                                                       ‭Máquinas Eléctricas‬
+                            ‭Distribución de Energía Eléctrica‬
+                                                                       ‭Sistemas de Medición‬
+                    ‭8‬
+                                                                       ‭Mecánica de los Fluidos‬
+                            ‭Máquinas‬
+                                                                       ‭Mecanismos y Elementos de Máquinas‬
+                            ‭Sistemas de Control‬                      ‭Teoría de Control‬
+                                                                       ‭Máquinas Eléctricas‬
+                            ‭Generación de Energía‬
+                                                                       ‭Máquinas‬
+                            ‭Instalaciones Eléctricas 1‬               ‭Máquinas Eléctricas‬
+                    ‭9‬
+                            ‭Higiene y Seguridad‬                      ‭Organización Industrial y Empresarial‬
+                                                                       ‭Ciencias de los Materiales‬
+                            ‭Tecnología Mecánica‬
+        ‭5‬                                                            ‭Mecanismos y Elementos de Máquinas‬
+                            ‭Estaciones Transformadoras y‬
+                                                                       ‭Distribución de Energía Eléctrica‬
+                             ‭Transmisión de Energía Eléctrica‬
+                              ‭Instalaciones Eléctricas 2‬             ‭Instalaciones Eléctricas 1‬
+                   ‭10‬     ‭Práctica Profesional Integradora‬         ‭Adeudar menos de 80 RTF‬
+                                                                       ‭Calculo Estructural 2‬
+                            ‭Proyecto y Diseño Mecánico‬
+                                                                       ‭Tecnología Mecánica‬
+
+
+
+
+                                                                            IF-2024-00783115-UNC-ME#FCEFYN
+      ‭Av. Vélez Sársfield 1611 – Pabellón Ingeniería C.P. X5000JJC – Ciudad Universitaria – Córdoba – Argentina‬
+                                ‭https://www.fcefyn.unc.edu.ar‬‭- Teléfono +54 351‬‭5353800‬
+
+                                                                            página 16 de 22
+
