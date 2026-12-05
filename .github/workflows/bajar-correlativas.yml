@@ -1,5 +1,7 @@
 name: Bajar PDFs de correlativas (temporal)
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   bajar:
     runs-on: ubuntu-latest
@@ -24,5 +26,9 @@ jobs:
             curl -sSL -o "$(echo $u | cut -d/ -f1).pdf" "https://fcefyn.unc.edu.ar/documents/$u"
           done
           ls -la
-      - uses: actions/upload-artifact@v4
-        with: {name: correlativas, path: pdf}
+      - run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          cd pdf && for f in *.pdf; do pdftotext -layout "$f" "${f%.pdf}.txt"; done && rm *.pdf
+          git init -q && git checkout -q -b tmp-correlativas && git add . 
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm txt
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" tmp-correlativas
