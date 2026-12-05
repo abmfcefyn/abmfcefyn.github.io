@@ -568,17 +568,22 @@ S.apunteca = {t:'Apunteca <span class="of">+apuntes</span>', i:'book', d:'Resúm
     {i:'pen', e:'📤', t:'Compartí un apunte', d:'Subí hasta 5 archivos por vez. Los revisamos y te avisamos por mail cuando estén publicados.', u:'#compartir', b:'Subir apuntes'},
     {i:'folder', t:'Carpeta completa', d:'Toda la Apunteca en Drive.', u:APU_ROOT, b:'Abrir Drive'}
   ])};
+let _apuEstado = null;
+const apuEstado = () => _apuEstado || (_apuEstado = APU_URL ? fetch(APU_URL).then(r => r.json()).catch(() => null) : Promise.resolve(null));
+const hashParam = k => { const q = location.hash.split('?')[1] || ''; const m = q.split('&').find(x => x.startsWith(k + '=')); return m ? decodeURIComponent(m.slice(k.length + 1)) : ''; };
 const PLAN_APU = m => m.p==='viejo' ? 'Plan viejo' : m.p==='nuevo' ? 'Plan nuevo' : '';
-const apuCard = m => ({i:'book', t:esc(m.f), d:(PLAN_APU(m) ? '<b>'+PLAN_APU(m)+'</b> · ' : '') + esc(m.k[0]==='Todas' ? 'Ingreso (CINEU), todas las carreras' : m.k.length > 3 ? 'Compartida por ' + m.k.length + ' carreras' : m.k.map(CORTO).join(' · ')), u:m.id ? DRIVE(m.id) : APU_ROOT, b:'Ver apuntes'});
+const apuCard = (m, con) => ({i:'book', t:esc(m.f), d:(PLAN_APU(m) ? '<b>'+PLAN_APU(m)+'</b> · ' : '') + esc(m.k[0]==='Todas' ? 'Ingreso (CINEU), todas las carreras' : m.k.length > 3 ? 'Compartida por ' + m.k.length + ' carreras' : m.k.map(CORTO).join(' · ')), u:(con && m.k[0] !== 'Todas' && !con.has(m.f)) ? '#sin-apuntes?m=' + encodeURIComponent(m.f) : m.id ? DRIVE(m.id) : APU_ROOT, b:'Ver apuntes'});
 const bindApu = () => {
   const box = document.getElementById('apu'); if (!box) return;
   const q = document.getElementById('q'), car = document.getElementById('car');
-  apuData().then(d => {
+  Promise.all([apuData(), apuEstado()]).then(([d, est]) => {
+    const con = est && est.conApuntes ? new Set(est.conApuntes) : null;
+    const card = m => apuCard(m, con);
     const draw = () => {
       const t = sinT(q.value.trim()), c = car.value;
-      if (!t && !c) { box.innerHTML = '<p class="empty">Elegí tu carrera o escribí el nombre (o el código) de una materia.</p>' + group('Para empezar', [apuCard(d.materias[0])]); return; }
+      if (!t && !c) { box.innerHTML = '<p class="empty">Elegí tu carrera o escribí el nombre (o el código) de una materia.</p>' + group('Para empezar', [card(d.materias[0])]); return; }
       const list = d.materias.filter(m => (!c || m.k.includes(c) || m.k[0]==='Todas') && (!t || sinT(m.f + ' ' + m.c + ' ' + m.o.join(' ')).includes(t)));
-      box.innerHTML = list.length ? group(c ? esc(c) : 'Resultados', list.slice(0, 80).map(apuCard)) + (list.length > 80 ? '<p class="note">Hay más resultados: escribí un poco más del nombre.</p>' : '')
+      box.innerHTML = list.length ? group(c ? esc(c) : 'Resultados', list.slice(0, 80).map(card)) + (list.length > 80 ? '<p class="note">Hay más resultados: escribí un poco más del nombre.</p>' : '')
         : '<p class="empty">No encontramos esa materia. Probá con otra palabra o con el código del plan.</p>';
     };
     q.addEventListener('input', draw); car.addEventListener('change', draw);
@@ -586,8 +591,8 @@ const bindApu = () => {
     draw();
   }).catch(() => { box.innerHTML = '<p class="empty">No pudimos cargar las materias. <a href="' + APU_ROOT + '">Abrí la Apunteca en Drive</a>.</p>'; });
   const nb = document.getElementById('apu-new');
-  if (APU_URL && nb) fetch(APU_URL).then(r => r.json()).then(r => {
-    if (!r.nuevos || !r.nuevos.length) return;
+  if (nb) apuEstado().then(r => {
+    if (!r || !r.nuevos || !r.nuevos.length) return;
     nb.innerHTML = `<div class="nuevos" role="status"><b>🆕 Nuevos apuntes</b><span>${r.nuevos.map(n => `<a href="#apunteca?q=${encodeURIComponent(n.materia)}" data-m="${esc(n.materia)}">${esc(n.materia)}</a>`).join(' · ')}</span><small>Subidos en los últimos 30 días</small></div>`;
     nb.querySelectorAll('a[data-m]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); q.value = a.dataset.m; car.value = ''; q.dispatchEvent(new Event('input')); }));
   }).catch(() => {});
@@ -603,7 +608,7 @@ const COMPARTIR = () => `<div class="fc gracias"><p><b>¡Gracias por sumar mater
   <div class="f"><label for="a-mat">Materia *</label><select id="a-mat" disabled><option value="">Primero elegí tu carrera</option></select></div>
   <div class="f" id="a-otra-w" hidden><label for="a-otra">Escribí el nombre de la materia *</label><input id="a-otra" placeholder="Como figura en tu plan"></div>
   <p class="note" id="a-viejo" hidden>En 1.º y 2.º año de las ingenierías está el plan nuevo, y de 3.º en adelante el plan viejo (cada materia lo dice en la lista). Si no encontrás la tuya, elegí "Otra materia" y escribila.</p>
-  <div class="two"><div class="f"><label for="a-anio">Año de cursado *</label><select id="a-anio"><option value="">Elegí</option><option>Ingreso (CINEU)</option><option>1º año</option><option>2º año</option><option>3º año</option><option>4º año</option><option>5º año</option><option>6º año</option></select></div>
+  <div class="two"><div class="f"><label for="a-anio">¿En qué año la cursaste? *</label><select id="a-anio"><option value="">Elegí</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>Otro</option></select></div>
   <fieldset class="f"><legend>¿Qué es? *</legend><div class="chips">${chips('a-tipo',TIPOS_APU,'radio')}</div></fieldset></div>
   <div class="f"><label for="a-files">Archivos * <small style="font-weight:400">(PDF, imágenes, Word, PowerPoint, Excel o ZIP)</small></label><input id="a-files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.txt">
   <p class="aviso5">📎 <b>Máximo 5 archivos por envío</b> (hasta 10 MB cada uno). Si tenés más, mandá este formulario de nuevo con los que faltan.</p><ul id="a-list" class="flist"></ul></div>
@@ -615,6 +620,14 @@ const COMPARTIR = () => `<div class="fc gracias"><p><b>¡Gracias por sumar mater
   <button class="btn" type="submit" ${APU_URL ? '' : 'disabled'}>Enviar apuntes</button>
   <div class="ok" id="a-ok" role="status"></div>
 </form>`;
+const SIN_APUNTES = () => { const m = hashParam('m');
+  return `<div class="fc gracias" style="max-width:720px"><p style="font:900 24px Montserrat,sans-serif;text-transform:uppercase;color:var(--abm)">¡Todavía no contamos con apuntes de esta materia! 📚</p>
+  ${m ? `<p><b>${esc(m)}</b></p>` : ''}
+  <p>La Apunteca se arma con lo que compartimos entre estudiantes: cada resumen, parcial resuelto o guía que alguien sube le ahorra horas a quienes vienen detrás.</p>
+  <p>Si cursaste esta materia, <b>podés colaborar con lo que ya tengas</b>: apuntes de clase, fotos de parciales, prácticos resueltos o el resumen que armaste para el final. Todo suma.</p>
+  <p>Esperamos contar con apuntes de esta materia lo antes posible. 💙</p>
+  <p style="margin-top:18px"><a class="btn" href="#compartir${m ? '?m=' + encodeURIComponent(m) : ''}">Sumar mis apuntes</a></p></div>
+  <p class="note"><a href="#apunteca">← Volver a la Apunteca</a></p>`; };
 const MAX_ARCH = 5, MAX_MB = 10;
 const leer64 = f => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(f); });
 const bindCompartir = () => {
@@ -630,6 +643,8 @@ const bindCompartir = () => {
       mat.innerHTML = '<option value="">Elegí la materia</option>' + list.map(m => `<option value="${esc(m.f)}">${esc(m.f)}${PLAN_APU(m) ? ' · ' + PLAN_APU(m).toLowerCase() : ''}</option>`).join('') + '<option value="__otra">Otra materia (escribila)</option>';
     };
     car.addEventListener('change', fill);
+    const pm = hashParam('m'), mm = pm && d.materias.find(x => x.f === pm);
+    if (mm) { if (mm.k[0] !== 'Todas' && CARRERAS.includes(mm.k[0])) car.value = mm.k[0]; fill(); if (!mat.disabled) mat.value = mm.f; }
   });
   mat.addEventListener('change', () => { $('a-otra-w').hidden = mat.value !== '__otra'; });
   f.addEventListener('change', ev => { if (ev.target.name === 'a-plan') $('a-viejo').hidden = ev.target.value !== 'Plan viejo'; });
@@ -951,6 +966,7 @@ const EXTRA = {
   'becas-unc': {parent:'becas', t:'Becas <span class="of">de la UNC</span>', d:'Todas las becas de la Universidad, una por una.', body:BECAS_UNC},
   imprenta: {parent:'servicios', t:'Imprenta <span class="of">del centro</span>', d:'Tus apuntes impresos al costo, en 48 horas hábiles.', body:IMPRENTA},
   fotocopiadora: {parent:'servicios', t:'Fotocopiadora <span class="of">del centro</span>', d:'Imprimí gratis tus apuntes, todos los días.', body:FOTO},
+  'sin-apuntes': {parent:'apunteca', t:'Todavía <span class="of">no hay apuntes</span>', d:'', body:SIN_APUNTES},
   compartir: {parent:'apunteca', t:'Compartí <span class="of">un apunte</span>', d:'Sumá tu material a la Apunteca: lo revisamos y te avisamos cuando esté publicado.', body:COMPARTIR},
   sumate: {t:'Sumate <span class="of">al centro</span>', d:'El centro lo hacemos entre todos. Contanos quién sos y en qué te gustaría participar.', body:SUMATE},
   'nuevos-planes': {parent:'planes', t:'Conocé <span class="of">los nuevos planes</span>', d:'El plan de estudios vigente de cada carrera. Tocá para descargarlo.', body:() => GRUPOS.map(([g,t]) => group(t, CAR.filter(c=>c.g===g).map(c=>({e:c.e, t:c.n, d:c.np[0]+(c.np[2]?' en PDF':' en la página de la facultad'), u:c.np[2]||c.np[1], b:'Descargar'})))).join('')},
@@ -960,7 +976,7 @@ const EXTRA = {
   paralelas: {parent:'ingreso', t:'Clases paralelas <span class="of">de apoyo</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
-const SE_EXTRA = {compartir:'📤', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
+const SE_EXTRA = {compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
 /* Envío a la hoja "Inscripciones página web ABM" (Apps Script) */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyah5KrOFFjgRwKUyeaga684hv7-sjBVNfwbCp2CF3rqgMdXF1izJKK65NN82mEPpX7/exec';
 const enviar = async data => {
