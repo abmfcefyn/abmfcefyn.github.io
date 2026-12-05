@@ -8,7 +8,8 @@
   "progresar": {
    "url": "https://www.argentina.gob.ar/inscribirse-en-becas-progresar",
    "hash": "2b1aeb2ffabccbed2341f8f024fcd1c3a8e2963c768acce05e031470605c7b39",
-   "revisado": "2026-12-05"
+   "revisado": "2026-12-05",
+   "error": "HTTP Error 502: Bad Gateway"
   },
   "belgrano": {
    "url": "https://argentina.gob.ar/becas-manuel-belgrano",
