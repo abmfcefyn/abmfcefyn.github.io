@@ -736,7 +736,7 @@ const bindForm = () => {
     try {
       await enviar(data);
       const ok = document.getElementById('ok');
-      ok.innerHTML = `<b>¡Listo, ${esc(data.nombre.split(' ')[0])}!</b> Ya quedaste inscripto/a a las clases de apoyo. Te vamos a escribir al WhatsApp con el grupo y los horarios.`;
+      ok.innerHTML = `<b>¡Listo, ${esc(data.nombre.split(' ')[0])}! Ya quedaste inscripto/a.</b> Te vamos a enviar por mail toda la info de las clases. Si todavía no estás en el grupo de WhatsApp del ingreso, sumate acá:<p style="margin:12px 0"><a class="btn" href="https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu" rel="noopener" target="_blank">Unirme al grupo de WhatsApp</a></p><b>¡Bienvenido/a a la universidad! 💙</b>`;
       ok.classList.add('on'); form.reset();
     } catch(e) { err.textContent = FALLO; }
     btn.disabled = false; btn.textContent = 'Inscribirme';
