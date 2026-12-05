@@ -1,0 +1,62 @@
+{
+ "paginas": {
+  "becas-unc": {
+   "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/asuntos-estudiantiles/noticias-asuntos-estudiantiles/becas-estudiantiles-2026/",
+   "hash": "d619e25c6d4d7a588df8f7fa2ec4423c70b2e5896a581a62de719bcfdbbcfef4",
+   "revisado": "2026-12-05"
+  },
+  "progresar": {
+   "url": "https://www.argentina.gob.ar/inscribirse-en-becas-progresar",
+   "hash": "2b1aeb2ffabccbed2341f8f024fcd1c3a8e2963c768acce05e031470605c7b39",
+   "revisado": "2026-12-05"
+  },
+  "belgrano": {
+   "url": "https://argentina.gob.ar/becas-manuel-belgrano",
+   "hash": "5eb1f6fe4c39740fd6f483324f12f901968d3479a6a6e757acd2f36c1d0c570a",
+   "revisado": "2026-12-05"
+  },
+  "empleo": {
+   "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/secretaria-de-graduados/portal-de-empleo/",
+   "hash": "e2d32ff1f9d71b8c663ef9a5c979a9f95f681c70e2488b898b4984281dad6a1a",
+   "revisado": "2026-12-05"
+  },
+  "pasantias": {
+   "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/extension/pasantias-rentadas/",
+   "hash": "ce1c7c926caf59513df2187483de4b9741d82cb1e8cbb7b2de4fabffb72db7fa",
+   "revisado": "2026-12-05"
+  },
+  "pps": {
+   "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/extension/practica-profesional-supervisada/",
+   "hash": "f5f8bfc27dcd692f195379f5453983abafd363cf8f39c94094fef320834313ce",
+   "revisado": "2026-12-05"
+  },
+  "ayud-docencia": {
+   "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/asuntos-estudiantiles/llamado-seleccion-de-practicantes-en-docencia-de-pregrado/",
+   "hash": "deb4b34d101eb9ca23366585a3f9694f59342e91e884152b2eeef348e311e56b",
+   "revisado": "2026-12-05"
+  },
+  "ayud-investigacion": {
+   "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/investigacion-y-desarrollo/ayudantias-de-investigacion/",
+   "hash": "c9307131dd439aedb87b3074883754bc8471d5a0cb5bc3b451c065beab2d9599",
+   "revisado": "2026-12-05"
+  },
+  "ayud-rentadas": {
+   "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/academica/llamados-a-seleccion-interna-para-estudiantes/",
+   "hash": "14f6fde45026a6d060d48bfdfd66fb1560c766307f700a83ad44d7ddc3d9531c",
+   "revisado": "2026-12-05"
+  }
+ },
+ "convocatorias": [
+  {
+   "titulo": "Información académica 2025 19 de Febrero Inscripciones a materias, agendas de clases y mesas de exámenes para estudiantes …",
+   "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/academica/noticias/informacion-academica-25/",
+   "visto": null
+  },
+  {
+   "titulo": "Solicitud de inscripción a cursadas por equivalencias pendientes 05 de Marzo ¡Formulario disponible!",
+   "url": "https://fcefyn.unc.edu.ar/facultad/secretarias/academica/noticias/solicitud-de-inscripcion-a-cursadas-por-equivalencias-pendientes-012025/",
+   "visto": null
+  }
+ ],
+ "revisado": "2026-12-05"
+}
