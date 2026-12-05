@@ -307,6 +307,11 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .mesas .no .ar{color:#F7931E;font-size:1.4em;line-height:1}
 .mesas .no .btn{background:#fff;color:#1A409E}
 .mesas small{color:#fff;opacity:.8}
+.bec-nov{margin:0 0 26px;padding:clamp(18px,3vw,28px);border-radius:20px;background:#fff;color:#16213E;display:grid;gap:10px}
+.bec-nov h2{margin:0;font:900 clamp(20px,3vw,30px)/1.1 Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}.bec-nov h2 .of{color:#1A409E}
+.bec-nov ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.bec-nov li{display:grid;gap:2px;border-left:4px solid var(--or);padding-left:12px}
+.bec-nov li a{font:700 16px Inter,sans-serif;color:#16213E}.bec-nov li small{color:#4A5577}.bec-nov p{margin:0}
+.bec-rev{margin:0 0 18px;font-size:14px;color:#C9D3EE}.bec-nov .bec-rev{margin:0;color:#4A5577}
 .agenda{margin:clamp(22px,3vw,32px) 0 0;display:grid;gap:14px}
 .agenda h2{margin:0;font:900 clamp(24px,3.6vw,40px)/1 Montserrat,sans-serif;text-transform:uppercase;color:#fff}
 .ag-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
@@ -502,7 +507,7 @@ planes: {t:'Nuevos planes <span class="of">de estudio</span>', i:'doc', d:'Qué 
     {i:'doc', t:'Preguntas frecuentes', d:'Dudas comunes sobre los planes nuevos.', u:FAQ}
   ])},
 becas: {t:'Becas <span class="of">y oportunidades</span>', i:'star', d:'Becas, pasantías, PPS, ayudantías, proyectos y empleo.', body:() =>
-  group('Becas', [
+  `<div id="becas-nov"></div>` + group('Becas', [
     {i:'star', t:'Becas de la UNC', d:'Comedor, residencia, económicas, deportiva, conectividad y más, una por una.', u:'#becas-unc', b:'Ver todas'},
     {e:'🇦🇷', t:'Becas Progresar', d:'Beca nacional para estudiantes de nivel superior.', u:'https://www.argentina.gob.ar/inscribirse-en-becas-progresar'},
     {e:'🎖️', t:'Becas Manuel Belgrano', d:'Beca nacional para carreras estratégicas, como las ingenierías.', u:'https://argentina.gob.ar/becas-manuel-belgrano'}
@@ -869,6 +874,20 @@ const bindAgenda = () => {
     if (!r.length) { box.closest('.agenda').hidden = true; return; }
     box.innerHTML = r.map(e => { const [y,m,d] = e.a.split('-'); const ev = ['ev', e.t, e.a, e.b];
       return `<article><div class="ad"><b>${+d}</b><span>${MESES[m-1]}</span></div><div class="ai"><h3>${esc(e.t)}</h3><p>${esc([e.a !== e.b ? 'Hasta el ' + fCorta(e.b) : '', e.h, e.l].filter(Boolean).join(' · '))}</p>${e.d ? `<p class="dd">${esc(e.d)}</p>` : ''}<div class="ab">${/^(https:\/\/|#)/.test(e.u) ? `<a class="mas" href="${esc(e.u)}" rel="noopener">Más info</a>` : ''}<a href="${gcal(ev)}" rel="noopener">＋ Agendar</a></div></div></article>`; }).join('');
+  });
+};
+let _bec = null;
+const becasEstado = () => _bec || (_bec = fetch('data/becas-estado.json?' + Date.now().toString(36).slice(0, -5)).then(r => r.json()).catch(() => null));
+const bindBecas = () => {
+  const box = document.getElementById('becas-nov'); if (!box) return;
+  becasEstado().then(est => {
+    if (!est) return;
+    const hoy = hoyISO(), rec = d => d && dias(d, hoy) <= 16;
+    const camb = Object.entries(est.paginas || {}).map(([k, p]) => ({...p, k})).filter(p => rec(p.cambio));
+    document.querySelectorAll('#body a.card').forEach(a => { const h = (a.getAttribute('href') || '').replace(/\/$/, ''), p = camb.find(x => x.url.replace(/\/$/, '') === h || '#' + x.k === h); if (p && !a.querySelector('.tag.upd')) a.querySelector('h3').insertAdjacentHTML('beforebegin', `<span class="tag new upd">🔔 Actualizado el ${fCorta(p.cambio)}</span>`); });
+    const nov = (est.convocatorias || []).filter(c => c.visto && dias(c.visto, hoy) <= 31).reverse().slice(0, 6);
+    if (!nov.length && !camb.length) { box.innerHTML = est.revisado ? `<p class="bec-rev">🔎 Revisamos estas páginas cada 15 días. Última revisión: ${fCorta(est.revisado)}. Sin novedades por ahora.</p>` : ''; return; }
+    box.innerHTML = `<section class="bec-nov"><h2>🔔 Novedades <span class="of">de las últimas semanas</span></h2>${nov.length ? `<ul>${nov.map(c => `<li><a href="${esc(c.url)}" rel="noopener">${esc(c.titulo)}</a><small>Nueva · ${fCorta(c.visto)}</small></li>`).join('')}</ul>` : ''}${camb.length ? `<p>${camb.length === 1 ? 'Una página se actualizó' : camb.length + ' páginas se actualizaron'}: buscá la etiqueta <b>🔔 Actualizado</b> en las tarjetas.</p>` : ''}<p class="bec-rev">Revisamos estas páginas cada 15 días. Última revisión: ${fCorta(est.revisado)}.</p></section>`;
   });
 };
 const QUIENES = `<section class="qs" aria-labelledby="qs-h"><h2 id="qs-h">¿Quiénes <span class="of">somos?</span></h2>
@@ -1293,7 +1312,7 @@ const route = () => {
     head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); bindFeria(); bindCal();
+    bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); bindFeria(); bindCal(); bindBecas();
   } else {
     head.parentElement.classList.remove('sub');
     head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div><nav class="portal" aria-label="Secciones">${ORDER.slice(0,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
