@@ -256,6 +256,21 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .ay-step.done .ay-done{display:block}
 .ay-step.done .ay-q{display:none}
 .ay-reset{justify-self:start;background:none;border:0;color:#9DB8FF;font:600 15px Inter,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline}
+.qs{margin:clamp(22px,3.4vw,36px) 0 0;padding:clamp(22px,3.4vw,40px);border-radius:22px;border:2px solid rgba(255,255,255,.5);background:rgba(255,255,255,.07);display:grid;gap:12px}
+.qs h2{margin:0;font:900 clamp(28px,4.4vw,48px)/1 Montserrat,sans-serif;text-transform:uppercase;color:#fff}
+.qs p{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.6;max-width:70ch;color:#fff}
+.qs .ref{font:900 1.05em Montserrat,sans-serif;letter-spacing:.04em}
+.mods{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:28px}
+.mod{background:#fff;color:#14192B;border-radius:18px;padding:clamp(16px,2.4vw,24px);display:grid;gap:8px;align-content:start}
+.mod h3{margin:0;font:900 20px Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}
+.mod .tag{justify-self:start;font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:99px;background:#E8EEFB;color:#1A409E}
+.mod ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.acomp{display:grid;gap:12px;margin:0 0 30px}
+.acomp h2{margin:0;color:#fff}
+.acomp ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.acomp li{border:2px solid rgba(255,255,255,.4);border-radius:16px;padding:16px;display:grid;gap:4px;color:#fff}
+.acomp li b{font:900 16px Montserrat,sans-serif;text-transform:uppercase}
+.acomp li span{font-size:15px;opacity:.9}
 </style>
 </head>
 <body>
@@ -323,7 +338,7 @@ ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la informac
     {e:'✍🏻', t:'Simulacros de parcial', d:'Practicá con simulacros de cada materia.', u:'https://drive.google.com/drive/folders/14jvNjkVxfpX8Ew2wtP4JjIi0JL3IVynQ', b:'Practicar'},
     {e:'🤝🏼', t:'Sumate al Centro de Estudiantes', d:'Participá desde el primer día: ingreso, Academia, eventos y más.', u:'#sumate', b:'Quiero sumarme'},
     {i:'star', t:'Becas para ingresantes 2027', d:'Cuáles hay y sus requisitos.', u:P, b:'Ver becas'}
-  ]) + group('Información <span class="of">importante</span>', [
+  ]) + MODALIDADES + group('Información <span class="of">importante</span>', [
     {i:'book', t:'Guía para el Ingreso 2027', d:'Todo lo que necesitás saber para ingresar a la FCEFyN.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/guia-para-el-ingreso/'},
     {i:'doc', t:'Cómo inscribirte al CINEU', d:'Instructivos paso a paso de la inscripción.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/instructivos-de-inscripcion-cineu/'},
     {i:'folder', t:'Material de estudio CINEU', d:'Descargá los cuadernillos o compralos impresos en el centro.', u:'#material'},
@@ -557,6 +572,26 @@ const bindApu = () => {
   };
   q.addEventListener('input', draw); yr.addEventListener('change', draw); draw();
 };
+const QUIENES = `<section class="qs" aria-labelledby="qs-h"><h2 id="qs-h">¿Quiénes <span class="of">somos?</span></h2>
+  <p>Somos un grupo de estudiantes que trabajamos día a día para mejorar nuestra facultad. Hoy conducimos el Centro de Estudiantes con el acompañamiento de las 19 carreras de nuestra facultad.</p>
+  <p>Somos <span class="ref">REFORMISTAS</span>: creemos en la importancia de la excelencia académica, asumimos la responsabilidad de nuestro rol de representación en el Centro y en los Consejos, y entendemos lo importante de devolverle a la sociedad lo que aprendemos en la universidad, buscando soluciones concretas mediante la ciencia y la tecnología y llevando las innovaciones a la gente a través de la extensión universitaria.</p></section>`;
+const MODALIDADES = `<div class="group"><h2>Modalidades <span class="of">del ingreso</span></h2><p style="margin:0 0 14px;max-width:70ch">El CINEU (Ciclo de Introducción a los Estudios Universitarios) se puede cursar en dos momentos del año. También podés rendir las materias directamente en examen final, sin cursarlas.</p><div class="mods">
+  <article class="mod"><span class="tag">Septiembre a diciembre 2026</span><h3>🌸 Modalidad primavera</h3><ul>
+    <li>Clases del 21 de septiembre al 14 de noviembre de 2026.</li>
+    <li>Finales y recuperatorios: 9, 10 y 11 de diciembre de 2026.</li></ul></article>
+  <article class="mod"><span class="tag">Diciembre 2026 a febrero 2027</span><h3>☀️ Modalidad verano</h3><ul>
+    <li>Matriculación: 23 al 27 de noviembre y 7 al 11 de diciembre de 2026.</li>
+    <li>Inscripción a cursadas: 14 al 18 de diciembre de 2026.</li>
+    <li>Clases del 25 de enero al 20 de febrero de 2027.</li>
+    <li>Finales y recuperatorios: 22, 23 y 24 de febrero de 2027.</li>
+    <li>Matriculación tardía, solo para rendir en febrero: 2 al 4 de febrero de 2027.</li></ul></article>
+</div><p style="margin:-14px 0 0"><a href="https://docs.google.com/document/d/1h-FRuucFll_01KPqk2SNJRNmRWFblc0ysvb2uwyTnSs/edit" rel="noopener" style="color:#fff;font-weight:700">Ver el calendario oficial completo →</a></p></div>
+<section class="acomp"><h2>En cada paso, <span class="of">te acompañamos</span> 💙</h2><ol>
+  <li><b>📝 Antes de empezar</b><span>Te ayudamos con la inscripción y respondemos tus dudas en el grupo oficial.</span></li>
+  <li><b>📚 Durante el cursado</b><span>Intensivo, clases paralelas gratuitas, material, simulacros y clases grabadas.</span></li>
+  <li><b>✍️ En los exámenes</b><span>Simulacros de parcial e información para finales y recuperatorios.</span></li>
+  <li><b>🎓 Ya en tu carrera</b><span>Seguimos al lado tuyo: apuntes, trámites, becas y todo lo que necesites.</span></li>
+</ol></section>`;
 const ORDER = ['ingreso','carreras','apunteca','herramientas','servicios','habitar','tramites','whatsapp','planes','becas'];
 
 /* Clases de apoyo del ingreso: intensivo + clases paralelas */
@@ -765,7 +800,19 @@ const AY = [
  ]}
 ];
 /* capturas del manual por pregunta: 'p1.usr': [['img/ayuda/archivo.png','descripción']] */
-const AY_IMG = {};
+const AY_IMG = {
+  'p1.usr':[['img/ayuda/p1-registrate.png','Pantalla de preinscripción de Guaraní con el botón Registrate abajo a la izquierda']],
+  'p1.car':[['img/ayuda/p1-carrera.png','Menú Selección de propuesta con facultad, carrera, sede y modalidad']],
+  'p1.doc':[['img/ayuda/p1-documentos.png','Sección Documentación con los tres archivos: constancia, documento y foto']],
+  'p1.rep':[['img/ayuda/p1-error-rojo.png','Error: los módulos que faltan completar aparecen en rojo a la izquierda']],
+  'p2.cre':[['img/ayuda/p2-crear-usuario.png','Pantalla Empecemos de Usuarios UNC con país, tipo y número de documento']],
+  'p2.eli':[['img/ayuda/p2-elegir-usuario.png','Formulario para elegir el nombre de usuario y la contraseña'],['img/ayuda/p2-reglas.png','Reglas para nombres de usuario y contraseñas']],
+  'p2.cor':[['img/ayuda/p2-sincronizar-correo.png','Tarjeta de Google Suite con el botón Sincronizar']],
+  'p2.gua':[['img/ayuda/p2-guarani-tramite.png','Trámites de MiUNC con la tarjeta Guaraní e Iniciar trámite']],
+  'p3.ent':[['img/ayuda/p3-ingresar-guarani.png','Guaraní autogestión con el botón Ingresar con Usuario UNC']],
+  'p3.rep':[['img/ayuda/p3-mis-inscripciones.png','Menú Reportes de Guaraní con la opción Mis inscripciones']],
+  'p4.acc':[['img/ayuda/p4-login-unc.png','Pantalla de acceso al aula virtual con el botón Login UNC marcado']]
+};
 const AY_KEY = 'abm-ayuda-inscripcion';
 const ayLoad = () => { try { return JSON.parse(localStorage.getItem(AY_KEY)) || {}; } catch(e) { return {}; } };
 const aySave = st => { try { localStorage.setItem(AY_KEY, JSON.stringify(st)); } catch(e) {} };
@@ -782,7 +829,7 @@ const renderAyuda = () => {
     const qs = lock ? `<p class="lockmsg">Se habilita cuando termines el paso anterior.</p>` : x.q.map(q => { const id = x.k+'.'+q[0], v = r[id];
       return `<div class="ay-q${v?' '+v:''}"><p class="t">${q[1]}</p>${q[2]?`<p class="h">${q[2]}</p>`:''}
         <div class="bt"><button type="button" data-id="${id}" data-v="si">✅ Sí, listo</button><button type="button" data-id="${id}" data-v="no">❌ No / me trabé</button></div>
-        <div class="ay-fix"><b>Cómo resolverlo:</b><ul>${q[3].map(l=>`<li>${l}</li>`).join('')}</ul>${(AY_IMG[id]||[]).map(([src,alt])=>`<img src="${src}" alt="${alt}" loading="lazy" style="max-width:100%;border:1px solid #D9DEEA;border-radius:10px">`).join('')}<div class="bt" style="display:flex"><button type="button" data-id="${id}" data-v="si">✅ Ya lo resolví</button></div></div></div>`; }).join('');
+        <div class="ay-fix"><b>Cómo resolverlo:</b><ul>${q[3].map(l=>`<li>${l}</li>`).join('')}</ul>${(AY_IMG[id]||[]).map(([src,alt])=>`<figure style="margin:0"><img src="${src}" alt="${alt}" loading="lazy" style="display:block;max-width:100%;border:1px solid #D9DEEA;border-radius:10px"><figcaption style="font-size:13px;color:#5A6278;margin-top:4px">Así se ve: ${alt.charAt(0).toLowerCase()+alt.slice(1)}.</figcaption></figure>`).join('')}<div class="bt" style="display:flex"><button type="button" data-id="${id}" data-v="si">✅ Ya lo resolví</button></div></div></div>`; }).join('');
     return `<section class="ay-step${done?' done':''}${lock?' lock':''}"><h3><span class="n">${done?'✓':i+1}</span>${x.t}</h3>${x.gate && !lock && !done?`<p class="lockmsg">⚠️ ${x.gate}</p>`:''}${qs}<div class="ay-done">¡Paso ${i+1} completo! ${i+1<steps.length?'Seguí con el siguiente. 👇':'Ya estás adentro de la facultad. ¡Bienvenido/a! 💙'}</div></section>`;
   }).join('');
   const pct = all ? Math.round(ok*100/all) : 0;
@@ -880,7 +927,7 @@ const route = () => {
     bindForm(); bindApu(); bindSumate(); bindAyuda();
   } else {
     head.parentElement.classList.remove('sub');
-    head.innerHTML = `<h1>Todo lo que necesitás en la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><nav class="portal" aria-label="Secciones">${ORDER.map(tile).join('')}</nav>`;
+    head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><nav class="portal" aria-label="Secciones">${ORDER.slice(0,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
     body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a><div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
       {i:'pen', t:'Inscripción a clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#inscripcion', hi:1, b:'Inscribirme'},
       {i:'user', t:'SIU Guaraní', d:'Materias, exámenes y certificados.', u:'https://autogestion.guarani.unc.edu.ar/'},
