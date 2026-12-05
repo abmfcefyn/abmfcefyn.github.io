@@ -311,6 +311,7 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .bec-nov h2{margin:0;font:900 clamp(20px,3vw,30px)/1.1 Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}.bec-nov h2 .of{color:#1A409E}
 .bec-nov ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.bec-nov li{display:grid;gap:2px;border-left:4px solid var(--or);padding-left:12px}
 .bec-nov li a{font:700 16px Inter,sans-serif;color:#16213E}.bec-nov li small{color:#4A5577}.bec-nov p{margin:0}
+.card .fch{margin:2px 0 0;font:700 13px/1.35 Inter,sans-serif;color:#FFC27A}.card.hi .fch{color:#B25E0A}.card .fch.on{color:#7FD99A}.card.hi .fch.on{color:#1E7A3A}
 .bec-rev{margin:0 0 18px;font-size:14px;color:#C9D3EE}.bec-nov .bec-rev{margin:0;color:#4A5577}
 .agenda{margin:clamp(22px,3vw,30px) 0 0;display:grid;gap:14px}
 .ivb{display:flex;align-items:center;gap:16px;margin:clamp(18px,3vw,26px) 0 0;max-width:900px;padding:16px 20px;border-radius:20px;background:#FFF4E5;color:#16213E;text-decoration:none;border:2px solid var(--or)}.ivb .em{font-size:36px}.ivb div{flex:1;min-width:0}.ivb .go{flex:none}.ivb b{display:block;font:900 clamp(18px,2.4vw,24px) Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}.ivb span{font-size:15px}.ivb .go{margin-left:auto;font:800 15px Montserrat,sans-serif;color:#1A409E;white-space:nowrap}@media(max-width:560px){.ivb{flex-wrap:wrap}.ivb .go{margin-left:0}}
@@ -879,7 +880,23 @@ const bindAgenda = () => {
 };
 let _bec = null;
 const becasEstado = () => _bec || (_bec = fetch('data/becas-estado.json?' + Date.now().toString(36).slice(0, -5)).then(r => r.json()).catch(() => null));
+let _bfe = null;
+const bindFechasBecas = () => {
+  const cards = document.querySelectorAll('#body a.card'); if (!cards.length) return;
+  (_bfe = _bfe || fetch('data/becas-fechas.json?' + Date.now().toString(36).slice(0, -5)).then(r => r.json()).catch(() => null)).then(f => {
+    if (!f) return; const hoy = hoyISO();
+    cards.forEach(a => { const h = a.querySelector('h3'); if (!h || a.querySelector('.fch')) return;
+      const it = f.items.find(x => sinT(x.titulo) === sinT(h.textContent)); if (!it) return;
+      let t = '';
+      if (it.abre && it.abre > hoy) t = `📅 Abre el ${fCorta(it.abre)}${it.cierra ? ' · cierra el ' + fCorta(it.cierra) : ''}`;
+      else if ((it.abre || it.cierra) && (!it.cierra || it.cierra >= hoy) && (!it.abre || it.abre <= hoy)) t = `🔔 Período vigente${it.cierra ? ': hasta el ' + fCorta(it.cierra) : ''}`;
+      else if (it.estimado) t = `📅 ${it.estimado} · a confirmar`;
+      if (t) h.insertAdjacentHTML('afterend', `<p class="fch${t.startsWith('🔔') ? ' on' : ''}">${esc(t)}</p>`);
+    });
+  });
+};
 const bindBecas = () => {
+  if (/^#becas/.test(location.hash)) bindFechasBecas();
   const box = document.getElementById('becas-nov'); if (!box) return;
   becasEstado().then(est => {
     if (!est) return;

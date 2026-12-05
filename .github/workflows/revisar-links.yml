@@ -1,0 +1,22 @@
+name: Revisar links de la FCEFyN
+on:
+  schedule:
+    - cron: '0 13 2 * *'   # día 2 de cada mes, 10 hs de Argentina
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/revisar_links.py
+      - name: Guardar resultado
+        run: |
+          if [ -n "$(git status --porcelain data/links-estado.json)" ]; then
+            git config user.name "ABM FCEFyN (automático)"
+            git config user.email "abmfcefyn@users.noreply.github.com"
+            git add data/links-estado.json
+            git commit -m "Links: revisión mensual $(date +%F)"
+            git push
+          fi

@@ -1,0 +1,17 @@
+{
+ "actualizado": "2026-12-05",
+ "nota": "Fechas de apertura de becas y convocatorias. abre/cierra en formato AAAA-MM-DD. Si todavía no hay fecha oficial, dejar abre/cierra en null y poner 'estimado'. Se revisa cada 45 días.",
+ "items": [
+  {"titulo": "Becas de la UNC", "abre": null, "cierra": null, "estimado": "Comedor, conectividad, deportes y Estudiantes en Línea suelen abrir a fines de febrero; las económicas y la de residencia, en noviembre"},
+  {"titulo": "Becas Progresar", "abre": null, "cierra": null, "estimado": "Suele abrir a fines de marzo (en 2026 abrió el 27/3)"},
+  {"titulo": "Becas Manuel Belgrano", "abre": null, "cierra": null, "estimado": "Suele abrir a mediados de marzo (en 2026 fue del 16/3 al 3/4)"},
+  {"titulo": "Beca económica para ingresantes", "abre": null, "cierra": null, "estimado": "Suele abrir a principios de noviembre (en 2025 fue del 3 al 10/11)"},
+  {"titulo": "Beca económica para avanzados", "abre": null, "cierra": null, "estimado": "Suele abrir a mediados de noviembre (en 2025 fue del 17 al 25/11)"},
+  {"titulo": "Beca de residencia", "abre": null, "cierra": null, "estimado": "Suele abrir a principios de noviembre (en 2025 fue del 3 al 10/11)"},
+  {"titulo": "Beca de comedor (Nutrirse)", "abre": null, "cierra": null, "estimado": "Suele abrir a fines de febrero (en 2026 fue del 23/2 al 2/3) y tiene segunda convocatoria a fines de julio"},
+  {"titulo": "Beca deportiva", "abre": null, "cierra": null, "estimado": "Suele abrir a fines de febrero (en 2026 fue del 23/2 al 2/3) y tiene segunda convocatoria a fines de julio"},
+  {"titulo": "Beca de conectividad", "abre": null, "cierra": null, "estimado": "Suele abrir a fines de febrero (en 2026 fue del 23/2 al 2/3)"},
+  {"titulo": "Estudiantes en Línea", "abre": null, "cierra": null, "estimado": "Suele abrir a fines de febrero (en 2026 fue del 23/2 al 2/3)"},
+  {"titulo": "Práctica Profesional Supervisada", "abre": null, "cierra": "2027-01-15", "estimado": "En verano se reciben acuerdos hasta el 15 de enero"}
+ ]
+}
