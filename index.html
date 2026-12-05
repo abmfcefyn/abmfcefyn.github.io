@@ -565,8 +565,7 @@ S.apunteca = {t:'Apunteca <span class="of">+apuntes</span>', i:'book', d:'Resúm
   <div id="apu"><p class="note">Cargando materias…</p></div>
   <p class="note">Cada materia tiene su carpeta con el código del plan de estudios, y adentro: Resúmenes · Parciales y finales · Prácticos y guías · Libros y teóricos. Las materias que se comparten entre carreras tienen una sola carpeta.</p>`
   + group('Sumá <span class="of">tus apuntes</span>', [
-    {i:'pen', e:'📤', t:'Compartí un apunte', d:'Subí hasta 5 archivos por vez. Los revisamos y te avisamos por mail cuando estén publicados.', u:'#compartir', b:'Subir apuntes'},
-    {i:'folder', t:'Carpeta completa', d:'Toda la Apunteca en Drive.', u:APU_ROOT, b:'Abrir Drive'}
+    {i:'pen', e:'📤', t:'Compartí un apunte', d:'Subí hasta 5 archivos por vez. Los revisamos y te avisamos por mail cuando estén publicados.', u:'#compartir', b:'Subir apuntes'}
   ])};
 let _apuEstado = null;
 const apuEstado = () => _apuEstado || (_apuEstado = APU_URL ? fetch(APU_URL).then(r => r.json()).catch(() => null) : Promise.resolve(null));
