@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro de Estudiantes ABM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Caveat+Brush&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: portal del centro de estudiantes, directo y cercano
+   IDEA un tablero de botones grandes como los posteos del ABM: tocás lo que te interesa y entrás
+   PICTURE la grilla de botones de sección en el inicio, con Ingreso 2027 destacado
+   COLOUR noche azul #0C1530 arriba, azul ABM #1A409E, blanco, naranja #F28C28 de acento
+   TYPE Montserrat 900 mayúsculas + Caveat Brush para la palabra manuscrita + Inter
+   LAYOUT inicio: título corto y grilla de botones; cada sección es su propia vista con volver al inicio */
+:root{color-scheme:light dark;
+--abm:#1A409E;--night:#0C1530;
+--abm2:light-dark(#2D5BD0,#6E93F0);
+--sky:light-dark(#E8EEFB,#16213F);
+--bg:light-dark(#FFFFFF,#0C1226);
+--card:light-dark(#FFFFFF,#131C38);
+--ink:light-dark(#14192B,#E9EDF7);
+--mute:light-dark(#5A6278,#A3ACC4);
+--line:light-dark(#D9DEEA,#27324F);
+--or:#F28C28;--or-ink:light-dark(#B25E0A,#FFB066);
+--fis:#1A409E;--qui:#3E7BE6;--mat:#0E2A6B;--sem0:#8A96B5;--fin:#F28C28}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{text-transform:uppercase;font-weight:900}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,50px)}
+h2{font-size:clamp(22px,2.6vw,28px)}
+h3{font-size:18px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.note{font-size:13px;color:var(--mute)}
+.of{font:400 1.12em "Caveat Brush",cursive;letter-spacing:0;text-transform:none;display:inline-block;transform:rotate(-2deg)}
+.nav{position:sticky;top:0;z-index:5;background:var(--night);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo img{display:block;height:33px;width:auto;padding-right:12px;border-right:2px solid #fff}
+.logo b{font:900 26px Montserrat,sans-serif;letter-spacing:-.04em;padding-right:10px;border-right:2px solid #fff}
+.lock{font:700 13px/1.1 Montserrat,sans-serif}
+.navr{margin-left:auto;display:flex;gap:8px}
+.navr a{text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:99px;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.navr a.cta{background:var(--or);color:#1b1206;box-shadow:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.hero{color:#fff;background:radial-gradient(120% 90% at 85% 0%,rgba(62,123,230,.55),transparent 60%),linear-gradient(180deg,#14234F,var(--night))}
+.hero p{margin:10px 0 0;max-width:60ch;color:#DCE5FA;font-size:17px}
+.sub{padding-block:clamp(22px,3vw,40px)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-bottom:10px;color:#DCE5FA;text-decoration:none;font-weight:600;font-size:15px}
+.back:hover{color:#fff}
+.portal{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));margin-top:clamp(20px,3vw,32px)}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;padding:20px;border-radius:18px;text-decoration:none;color:#fff;background:rgba(62,110,220,.28);border:2px solid rgba(255,255,255,.35);transition:transform .15s,background .15s}
+.tile:hover{background:rgba(62,110,220,.45);transform:translateY(-3px)}
+.tile h3{font-size:clamp(19px,1.8vw,22px);text-transform:uppercase;font-weight:900}
+.tile p{margin:4px 0 0;font-size:14px;color:#DCE5FA}
+.tile svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile.big{background:#fff;color:var(--abm);border-color:#fff}
+.tile.big p{color:#3A4A78}
+.tile.big svg{stroke:var(--abm)}
+.tile.big .of{font-size:1.3em}
+.tile .arr{position:absolute;right:18px;bottom:16px;font:800 22px Montserrat,sans-serif}
+@media(min-width:820px){.tile.big{grid-column:span 2;grid-row:span 2;min-height:314px;justify-content:flex-end}.tile.big h3{font-size:40px}.tile.big svg{width:56px;height:56px;margin-bottom:auto}}
+.sec-h{display:grid;gap:8px;max-width:70ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.group+.group{margin-top:34px}
+.group>h2{margin-bottom:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--abm2);transform:translateY(-2px)}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--abm2);font-size:15px}
+.card.hi{background:var(--abm);border-color:var(--abm);color:#fff}
+.card.hi p{color:#DCE5FA}.card.hi .go{color:#FFB066}.card.hi .ico{background:rgba(255,255,255,.15)}.card.hi .ico svg{stroke:#fff}
+.ico{width:40px;height:40px;border-radius:10px;background:var(--sky);display:grid;place-items:center;margin-bottom:4px}
+.ico svg{width:22px;height:22px;stroke:var(--abm2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:light-dark(#FDEBD8,#3A2610);color:var(--or-ink)}
+.tag.new{background:light-dark(#E3F3E6,#123020);color:light-dark(#1E7A3A,#7FD99A)}
+.crono{background:#fff;color:#14192B;border-radius:16px;outline:10px solid rgba(62,110,220,.35);margin:10px 10px 24px;padding:22px clamp(14px,2.4vw,28px) 18px;--lab:120px}
+.crono-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline;margin-bottom:14px}
+.crono-h strong{font:800 18px Montserrat,sans-serif}
+.crono-h span{font-size:13px;color:#5A6278}
+.ruler{position:relative;height:22px;border-bottom:1px solid #D9DEEA;margin-left:var(--lab)}
+.ruler span{position:absolute;bottom:4px;transform:translateX(-50%);font-size:13px;color:#5A6278;white-space:nowrap}
+.row{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;min-height:46px;border-bottom:1px solid #EEF1F7}
+.row .lab{font-weight:600;font-size:14px;padding-right:10px}
+.track{position:relative;height:30px}
+.bar{position:absolute;top:0;height:30px;border-radius:7px;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.bar.fin{color:#1b1206}
+.tick{position:absolute;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--or);border:2px solid #fff;transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:#5A6278}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--or);margin-right:6px;vertical-align:-1px}
+.weeks{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-width:820px}
+.weeks li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.weeks .d{font:800 15px Montserrat,sans-serif;color:var(--abm2);white-space:nowrap}
+.weeks b{display:block}
+.weeks span{color:var(--mute);font-size:15px}
+.form{max-width:720px;background:var(--card);border:2px solid var(--abm2);box-shadow:0 0 0 6px color-mix(in srgb,var(--abm2) 22%,transparent);border-radius:16px;padding:clamp(18px,2.6vw,28px);display:grid;gap:14px}
+.f{display:grid;gap:6px}
+.f label,.f legend{font-weight:600;font-size:15px;padding:0}
+.f input,.f select{font:16px Inter,sans-serif;min-height:46px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.f textarea{font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;resize:vertical}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+fieldset{border:0;margin:0;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-weight:500;cursor:pointer;background:var(--bg)}
+.chips input{accent-color:var(--abm);width:18px;height:18px;margin:0}
+.chips label:has(input:checked){border-color:var(--abm2);background:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;background:var(--abm);color:#fff;font-family:Montserrat,sans-serif;justify-self:start}
+.err{color:light-dark(#B42318,#FF8A80);font-size:14px;margin:0}
+.ok{display:none;background:var(--sky);border-radius:12px;padding:16px}
+.ok.on{display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mute)}
+.wa{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.wa a{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600}
+.wa a:hover{border-color:#25A35A}
+.wa i{flex:none;width:32px;height:32px;border-radius:50%;background:#25A35A;display:grid;place-items:center}
+.wa i svg{width:17px;height:17px;fill:#fff}
+.wa small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+footer{background:var(--night);color:#C9D4F0}
+footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+footer h3{color:#fff;margin-bottom:6px}
+footer p{margin:0;font-size:15px}
+footer a{color:#fff}
+.flogo{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:14px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}
+.flogo b{font:900 40px Montserrat,sans-serif;letter-spacing:-.04em;color:#fff;padding-right:14px;border-right:2px solid #fff}
+.flogo span{font:700 16px/1.15 Montserrat,sans-serif;color:#fff}
+
+/* Un solo estilo de botón en todo el portal (pedido de coherencia) */
+body{background:var(--night);color:#E9EDF7}
+main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
+.note{color:#A3ACC4}
+.card,.tile{background:var(--abm);border:2px solid #4A78E0;color:#fff;border-radius:18px;padding:20px 20px 46px;min-height:150px;box-shadow:none}
+.card:hover,.tile:hover{background:#2350C0;border-color:#9DB8FF;transform:translateY(-3px)}
+.card h3,.tile h3{font:900 18px/1.1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:#fff}
+.card p,.tile p{color:#DCE5FA;font-size:14px}
+.card .go{display:none}
+.card .ico{background:transparent;width:auto;height:auto;margin:0 0 4px;display:block}
+.card .ico svg,.tile svg{width:34px;height:34px;stroke:#fff}
+.card::after,.tile .arr{content:"→";position:absolute;right:18px;bottom:14px;font:800 22px Montserrat,sans-serif;color:#fff}
+.card.hi,.tile.big{background:#fff;color:var(--abm);border-color:#fff}
+.card.hi h3,.tile.big h3{color:var(--abm)}
+.card.hi p,.tile.big p{color:#3A4A78}
+.card.hi .ico svg,.tile.big svg{stroke:var(--abm)}
+.card.hi::after,.tile.big .arr{color:var(--or)}
+.tile .of,.card .of{color:#fff}
+.tile.big .of,.card.hi .of{color:var(--abm)}
+.tag{background:#FDEBD8;color:#8A4606}
+.tag.new{background:#E3F3E6;color:#1E6B34}
+.card.off{opacity:.62}
+.group>h2,.sec-h h2{color:#fff}
+.weeks li{border-color:rgba(255,255,255,.14)}
+.weeks .d{color:#9DB8FF}
+.weeks span{color:#C9D4F0}
+.form{--card:#fff;--bg:#fff;--ink:#14192B;--line:#D9DEEA;--sky:#E8EEFB;--mute:#5A6278;--abm2:#2D5BD0;color:#14192B;background:#fff}
+.form .note{color:#5A6278}
+#sheetWrap{color:#E9EDF7}#sheetWrap th{color:#A3ACC4}#sheetWrap td,#sheetWrap th{border-color:rgba(255,255,255,.14)}
+.wa a{background:var(--abm);border:2px solid #4A78E0;color:#fff;border-radius:18px}
+.wa small{color:#DCE5FA}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.facts span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.search input,.search select{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid #4A78E0;background:#0F1C44;color:#fff;flex:1 1 220px}
+.search input::placeholder{color:#A3ACC4}
+.walogo{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#25D366}
+.walogo svg{width:24px;height:24px;fill:#fff}
+.card.hi .walogo svg{fill:#fff}
+.intro{max-width:820px;margin-bottom:28px}
+.intro h2{color:#fff;margin-bottom:10px}
+.intro p{color:#DCE5FA}
+.mt{display:grid;gap:10px;margin-top:6px}
+.mt-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,220px);gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.mt-r small{display:block;color:var(--mute);font-size:13px}
+.mt-r select{font:16px Inter,sans-serif;min-height:46px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#14192B}
+.cal{display:grid;gap:6px}
+.cal-h,.cal-w{display:grid;grid-template-columns:110px repeat(7,minmax(0,1fr));gap:6px}
+.cal-h span{font:800 13px Montserrat,sans-serif;text-transform:uppercase;color:#9DB8FF;text-align:center}
+.cal-wk{font:800 13px/1.2 Montserrat,sans-serif;color:#fff;align-self:center}
+.cal-d{background:#fff;color:#14192B;border-radius:10px;padding:8px;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.cal-d.none{background:rgba(255,255,255,.08);color:#A3ACC4}
+.cal-d b{font:700 12px Montserrat,sans-serif}
+.cal-d b{color:inherit}
+.ev{display:block;border-radius:6px;padding:3px 6px;font-size:12px;font-weight:600;line-height:1.25;color:#fff}
+.ev small{display:block;font-weight:400;font-size:11px;opacity:.9}
+.ev.fis{background:#1A409E}.ev.qui{background:#3E7BE6}.ev.mat{background:#0E2A6B}.ev.sim{background:#7A5AF8}.ev.par{background:#F28C28;color:#1b1206}.ev.fin{background:#C2410C}.ev.ext{background:#E8EEFB;color:#1A409E}
+.cal-ley{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cal-ley .ev{display:inline-block}
+@media(max-width:820px){.cal-h{display:none}.cal-w{grid-template-columns:1fr}.cal-wk{margin-top:12px;font-size:15px}.cal-d{min-height:0}.cal-d.none{display:none}.mt-r{grid-template-columns:1fr}}
+
+.empty{color:#C9D4F0;padding:18px 0}
+.emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:36px;line-height:1;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.card .ico.emo{font-size:34px}
+.tile.big .emo{font-size:clamp(48px,6vw,84px)}
+.hero h1 .emo{display:inline-block;font-size:.9em;vertical-align:-.05em;margin-left:.15em}
+@media(min-width:820px){.tile.big h3{font-size:40px}.tile.big svg{width:56px;height:56px}}
+@media(max-width:600px){.crono{--lab:78px}.row .lab{font-size:13px}.bar{font-size:0;padding:0}.weeks li{grid-template-columns:1fr;gap:2px}.lock{display:none}}
+@media(prefers-reduced-motion:reduce){.tile,a.card{transition:none}}
+.join{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px 28px;margin:0 0 34px;padding:clamp(22px,3.4vw,40px);border-radius:22px;background:#fff;color:var(--abm,#1A409E);text-decoration:none;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.22),0 18px 40px rgba(8,20,60,.35);transition:transform .15s}
+.join:hover{transform:translateY(-3px)}
+.join .k{font:700 13px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#3A4A78}
+.join h2{font:900 clamp(28px,4.6vw,54px)/1 Montserrat,sans-serif;text-transform:uppercase;margin:6px 0 10px;color:#1A409E}
+.join h2 .of{color:#1A409E;font-size:1.15em}
+.join p{margin:0;color:#3A4A78;font-size:17px;max-width:52ch}
+.join .go{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 26px;border-radius:99px;background:#1A409E;color:#fff;font:800 17px Montserrat,sans-serif;text-transform:uppercase;white-space:nowrap}
+.join .go b{color:#FF8A2A;font-size:22px}
+@media(max-width:680px){.join{grid-template-columns:1fr}.join .go{justify-content:center}}
+.fc{max-width:760px;display:grid;gap:18px}
+.fc .big{display:flex;align-items:center;gap:18px;background:#fff;color:#1A409E;border-radius:20px;padding:clamp(20px,3vw,32px)}
+.fc .big .n{font:900 clamp(56px,9vw,92px)/.9 Montserrat,sans-serif}
+.fc .big b{display:block;font:900 clamp(20px,2.6vw,28px)/1.1 Montserrat,sans-serif;text-transform:uppercase}
+.fc .big span{color:#3A4A78}
+.fc p{margin:0;font-size:17px;line-height:1.55}
+.fc .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:22px;border:2px solid rgba(255,255,255,.5);border-radius:18px;background:rgba(255,255,255,.08)}
+.fc .cta .btn{background:#fff;color:#1A409E;font:800 17px Montserrat,sans-serif;text-transform:uppercase;min-height:54px;border-radius:99px;padding:0 26px}
+.fc .cta .btn b{color:#FF8A2A;margin-left:8px}
+.fc .mail{font:700 18px Inter,sans-serif;color:#fff;user-select:all;word-break:break-all}
+.fc small{opacity:.8}
+.fc ol{margin:0;padding-left:22px;display:grid;gap:8px;font-size:17px;line-height:1.5}
+.fc h3{font:900 20px Montserrat,sans-serif;text-transform:uppercase;margin:8px 0 0;color:#fff}
+.fc .big .em{font-size:clamp(48px,7vw,72px);line-height:1}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="ABM, inicio"><img src="data:image/png;base64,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" alt="ABM FCEFyN" width="78" height="33"><span class="lock">Centro de<br>Estudiantes</span></a>
+    <div class="navr">
+      <a class="cta" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Contactanos</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band"><div class="wrap" id="head"></div></header>
+<main class="band"><div class="wrap" id="body"></div></main>
+
+<footer class="band">
+  <div class="wrap">
+    <div><h3>Centro de Estudiantes ABM</h3><p>Facultad de Ciencias Exactas, Físicas y Naturales, UNC. Ciudad Universitaria, Córdoba.</p></div>
+    <div><h3>Seguinos</h3><p>Instagram: <a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">@abm_fcefyn</a></p></div>
+    <div><h3>Contacto</h3><p>Escribinos por Instagram o pasá por el centro.</p></div>
+    <div class="flogo"><img src="data:image/png;base64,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" alt="ABM FCEFyN" width="116" height="49" style="height:49px;width:auto;padding-right:14px;border-right:2px solid #fff"><span>Conducción del Centro<br>de Estudiantes</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const P = '#falta';
+const F = 'https://fcefyn.unc.edu.ar';
+const I = {
+  cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  lap:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  bag:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  map:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+  stamp:'<path d="M9 3h6v6l3 4H6l3-4z"/><path d="M5 17h14v4H5z"/>'
+};
+const E = {cap:'🎓',book:'📚',cal:'📅',user:'🙋',lap:'💻',folder:'📂',bag:'🛍️',print:'🖨️',mail:'✉️',doc:'📄',star:'⭐',map:'📍',chat:'💬',heart:'💙',pen:'✍️',stamp:'🗂️'};
+const SE = {ingreso:'✍️',carreras:'🎓',apunteca:'📚',herramientas:'🧰',servicios:'🛍️',habitar:'🏫',tramites:'🗂️',whatsapp:'💬',planes:'📝',becas:'⭐'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TAG = {cerrado:'Cerrado', revisar:'Revisar', falta:'Falta link', viejo:'Actualizar a 2027', nuevo:'Nuevo, de la FCEFyN'};
+const card = c => { const s = c.s || (c.u===P?'falta':''); return `<a class="card${c.hi?' hi':''}${s==='cerrado'?' off':''}" href="${c.u}" rel="noopener"><div class="ico emo" aria-hidden="true">${c.e||E[c.i]||""}</div>${s?`<span class="tag${s==='nuevo'?' new':''}">${TAG[s]}</span>`:''}<h3>${c.t}</h3><p>${c.d}</p><span class="go">${c.b||'Abrir'}</span></a>`; };
+const group = (t, arr) => `<div class="group">${t?`<h2>${t}</h2>`:''}<div class="grid">${arr.map(card).join('')}</div></div>`;
+
+const S = {
+ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la información necesaria para ingresantes.', body:() =>
+  group('', [
+    {i:'pen', t:'Inscribite a las clases de apoyo', d:'Academia ABM: clases paralelas 100% gratuitas para vos.', u:'#inscripcion', b:'Inscribirme', hi:1},
+    {i:'cal', t:'Cronograma de clases', d:'Calendario día por día del intensivo, del 18 de enero al 24 de febrero.', u:'#cronograma', b:'Ver calendario'},
+    {i:'print', t:'Comprá tu material del ingreso', d:'Descargalo o compralo impreso en la imprenta del Centro de Estudiantes.', u:'#material', b:'Ver opciones'},
+    {e:`<span class="walogo">${waIcon}</span>`, t:'Grupo oficial Ingreso 2027', d:'Medio de comunicación oficial y único del Centro de Estudiantes de la FCEFyN.', u:'https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu', b:'Unirme'},
+    {e:'🎥', t:'Clases grabadas', d:'Mirá de nuevo las clases paralelas de apoyo del ABM.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'},
+    {e:'✍🏻', t:'Simulacros de parcial', d:'Practicá con simulacros de cada materia.', u:'https://drive.google.com/drive/folders/14jvNjkVxfpX8Ew2wtP4JjIi0JL3IVynQ', b:'Practicar'},
+    {e:'🤝🏼', t:'Sumate al Centro de Estudiantes', d:'Participá desde el primer día: ingreso, Academia, eventos y más.', u:'#sumate', b:'Quiero sumarme'},
+    {i:'star', t:'Becas para ingresantes 2027', d:'Cuáles hay y sus requisitos.', u:P, b:'Ver becas'}
+  ]) + group('Información <span class="of">importante</span>', [
+    {i:'book', t:'Guía para el Ingreso 2027', d:'Todo lo que necesitás saber para ingresar a la FCEFyN.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/guia-para-el-ingreso/'},
+    {i:'doc', t:'Cómo inscribirte al CINEU', d:'Instructivos paso a paso de la inscripción.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/instructivos-de-inscripcion-cineu/'},
+    {i:'folder', t:'Material de estudio CINEU', d:'Descargá los cuadernillos o compralos impresos en el centro.', u:'#material'},
+    {i:'doc', t:'Manual del ingresante 2027', d:'Paso a paso de la inscripción y todo lo que necesitás para arrancar.', u:'https://bit.ly/ManualdelIngresante2027'},
+    {i:'cal', t:'Fechas importantes Ingreso 2027', d:'Inscripciones, clases, parciales y finales en un solo lugar.', u:'https://bit.ly/FechasImportantesIngreso2027'},
+    {i:'cal', t:'Calendario CINEU 2027', d:'Fechas oficiales del ciclo de ingreso.', u:'https://docs.google.com/document/d/1h-FRuucFll_01KPqk2SNJRNmRWFblc0ysvb2uwyTnSs/edit'}
+  ])},
+herramientas: {t:'Herramientas <span class="of">para vos</span>', i:'lap', d:'Lo que más vas a usar, todo a mano aunque también esté en otra sección.', body:() =>
+  group('', [
+    {i:'user', t:'SIU Guaraní', d:'Inscripción a materias y exámenes, certificados e historia académica.', u:'https://autogestion.guarani.unc.edu.ar/'},
+    {i:'lap', t:'Aula Virtual', d:'Material y consultas de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
+    {i:'print', t:'Encargá tus apuntes', d:'Apuntes impresos al costo, listos en 48 hs hábiles.', u:'#imprenta', b:'Encargar'},
+    {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y finales de cada materia.', u:'#apunteca'},
+    {i:'cal', t:'Calendario académico 2027', d:'Inicio de clases, turnos de examen y recesos.', u:F+'/documents/6833/Calendario_Academico_Administrativo_2027.pdf', b:'Ver PDF'},
+    {i:'cal', t:'Horarios de cursado', d:'Horarios de cada carrera en el sitio de la facultad.', u:F+'/estudi%C3%A1-con-nosotros/'},
+    {e:'📝', t:'Cronograma de exámenes finales', d:'Fechas de los finales de cada materia.', u:'https://docs.google.com/document/d/1XosXeq4XRsyV9oxpa-px-o4ycYT0Qwcxs1RNpcG1BBA/edit'},
+    {i:'stamp', t:'Portal de asistencia', d:'Registro de asistencia de la facultad.', u:'https://asistencia.portal.fcefyn.unc.edu.ar/'},
+    {i:'mail', t:'Mails docentes', d:'Planilla con los mails de los profes, por materia.', u:'https://docs.google.com/spreadsheets/d/1yUdT82Tg5O8fBL-VGWrw6YMcNeVT9T-uU-IZlLqfhwk/edit'},
+    {e:'💼', t:'Régimen de estudiante trabajador', d:'Cómo inscribirte si trabajás o tenés personas a cargo.', u:F+'/documents/6667/Instructivo_Regimen_Estudiantes_Trabajadores.pdf', b:'Ver instructivo'},
+    {e:'🤝', t:'Compromiso Social Estudiantil', d:'Programa de Educación en Ciencia y Tecnología de la Secretaría de Extensión.', u:'https://pfi.seu.unc.edu.ar/convocatoria-cse-programa-educacion-en-ciencia-y-tecnologia-2026/'},
+    {i:'bag', t:'Tienda online ABM', d:'Bolsón, cuadernos y merch del centro.', u:'https://abmunc.empretienda.com.ar/'}
+  ])},
+servicios: {t:'Servicios <span class="of">del centro</span>', i:'bag', d:'Tienda, apuntes, fotocopiadora, Feria del Libro y beneficios ABM.', body:() =>
+  group('', [
+    {i:'bag', t:'Tienda online ABM', d:'Bolsón estudiantil, cuadernos, buzos y merch del centro.', u:'https://abmunc.empretienda.com.ar/', b:'Ver tienda', hi:1},
+    {i:'print', t:'Comprar apuntes', d:'Imprenta del centro: apuntes al costo, listos en 48 hs hábiles.', u:'#imprenta', b:'Hacer pedido'},
+    {i:'mail', e:'🖨️', t:'Fotocopiadora del centro', d:'10 hojas gratis por día para estudiantes de la FCEFyN. Enviá tu archivo por mail.', u:'#fotocopiadora', b:'Cómo funciona', hi:1},
+    {e:'🧺', t:'Bolsón Económico Estudiantil', d:'Se vende solo por la tienda online del centro.', u:'https://abmunc.empretienda.com.ar/', b:'Comprar en la tienda'},
+    {e:'📖', t:'Feria del Libro digital', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', u:'#feria', b:'Entrar'},
+    {e:'💳', t:'Tarjeta de descuentos ABM', d:'Descuentos en comercios para estudiantes de la FCEFyN.', u:'#tarjeta', b:'Cómo pedirla'},
+    {e:'🚲', t:'Bicicletero seguro', d:'El bicicletero de la facultad, en un espacio que donó el centro.', u:'#bicicletero', b:'Cómo registrarte'},
+    {i:'bag', t:'Preventa de buzos y remeras', d:'La segunda tanda cerró. Avisamos por Instagram cuando abra la próxima.', u:'https://forms.gle/5mzcY7u3v4iStakUA', s:'cerrado'}
+  ])},
+habitar: {t:'Habitar <span class="of">la FCEFyN</span>', i:'heart', d:'Comedor, boleto, salud, lockers, deportes y acompañamiento.', body:() =>
+  group('', [
+    {i:'cal', t:'Comedor Universitario', d:'Reservas de 8 a 11 hs. Almuerzo en Ciudad Universitaria de 12 a 14:30.', u:'https://www.unc.edu.ar/vida-estudiantil/comedor-universitario-2026', s:'viejo'},
+    {i:'map', t:'Boleto Educativo Gratuito', d:'Cómo tramitar el transporte gratis para estudiantes.', u:F+'/facultad/secretarias/asuntos-estudiantiles/boleto-educativo-gratuito/'},
+    {i:'heart', t:'PASOS, obra social estudiantil', d:'La cobertura de salud de la UNC para estudiantes.', u:F+'/facultad/secretarias/asuntos-estudiantiles/pasos-la-obra-social-de-la-unc-para-estudiantes/'},
+    {i:'folder', t:'Solicitud de locker', d:'Pedí un locker a través de Asuntos Estudiantiles.', u:F+'/facultad/secretarias/asuntos-estudiantiles/solicita-tu-locker/', s:'revisar'},
+    {e:'⚽', t:'Deportes', d:'Deportes de la FCEFyN y de la UNC: disciplinas, inscripción y apto médico.', u:'#deportes', b:'Ver deportes'},
+    {i:'doc', t:'Régimen de estudiante trabajador', d:'Si trabajás o tenés personas a cargo: instructivo vigente.', u:F+'/documents/6667/Instructivo_Regimen_Estudiantes_Trabajadores.pdf', b:'Ver PDF'}
+  ])},
+tramites: {t:'Trámites', i:'stamp', d:'Equivalencias, regímenes, licencias, certificados y títulos.', body:() =>
+  group('', [
+    {e:'🔁', t:'Equivalencias internas', d:'Si te cambiás de carrera o de plan dentro de la FCEFyN.', u:F+'/facultad/secretarias/academica/area-apoyo-funcion-docente/equivalencias-internas/', hi:1},
+    {e:'🌎', t:'Equivalencias externas', d:'Si venís de otra facultad o universidad.', u:F+'/facultad/secretarias/academica/area-apoyo-funcion-docente/equivalencias-externas/'},
+    {e:'🗣️', t:'Equivalencias de idiomas', d:'Acreditá el idioma con un certificado.', u:F+'/facultad/secretarias/academica/area-apoyo-funcion-docente/noticias-aafd/equivalencias-de-idiomas/'},
+    {e:'💼', t:'Régimen de estudiantes trabajadores', d:'Para quienes trabajan, tienen personas a cargo o son deportistas federados.', u:F+'/facultad/secretarias/asuntos-estudiantiles/regimen-de-alumnos-trabajadores-o-con-estudiantes-cargo/'},
+    {e:'📉', t:'Rendimiento académico mínimo', d:'Qué necesitás aprobar para mantener la regularidad.', u:F+'/facultad/secretarias/academica/rendimiento-academico-minimo/'},
+    {e:'⏸️', t:'Licencia estudiantil', d:'Pedí licencia si tenés que frenar la cursada por un tiempo.', u:F+'/facultad/secretarias/academica/licencia-estudiantil/'},
+    {e:'🚌', t:'Boleto Educativo', d:'Transporte gratis para estudiantes.', u:F+'/facultad/secretarias/asuntos-estudiantiles/boleto-educativo-gratuito/'},
+    {e:'🍽️', t:'Comedor Universitario', d:'Reservas de 8 a 11 hs.', u:'https://www.unc.edu.ar/vida-estudiantil/comedor-universitario-2026', s:'viejo'},
+    {i:'doc', t:'Certificado de examen rendido', d:'Formulario en línea para pedirlo.', u:'https://forms.gle/K62Ln3EriXv4B8MaA'},
+    {i:'cap', t:'Títulos y colaciones', d:'Cómo tramitar tu título y anotarte en la colación.', u:F+'/facultad/secretarias/secretaria-de-graduados/oficialia/actos-de-colacion/'},
+    {i:'doc', t:'Baja de la matrícula', d:'Si decidís dejar la carrera.', u:F+'/facultad/secretarias/asuntos-estudiantiles/baja-de-la-matricula/'},
+    {i:'stamp', t:'Certificado para Work and Travel', d:'Constancia de matrícula para el programa.', u:F+'/facultad/secretarias/asuntos-estudiantiles/certificado-de-matriculacion-para-work-and-travel/'},
+    {i:'folder', t:'Todos los trámites', d:'Lista completa de Asuntos Estudiantiles. Lunes a viernes de 8 a 17 hs.', u:F+'/facultad/secretarias/asuntos-estudiantiles/tramites-estudiantes/'}
+  ]) + group('En revisión', [
+    {i:'stamp', t:'Certificado de alumno regular sellado', d:'A confirmar si sigue vigente.', u:F+'/facultad/secretarias/asuntos-estudiantiles/certificado-de-alumno-regular-sellado/', s:'revisar'},
+    {i:'doc', t:'Certificado de inscripción', d:'A confirmar si sigue vigente.', u:F+'/facultad/secretarias/asuntos-estudiantiles/certificado-de-inscripcion-a-carreras-de-grado/', s:'revisar'},
+    {i:'doc', t:'Autenticación de documentos', d:'A confirmar si sigue vigente.', u:F+'/facultad/secretarias/asuntos-estudiantiles/autenticacion-de-documento/', s:'revisar'}
+  ])},
+whatsapp: {t:'Grupos de <span class="of">WhatsApp</span>', i:'chat', d:'Los grupos de cada materia, por semestre, más el del ingreso y los avisos del ABM.', body:() =>
+  group('Grupos <span class="of">por materia</span>', [
+    {i:'chat', e:'1️⃣', t:'Grupos del 1.er semestre', d:'Lista de grupos de WhatsApp de cada materia del primer semestre.', u:'https://docs.google.com/document/d/1CSyK-bQ5JLlFp8EiycVV3l46UnWoySSy8pG8UTXpoIg/edit', b:'Ver grupos', hi:1},
+    {i:'chat', e:'2️⃣', t:'Grupos del 2.º semestre', d:'Lista de grupos de WhatsApp de cada materia del segundo semestre.', u:'https://docs.google.com/document/d/1fTouXvpqg4qmSwWRgEvUZo_irdHyTaZxR2p0QM3y3j0/edit', b:'Ver grupos', hi:1}
+  ]) + `<h2 style="margin:34px 0 14px">Comunidades</h2><div class="wa" id="g-wa"></div>`},
+planes: {t:'Nuevos planes <span class="of">de estudio</span>', i:'doc', d:'Qué cambia, cómo pasarte y el plan de contingencia de tu carrera.', body:() =>
+  group('', [
+    {i:'doc', t:'Conocé los nuevos planes', d:'El plan nuevo de cada carrera, incluidas Biología y Geología.', u:'#nuevos-planes', b:'Ver planes', hi:1},
+    {i:'cap', t:'Buscá tu carrera', d:'Planes viejo y nuevo, correlativas, contingencia y transición de cada carrera.', u:'#carreras', b:'Ver carreras'},
+    {i:'doc', t:'Planes de contingencia 2027', d:'Qué pasa con las materias del plan viejo durante la transición.', u:F+'/facultad/secretarias/academica/noticias/planes-de-contingencia-2027-informacion-para-estudiantes/'},
+    {i:'pen', t:'Cómo cambiarte de plan', d:'Nueva etapa de cambios de plan: pasos y plazos oficiales.', u:CAMBIO_INFO},
+    {i:'pen', t:'Formulario de cambio de plan', d:'Pedí el pase al plan nuevo.', u:CAMBIO, s:'revisar', b:'Completar'},
+    {i:'doc', t:'Preguntas frecuentes', d:'Dudas comunes sobre los planes nuevos.', u:FAQ}
+  ])},
+becas: {t:'Becas <span class="of">y oportunidades</span>', i:'star', d:'Becas, pasantías, PPS, ayudantías, proyectos y empleo.', body:() =>
+  group('Becas', [
+    {i:'star', t:'Becas de la UNC', d:'Comedor, residencia, económicas, deportiva, conectividad y más, una por una.', u:'#becas-unc', b:'Ver todas'},
+    {e:'🇦🇷', t:'Becas Progresar', d:'Beca nacional para estudiantes de nivel superior.', u:'https://www.argentina.gob.ar/inscribirse-en-becas-progresar'},
+    {e:'🎖️', t:'Becas Manuel Belgrano', d:'Beca nacional para carreras estratégicas, como las ingenierías.', u:'https://argentina.gob.ar/becas-manuel-belgrano'}
+  ]) + group('Experiencia <span class="of">y trabajo</span>', [
+    {e:'💼', t:'Portal de empleo FCEFyN', d:'Búsquedas laborales y pasantías para estudiantes y graduados.', u:F+'/facultad/secretarias/secretaria-de-graduados/portal-empleo/', hi:1},
+    {i:'bag', t:'Pasantías rentadas', d:'Programa de pasantías pagas de la FCEFyN.', u:F+'/facultad/secretarias/extension/pasantias-rentadas/'},
+    {i:'doc', t:'Práctica Profesional Supervisada', d:'Cómo hacer tu PPS. En verano se reciben acuerdos hasta el 15 de enero.', u:F+'/facultad/secretarias/extension/practica-profesional-supervisada/'},
+    {i:'lap', t:'Ayudantías de investigación', d:'Sumate a un proyecto de investigación de la facultad.', u:F+'/facultad/secretarias/investigacion-y-desarrollo/ayudantias-de-investigacion/'},
+    {i:'user', t:'Ayudantías estudiantiles rentadas', d:'Llamados internos para ayudantías pagas.', u:F+'/facultad/secretarias/academica/llamados-a-seleccion-interna-para-estudiantes/'},
+    {e:'🤝', t:'Proyectos PECYT', d:'Compromiso Social Estudiantil: Educación en Ciencia y Tecnología.', u:'https://pfi.seu.unc.edu.ar/convocatoria-cse-programa-educacion-en-ciencia-y-tecnologia-2026/', s:'viejo'},
+    {i:'lap', t:'Proyectos PIDT', d:'Programa de Innovación y Desarrollo Tecnológico.', u:'https://pfi.seu.unc.edu.ar/cse-programa-de-innovacion-y-desarrollo-tecnologico-2026/', s:'cerrado'}
+  ])}
+};
+
+const D = 'https://fcefyn.unc.edu.ar/documents/';
+const ESC = F+'/facultad/secretarias/academica/escuelas/';
+const FAQ = F+'/facultad/secretarias/academica/nuevos-planes-de-estudio/preguntas-frecuentes-sobre-los-nuevos-planes/';
+const CAMBIO_INFO = F+'/facultad/secretarias/academica/noticias/-nueva-etapa-de-cambios-de-plan-enterate-como-hacerlo-2/';
+const CAMBIO = 'https://docs.google.com/forms/d/e/1FAIpQLSekrhfhILf_lte1WuXK1CU_Ie5eu3pDRnXHLx0GJ50iNJKj6g/viewform';
+const REG = [
+  {i:'doc', t:'Régimen de alumnos', d:'Texto ordenado: regularidad, exámenes y condiciones.', u:D+'659/Regimen_Alumnos_Texto_Ordenado.pdf', b:'Ver PDF'},
+  {i:'doc', t:'Rendimiento académico mínimo', d:'Ordenanza 004-HCD-2006.', u:D+'658/Ord_004_HCD_2006_Regimen_Rend_Acad_Min.pdf', b:'Ver PDF'},
+  {i:'doc', t:'Estudiante trabajador', d:'Si trabajás o tenés personas a cargo.', u:D+'6667/Instructivo_Regimen_Estudiantes_Trabajadores.pdf', b:'Ver PDF'},
+  {i:'bag', t:'Práctica Profesional Supervisada', d:'Requisitos y trámite de la PPS en la facultad.', u:F+'/facultad/secretarias/extension/practica-profesional-supervisada/'}
+];
+/* reglamentos propios de cada escuela */
+const ME = ESC+'escuela-de-ingenieria-mecanica-electricista/';
+const RS = {
+  aero:[['Práctica supervisada de la escuela', ESC+'escuela-de-ingenieria-mecanica-aeronautica/practica-profesional-supervisada-1/'],['Proyecto integrador', ESC+'escuela-de-ingenieria-mecanica-aeronautica/proyecto-integrador-3/'],['Trabajos finales', ESC+'escuela-de-ingenieria-mecanica-aeronautica/trabajos-finales/']],
+  me:[['Práctica supervisada de la escuela', ME+'practica-supervisada-2/'],['Proyecto integrador', ME+'proyecto-integrador-1/'],['Escala de calificaciones', D+'551/Escala-de-Calificaciones-OHCS-6-2013.pdf']],
+  comp:[['Práctica supervisada de la escuela', ESC+'ingenieria-computacion/practica-supervisada-4/'],['Proyecto integrador', ESC+'ingenieria-computacion/proyecto-integrador-7/']],
+  elec:[['Reglamento interno de la escuela', D+'708/reglamento-de-escuela-actualizado.pdf'],['Práctica supervisada de la escuela', ESC+'escuela-de-ingenieria-electronica/practica-supervisada-3/'],['Proyecto integrador', ESC+'escuela-de-ingenieria-electronica/proyecto-integrador-ie-ver/']],
+  qui:[['Práctica supervisada de la escuela', ESC+'escuela-de-ingenieria-quimica/practica-profesional-supervisada-2/'],['Proyecto integrador', ESC+'escuela-de-ingenieria-quimica/proyecto-integrador-4/']],
+  ind:[['Práctica supervisada de la escuela', ESC+'ingenieria-industrial/practica-profesional-supervisada-3/'],['Proyecto integrador', ESC+'ingenieria-industrial/proyecto-integrador-5/']],
+  bio:[['Tesina', ESC+'biologia/tesina/'],['Comisión de tesinas', ESC+'biologia/comision-de-tesinas/']],
+  geo:[['Reglamentos de la escuela', ESC+'escuela-de-geologia/reglamentos/'],['Trabajo final', ESC+'escuela-de-geologia/trabajo-final-1/'],['Práctica supervisada de la escuela', ESC+'escuela-de-geologia/practica-profesional-supervisada-4/']]
+};
+const G = 'https://drive.google.com/file/d/';
+/* n: nombre · e: emojis · np/op: plan nuevo/viejo (nombre, página, pdf) · cor: correlativas (cubren ambos planes) */
+const CAR = [
+ {k:'aeroespacial', g:'ing', e:'✈️🚀', n:'Ingeniería Aeroespacial', ti:'Ingeniera/o Aeroespacial', d:'Diseño, cálculo y construcción de aeronaves y vehículos espaciales, su mantenimiento y el diseño de aeropuertos. En el plan viejo la carrera se llama Ingeniería Aeronáutica.', web:ESC+'escuela-de-ingenieria-mecanica-aeronautica/carrera-ingenieria-aeroespacial/',
+  np:['Plan 2025', ESC+'escuela-de-ingenieria-mecanica-aeronautica/carrera-ingenieria-aeroespacial/plan-de-estudios-2025/', D+'5185/Ing._Aerona%C3%BAtica_Plan_de_estudio_2025.pdf'], op:['Plan 2005 (Ingeniería Aeronáutica)', ESC+'escuela-de-ingenieria-mecanica-aeronautica/carrera-ingenieria-aeroespacial/plan-de-estudios-2005/', D+'5289/Aeronautico_HY3N2PU_yFeGFLA.pdf'],
+  cor:D+'6284/Correlatividades_-_Ingenier%C3%ADa_Aeroespacial_2025.pdf', tra:D+'5186/IA_plan_de_transici%C3%B3n.pdf', con:G+'153YjUhQcnulK7DkbB80hU9WOc2r-HDe-/view', eq:G+'1wiyBs_J2uJ6ivd3EHhuNks1PVZ_HPQy-/view', rs:'aero'},
+ {k:'agrimensura', g:'ing', e:'📐🗺️', n:'Ingeniería en Agrimensura', ti:'Ingeniero/a Agrimensor', d:'La relación de las personas con el territorio: medición y valuación de propiedades urbanas y rurales.', web:ESC+'escuela-agrimensura/carrera-ingenieria-en-agrimensura/',
+  np:['Plan 2025', ESC+'escuela-agrimensura/carrera-ingenieria-en-agrimensura/plan-de-estudios-2025/', D+'5198/Ing._en_Agrimensura_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'escuela-agrimensura/carrera-ingenieria-en-agrimensura/plan-de-estudios-2005/', D+'577/Agrimensura.pdf'],
+  cor:D+'6292/Correlatividades_-_Ingenier%C3%ADa_en_Agrimensura_2025.pdf', tra:D+'5199/PLAN_DE_TRANSICI%C3%93N_INGENIER%C3%8DA_EN_AGRIMENSURA_-_RESOL_Y_ANEXO.pdf', con:G+'1MrFr2BlIU3tDK3du0-ZHqYdvf0-UGXn4/view', eq:G+'1npIRc8HcbJcie2EUW7nd7baRmL0BbNUo/view'},
+ {k:'ambiental', g:'ing', e:'🌱💧', n:'Ingeniería Ambiental', ti:'Ingeniero/a Ambiental', d:'Obras para evitar la contaminación y aprovechar recursos naturales, reciclaje y evaluación de impacto ambiental.', web:ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-ambiental/',
+  np:['Plan 2025', ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-ambiental/plan-de-estudios-2025/', D+'5188/Ing._Ambiental_Plan_de_estudio_2025_ATgc4Rq.pdf'], op:['Plan 2012', ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-ambiental/plan-de-estudios-2012/', D+'593/ambiental.pdf'],
+  cor:D+'6288/Correlatividades_-_Ingenier%C3%ADa_Ambiental_2025.pdf', tra:D+'6279/Plan_de_transici%C3%B3n_Ing_Ambiental_plan_nuevo.pdf', con:G+'1cqoziSdpzW1Mqu4uNAv2px1BQvjxm6P-/view', eq:G+'1AhBl5SvAWqaAqxMvwADn9JPA8aT1iK0d/view'},
+ {k:'biomedica', g:'ing', e:'🩺🦾', n:'Ingeniería Biomédica', ti:'Ingeniera/o Biomédica/o', d:'Equipamiento tecnológico para la biología y la medicina, y dispositivos de asistencia para personas con discapacidad.', web:ESC+'ingenieria-biomedica/carrera-ingenieria-biomedica/',
+  np:['Plan 2025', ESC+'ingenieria-biomedica/carrera-ingenieria-biomedica/plan-de-estudios-2025/', D+'5190/Ing._Biom%C3%A9dica_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'ingenieria-biomedica/carrera-ingenieria-biomedica/plan-de-estudios-2005/', D+'5761/Plan_de_estudios_Ing_Biom%C3%A9dica_22305-18_mx9Njdy.pdf'],
+  cor:D+'6289/Correlatividades_-_Ingenier%C3%ADa_Biom%C3%A9dica_2025.pdf', tra:D+'5191/PLAN_DE_TRANSICI%C3%93N_INGENIER%C3%8DA_BIOM%C3%89DICA_-_RESOL_Y_ANEXO.pdf', con:G+'1uU8y4PRKGHg3atDJ0VAzkUNr2GoN-RVB/view', eq:G+'1HAkxdWJdam2G3Z9yjh_T748VlpxVAduo/view'},
+ {k:'civil', g:'ing', e:'🏗️🌉', n:'Ingeniería Civil', ti:'Ingeniero/a Civil', d:'Diseño, construcción y mantenimiento de rutas, puentes, presas, puertos y redes de agua y saneamiento.', web:ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-civil/',
+  np:['Plan 2025', ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-civil/plan-de-estudios-2025/', D+'5192/Ing._Civil_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-civil/plan-de-estudios-2005/', D+'1022/Plan_de_Estudios_Ingenieria_Civil_2005.pdf'],
+  cor:D+'6290/Correlatividades_-_Ingenier%C3%ADa_Civil_2025.pdf', tra:D+'5193/Plan_de_Transici%C3%B3n_de_INGENIER%C3%8DA_CIVIL_-_RESOL_Y_ANEXO.pdf', con:G+'16s0fwnt8m7IlGfvTVtxEF9H7Ekivs-tj/view', eq:G+'1ID7-vzQWCupZjMEIO7lFLQxjokTgSgbN/view'},
+ {k:'computacion', g:'ing', e:'💻🤖', n:'Ingeniería en Computación', ti:'Ingeniero/a en Computación', d:'Diseño de hardware digital, redes y equipos de cómputo, y software para dispositivos digitales y sus interfaces.', web:ESC+'ingenieria-computacion/carrera-ingenieria-en-computacion/',
+  np:['Plan 2025', ESC+'ingenieria-computacion/carrera-ingenieria-en-computacion/plan-de-estudios-2025-/', D+'5200/Ing._Computaci%C3%B3n_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'ingenieria-computacion/carrera-ingenieria-en-computacion/plan-de-estudios-2005/', D+'601/computacion.pdf'],
+  cor:D+'6293/Correlatividades_-_Ingenier%C3%ADa_en_Computaci%C3%B3n_2025.pdf', tra:D+'6282/Plan_de_transici%C3%B3n_Ing_en_Computaci%C3%B3n_plan_nuevo.pdf', con:G+'1LwWaI1m1n49axEyd0pjzgoa6d3Y2WRiA/view', eq:G+'1GNc0-d65FY70fPQixuSVK_r_uJR4cDRO/view', rs:'comp'},
+ {k:'electromecanica', g:'ing', e:'⚡⚙️', n:'Ingeniería Electromecánica', ti:'Ingeniera/o Electromecánico', d:'Generación, transmisión y distribución de energía, instalaciones eléctricas, automatización y sistemas mecánicos y térmicos.', web:ESC+'escuela-de-ingenieria-mecanica-electricista/carrera-ingenieria-electromecanica/',
+  np:['Plan 2025', ESC+'escuela-de-ingenieria-mecanica-electricista/carrera-ingenieria-electromecanica/plan-de-estudios-2025/', D+'5194/Ing._Electromec%C3%A1nica_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'escuela-de-ingenieria-mecanica-electricista/carrera-ingenieria-electromecanica/plan-de-estudios-2005-/', D+'5292/Plan-de-Estudio-reducido-IEM-21-A-05-al-061522_6ZnFNUz.pdf'],
+  cor:D+'6291/Correlatividades_-_Ingenier%C3%ADa_Electromec%C3%A1nica_2025.pdf', tra:D+'5195/PLAN_DE_TRANSCI%C3%93N_INGENIER%C3%8DA_ELECTROMEC%C3%81NICA_-_RESOL_Y_ANEXO.pdf', con:G+'1MfofrQYnqsAIr-PotSakA0NmzcEHY9pM/view', eq:G+'1SR-5WlhEtvz7y2Tv5VuGXLwWYLmFEKyE/view', rs:'me'},
+ {k:'electronica', g:'ing', e:'🔌📡', n:'Ingeniería Electrónica', ti:'Ingeniero/a Electrónico', d:'Circuitos y sistemas electrónicos para la industria automatizada, las comunicaciones y la salud.', web:ESC+'escuela-de-ingenieria-electronica/carrera-ingenieria-electronica/',
+  np:['Plan 2025', ESC+'escuela-de-ingenieria-electronica/carrera-ingenieria-electronica/plan-de-estudios-2025/', D+'5196/Ing._Electr%C3%B3nica_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'escuela-de-ingenieria-electronica/carrera-ingenieria-electronica/plan-de-estudios-2005/', D+'5291/electronica_7cugjYz.pdf'],
+  cor:D+'6286/Correlatividades_-__Ingenier%C3%ADa_Electr%C3%B3nica_2025.pdf', tra:D+'6281/Plan_de_transici%C3%B3n_Ing_Electr%C3%B3nica_plan_nuevo.pdf', con:G+'1qfuKuo7L5cx4ZvG2yLpPV_1vxl4ap1QI/view', eq:G+'1bnwrJ2V4Yf0K_9yHW2-64NZ9qc9pbBKo/view', rs:'elec'},
+ {k:'industrial', g:'ing', e:'🏭📊', n:'Ingeniería Industrial', ti:'Ingeniero/a Industrial', d:'Producción de bienes y servicios: tecnología y organización para sistemas productivos más eficientes.', web:ESC+'ingenieria-industrial/carrera-ingenieria-industrial/',
+  np:['Plan 2025', ESC+'ingenieria-industrial/carrera-ingenieria-industrial/plan-de-estudios-2025/', D+'5203/Ing._Industrial_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'ingenieria-industrial/carrera-ingenieria-industrial/plan-de-estudios-2005/', D+'3437/plan_carrera_version_14c.pdf'],
+  cor:D+'6287/Correlatividades_-__Ingenier%C3%ADa_Industrial_2025.pdf', tra:D+'6280/Plan_de_trancisi%C3%B3n_Ing_Industrial_plan_nuevo.pdf', con:G+'1RVQ6-NahRc1429Y9RtPUYm-8GgO5b6CB/view', eq:G+'1Haz5CpeKiu92AQhcUmegF_82RA2ceQI1/view', rs:'ind'},
+ {k:'mecanica', g:'ing', e:'🔧🚗', n:'Ingeniería Mecánica', ti:'Ingeniero/a Mecánico', d:'Máquinas, instalaciones y sistemas térmicos y de fluidos: maquinaria agrícola, equipos industriales y motores.', web:ESC+'escuela-de-ingenieria-mecanica-electricista/carrera-ingenieria-mecanica/',
+  np:['Plan 2025', ESC+'escuela-de-ingenieria-mecanica-electricista/carrera-ingenieria-mecanica/plan-de-estudios-2025/', D+'5206/Ing._Mec%C3%A1nica_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'escuela-de-ingenieria-mecanica-electricista/carrera-ingenieria-mecanica/plan-de-estudios-2005/', D+'603/mecanica.pdf'],
+  cor:D+'6285/Correlativadades_-_Ingenier%C3%ADa_Mec%C3%A1nica.pdf', tra:D+'5207/PLAN_DE_TRANSCI%C3%93N_INGENER%C3%8DA_MEC%C3%81NICA_-_RESOL_Y_ANEXO.pdf', con:G+'1OqPE5qfqp1RRz9oMySxDuC9MVyWroS1L/view', eq:G+'1ye8dms4C5bekpfalOCD6RVNaDM0zsXSB/view', rs:'me'},
+ {k:'quimica', g:'ing', e:'⚗️🧪', n:'Ingeniería Química', ti:'Ingeniero/a Químico/a', d:'Industrias químicas, alimenticias, petroleras y cosméticas, nuevos materiales y plantas propias.', web:ESC+'escuela-de-ingenieria-quimica/carrera-ingenieria-quimica/',
+  np:['Plan 2025', ESC+'escuela-de-ingenieria-quimica/carrera-ingenieria-quimica/plan-de-estudios-2025/', D+'5208/Ing._Qu%C3%ADmica_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'escuela-de-ingenieria-quimica/carrera-ingenieria-quimica/plan-de-estudios-2005/', D+'5762/archivo_16.pdf'],
+  cor:D+'6294/Correlatividades_-_Ingenier%C3%ADa_Qu%C3%ADmica_2025.pdf', tra:D+'6283/Plan_de_transici%C3%B3n_Ing_Quimica_plan_nuevo.pdf', con:G+'1_go-POLheCyprv8TKTXy8oDGA0CQXM4E/view', eq:G+'1_FgUf2UTmgpQG5FjXWbs77dnWsp7-Y82/view', rs:'qui'},
+ {k:'biologicas', g:'cs', e:'🧬🌿', n:'Ciencias Biológicas', ti:'Biólogo/a', dur:'5 años con tesina', d:'Evaluar y manejar ecosistemas y recursos naturales, áreas protegidas, plagas y especies, con laboratorio y salidas de campo.', web:ESC+'biologia/ciencias-biologicas/',
+  np:['Plan 2027', ESC+'biologia/ciencias-biologicas/plan-2027/'], op:['Plan 2015', ESC+'biologia/ciencias-biologicas/plan-2015/', D+'576/Ciencias_Biologicas_bxgf4em.pdf'],
+  con:G+'1l-gzcqhpdvt90xaSUmHBRfiIagkngHwS/view', oeq:G+'1txXIyKPXQ1kK01TW_bcTEZgMDu7LQmYZ/view', rs:'bio'},
+ {k:'profesorado-biologia', g:'cs', e:'🍎🔬', n:'Profesorado en Ciencias Biológicas', ti:'Profesor/a en Cs. Biológicas', dur:'4 años', d:'Docentes de nivel secundario y superior en Biología, con título supletorio para otras Ciencias Naturales.', web:ESC+'biologia/carrera-profesorado-en-ciencias-biologicas/',
+  np:['Plan 2027', ESC+'biologia/carrera-profesorado-en-ciencias-biologicas/plan-2027/'], op:['Plan 1990', ESC+'biologia/carrera-profesorado-en-ciencias-biologicas/profesorado-en-ciencias-biologicas-plan-90/', D+'575/archivo_90.pdf'],
+  con:G+'1sUfQ5h911N8M3mqmilxgD7eAppzSfobP/view', oeq:G+'11JZTy_R6t5-UkAjfhqBIG0grKRXEOGZD/view'},
+ {k:'geologia', g:'cs', e:'🪨⛰️', n:'Ciencias Geológicas', ti:'Geólogo/a', d:'Minerales, rocas, fósiles, suelos y estructuras terrestres, aplicados a recursos naturales y riesgos geológicos. Incluye talleres de campo, PPS y trabajo final.', web:ESC+'escuela-de-geologia/carrera-ciencias-geologicas/',
+  np:['Plan 2024', ESC+'escuela-de-geologia/carrera-ciencias-geologicas/plan-2024/', D+'4389/Plan_de_Estudios_2024_Ciencias_Geologicas_2_Belen_ver.pdf'], op:['Plan 2012', ESC+'escuela-de-geologia/carrera-ciencias-geologicas/plan-2012/', D+'5047/ANEXO_I_-RES_149-HCD-12.pdf'],
+  con:G+'1vKBixkFngbwva4hxgg3hoYNsi5dtn4aH/view', eq:G+'1jAaPXVim-VShilTs_ky5VAMvMI6yCo0t/view', rs:'geo'},
+ {k:'hidrometeorologia', g:'cs', e:'🌧️🌊', n:'Licenciatura en Hidrometeorología', ti:'Licenciado/a en Hidrometeorología', dur:'5 años', d:'Carrera nueva con FAMAF: datos del ciclo del agua, fenómenos extremos y modelos de predicción.', web:ESC+'escuela-de-ingenieria-civil/carrera-licenciatura-en-hidrometeorologia/',
+  np:['Plan 2024', ESC+'escuela-de-ingenieria-civil/carrera-licenciatura-en-hidrometeorologia/plan-2024/', D+'4230/Plan_de_Estudios_Lic._en_HM_detallado.pdf'], eq:G+'1f4FpUoE-VeuolTKuBj4Ic77kzbtaD9_m/view'},
+ {k:'constructor', g:'tec', e:'🧱🏠', n:'Constructor', ti:'Constructor/a', d:'Diseño de viviendas y edificios, cálculo de estructuras, dirección de obras y peritajes. No abre inscripción para el ingreso 2027.', web:ESC+'escuela-de-ingenieria-civil/carrera-constructor/',
+  np:['Plan 2025', ESC+'escuela-de-ingenieria-civil/carrera-constructor/plan-2025/', D+'5918/Anexo_I__grilla_curricular.pdf'], op:['Plan 1997', ESC+'escuela-de-ingenieria-civil/carrera-constructor/plan-2005/'],
+  cor:D+'5917/Anexo_III_correlativas_constructor_2025.pdf', eq:G+'13hjUPp23hJ5XDCWfJLv1tqs1SrpdR_XT/view'},
+ {k:'sistemas-digitales', g:'tec', e:'🖥️🔢', n:'Tecnicatura en Sistemas Digitales', ti:'Técnico/a Universitario/a en Sistemas Digitales', d:'Análisis, diseño, simulación y construcción de circuitos y sistemas digitales, y mediciones eléctricas.', web:ESC+'escuela-de-ingenieria-electronica/tecnicatura-universitaria-en-sistemas-digitales/',
+  np:['Plan 2025', ESC+'escuela-de-ingenieria-electronica/tecnicatura-universitaria-en-sistemas-digitales/plan-2025/', D+'5905/Anexo_I_Grilla_de_Cursada-tusd25.pdf'], cor:D+'5907/Anexo_III__Correlatividades-tusd25.pdf', eq:D+'5906/Anexo_II_equivalencias-tusd25.pdf'},
+ {k:'analisis-quimico', g:'tec', e:'🧫📋', n:'Tecnicatura en Análisis Químico Industrial', ti:'Técnico/a Universitario/a en Análisis Químico Industrial', d:'Análisis químico clásico e instrumental, ensayos de materias primas y efluentes, seguridad y residuos industriales.', web:ESC+'escuela-de-ingenieria-quimica/carrera-tecnicatura-universitaria-en-analisis-quimico-industrial/',
+  np:['Plan 2025', ESC+'escuela-de-ingenieria-quimica/carrera-tecnicatura-universitaria-en-analisis-quimico-industrial/plan-2025/', D+'5908/Anexo_I_TUAQUI_2025_-_Grilla_de_cursada.pdf'], cor:D+'5910/Anexo_III_Correlatividades.pdf', eq:D+'5909/Anexo_II_equivalencias.pdf'},
+ {k:'mecanica-electricista', g:'tec', e:'🔩💡', n:'Tecnicatura en Mecánica Electricista', ti:'Técnico/a Mecánico Electricista', dur:'3 años', d:'21 asignaturas: nivelación y seis materias anuales por año.', web:ESC+'escuela-de-ingenieria-mecanica-electricista/carrera-tecnicatura-en-mecanica-electricista/',
+  np:['Plan 1997', ESC+'escuela-de-ingenieria-mecanica-electricista/carrera-tecnicatura-en-mecanica-electricista/plan-1997/', D+'605/TME.pdf'], eq:G+'1MBoOx42rYgB0PkkKS-CDV0iA0CmfJbka/view', rs:'me'}
+];
+const GRUPOS = [['ing','Ingenierías'],['cs','Ciencias <span class="of">Naturales</span>'],['tec','Tecnicaturas']];
+const carPage = c => {
+  const two = !!c.op;
+  const nuevo = [
+    {i:'doc', t:two?'Plan de estudios '+c.np[0].slice(5):'Plan de estudios', d:c.np[2]?c.np[0]+' en PDF.':'Materias del '+c.np[0]+' en la página de la facultad.', u:c.np[2]||c.np[1], hi:1, b:'Descargar'},
+    c.cor && {i:'doc', t:'Correlativas', d:two?'Correlatividades del plan viejo al nuevo, en un solo documento.':'Qué necesitás aprobar para cursar cada materia.', u:c.cor},
+    c.tra && {i:'pen', t:'Plan de transición', d:'Cómo pasan tus materias del plan viejo al nuevo.', u:c.tra},
+    c.eq && {i:'folder', t:'Equivalencias', d:'Equivalencias internas entre planes y carreras.', u:c.eq},
+    two && {i:'doc', t:'Preguntas frecuentes', d:'Dudas comunes sobre los planes nuevos.', u:FAQ}
+  ].filter(Boolean);
+  const viejo = two ? [
+    {i:'doc', t:'Plan de estudios '+c.op[0].slice(5), d:c.op[2]?c.op[0]+' en PDF.':c.op[0]+' en la página de la facultad.', u:c.op[2]||c.op[1], hi:1, b:'Descargar'},
+    c.con && {i:'cal', t:'Plan de contingencia 2027', d:'Cómo se cursan en 2027 las materias del plan viejo.', u:c.con},
+    c.cor && {i:'doc', t:'Correlativas', d:'Mismo documento: incluye las del plan viejo.', u:c.cor},
+    c.oeq && {i:'folder', t:'Equivalencias', d:'Equivalencias internas del plan viejo.', u:c.oeq}
+  ].filter(Boolean) : [];
+  const mas = [
+    two && {i:'pen', t:'Cómo cambiarte de plan', d:'Pasos y plazos oficiales del cambio de plan.', u:CAMBIO_INFO},
+    two && {i:'pen', t:'Formulario de cambio de plan', d:'Pedí el pase al plan nuevo.', u:CAMBIO},
+    two && c.con && {i:'cal', t:'Plan de contingencia 2027', d:'Cómo se cursa en 2027 durante el cambio de plan.', u:c.con},
+    {i:'book', t:'Más información sobre tu carrera', d:'Materias, perfil y toda la info oficial.', u:c.web},
+    {i:'folder', e:'📚', t:'Apuntes de la carrera', d:'Resúmenes, parciales y finales en la Apunteca ABM.', u:'#apunteca'}
+  ].filter(Boolean);
+  const nat = ['biologicas','profesorado-biologia','geologia'].includes(c.k), prof = c.k==='profesorado-biologia';
+  const base = REG.filter(r => !(prof && r.t==='Práctica Profesional Supervisada')).map(r => nat && r.t==='Régimen de alumnos' ? {...r, t:'Régimen de alumnos de Ciencias Naturales', d:'Biología, Geología y Profesorado tienen su propio régimen.', u:D+'657/Regimen_Alumnos_Cs_Naturales.pdf'} : r);
+  if (prof) base.push({e:'🍎', t:'Práctica de la enseñanza', d:'Tus prácticas docentes en escuelas: requisitos en la Escuela de Biología.', u:c.web});
+  const regs = base.concat((RS[c.rs]||[]).map(([t,u]) => ({i:'doc', t, d:'Propio de la escuela de tu carrera.', u})));
+  return (two ? group('Plan nuevo <span class="of">'+c.np[0].slice(5)+'</span>', nuevo) + group('Plan viejo <span class="of">'+c.op[0].slice(5)+'</span>', viejo)
+              : group('Plan <span class="of">de estudios</span>', nuevo))
+    + group('Y además', mas) + group('Reglamentos', regs);
+};
+S.carreras = {t:'Carreras', i:'cap', d:'Cada carrera con sus planes viejo y nuevo, correlativas, plan de contingencia y reglamentos.', body:() =>
+  GRUPOS.map(([g,t]) => group(t, CAR.filter(c=>c.g===g).map(c=>({e:c.e, t:c.n, d:c.ti, u:'#carrera-'+c.k})))).join('')};
+
+/* Apunteca: materias de ejemplo del ciclo básico; cada una abrirá su carpeta de Drive */
+const APU_ROOT = 'https://drive.google.com/drive/folders/1RcJzy73OZv8C52CC5bgIyUKOMHDh9pSt';
+const APU = [
+ ['Nivelación','Ambientación Universitaria'],['Nivelación','Física y Química'],['Nivelación','Matemática'],
+ ['1.er año','Análisis Matemático 1'],['1.er año','Álgebra Lineal'],['1.er año','Física 1'],['1.er año','Taller y Laboratorio'],['1.er año','Módulo de Inglés'],
+ ['2.º año','Análisis Matemático 2'],['2.º año','Análisis Matemático 3'],['2.º año','Física 2'],['2.º año','Probabilidad y Estadística'],
+ ['Últimos años','Ingeniería Económica y Legal'],['Últimos años','Higiene y Seguridad']
+];
+S.apunteca = {t:'Apunteca <span class="of">+apuntes</span>', i:'book', d:'Resúmenes, parciales y finales de cada materia, compartidos por estudiantes.', body:() =>
+  `<div class="search"><input id="q" type="search" placeholder="Buscá tu materia" aria-label="Buscar materia"><select id="yr" aria-label="Año"><option value="">Todos los años</option>${[...new Set(APU.map(a=>a[0]))].map(y=>`<option>${y}</option>`).join('')}</select></div>
+  <div id="apu"></div>
+  <p class="note">Materias de ejemplo del ciclo básico. Cada una va a abrir su propia carpeta de Drive cuando tengamos la estructura de +APUNTES; por ahora todas abren la carpeta principal.</p>`
+  + group('Sumá <span class="of">tus apuntes</span>', [
+    {i:'folder', t:'Carpeta +APUNTES', d:'La carpeta completa de Drive, como hoy.', u:APU_ROOT, b:'Abrir Drive'},
+    {i:'pen', t:'Compartí un apunte', d:'Subí tu resumen o parcial para que lo revise el ABM.', u:P}
+  ])};
+const bindApu = () => {
+  const box = document.getElementById('apu'); if (!box) return;
+  const q = document.getElementById('q'), yr = document.getElementById('yr');
+  const draw = () => {
+    const t = q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+    const list = APU.filter(([y,m]) => (!yr.value || y===yr.value) && m.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(t));
+    const years = [...new Set(list.map(a=>a[0]))];
+    box.innerHTML = list.length ? years.map(y => group(esc(y), list.filter(a=>a[0]===y).map(([,m]) => ({i:'book', t:esc(m), d:'Resúmenes, parciales y finales.', u:APU_ROOT, b:'Ver apuntes'})))).join('') : '<p class="empty">No encontramos esa materia. Probá con otra palabra o escribinos para sumarla.</p>';
+  };
+  q.addEventListener('input', draw); yr.addEventListener('change', draw); draw();
+};
+const ORDER = ['ingreso','carreras','apunteca','herramientas','servicios','habitar','tramites','whatsapp','planes','becas'];
+
+/* Intensivo de verano: datos del "Cronograma detallado" de la Planificación CINEU 2027 */
+const T3 = 'Turnos 10 y 14 hs presencial, 20 hs virtual';
+const CAL = {
+  '0-18':[['fis','Física','10 hs presencial · 17 hs virtual']], '0-19':[['fis','Física','10 hs presencial · 17 hs virtual']],
+  '0-20':[['qui','Química','10 hs presencial · 17 hs virtual'],['ext','Meet de consultas con la SAE','Por la tarde']], '0-21':[['qui','Química','10 hs presencial · 17 hs virtual']],
+  '0-22':[['ext','Visita guiada','UNC y FCEFyN']],
+  '0-25':[['fis','Física',T3]], '0-26':[['fis','Física',T3]], '0-27':[['fis','Física',T3]], '0-28':[['fis','Repaso de Física',T3]],
+  '0-29':[['sim','Simulacro de Física',T3]], '0-30':[['par','Parcial de Física','Jornada recreativa y fiesta']],
+  '1-1':[['qui','Química',T3],['ext','Apoyo de Ambientación','Virtual']], '1-2':[['qui','Química',T3],['par','Parcial 1 de Ambientación',''],['ext','Apoyo de Biología','Virtual']],
+  '1-3':[['qui','Química',T3],['par','Parcial 1 de Biología','Solo Cs. Biológicas y Profesorado']], '1-4':[['qui','Repaso de Química',T3]],
+  '1-5':[['sim','Simulacro de Química',T3]], '1-6':[['par','Parcial de Química','Jornada recreativa y fiesta']],
+  '1-8':[['mat','Matemática','Feriado de Carnaval: clases virtuales']], '1-9':[['mat','Matemática','Feriado de Carnaval: clases virtuales']], '1-10':[['mat','Matemática',T3]], '1-11':[['mat','Matemática',T3]],
+  '1-12':[['sim','Simulacro de Matemática',T3]], '1-13':[['par','Parcial 1 de Matemática','Jornada recreativa y fiesta']],
+  '1-15':[['mat','Matemática',T3],['ext','Apoyo de Ambientación','Virtual']], '1-16':[['mat','Matemática',T3],['par','Parcial 2 de Ambientación',''],['ext','Apoyo de Biología','Virtual']],
+  '1-17':[['mat','Matemática',T3],['par','Parcial de Biología','Solo Cs. Biológicas y Profesorado']], '1-18':[['mat','Matemática',T3]],
+  '1-19':[['sim','Simulacro de Matemática',T3]], '1-20':[['par','Parcial 2 de Matemática','Jornada recreativa y fiesta']],
+  '1-22':[['fin','Finales y recuperatorios','Ambientación y Biología']], '1-23':[['fin','Finales y recuperatorios','Física y Química']], '1-24':[['fin','Finales y recuperatorios','Matemática']]
+};
+const DIAS = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const MES = ['ene','feb'];
+const SEMANAS = ['Semana 0','Semana 1 · Física','Semana 2 · Química','Semana 3 · Matemática','Semana 4 · Matemática','Semana 5 · Finales'];
+const crono = () => {
+  const start = new Date(2027,0,18);
+  let html = '<div class="cal" role="table" aria-label="Calendario del intensivo"><div class="cal-h" role="row"><span></span>' + DIAS.map(d=>`<span role="columnheader">${d}</span>`).join('') + '</div>';
+  for (let w = 0; w < 6; w++) {
+    html += `<div class="cal-w" role="row"><span class="cal-wk">${SEMANAS[w]}</span>`;
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + w*7 + i);
+      const ev = CAL[d.getMonth()+'-'+d.getDate()] || [];
+      html += `<div class="cal-d${ev.length?'':' none'}" role="cell"><b>${DIAS[i]} ${d.getDate()} ${MES[d.getMonth()]}</b>${ev.map(([c,t,x])=>`<span class="ev ${c}">${t}${x?`<small>${x}</small>`:''}</span>`).join('')}</div>`;
+    }
+    html += '</div>';
+  }
+  html += '</div><div class="cal-ley"><span class="ev fis">Física</span><span class="ev qui">Química</span><span class="ev mat">Matemática</span><span class="ev sim">Simulacro</span><span class="ev par">Parcial</span><span class="ev fin">Final</span><span class="ev ext">Apoyo y actividades</span></div>';
+  return html + `<p class="note">Presencial en la FCEFyN, Ciudad Universitaria. Datos de la Planificación CINEU 2027 (cronograma detallado).</p><p><a class="btn" href="#inscripcion">Inscribirme al intensivo</a></p>`;
+};
+
+const CARRERAS = ['Ingeniería Aeroespacial','Ingeniería en Agrimensura','Ingeniería Ambiental','Ingeniería Biomédica','Ingeniería Civil','Ingeniería en Computación','Ingeniería Electromecánica','Ingeniería Electrónica','Ingeniería Industrial','Ingeniería Mecánica','Ingeniería Química','Constructor','Ciencias Biológicas','Profesorado en Ciencias Biológicas','Geología','Tecnicatura en Análisis Químico Industrial','Tecnicatura en Sistemas Digitales','Tecnicatura en Mecánica Electricista','Licenciatura en Hidrometeorología','Otra'];
+const chips = (name, arr, type) => arr.map((x,i) => `<label><input type="${type}" name="${name}" id="${name}${i}" value="${x}">${x}</label>`).join('');
+const TURNOS = ['10 hs, presencial','14 hs, presencial','20 hs, virtual'];
+const MATS = [['fisica','Física','25 al 30 de enero'],['quimica','Química','1 al 6 de febrero'],['matematica','Matemática','8 al 19 de febrero']];
+const intro = () => `<div class="intro">
+  <h2>Intensivo <span class="of">de verano 2027</span></h2>
+  <p>Del <b>18 de enero al 24 de febrero</b>. Clases de <b>Física, Química y Matemática</b> en tres turnos: 10 y 14 hs presencial en la FCEFyN (Ciudad Universitaria) y 20 hs virtual. Además, apoyo virtual de Ambientación Universitaria y Biología. Podés elegir un turno distinto para cada materia.</p>
+  <ul class="weeks">
+    <li><span class="d">18–22 ene</span><div><b>Semana 0</b><span>Física (lun y mar) y Química (mié y jue), 10 hs presencial o 17 hs virtual. Viernes 22: visita guiada.</span></div></li>
+    <li><span class="d">25–30 ene</span><div><b>Física</b><span>Clases, repaso jueves 28, simulacro viernes 29 y parcial sábado 30.</span></div></li>
+    <li><span class="d">1–6 feb</span><div><b>Química</b><span>Clases, repaso jueves 4, simulacro viernes 5 y parcial sábado 6. Apoyo de Ambientación (lun 1) y Biología (mar 2).</span></div></li>
+    <li><span class="d">8–13 feb</span><div><b>Matemática, parte 1</b><span>Clases (lunes 8 y martes 9 son feriado de Carnaval: hay clases virtuales), simulacro viernes 12 y parcial sábado 13.</span></div></li>
+    <li><span class="d">15–20 feb</span><div><b>Matemática, parte 2</b><span>Clases, simulacro viernes 19 y parcial sábado 20. Apoyo de Ambientación (lun 15) y Biología (mar 16).</span></div></li>
+    <li><span class="d">22–24 feb</span><div><b>Finales y recuperatorios</b><span>Ambientación y Biología (lun 22), Física y Química (mar 23), Matemática (mié 24).</span></div></li>
+  </ul>
+  <p><a class="back" style="color:#9DB8FF" href="#cronograma">Ver el calendario día por día →</a></p>
+</div>`;
+const formHTML = () => intro() + `<form class="form" id="form" novalidate>
+  <h3 style="font:900 22px Montserrat,sans-serif;text-transform:uppercase">Inscripción al intensivo</h3>
+  <div class="two"><div class="f"><label for="nombre">Nombre y apellido *</label><input id="nombre" autocomplete="name"></div>
+  <div class="f"><label for="dni">DNI *</label><input id="dni" inputmode="numeric"></div></div>
+  <div class="two"><div class="f"><label for="mail">Mail *</label><input id="mail" type="email" autocomplete="email"></div>
+  <div class="f"><label for="wsp">WhatsApp *</label><input id="wsp" type="tel" autocomplete="tel" placeholder="351 555 0123"></div></div>
+  <div class="f"><label for="carrera">Carrera *</label><select id="carrera"><option value="">Elegí tu carrera</option>${CARRERAS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+  <fieldset class="f"><legend>Elegí tu turno en cada materia *</legend>
+    <div class="mt">${MATS.map(([id,n,f]) => `<div class="mt-r"><div><b>${n}</b><small>${f}</small></div><select id="t-${id}" aria-label="Turno de ${n}"><option value="">No voy a cursar</option>${TURNOS.map(t=>`<option>${t}</option>`).join('')}</select></div>`).join('')}</div>
+  </fieldset>
+  <fieldset class="f"><legend>Apoyo extra (virtual)</legend><div class="chips">${chips('extra',['Ambientación universitaria','Biología'],'checkbox')}</div></fieldset>
+  <p class="err" id="err" role="alert"></p>
+  <button class="btn" type="submit">Inscribirme</button>
+  <div class="ok" id="ok" role="status"></div>
+  <p class="note">Prototipo: las inscripciones se guardan solo en tu navegador para mostrar cómo llegan a la hoja. En la página final se guardan en Google Sheets.</p>
+</form>
+<div id="sheetWrap" hidden><h3 style="margin:24px 0 8px">Así llegarían a la hoja de cálculo</h3><div class="scroll"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>DNI</th><th>Mail</th><th>WhatsApp</th><th>Carrera</th><th>Física</th><th>Química</th><th>Matemática</th><th>Apoyo extra</th></tr></thead><tbody id="sheet"></tbody></table></div></div>`;
+const MATERIAL = () => group('', [
+  {i:'folder', e:'⬇️', t:'Descargar el material', d:'Cuadernillos oficiales del CINEU en la página de la facultad.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/material-de-estudio/', b:'Descargar', hi:1},
+  {i:'print', e:'📘', t:'Reservá tu cuadernillo impreso', d:'Encargalo en la imprenta del Centro de Estudiantes y retiralo en la facultad.', u:'https://forms.gle/hY8tMwVbSzJNWxU88', b:'Reservar'},
+  {e:'📚', t:'Material de estudio ABM', d:'Resúmenes y guías que armamos desde el centro.', u:'https://docs.google.com/document/d/1zxWwWU-PCaKN8jSWsEB56nkySP9v8ORqKXX8dncMc_M/edit?usp=sharing', b:'Abrir'},
+  {e:'✍🏻', t:'Simulacros de parcial', d:'Practicá antes de cada parcial.', u:'https://drive.google.com/drive/folders/14jvNjkVxfpX8Ew2wtP4JjIi0JL3IVynQ', b:'Practicar'},
+  {e:'🎥', t:'Clases grabadas', d:'Las clases paralelas de apoyo, para verlas cuando quieras.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'}
+]);
+
+const INTERESES = ['Acompañar a ingresantes','Dar clases en la Academia ABM','Imprenta y apuntes','Comunicación y redes','Diseño y fotografía','Eventos y cultura','Deportes','Extensión y voluntariado','Becas y bienestar estudiantil','Política universitaria y consejo'];
+const SUMATE = () => `<form class="form" id="fsum" novalidate>
+  <h3 style="font:900 22px Montserrat,sans-serif;text-transform:uppercase">Sumate al centro 🤝🏼</h3>
+  <div class="two"><div class="f"><label for="s-nombre">Nombre y apellido *</label><input id="s-nombre" autocomplete="name"></div>
+  <div class="f"><label for="s-wsp">WhatsApp *</label><input id="s-wsp" type="tel" autocomplete="tel" placeholder="351 555 0123"></div></div>
+  <div class="two"><div class="f"><label for="s-mail">Mail *</label><input id="s-mail" type="email" autocomplete="email"></div>
+  <div class="f"><label for="s-anio">¿En qué año estás? *</label><select id="s-anio"><option value="">Elegí</option><option>Ingresante 2027</option><option>1º año</option><option>2º año</option><option>3º año</option><option>4º año</option><option>5º año o más</option></select></div></div>
+  <div class="f"><label for="s-carrera">Carrera *</label><select id="s-carrera"><option value="">Elegí tu carrera</option>${CARRERAS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+  <fieldset class="f"><legend>¿En qué te gustaría participar? * <small style="font-weight:400">(podés elegir varias)</small></legend><div class="chips">${chips('int',INTERESES,'checkbox')}</div></fieldset>
+  <fieldset class="f"><legend>¿Cuánto tiempo podés darle?</legend><div class="chips">${chips('tiempo',['Un rato por semana','Algunas horas por semana','Solo en eventos puntuales'],'radio')}</div></fieldset>
+  <div class="f"><label for="s-msg">¿Algo más que quieras contarnos?</label><textarea id="s-msg" rows="3" placeholder="Ideas, experiencia, lo que se te ocurra"></textarea></div>
+  <p class="err" id="s-err" role="alert"></p>
+  <button class="btn" type="submit">Quiero sumarme</button>
+  <div class="ok" id="s-ok" role="status"></div>
+  <p class="note">Prototipo: los datos se guardan solo en tu navegador. En la página final llegan a una hoja de Google Sheets del centro.</p>
+</form>`;
+const bindSumate = () => {
+  const f = document.getElementById('fsum'); if (!f) return;
+  f.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const ints = [...f.querySelectorAll('input[name=int]:checked')].map(x=>x.value);
+    let msg = '';
+    if (!v('s-nombre') || !v('s-wsp') || !v('s-mail') || !v('s-anio') || !v('s-carrera')) msg = 'Completá todos los campos con asterisco.';
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('s-mail'))) msg = 'Revisá el mail.';
+    else if (!ints.length) msg = 'Elegí al menos un área en la que te gustaría participar.';
+    document.getElementById('s-err').textContent = msg;
+    if (msg) return;
+    const t = f.querySelector('input[name=tiempo]:checked');
+    const row = {f:new Date().toISOString(), n:v('s-nombre'), w:v('s-wsp'), m:v('s-mail'), a:v('s-anio'), c:v('s-carrera'), i:ints.join(', '), t:t?t.value:'', x:v('s-msg')};
+    try { const k='abm-sumate-demo'; const r=JSON.parse(localStorage.getItem(k)||'[]'); r.push(row); localStorage.setItem(k, JSON.stringify(r)); } catch(e) {}
+    const ok = document.getElementById('s-ok');
+    ok.innerHTML = `<b>¡Bienvenido/a, ${esc(row.n.split(' ')[0])}! 💙</b> Ya tenemos tus datos. Alguien del centro te va a escribir al WhatsApp para contarte cómo sumarte.`;
+    ok.classList.add('on'); f.reset();
+  });
+};
+const FOTO = () => `<div class="fc">
+  <div class="big"><span class="n">10</span><div><b>hojas gratis por día</b><span>para cada estudiante de la FCEFyN</span></div></div>
+  <p>La fotocopiadora del Centro de Estudiantes es un servicio <b>exclusivo para estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales</b>. Cada estudiante puede imprimir hasta <b>10 hojas por día sin costo</b>.</p>
+  <p>Es una iniciativa que sostenemos desde 2024 porque creemos que es importante cuidar el bolsillo de cada estudiante y acompañarlo durante toda la carrera. 💙</p>
+  <div class="cta"><a class="btn" href="mailto:abmfotocopiadora@gmail.com?subject=Impresi%C3%B3n%20-%20Fotocopiadora%20ABM">Enviá tu archivo acá <b>→</b></a><div><small>O escribinos a</small><div class="mail">abmfotocopiadora@gmail.com</div></div></div>
+</div>`;
+const IMPRENTA = () => `<div class="fc">
+  <div class="big"><span class="n">48</span><div><b>hs hábiles y listo</b><span>tus apuntes impresos, al costo</span></div></div>
+  <p>La imprenta del Centro de Estudiantes imprime tus apuntes <b>al costo</b>: no buscamos ganancia, solo cubrir lo que cuesta imprimir.</p>
+  <p>Lo hacemos porque creemos que estudiar no tiene que ser un gasto extra, y queremos cuidar el bolsillo de cada estudiante de la FCEFyN y acompañarlo durante toda la carrera. 💙</p>
+  <p>Los pedidos tardan <b>48 horas hábiles</b> en estar listos.</p>
+  <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1iHn5DoSNUQa0MRRnhjjrVcJRUIhbtH-em-2NRDXeeoY/viewform" rel="noopener">Hacé tu pedido acá <b>→</b></a><div><small>¿Querés imprimir pocas hojas?</small><div><a href="#fotocopiadora" style="color:#fff;font-weight:700">Usá la fotocopiadora gratis →</a></div></div></div>
+</div>`;
+const FERIA = () => `<div class="fc">
+  <div class="big"><span class="em">📖</span><div><b>Feria del Libro digital</b><span>libros, apuntes y tableros de estudiante a estudiante</span></div></div>
+  <p>La Feria del Libro del centro es <b>100% digital</b>: un lugar para que los libros, apuntes y tableros que ya no usás le sirvan a otro estudiante de la FCEFyN.</p>
+  <p>La hacemos porque los materiales de la carrera son caros, y reutilizarlos ayuda a cuidar el bolsillo de todos y también el ambiente. 💙</p>
+  <h3>Cómo funciona</h3>
+  <ol><li><b>Si vendés:</b> elegí el año de la materia y completá el formulario con el libro, el precio, si es original o fotocopia, su estado y tu teléfono.</li>
+  <li>Tu publicación aparece en la planilla de ese año.</li>
+  <li><b>Si comprás:</b> abrí la planilla del año, buscá la materia y escribile directamente a quien vende.</li>
+  <li>El precio y la entrega los arreglan entre ustedes.</li></ol>
+</div>` + group('Quiero <span class="of">comprar</span>', [
+    {e:'1️⃣', t:'Primer año', d:'Libros y apuntes en venta.', u:'https://docs.google.com/spreadsheets/d/1Mk84D9fkjI1LHIHsSkyM45WLglaP0rzlhbJaT50jiG8/edit?usp=sharing', b:'Ver planilla'},
+    {e:'2️⃣', t:'Segundo año', d:'Libros y apuntes en venta.', u:'https://docs.google.com/spreadsheets/d/1nAefgarUbKl3gIkzvLvwoeUKtajXb3jAjL5mu32UnxQ/edit?usp=sharing', b:'Ver planilla'},
+    {e:'3️⃣', t:'Tercer año', d:'Libros y apuntes en venta.', u:'https://docs.google.com/spreadsheets/d/12gkmuLDHEyNRl2OzruVjfyfXDC8ilL-lN_Hvv-dCfes/edit?usp=sharing', b:'Ver planilla'},
+    {e:'4️⃣', t:'Cuarto y quinto año', d:'Libros y apuntes en venta.', u:'https://docs.google.com/spreadsheets/d/1f5OxuGkxwAZvwrU-BA3gUhk7qI20g9NCNclcUv7F1PQ/edit?usp=sharing', b:'Ver planilla'},
+    {e:'📐', t:'Tableros', d:'Tableros de dibujo y accesorios.', u:'https://docs.google.com/spreadsheets/d/18vZtpPjA-NRPPYdzvhg8IdGwUF3AkrJIA7pidvy0uys/edit?usp=sharing', b:'Ver planilla'}
+  ]) + group('Quiero <span class="of">vender</span>', [
+    {e:'1️⃣', t:'Primer año', d:'Publicá tu libro o apunte.', u:'https://docs.google.com/forms/d/1zmjhb1HcvK19F3eb-KdYJKhbU6-hf99OLHxqoQLQ2FQ/viewform', b:'Publicar'},
+    {e:'2️⃣', t:'Segundo año', d:'Publicá tu libro o apunte.', u:'https://docs.google.com/forms/d/1XcCJEIUhPFNAevvYqA266HVAykjOGa2aniLK8kQ9rZI/viewform', b:'Publicar'},
+    {e:'3️⃣', t:'Tercer año', d:'Publicá tu libro o apunte.', u:'https://docs.google.com/forms/d/1uI6zvHEt9I9hocWxC02uo_Psht3zuv_hBBlQ89ynPvw/viewform', b:'Publicar'},
+    {e:'4️⃣', t:'Cuarto y quinto año', d:'Publicá tu libro o apunte.', u:'https://docs.google.com/forms/d/1dvapKruVUQkLFTiHDN91gygoeNEnNuclpRzyWlULL-E/viewform', b:'Publicar'},
+    {e:'📐', t:'Tableros', d:'Publicá tu tablero.', u:'https://docs.google.com/forms/d/1cijQOdILfXUX_F8Ufhr1ew-h0zeQxO7VsYJHadrsAC8/viewform', b:'Publicar'}
+  ]);
+const TARJETA = () => `<div class="fc">
+  <div class="big"><span class="em">💳</span><div><b>Tarjeta de descuentos ABM</b><span>beneficios para estudiantes de la FCEFyN</span></div></div>
+  <p>La tarjeta de descuentos del centro te da acceso a <b>descuentos en comercios</b> para que tu día a día como estudiante cueste menos.</p>
+  <p>La tarjeta ya lleva <b>tres años consecutivos</b> y cada año sumamos más beneficios, porque creemos que ser parte de la facultad también tiene que notarse en el bolsillo. 💙</p>
+  <h3>Cómo pedirla</h3>
+  <ol><li>Tocá el botón y completá el formulario.</li>
+  <li>Te va a pedir tu mail, nombre y apellido, DNI o pasaporte, un celular de contacto y tu carrera.</li>
+  <li>Envialo y listo: quedás anotado para recibir tu tarjeta.</li></ol>
+  <div class="cta"><a class="btn" href="https://forms.gle/yDMTi9gGDbB5dzR28" rel="noopener">Pedí tu tarjeta <b>→</b></a></div>
+</div>`;
+const BICI = () => `<div class="fc">
+  <div class="big"><span class="em">🚲</span><div><b>Bicicletero seguro</b><span>gratis todo el año, con tu huella</span></div></div>
+  <p>En 2025 aprobamos este proyecto para que puedas venir a la facultad con más seguridad: <b>el Centro de Estudiantes donó un espacio propio</b> para que se convierta en bicicletero.</p>
+  <p>El bicicletero es <b>de la facultad</b>, no del centro. Es el único espacio habilitado para guardar bicicletas y monopatines eléctricos en Ciudad Universitaria, y se entra con tu huella dactilar.</p>
+  <h3>Cómo registrarte</h3>
+  <ol><li>Completá el formulario de inscripción de la facultad (tiene carácter de declaración jurada).</li>
+  <li>Acercate a registrar tu huella de 9 a 13 hs.</li>
+  <li>Listo: ya podés usarlo gratis todo el año.</li></ol>
+  <div class="cta"><a class="btn" href="https://forms.gle/Zt5dPQKXvWQE6wxH9" rel="noopener">Registrate acá <b>→</b></a><div><a href="https://fcefyn.unc.edu.ar/facultad/secretarias/asuntos-estudiantiles/noticias-asuntos-estudiantiles/bicicletero-seguro-registra-tu-huella/" rel="noopener" style="color:#fff;font-weight:700">Info oficial de la facultad →</a></div></div>
+</div>`;
+const BU = F+'/facultad/secretarias/asuntos-estudiantiles/noticias-asuntos-estudiantiles/becas-estudiantiles-2026/';
+const BECAS_UNC = () => `<div class="fc"><p>Estas son las becas de la Universidad. Cada tarjeta resume para qué es; las fechas y requisitos completos están en la publicación oficial de la facultad. La mayoría se pide por SIU Guaraní.</p></div>` + group('Becas <span class="of">económicas</span>', [
+    {e:'💸', t:'Beca económica para ingresantes', d:'Ayuda mensual de febrero a diciembre para quienes ingresan. Inscripción en noviembre.', u:BU},
+    {e:'💸', t:'Beca económica para avanzados', d:'De segundo año en adelante, de marzo a diciembre. Se pide por Guaraní en noviembre.', u:BU}
+  ]) + group('Más <span class="of">becas</span>', [
+    {e:'🍽️', t:'Beca de comedor (Nutrirse)', d:'Almuerzo diario en el comedor universitario o un bolsón mensual de alimentos.', u:BU},
+    {e:'🏠', t:'Beca de residencia', d:'Alojamiento para ingresantes que viven a más de 50 km de la facultad.', u:BU},
+    {e:'🚌', t:'Beca PASOS', d:'Falta el link oficial.', u:P},
+    {e:'⚽', t:'Beca deportiva', d:'Te exime de pagar un deporte en la UNC.', u:BU},
+    {e:'🚲', t:'Beca de bicicletas', d:'Falta el link oficial.', u:P},
+    {e:'📶', t:'Beca de conectividad', d:'Un chip con internet durante el año.', u:BU},
+    {e:'💻', t:'Estudiantes en Línea', d:'Préstamo de una notebook para estudiar.', u:BU}
+  ]);
+const DEP_F = F+'/facultad/secretarias/asuntos-estudiantiles/pro-secretaria-de-deportes-y-recreacion/';
+const DEPORTES = () => group('Deportes <span class="of">FCEFyN</span>', [
+    {e:'🏆', t:'Equipos de la facultad', d:'Ajedrez, básquet, fútbol 7 femenino, fútbol 11 y futsal masculino, handball, hockey mixto y vóley.', u:DEP_F, b:'Ver disciplinas', hi:1},
+    {e:'📝', t:'Cómo inscribirte', d:'Instructivo paso a paso de la Coordinación de Deportes.', u:'https://drive.google.com/file/d/1unBsAmQKeyJiWcWPnEHfF09jQHZiREzH/view?usp=sharing', b:'Ver instructivo'},
+    {e:'✉️', t:'Pedí los horarios', d:'deportes@fcefyn.unc.edu.ar · Contá qué disciplina te interesa; los horarios cambian cada semestre.', u:'mailto:deportes@fcefyn.unc.edu.ar', b:'Escribir mail'}
+  ]) + group('Deportes <span class="of">UNC</span>', [
+    {e:'🏟️', t:'Grilla deportiva de la UNC', d:'Todas las actividades de la Dirección de Deportes de la Universidad.', u:'https://www.unc.edu.ar/vida-estudiantil/deportes-unc-2025', b:'Ver grilla'},
+    {e:'⚽', t:'Beca deportiva', d:'Te exime de pagar un deporte en la UNC.', u:'#becas-unc', b:'Ver becas'}
+  ]) + group('Para <span class="of">los dos</span>', [
+    {e:'🩺', t:'Apto médico UNC', d:'Obligatorio para hacer deporte. Lo podés sacar gratis en la Dirección de Salud de la UNC.', u:'https://www.unc.edu.ar/vida-estudiantil/requisitos-de-salud-para-hacer-deportes-en-la-unc', b:'Ver requisitos'}
+  ]);
+const EXTRA = {
+  deportes: {parent:'habitar', t:'Deportes', d:'Elegí entre los equipos de la facultad y las actividades de la Universidad.', body:DEPORTES},
+  feria: {parent:'servicios', t:'Feria del Libro <span class="of">digital</span>', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', body:FERIA},
+  tarjeta: {parent:'servicios', t:'Tarjeta <span class="of">de descuentos</span>', d:'Descuentos en comercios para estudiantes de la FCEFyN.', body:TARJETA},
+  bicicletero: {parent:'servicios', t:'Bicicletero <span class="of">seguro</span>', d:'Dejá tu bici o monopatín en un lugar seguro, gratis todo el año.', body:BICI},
+  'becas-unc': {parent:'becas', t:'Becas <span class="of">de la UNC</span>', d:'Todas las becas de la Universidad, una por una.', body:BECAS_UNC},
+  imprenta: {parent:'servicios', t:'Imprenta <span class="of">del centro</span>', d:'Tus apuntes impresos al costo, en 48 horas hábiles.', body:IMPRENTA},
+  fotocopiadora: {parent:'servicios', t:'Fotocopiadora <span class="of">del centro</span>', d:'Imprimí gratis tus apuntes, todos los días.', body:FOTO},
+  sumate: {t:'Sumate <span class="of">al centro</span>', d:'El centro lo hacemos entre todos. Contanos quién sos y en qué te gustaría participar.', body:SUMATE},
+  'nuevos-planes': {parent:'planes', t:'Conocé <span class="of">los nuevos planes</span>', d:'El plan de estudios vigente de cada carrera. Tocá para descargarlo.', body:() => GRUPOS.map(([g,t]) => group(t, CAR.filter(c=>c.g===g).map(c=>({e:c.e, t:c.n, d:c.np[0]+(c.np[2]?' en PDF':' en la página de la facultad'), u:c.np[2]||c.np[1], b:'Descargar'})))).join('')},
+  inscripcion: {parent:'ingreso', t:'Inscripción <span class="of">al intensivo</span>', d:'Academia ABM: clases paralelas 100% gratuitas para vos.', body:formHTML},
+  cronograma: {parent:'ingreso', t:'Cronograma <span class="of">de clases</span>', d:'El intensivo día por día, con clases, simulacros, parciales y finales.', body:crono},
+  material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
+};
+const SE_EXTRA = {deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
+const KEY = 'abm-intensivo-demo';
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { return []; } };
+const renderSheet = () => { const w = document.getElementById('sheetWrap'); if (!w) return; const rows = load(); w.hidden = !rows.length;
+  document.getElementById('sheet').innerHTML = rows.map(r => `<tr>${[r.f,r.n,r.dni,r.m,r.w,r.c,r.fi,r.qu,r.ma,r.ex].map(v=>`<td>${esc(v||'—')}</td>`).join('')}</tr>`).join(''); };
+const bindForm = () => {
+  const form = document.getElementById('form'); if (!form) return;
+  renderSheet();
+  form.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const ex = [...form.querySelectorAll('input[name=extra]:checked')].map(x => x.value);
+    let msg = '';
+    if (!v('nombre') || !v('dni') || !v('mail') || !v('wsp') || !v('carrera')) msg = 'Completá todos los campos con asterisco.';
+    else if (!/^\d{7,9}$/.test(v('dni').replace(/\./g,''))) msg = 'Revisá el DNI: solo números, sin puntos.';
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('mail'))) msg = 'Revisá el mail.';
+    else if (!v('t-fisica') && !v('t-quimica') && !v('t-matematica') && !ex.length) msg = 'Elegí un turno en al menos una materia.';
+    document.getElementById('err').textContent = msg;
+    if (msg) return;
+    const now = new Date();
+    const row = {f: now.toLocaleDateString('es-AR')+' '+now.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}), n:v('nombre'), dni:v('dni'), m:v('mail'), w:v('wsp'), c:v('carrera'), fi:v('t-fisica'), qu:v('t-quimica'), ma:v('t-matematica'), ex:ex.join(', ')};
+    const rows = load(); rows.push(row);
+    try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch(e) {}
+    const ok = document.getElementById('ok');
+    ok.innerHTML = `<b>¡Listo, ${esc(row.n.split(' ')[0])}!</b> Quedaste inscripto/a al intensivo. Te vamos a escribir al WhatsApp con el grupo y los horarios.`;
+    ok.classList.add('on'); form.reset(); renderSheet();
+  });
+};
+
+const waIcon = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm5 13.6c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+const WA = [['Ingreso 2027','Grupo oficial de ingresantes','https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu'],['Avisos del ABM','Solo anuncios · falta link']];
+
+const head = document.getElementById('head'), body = document.getElementById('body');
+const tile = k => { const s = S[k]; return `<a class="tile${k==='ingreso'?' big':''}" href="#${k}"><span class="emo" aria-hidden="true">${SE[k]||E[s.i]}</span><div><h3>${s.t}</h3><p>${s.d}</p></div><span class="arr" aria-hidden="true">→</span></a>`; };
+
+const route = () => {
+  const k = (location.hash || '#inicio').slice(1);
+  if (k === 'falta') return;
+  const ck = k.startsWith('carrera-') && CAR.find(c => 'carrera-'+c.k === k);
+  if (ck) {
+    head.parentElement.classList.add('sub');
+    head.innerHTML = `<a class="back" href="#carreras">← Carreras</a><h1>${ck.n} <span class="emo" aria-hidden="true">🎓</span></h1><p>${ck.d}</p><div class="facts"><span>${ck.ti}</span>${ck.dur?`<span>${ck.dur}</span>`:''}<span>${ck.pl}</span></div>`;
+    body.innerHTML = carPage(ck);
+    window.scrollTo(0,0); return;
+  }
+  const s = S[k] || EXTRA[k];
+  if (s) {
+    const back = EXTRA[k] && s.parent ? `<a class="back" href="#${s.parent}">← ${S[s.parent].t.replace(/<[^>]+>/g,'')}</a>` : `<a class="back" href="#inicio">← Inicio</a>`;
+    head.parentElement.classList.add('sub');
+    head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>`;
+    body.innerHTML = s.body();
+    if (k === 'whatsapp') document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
+    bindForm(); bindApu(); bindSumate();
+  } else {
+    head.parentElement.classList.remove('sub');
+    head.innerHTML = `<h1>Todo lo que necesitás en la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><nav class="portal" aria-label="Secciones">${ORDER.map(tile).join('')}</nav>`;
+    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a><div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
+      {i:'pen', t:'Inscripción a clases de apoyo', d:'Ingreso 2027, modalidad verano.', u:'#inscripcion', hi:1, b:'Inscribirme'},
+      {i:'user', t:'SIU Guaraní', d:'Materias, exámenes y certificados.', u:'https://autogestion.guarani.unc.edu.ar/'},
+      {i:'lap', t:'Aula Virtual', d:'Material de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
+      {i:'book', t:'Apunteca', d:'Apuntes de cada materia.', u:'#apunteca'},
+      {i:'cap', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras'}
+    ])}</div>`;
+  }
+  window.scrollTo(0, 0);
+};
+addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
