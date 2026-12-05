@@ -312,14 +312,15 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .bec-nov ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.bec-nov li{display:grid;gap:2px;border-left:4px solid var(--or);padding-left:12px}
 .bec-nov li a{font:700 16px Inter,sans-serif;color:#16213E}.bec-nov li small{color:#4A5577}.bec-nov p{margin:0}
 .bec-rev{margin:0 0 18px;font-size:14px;color:#C9D3EE}.bec-nov .bec-rev{margin:0;color:#4A5577}
-.agenda{margin:clamp(22px,3vw,32px) 0 0;display:grid;gap:14px}
+.agenda{margin:clamp(22px,3vw,30px) 0 0;display:grid;gap:14px}
+.ivb{display:flex;align-items:center;gap:16px;margin:clamp(18px,3vw,26px) 0 0;max-width:900px;padding:16px 20px;border-radius:20px;background:#FFF4E5;color:#16213E;text-decoration:none;border:2px solid var(--or)}.ivb .em{font-size:36px}.ivb div{flex:1;min-width:0}.ivb .go{flex:none}.ivb b{display:block;font:900 clamp(18px,2.4vw,24px) Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}.ivb span{font-size:15px}.ivb .go{margin-left:auto;font:800 15px Montserrat,sans-serif;color:#1A409E;white-space:nowrap}@media(max-width:560px){.ivb{flex-wrap:wrap}.ivb .go{margin-left:0}}
 .agenda h2{margin:0;font:900 clamp(24px,3.6vw,40px)/1 Montserrat,sans-serif;text-transform:uppercase;color:#fff}
 .ag-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .ag-l article{display:grid;grid-template-columns:64px 1fr;gap:14px;background:#fff;color:#16213E;border-radius:18px;padding:14px}
 .ag-l .ad{background:var(--abm);color:#fff;border-radius:14px;display:grid;place-content:center;text-align:center;height:68px}
 .ag-l .ad b{font:900 28px/1 Montserrat,sans-serif}.ag-l .ad span{font:800 12px Montserrat,sans-serif;text-transform:uppercase}
 .ag-l h3{margin:0 0 4px;font:800 16px/1.25 Montserrat,sans-serif}.ag-l p{margin:0;font-size:13px;color:#4A5577}.ag-l p.dd{margin-top:4px;color:#16213E}
-.ag-l .ab{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ag-l .ab a{font:700 13px Inter,sans-serif;background:var(--abm);color:#fff;border-radius:99px;padding:6px 12px;text-decoration:none}.ag-l .ab a.mas{background:#E8EEFB;color:#1A409E}
+.ag-l .ab{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ag-l .ab a{font:700 13px Inter,sans-serif;background:var(--abm);color:#fff;border-radius:99px;padding:6px 12px;text-decoration:none}.ag-l .ab a.mas{background:#E8EEFB;color:#1A409E}.ag-l .ab a.ins{background:var(--or);color:#1b1206}
 .intv{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.intv article{background:#fff;color:#16213E;border-radius:16px;padding:16px;display:grid;gap:6px;align-content:start}.intv .tg{font:800 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#1A409E}.intv h3{margin:0;font:900 19px Montserrat,sans-serif}.intv p{margin:0;font-size:14px;line-height:1.45}
 .fc .cta{display:flex;flex-wrap:wrap;gap:10px}
 .calx{margin:0 0 28px;padding:clamp(18px,3vw,32px);border-radius:22px;border:2px solid rgba(255,255,255,.5);background:var(--abm);display:grid;gap:14px;color:#fff}
@@ -860,11 +861,11 @@ const INTV = () => `<div class="fc"><div class="big"><span class="em">☀️</sp
 <p class="note">Fuente: <a href="https://fcefyn.unc.edu.ar/facultad/secretarias/academica/noticias/intensivos-de-verano-2027/" rel="noopener">noticia de la Secretaría Académica</a> (3/12/2026). Ante cualquier diferencia, vale lo que publique la facultad.</p></div>`;
 const AGENDA_ID = '1ZBVL2p8s0ywDsaGHg6SSRKUCjcQAojQ--n6t0uS6y5Y';
 let _agenda = null;
-const agendaData = () => _agenda || (_agenda = fetch(`https://docs.google.com/spreadsheets/d/${AGENDA_ID}/gviz/tq?tqx=out:json&headers=1&tq=${encodeURIComponent('select A,B,C,D,E,F,G,H')}`).then(r => r.text()).then(t => {
+const agendaData = () => _agenda || (_agenda = fetch(`https://docs.google.com/spreadsheets/d/${AGENDA_ID}/gviz/tq?tqx=out:json&headers=1&tq=${encodeURIComponent('select A,B,C,D,E,F,G,H,I,J,K')}`).then(r => r.text()).then(t => {
   const rows = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).table.rows || [];
   const fecha = c => { if (!c || c.v == null) return ''; const v = String(c.v); let m = v.match(/^Date\((\d+),(\d+),(\d+)/); if (m) return `${m[1]}-${String(+m[2]+1).padStart(2,'0')}-${m[3].padStart(2,'0')}`; m = String(c.f || v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}` : ''; };
   const txt = c => c == null || c.v == null ? '' : String(c.f != null && typeof c.v !== 'string' ? c.f : c.v).trim();
-  return rows.map(r => { const c = r.c; return {a:fecha(c[0]), b:fecha(c[1]) || fecha(c[0]), h:txt(c[2]), t:txt(c[3]), l:txt(c[4]), d:txt(c[5]), u:txt(c[6]), ok:!/^no/i.test(txt(c[7]))}; }).filter(e => e.a && e.t && e.ok);
+  const hoy = hoyISO(); return rows.map(r => { const c = r.c; return {a:fecha(c[0]), b:fecha(c[1]) || fecha(c[0]), h:txt(c[2]), t:txt(c[3]), l:txt(c[4]), d:txt(c[5]), ins:txt(c[6]), bt:txt(c[7]), u:txt(c[8]), ok:/^s[ií]/i.test(txt(c[9])), desde:fecha(c[10])}; }).filter(e => e.a && e.t && e.ok && (!e.desde || e.desde <= hoy));
 }).catch(() => null));
 const AGENDA_HTML = () => `<section class="agenda" aria-labelledby="ag-h"><h2 id="ag-h">Próximos <span class="of">eventos</span> 📣</h2><div id="ag-l" class="ag-l"><p class="note">Cargando eventos…</p></div></section>`;
 const bindAgenda = () => {
@@ -873,7 +874,7 @@ const bindAgenda = () => {
     const hoy = hoyISO(), r = (all || []).filter(e => e.b >= hoy).sort((x, y) => x.a < y.a ? -1 : 1).slice(0, 6);
     if (!r.length) { box.closest('.agenda').hidden = true; return; }
     box.innerHTML = r.map(e => { const [y,m,d] = e.a.split('-'); const ev = ['ev', e.t, e.a, e.b];
-      return `<article><div class="ad"><b>${+d}</b><span>${MESES[m-1]}</span></div><div class="ai"><h3>${esc(e.t)}</h3><p>${esc([e.a !== e.b ? 'Hasta el ' + fCorta(e.b) : '', e.h, e.l].filter(Boolean).join(' · '))}</p>${e.d ? `<p class="dd">${esc(e.d)}</p>` : ''}<div class="ab">${/^(https:\/\/|#)/.test(e.u) ? `<a class="mas" href="${esc(e.u)}" rel="noopener">Más info</a>` : ''}<a href="${gcal(ev)}" rel="noopener">＋ Agendar</a></div></div></article>`; }).join('');
+      return `<article><div class="ad"><b>${+d}</b><span>${MESES[m-1]}</span></div><div class="ai"><h3>${esc(e.t)}</h3><p>${esc([e.a !== e.b ? 'Hasta el ' + fCorta(e.b) : '', e.h, e.l].filter(Boolean).join(' · '))}</p>${e.d ? `<p class="dd">${esc(e.d)}</p>` : ''}<div class="ab">${/^(https:\/\/|#)/.test(e.ins) ? `<a class="ins" href="${esc(e.ins)}" rel="noopener">${esc(e.bt || 'Inscribirme')} →</a>` : ''}${/^(https:\/\/|#)/.test(e.u) ? `<a class="mas" href="${esc(e.u)}" rel="noopener">Más info</a>` : ''}<a class="mas" href="${gcal(ev)}" rel="noopener">＋ Agendar</a></div></div></article>`; }).join('');
   });
 };
 let _bec = null;
@@ -890,6 +891,7 @@ const bindBecas = () => {
     box.innerHTML = `<section class="bec-nov"><h2>🔔 Novedades <span class="of">de las últimas semanas</span></h2>${nov.length ? `<ul>${nov.map(c => `<li><a href="${esc(c.url)}" rel="noopener">${esc(c.titulo)}</a><small>Nueva · ${fCorta(c.visto)}</small></li>`).join('')}</ul>` : ''}${camb.length ? `<p>${camb.length === 1 ? 'Una página se actualizó' : camb.length + ' páginas se actualizaron'}: buscá la etiqueta <b>🔔 Actualizado</b> en las tarjetas.</p>` : ''}<p class="bec-rev">Revisamos estas páginas cada 15 días. Última revisión: ${fCorta(est.revisado)}.</p></section>`;
   });
 };
+const HOME_TOP = () => `${AGENDA_HTML()}${hoyISO() <= '2027-02-22' ? `<a class="ivb" href="#intensivos-verano"><span class="em">☀️</span><div><b>Intensivos de verano 2027</b><span>Redictados y reparcializados de Álgebra, Física 1 y 2 y Análisis 1 y 2. ${hoyISO() < '2026-12-24' ? 'Inscripción: Análisis 2 desde el 16/12 y el resto desde el 21/12, a las 10 hs.' : 'Cursado del 29/1 al 22/2.'}</span></div><span class="go">Ver materias <b>→</b></span></a>` : ''}`;
 const QUIENES = `<section class="qs" aria-labelledby="qs-h"><h2 id="qs-h">¿Quiénes <span class="of">somos?</span></h2>
   <p>Somos un grupo de estudiantes que trabajamos día a día para mejorar nuestra facultad. Hoy conducimos el Centro de Estudiantes con el acompañamiento de las 19 carreras de nuestra facultad.</p>
   <p>Somos <span class="ref">REFORMISTAS</span>: creemos en la importancia de la excelencia académica, asumimos la responsabilidad de nuestro rol de representación en el Centro y en los Consejos, y entendemos lo importante de devolverle a la sociedad lo que aprendemos en la universidad, buscando soluciones concretas mediante la ciencia y la tecnología y llevando las innovaciones a la gente a través de la extensión universitaria.</p></section>`;
@@ -1315,8 +1317,8 @@ const route = () => {
     bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); bindFeria(); bindCal(); bindBecas();
   } else {
     head.parentElement.classList.remove('sub');
-    head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div><nav class="portal" aria-label="Secciones">${ORDER.slice(0,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
-    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>${AGENDA_HTML()}${MESAS()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
+    head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div>${HOME_TOP()}<nav class="portal" aria-label="Secciones">${ORDER.slice(0,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
+    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>${MESAS()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
       {i:'pen', t:'Inscripción a clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#inscripcion', hi:1, b:'Inscribirme'},
       {i:'user', t:'SIU Guaraní', d:'Materias, exámenes y certificados.', u:'https://autogestion.guarani.unc.edu.ar/'},
       {i:'lap', t:'Aula Virtual', d:'Material de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
