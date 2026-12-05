@@ -307,6 +307,16 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .mesas .no .ar{color:#F7931E;font-size:1.4em;line-height:1}
 .mesas .no .btn{background:#fff;color:#1A409E}
 .mesas small{color:#fff;opacity:.8}
+.agenda{margin:clamp(22px,3vw,32px) 0 0;display:grid;gap:14px}
+.agenda h2{margin:0;font:900 clamp(24px,3.6vw,40px)/1 Montserrat,sans-serif;text-transform:uppercase;color:#fff}
+.ag-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.ag-l article{display:grid;grid-template-columns:64px 1fr;gap:14px;background:#fff;color:#16213E;border-radius:18px;padding:14px}
+.ag-l .ad{background:var(--abm);color:#fff;border-radius:14px;display:grid;place-content:center;text-align:center;height:68px}
+.ag-l .ad b{font:900 28px/1 Montserrat,sans-serif}.ag-l .ad span{font:800 12px Montserrat,sans-serif;text-transform:uppercase}
+.ag-l h3{margin:0 0 4px;font:800 16px/1.25 Montserrat,sans-serif}.ag-l p{margin:0;font-size:13px;color:#4A5577}.ag-l p.dd{margin-top:4px;color:#16213E}
+.ag-l .ab{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ag-l .ab a{font:700 13px Inter,sans-serif;background:var(--abm);color:#fff;border-radius:99px;padding:6px 12px;text-decoration:none}.ag-l .ab a.mas{background:#E8EEFB;color:#1A409E}
+.intv{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.intv article{background:#fff;color:#16213E;border-radius:16px;padding:16px;display:grid;gap:6px;align-content:start}.intv .tg{font:800 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#1A409E}.intv h3{margin:0;font:900 19px Montserrat,sans-serif}.intv p{margin:0;font-size:14px;line-height:1.45}
+.fc .cta{display:flex;flex-wrap:wrap;gap:10px}
 .calx{margin:0 0 28px;padding:clamp(18px,3vw,32px);border-radius:22px;border:2px solid rgba(255,255,255,.5);background:var(--abm);display:grid;gap:14px;color:#fff}
 .calx h2{margin:0;font:900 clamp(24px,3.6vw,40px)/1 Montserrat,sans-serif;text-transform:uppercase}
 .cal-hoy{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -324,10 +334,10 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .cal-l .cf{display:block;font:800 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
 .cal-l .ct{display:block;font:700 16px/1.3 Inter,sans-serif}
 .cal-l b{font:700 13px Inter,sans-serif;color:#FFC27A}
-.cal-l a{font:700 13px Inter,sans-serif;color:#1A409E;background:#fff;border-radius:99px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.cal-l .cb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.cal-l a{font:700 13px Inter,sans-serif;color:#1A409E;background:#fff;border-radius:99px;padding:6px 12px;text-decoration:none;white-space:nowrap}.cal-l a.mas{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
 .calx #cal-mas .btn{background:#fff;color:#1A409E}
 .cal-n{margin:0;font-size:14px;opacity:.9}.cal-n a{color:#fff;font-weight:700}
-@media(max-width:560px){.cal-l li{grid-template-columns:auto 1fr}.cal-l a{grid-column:2;justify-self:start}}
+@media(max-width:560px){.cal-l li{grid-template-columns:auto 1fr}.cal-l .cb{grid-column:2;justify-content:flex-start}}
 .mods{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:28px}
 .mod{background:#fff;color:#14192B;border-radius:18px;padding:clamp(16px,2.4vw,24px);display:grid;gap:8px;align-content:start}
 .mod h3{margin:0;font:900 20px Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}
@@ -428,6 +438,7 @@ ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la informac
   ])},
 herramientas: {t:'Herramientas <span class="of">para vos</span>', i:'lap', d:'Todo lo que necesitás como estudiante de la FCEFyN, en un solo lugar.', body:() =>
   CAL_HTML() + group('Accesos <span class="of">rápidos</span>', [
+    {e:'☀️', t:'Intensivos de verano 2027', d:'Redictados y reparcializados de la facultad. La inscripción abre el 16/12 y el 21/12.', u:'#intensivos-verano', b:'Ver materias', hi:1},
     {i:'user', t:'SIU Guaraní', d:'Inscripción a materias y exámenes, certificados e historia académica.', u:'https://autogestion.guarani.unc.edu.ar/'},
     {i:'lap', t:'Aula Virtual', d:'Material y consultas de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
     {i:'print', t:'Encargá tus apuntes', d:'Apuntes impresos al costo, listos en 48 hs hábiles.', u:'#imprenta', b:'Encargar'},
@@ -496,7 +507,7 @@ becas: {t:'Becas <span class="of">y oportunidades</span>', i:'star', d:'Becas, p
     {e:'🇦🇷', t:'Becas Progresar', d:'Beca nacional para estudiantes de nivel superior.', u:'https://www.argentina.gob.ar/inscribirse-en-becas-progresar'},
     {e:'🎖️', t:'Becas Manuel Belgrano', d:'Beca nacional para carreras estratégicas, como las ingenierías.', u:'https://argentina.gob.ar/becas-manuel-belgrano'}
   ]) + group('Experiencia <span class="of">y trabajo</span>', [
-    {e:'💼', t:'Portal de empleo FCEFyN', d:'Búsquedas laborales y pasantías para estudiantes y graduados.', u:F+'/facultad/secretarias/secretaria-de-graduados/portal-empleo/', hi:1},
+    {e:'💼', t:'Portal de empleo FCEFyN', d:'Búsquedas laborales y pasantías para estudiantes y graduados.', u:F+'/facultad/secretarias/secretaria-de-graduados/portal-de-empleo/', hi:1},
     {i:'bag', t:'Pasantías rentadas', d:'Programa de pasantías remuneradas de la FCEFyN.', u:F+'/facultad/secretarias/extension/pasantias-rentadas/'},
     {i:'doc', t:'Práctica Profesional Supervisada', d:'Cómo hacer tu PPS. En verano se reciben acuerdos hasta el 15 de enero.', u:F+'/facultad/secretarias/extension/practica-profesional-supervisada/'},
     {e:'👩🏻‍🏫', t:'Ayudantías de docencia de pregrado', d:'Llamados para ser practicante en la docencia de una materia.', u:F+'/facultad/secretarias/asuntos-estudiantiles/llamado-seleccion-de-practicantes-en-docencia-de-pregrado/'},
@@ -767,6 +778,9 @@ const CAL_EV = [
   ['tram','Pedido de reválida para el turno de febrero','2026-11-02','2026-12-10'],
   ['exam','Mesas de diciembre · 1.º llamado','2026-11-30','2026-12-04'],
   ['exam','Mesas de diciembre · 2.º llamado','2026-12-14','2026-12-18'],
+  ['insc','Inscripción a intensivos de verano: Análisis Matemático 2','2026-12-16','2026-12-18','10:00','#intensivos-verano'],
+  ['insc','Inscripción a intensivos de verano: Álgebra, Física 1 y 2, Análisis 1','2026-12-21','2026-12-23','10:00','#intensivos-verano'],
+  ['clas','Intensivos de verano (cursado)','2027-01-29','2027-02-22','','#intensivos-verano'],
   ['exam','Mesas de febrero · 1.º llamado','2027-02-01','2027-02-05'],
   ['tram','Régimen de estudiante trabajador (1.er semestre)','2027-02-01','2027-02-12'],
   ['fer','Carnaval: feriado','2027-02-08','2027-02-09'],
@@ -798,6 +812,7 @@ const fRango = (a, b) => a === b ? fCorta(a) + ' ' + a.slice(0,4) : (a.slice(5,7
 const hoyISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
 const dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const gcal = ([c,t,a,b]) => { const fin = new Date(Date.parse(b) + 864e5).toISOString().slice(0,10).replace(/-/g,''); return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t + ' (FCEFyN)')}&dates=${a.replace(/-/g,'')}/${fin}&details=${encodeURIComponent('Calendario académico FCEFyN · abmfcefyn.github.io')}`; };
+const gcalAbre = ([c,t,a,b,h]) => { const [H,M] = (h || '09:00').split(':'); const ini = a.replace(/-/g,'') + 'T' + H + M + '00'; const fin = a.replace(/-/g,'') + 'T' + String(+H + 1).padStart(2,'0') + M + '00'; return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('🔔 Abre: ' + t)}&dates=${ini}/${fin}&ctz=America/Argentina/Cordoba&details=${encodeURIComponent('Hoy abre la inscripción' + (h ? ' a las ' + h + ' hs' : '') + '. Más info: abmfcefyn.github.io')}`; };
 const CAL_HTML = () => `<section class="calx" aria-labelledby="cal-h"><h2 id="cal-h">Calendario <span class="of">académico</span> 🗓️</h2>
   <div id="cal-hoy" class="cal-hoy"></div>
   <div class="chips" role="group" aria-label="Filtrar">${[['', 'Todo']].concat(Object.entries(CAL_CAT).map(([k,[e,n]]) => [k, e + ' ' + n])).map(([k,n], i) => `<button type="button" data-c="${k}" class="${i ? '' : 'on'}" aria-pressed="${i ? 'false' : 'true'}">${n}</button>`).join('')}</div>
@@ -812,13 +827,49 @@ const bindCal = () => {
   document.getElementById('cal-hoy').innerHTML = [prox && ['📝 Próximas mesas', prox], insc && ['✍️ Próxima inscripción a materias', insc]].filter(Boolean).map(([k, e]) => `<div class="ch"><span>${k}</span><strong>${fRango(e[2], e[3])}</strong>${est(e)}</div>`).join('');
   const pinta = () => {
     const r = vig.filter(e => !cat || e[0] === cat);
-    l.innerHTML = r.slice(0, lim).map(e => `<li class="c-${e[0]}${e[2] <= hoy ? ' now' : ''}"><span class="ce" aria-hidden="true">${CAL_CAT[e[0]][0]}</span><div><span class="cf">${fRango(e[2], e[3])}</span><span class="ct">${e[1]}</span>${est(e)}</div><a href="${gcal(e)}" rel="noopener" title="Agregar a Google Calendar">＋ Agendar</a></li>`).join('') || '<li>No hay fechas próximas en esta categoría.</li>';
+    l.innerHTML = r.slice(0, lim).map(e => `<li class="c-${e[0]}${e[2] <= hoy ? ' now' : ''}"><span class="ce" aria-hidden="true">${CAL_CAT[e[0]][0]}</span><div><span class="cf">${fRango(e[2], e[3])}</span><span class="ct">${e[1]}</span>${est(e)}</div><span class="cb">${e[5] ? `<a class="mas" href="${e[5]}">Ver más</a>` : ''}${e[0] === 'insc' && e[2] > hoy ? `<a href="${gcalAbre(e)}" rel="noopener" title="Te avisa en Google Calendar el día que abre">🔔 Recordame</a>` : `<a href="${gcal(e)}" rel="noopener" title="Agregar a Google Calendar">＋ Agendar</a>`}</span></li>`).join('') || '<li>No hay fechas próximas en esta categoría.</li>';
     const m = document.getElementById('cal-mas');
     m.innerHTML = r.length > lim ? `<button class="btn" type="button">Ver más fechas (${r.length - lim})</button>` : '';
     if (m.firstChild) m.firstChild.onclick = () => { lim = 99; pinta(); };
   };
   document.querySelectorAll('.calx .chips button').forEach(b => b.onclick = () => { document.querySelectorAll('.calx .chips button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); cat = b.dataset.c; lim = 6; pinta(); });
   pinta();
+};
+const INT_V = [
+  ['Análisis Matemático 2','Reparcializado','100','Regulares. Prioridad: plan viejo y quienes regularizaron en el 1.er semestre 2026.','1 al 22 de febrero. Parciales presenciales 3/2 y 10/2 (18:30), recuperatorio 17/2.','16/12, 10 hs'],
+  ['Álgebra Lineal','Redictado','100','Libres (Ord. 5-HCS-2016). Prioridad: más actividad en el 2.º semestre 2026 y Centros Regionales.','29 de enero al 22 de febrero, con clases por Meet una vez por semana. Parciales presenciales 10/2 y 17/2, recuperatorio 22/2.','21/12, 10 hs'],
+  ['Física 1','Reparcializado','70','Regulares que la cursaron en los dos semestres de 2026, con prioridad para quienes aprobaron dos parciales prácticos.','Parciales virtuales (teoría) 30/1 y 6/2; coloquio 13/2, recuperatorio 20/2.','21/12, 10 hs'],
+  ['Física 2 (Ingenierías)','Redictado','150','100 libres que ya la cursaron y 50 regulares.','2 al 22 de febrero, clases por Meet de lunes a viernes de 18 a 20 hs. Parciales presenciales 6/2 y 13/2, recuperatorio 18/2, coloquios 19 y 20/2.','21/12, 10 hs'],
+  ['Análisis Matemático 1','Reparcializado','100','Regulares. Prioridad: más actividad en 2026 y Centros Regionales.','1 al 22 de febrero. Parciales presenciales los sábados 6/2, 13/2 y 20/2 a las 9 hs.','21/12, 10 hs']
+];
+const INTV = () => `<div class="fc"><div class="big"><span class="em">☀️</span><div><b>Intensivos de verano 2027</b><span>cursos de la facultad para regularizar o promocionar en el verano</span></div></div>
+  <p>La Secretaría Académica de la FCEFyN abre cursos intensivos en verano. Pueden ser de <b>redictado</b> (volvés a cursar) o <b>reparcializados</b> (rendís de nuevo los parciales).</p>
+  <h3>Cómo anotarte</h3>
+  <ol><li>Te anotás con un formulario. <b>Podés elegir una sola materia.</b></li>
+  <li><b>Análisis Matemático 2:</b> del miércoles 16/12 a las 10 hs al viernes 18/12 a las 10 hs.</li>
+  <li><b>Álgebra Lineal, Física 1, Física 2 y Análisis Matemático 1:</b> del lunes 21/12 a las 10 hs al miércoles 23/12 a las 10 hs.</li>
+  <li>Se asignan los cupos por orden de inscripción y según los requisitos. Si faltás al primer encuentro, perdés el lugar.</li></ol>
+  <div class="cta"><a class="btn" href="https://forms.gle/jnhVMc3G3UzVekgX6" rel="noopener">Formulario de inscripción <b>→</b></a> <a class="btn" href="${gcalAbre(['insc','Inscripción a intensivos de verano (Análisis 2)','2026-12-16','2026-12-18','10:00'])}" rel="noopener">🔔 Recordame Análisis 2 (16/12)</a> <a class="btn" href="${gcalAbre(['insc','Inscripción a intensivos de verano (Álgebra, Física 1 y 2, Análisis 1)','2026-12-21','2026-12-23','10:00'])}" rel="noopener">🔔 Recordame las demás (21/12)</a></div>
+</div>
+<div class="group"><h2>Las <span class="of">materias</span></h2><div class="intv">${INT_V.map(([m,t,c,q,f,a]) => `<article><span class="tg">${t} · ${c} cupos · abre ${a}</span><h3>${m}</h3><p><b>Quiénes:</b> ${q}</p><p><b>Fechas:</b> ${f}</p></article>`).join('')}</div>
+<p class="note">Fuente: <a href="https://fcefyn.unc.edu.ar/facultad/secretarias/academica/noticias/intensivos-de-verano-2027/" rel="noopener">noticia de la Secretaría Académica</a> (3/12/2026). Ante cualquier diferencia, vale lo que publique la facultad.</p></div>`;
+const AGENDA_ID = '1ZBVL2p8s0ywDsaGHg6SSRKUCjcQAojQ--n6t0uS6y5Y';
+let _agenda = null;
+const agendaData = () => _agenda || (_agenda = fetch(`https://docs.google.com/spreadsheets/d/${AGENDA_ID}/gviz/tq?tqx=out:json&headers=1&tq=${encodeURIComponent('select A,B,C,D,E,F,G,H')}`).then(r => r.text()).then(t => {
+  const rows = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).table.rows || [];
+  const fecha = c => { if (!c || c.v == null) return ''; const v = String(c.v); let m = v.match(/^Date\((\d+),(\d+),(\d+)/); if (m) return `${m[1]}-${String(+m[2]+1).padStart(2,'0')}-${m[3].padStart(2,'0')}`; m = String(c.f || v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); return m ? `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}` : ''; };
+  const txt = c => c == null || c.v == null ? '' : String(c.f != null && typeof c.v !== 'string' ? c.f : c.v).trim();
+  return rows.map(r => { const c = r.c; return {a:fecha(c[0]), b:fecha(c[1]) || fecha(c[0]), h:txt(c[2]), t:txt(c[3]), l:txt(c[4]), d:txt(c[5]), u:txt(c[6]), ok:!/^no/i.test(txt(c[7]))}; }).filter(e => e.a && e.t && e.ok);
+}).catch(() => null));
+const AGENDA_HTML = () => `<section class="agenda" aria-labelledby="ag-h"><h2 id="ag-h">Próximos <span class="of">eventos</span> 📣</h2><div id="ag-l" class="ag-l"><p class="note">Cargando eventos…</p></div></section>`;
+const bindAgenda = () => {
+  const box = document.getElementById('ag-l'); if (!box) return;
+  agendaData().then(all => {
+    const hoy = hoyISO(), r = (all || []).filter(e => e.b >= hoy).sort((x, y) => x.a < y.a ? -1 : 1).slice(0, 6);
+    if (!r.length) { box.closest('.agenda').hidden = true; return; }
+    box.innerHTML = r.map(e => { const [y,m,d] = e.a.split('-'); const ev = ['ev', e.t, e.a, e.b];
+      return `<article><div class="ad"><b>${+d}</b><span>${MESES[m-1]}</span></div><div class="ai"><h3>${esc(e.t)}</h3><p>${esc([e.a !== e.b ? 'Hasta el ' + fCorta(e.b) : '', e.h, e.l].filter(Boolean).join(' · '))}</p>${e.d ? `<p class="dd">${esc(e.d)}</p>` : ''}<div class="ab">${/^(https:\/\/|#)/.test(e.u) ? `<a class="mas" href="${esc(e.u)}" rel="noopener">Más info</a>` : ''}<a href="${gcal(ev)}" rel="noopener">＋ Agendar</a></div></div></article>`; }).join('');
+  });
 };
 const QUIENES = `<section class="qs" aria-labelledby="qs-h"><h2 id="qs-h">¿Quiénes <span class="of">somos?</span></h2>
   <p>Somos un grupo de estudiantes que trabajamos día a día para mejorar nuestra facultad. Hoy conducimos el Centro de Estudiantes con el acompañamiento de las 19 carreras de nuestra facultad.</p>
@@ -1137,6 +1188,7 @@ const bindAyuda = () => {
   });
 };
 const EXTRA = {
+  'intensivos-verano': {parent:'herramientas', t:'Intensivos <span class="of">de verano</span>', d:'Redictados y reparcializados de la facultad en enero y febrero 2027.', body:INTV},
   ayuda: {parent:'ingreso', t:'¿Te trabaste <span class="of">con la inscripción?</span>', d:'Seguí los pasos uno por uno y te decimos qué hacer si algo no sale.', body:AYUDA},
   deportes: {parent:'habitar', t:'Deportes', d:'Elegí entre los equipos de la facultad y las actividades de la Universidad.', body:DEPORTES},
   feria: {parent:'servicios', t:'Feria del Libro <span class="of">digital</span>', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', body:FERIA},
@@ -1155,7 +1207,7 @@ const EXTRA = {
   paralelas: {parent:'ingreso', t:'Clases paralelas <span class="of">de apoyo</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
-const SE_EXTRA = {compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
+const SE_EXTRA = {'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
 /* Envío a la hoja "Inscripciones página web ABM" (Apps Script) */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyah5KrOFFjgRwKUyeaga684hv7-sjBVNfwbCp2CF3rqgMdXF1izJKK65NN82mEPpX7/exec';
 const enviar = async data => {
@@ -1212,7 +1264,7 @@ const indice = () => {
 };
 const buscar = q => { const t = sinT(q.trim()).split(' ').filter(Boolean); if (!t.length) return []; return indice().filter(x => t.every(w => x.n.includes(w))).sort((a, b) => (sinT(b.t).includes(t[0]) - sinT(a.t).includes(t[0])) || (a.u.startsWith('#') ? -1 : 1)).slice(0, 8); };
 const pintaRes = (q, box) => { const r = buscar(q); box.innerHTML = !q.trim() ? '' : r.length ? r.map(x => `<a href="${esc(x.u)}" ${x.u.startsWith('#') ? '' : 'rel="noopener"'}><span>${esc(x.sec)}</span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('') : '<p>No encontramos nada con esa búsqueda. Probá con otra palabra o escribinos por Instagram.</p>'; };
-const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','ayuda','cronograma','sumate'], apunteca:['compartir'], servicios:['imprenta','fotocopiadora','feria','tarjeta','bicicletero'], habitar:['deportes'], becas:['becas-unc'], planes:['nuevos-planes']};
+const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','ayuda','cronograma','sumate'], apunteca:['compartir'], herramientas:['intensivos-verano'], servicios:['imprenta','fotocopiadora','feria','tarjeta','bicicletero'], habitar:['deportes'], becas:['becas-unc'], planes:['nuevos-planes']};
 const menuInit = () => {
   const btn = document.getElementById('mbtn'), m = document.getElementById('menu'), q = document.getElementById('mq'), res = document.getElementById('mres');
   document.getElementById('mgrid').innerHTML = ORDER.map(k => `<div class="mg"><h4><a href="#${k}">${SE[k] || ''} ${sinHTML(S[k].t)}</a></h4>${(MENU_SUB[k] || []).filter(x => EXTRA[x]).map(x => `<a class="sub" href="#${x}">${sinHTML(EXTRA[x].t)}</a>`).join('')}</div>`).join('') + `<div class="mg"><h4><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">📸 Contactanos</a></h4><a class="sub" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram</a></div>`;
@@ -1245,14 +1297,14 @@ const route = () => {
   } else {
     head.parentElement.classList.remove('sub');
     head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div><nav class="portal" aria-label="Secciones">${ORDER.slice(0,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
-    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>${MESAS()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
+    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>${AGENDA_HTML()}${MESAS()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
       {i:'pen', t:'Inscripción a clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#inscripcion', hi:1, b:'Inscribirme'},
       {i:'user', t:'SIU Guaraní', d:'Materias, exámenes y certificados.', u:'https://autogestion.guarani.unc.edu.ar/'},
       {i:'lap', t:'Aula Virtual', d:'Material de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
       {i:'book', t:'Apunteca', d:'Apuntes de cada materia.', u:'#apunteca'},
       {i:'cap', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras'}
     ])}</div>`;
-    bindHSearch();
+    bindHSearch(); bindAgenda();
   }
   window.scrollTo(0, 0);
 };
