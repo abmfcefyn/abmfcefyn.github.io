@@ -225,6 +225,37 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .fc ol{margin:0;padding-left:22px;display:grid;gap:8px;font-size:17px;line-height:1.5}
 .fc h3{font:900 20px Montserrat,sans-serif;text-transform:uppercase;margin:8px 0 0;color:#fff}
 .fc .big .em{font-size:clamp(48px,7vw,72px);line-height:1}
+.ay{max-width:820px;display:grid;gap:16px}
+.ay-top{display:grid;gap:10px}
+.ay-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.ay-bar i{display:block;height:100%;background:#fff;border-radius:99px;transition:width .3s}
+.ay-path{display:flex;flex-wrap:wrap;gap:8px}
+.ay-path button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.ay-path button[aria-pressed=true]{background:#fff;color:#1A409E;border-color:#fff}
+.ay-step{background:#fff;color:#14192B;border-radius:18px;padding:clamp(16px,2.4vw,24px);display:grid;gap:12px}
+.ay-step.lock{opacity:.55}
+.ay-step h3{margin:0;font:900 19px Montserrat,sans-serif;text-transform:uppercase;color:#1A409E;display:flex;gap:10px;align-items:center}
+.ay-step h3 .n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#1A409E;color:#fff;font-size:15px;flex:none}
+.ay-step.done h3 .n{background:#1E8E5A}
+.ay-step .lockmsg{margin:0;color:#5A6278;font-size:15px}
+.ay-q{border:1px solid #D9DEEA;border-radius:14px;padding:14px;display:grid;gap:10px}
+.ay-q p{margin:0}
+.ay-q .t{font-weight:600}
+.ay-q .h{color:#5A6278;font-size:14px}
+.ay-q .bt{display:flex;flex-wrap:wrap;gap:8px}
+.ay-q .bt button{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid #C9D2E6;background:#F4F6FB;color:#14192B;font:600 15px Inter,sans-serif;cursor:pointer}
+.ay-q.si{border-color:#1E8E5A;background:#EEF8F2}
+.ay-q.si .bt{display:none}
+.ay-q.si .t::before{content:"✅ "}
+.ay-q.no{border-color:#D9822B;background:#FFF6EC}
+.ay-fix{display:none;gap:8px;padding:12px;border-radius:10px;background:#fff;border:1px dashed #D9822B}
+.ay-q.no .ay-fix{display:grid}
+.ay-fix ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.ay-fix a,.ay-q a{color:#1A409E;font-weight:700}
+.ay-done{display:none;background:#EEF8F2;border-radius:12px;padding:12px 14px;color:#14532D;font-weight:600}
+.ay-step.done .ay-done{display:block}
+.ay-step.done .ay-q{display:none}
+.ay-reset{justify-self:start;background:none;border:0;color:#9DB8FF;font:600 15px Inter,sans-serif;cursor:pointer;padding:6px 0;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -283,6 +314,7 @@ const S = {
 ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la información necesaria para ingresantes.', body:() =>
   group('', [
     {i:'pen', t:'Inscribite a las clases de apoyo', d:'Academia ABM: clases paralelas 100% gratuitas para vos.', u:'#inscripcion', b:'Inscribirme', hi:1},
+    {e:'🧭', t:'¿Te trabaste con la inscripción?', d:'Checklist paso a paso: te decimos qué hacer si algo no te sale.', u:'#ayuda', b:'Resolverlo'},
     {e:'⚡', t:'Intensivo Física y Química 2027', d:'Del 18 al 22 de enero, antes de que empiece el cursado.', u:'#intensivo', b:'Ver fechas'},
     {e:'📅', t:'Clases paralelas de apoyo', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero.', u:'#paralelas', b:'Ver fechas'},
     {i:'print', t:'Comprá tu material del ingreso', d:'Descargalo o compralo impreso en la imprenta del Centro de Estudiantes.', u:'#material', b:'Ver opciones'},
@@ -694,7 +726,84 @@ const DEPORTES = () => group('Deportes <span class="of">FCEFyN</span>', [
   ]) + group('Para <span class="of">los dos</span>', [
     {e:'🩺', t:'Apto médico UNC', d:'Obligatorio para hacer deporte. Lo podés sacar gratis en la Dirección de Salud de la UNC.', u:'https://www.unc.edu.ar/vida-estudiantil/requisitos-de-salud-para-hacer-deportes-en-la-unc', b:'Ver requisitos'}
   ]);
+/* Ayuda interactiva para la inscripción (fuente: Manual para ingresantes FCEFyN 2027) */
+const PRE = 'https://preinscripcion.guarani.unc.edu.ar/preinscripcion/';
+const DESP = 'Escribí a Despacho de Estudiantes: <a href="mailto:inscripcionesbio@fcefyn.unc.edu.ar">inscripcionesbio@fcefyn.unc.edu.ar</a> si vas a Biología o Profesorado, o <a href="mailto:inscripciones@fcefyn.unc.edu.ar">inscripciones@fcefyn.unc.edu.ar</a> para Ingenierías, Geología, Tecnicaturas o Hidrometeorología.';
+const AY_PATHS = [['primera','Me inscribo por primera vez a la UNC'],['otra','Vengo de otra carrera de la UNC'],['ext','Terminé el secundario en el exterior']];
+const AY = [
+ {k:'p1', t:'Preinscripción por Guaraní', only:['primera','ext'], q:[
+  ['usr','¿Creaste tu usuario en la página de preinscripción?','Con tu mail, una clave y tus datos tal cual figuran en el DNI.', [`Entrá a <a href="${PRE}" rel="noopener">preinscripcion.guarani.unc.edu.ar</a> y tocá <b>Registrate</b>.`, 'Escribí nombre y apellido <b>tal cual están en el documento</b>: después no se pueden cambiar y solo se acepta una preinscripción por DNI.', 'Anotate la respuesta de la pregunta secreta, respetando mayúsculas y signos.', 'Marcá "No soy un robot" y tocá <b>Generar usuario</b>.']],
+  ['mail','¿Confirmaste tu cuenta desde el mail que te llegó?','', ['Buscá el mail en <b>correo no deseado (spam)</b>.', 'Abrí el enlace del mail para confirmar tu usuario y clave, y volvé a la página de preinscripción.']],
+  ['car','¿Elegiste tu carrera?','', ['Solo se puede en las fechas de inscripción del Calendario CINEU.', 'Entrá con tu mail y clave y tocá <b>Elegir carrera</b>.', 'Elegí: Facultad de Ciencias Exactas, Físicas y Naturales, tu carrera, Sede única, Presencial y el período. Tocá <b>Aceptar</b>.']],
+  ['dat','¿Cargaste tus datos personales y tocaste Guardar en cada sección?','', ['Tocá <b>Guardar</b> cada vez que terminás una sección; si no, no se guarda.', 'Si todavía no vivís en Córdoba, poné tu domicilio actual y actualizalo en Guaraní cuando te mudes.', `Si tu escuela no aparece en la lista: ${DESP} Mandá el nombre completo y la dirección de la escuela (mejor si adjuntás el certificado) y esperá que la den de alta.`]],
+  ['doc','¿Subiste los tres archivos?','Foto carnet, DNI de ambos lados y constancia del secundario.', ['<b>Foto carnet:</b> solo tu cara, cuadrada (3 x 3 cm), nítida y actual.', '<b>DNI:</b> los dos lados en <b>un solo archivo</b> (pegá las dos fotos en un Word o unilas en una imagen).', '<b>Constancia de secundario terminado:</b> firmada y sellada por la escuela. Si todavía no la tenés, no subas nada en ese lugar.', 'Formatos: pdf, doc, docx, odt, png, jpg, gif o bmp. Máximo <b>8 MB por archivo</b>.', 'Tocá <b>Seleccionar archivo</b> y después <b>Subir</b> en cada uno.']],
+  ['ext1','¿Hiciste lo extra para quienes estudiaron en el exterior?','Solo si terminaste el secundario fuera de Argentina.', ['Solo se acepta la constancia de <b>secundario finalizado</b>. Si está en trámite, subí una constancia firmada por la máxima autoridad de tu escuela.', 'Completá y firmá el <a href="https://drive.google.com/file/d/15or6vb4uuL40nZPyPIfaYhrmAxm95cPO/view?usp=sharing" rel="noopener">Anexo I</a> y mandalo por mail a Despacho con el nombre <b>tuDNI_anexo</b> (ejemplo: 31356336_anexo).', DESP], ['ext']],
+  ['rep','¿Tocaste "Descargar y subir al repositorio" y no te salió ningún error?','', ['Si aparece un error, los módulos en <b>rojo</b> son los que te faltan completar.', 'Completalos y volvé a tocar <b>Descargar y subir al repositorio</b>.', 'Guardá el PDF con <b>Imprimir formulario</b>: es tu comprobante.']],
+  ['conf','¿Te llegó el mail de confirmación de Despacho de Estudiantes?','Lo revisan en hasta 72 horas hábiles.', ['Revisá <b>spam</b>.', 'Si te pidieron corregir algo, corregilo en el formulario y volvé a tocar <b>Descargar y subir al repositorio</b>.', `Si pasaron más de 72 horas hábiles y no te llegó nada: ${DESP}`]]
+ ]},
+ {k:'p1b', t:'Preinscripción a otra carrera', only:['otra'], q:[
+  ['nec','¿Necesitás rendir alguna materia del CINEU que no rendiste?','', ['Si no tenés que rendir nada del CINEU, no hagas la preinscripción: pedí el <b>pase y las equivalencias internas</b> en las fechas que corresponden.', '<a href="'+F+'/facultad/secretarias/academica/area-apoyo-funcion-docente/gestion-de-equivalencias/" rel="noopener">Ver equivalencias</a>']],
+  ['tra','¿Hiciste el trámite "Preinscripción a propuestas" en Guaraní?','', ['Entrá a <a href="https://autogestion.guarani.unc.edu.ar/" rel="noopener">autogestion.guarani.unc.edu.ar</a> con tu usuario UNC.', 'Andá a <b>Trámites → Preinscripción a propuestas → Elegir propuesta</b>.', 'Elegí: FCEFyN, la carrera, Sede única, Presencial y el período. Tocá <b>Aceptar</b>.']],
+  ['deb','¿Tenés todos los documentos al día?','', ['Si debés algún documento, podés subir la foto y el DNI ahí mismo.', `El certificado de secundario no se puede subir: mandalo por mail. ${DESP}`]]
+ ]},
+ {k:'p2', t:'Usuario UNC', gate:'Hacé este paso <b>recién cuando te llegue el mail de confirmación</b> de Despacho. Si lo hacés antes, el sistema todavía no tiene tus datos.', q:[
+  ['cre','¿Entraste a "Crear mi Usuario UNC" y te apareció tu documento?','', ['Entrá a <a href="https://usuarios.unc.edu.ar/" rel="noopener">usuarios.unc.edu.ar</a> y tocá <b>Crear mi Usuario UNC</b>.', 'Poné país, tipo y número de documento y elegí la coincidencia correcta.', 'Si dice que <b>ya existe un usuario</b> con tu documento, seguí los pasos de esa pantalla.', `Si <b>no encuentra coincidencias</b> o ninguna es correcta: ${DESP}`]],
+  ['nom','¿Tu nombre y apellido aparecen bien escritos?','', [`<b>No sigas.</b> Tu usuario se arma con esos datos. ${DESP}`]],
+  ['eli','¿Elegiste tu nombre de usuario y contraseña?','Desde el mail "Elegir Usuario UNC".', ['Buscá el mail en tu correo de recuperación (y en spam) y tocá <b>Elegir Usuario UNC</b>.', 'Pensalo bien: <b>el usuario no se puede cambiar</b> después.', 'Elegí una contraseña que cumpla los requisitos y tocá <b>Siguiente</b>.']],
+  ['cor','¿Activaste tu correo @mi.unc.edu.ar?','', ['Entrá a <a href="https://mi.unc.edu.ar" rel="noopener">mi.unc.edu.ar</a> → <b>Mis aplicaciones</b> y tocá <b>Sincronizar</b> en el correo.', 'Después entrá a <a href="https://wmail.unc.edu.ar" rel="noopener">wmail.unc.edu.ar</a> con tu usuario UNC completo y tu contraseña.']],
+  ['gua','¿Vinculaste tu usuario UNC con Guaraní?','', ['Entrá a <a href="https://mi.unc.edu.ar" rel="noopener">mi.unc.edu.ar</a> y abrí el menú (las tres líneas de arriba a la izquierda).', 'Tocá <b>Trámites → Guaraní: Iniciar trámite → Habilitar servicio</b>.']]
+ ]},
+ {k:'p3', t:'Inscripción a materias', q:[
+  ['ent','¿Pudiste entrar a Guaraní con "Ingresar con Usuario UNC"?','', ['Entrá a <a href="https://autogestion.guarani.unc.edu.ar/" rel="noopener">autogestion.guarani.unc.edu.ar</a> y usá tu usuario y contraseña del mail UNC.', 'Si no te deja, revisá que hayas vinculado Guaraní (último punto del paso anterior).']],
+  ['ing','¿Te inscribiste en comisiones que dicen "Ingresante"?','', ['Si sos ingresante, elegí siempre comisiones <b>Ingresante</b>, no "Recursante" ni "Reparcializado".', 'Para cambiarte: <b>Inscripción a materias</b> → elegí la materia → <b>Dar de baja</b>, y después inscribite en la comisión correcta.']],
+  ['cup','¿Encontraste lugar en alguna comisión?','', ['Si la barra está en <b>rojo</b>, esa comisión está llena: probá otra de ingresantes.', 'Si no queda cupo en <b>ninguna</b> comisión de ingresantes, escribí a <a href="mailto:cineu@fcefyn.unc.edu.ar">cineu@fcefyn.unc.edu.ar</a> con tu carrera y la materia.']],
+  ['rep','¿Ves tus materias en Reportes → Mis inscripciones?','', ['Si no aparecen, la inscripción no se hizo: volvé a <b>Inscripción a materias</b> e inscribite de nuevo.']]
+ ]},
+ {k:'p4', t:'Aula virtual', q:[
+  ['acc','¿Pudiste entrar al aula virtual con "Login UNC"?','', ['Entrá a <a href="https://fcefyn.aulavirtual.unc.edu.ar" rel="noopener">fcefyn.aulavirtual.unc.edu.ar</a> → <b>Acceder</b> → <b>Login UNC</b>, con tu mail @mi.unc.edu.ar.', 'Para tener aula virtual necesitás las tres cosas: correo UNC activado, Guaraní vinculado e inscripción a materias hecha.']],
+  ['mat','¿Ves tus materias adentro?','', ['Las materias se cargan entre 24 y 48 horas antes de que empiece el cursado.', 'Si ya empezó y no las ves, escribile al coordinador o docente de la materia.']]
+ ]}
+];
+const AY_KEY = 'abm-ayuda-inscripcion';
+const ayLoad = () => { try { return JSON.parse(localStorage.getItem(AY_KEY)) || {}; } catch(e) { return {}; } };
+const aySave = st => { try { localStorage.setItem(AY_KEY, JSON.stringify(st)); } catch(e) {} };
+const AYUDA = () => `<div class="ay" id="ay"></div>`;
+const renderAyuda = () => {
+  const box = document.getElementById('ay'); if (!box) return;
+  const st = ayLoad(); const path = st.path || 'primera'; const r = st.r || {};
+  const steps = AY.filter(x => !x.only || x.only.includes(path)).map(x => ({...x, q: x.q.filter(q => !q[4] || q[4].includes(path))}));
+  let all = 0, ok = 0, locked = false;
+  const html = steps.map((x, i) => {
+    const done = x.q.every(q => r[x.k+'.'+q[0]] === 'si');
+    all += x.q.length; ok += x.q.filter(q => r[x.k+'.'+q[0]] === 'si').length;
+    const lock = locked; if (!done) locked = true;
+    const qs = lock ? `<p class="lockmsg">Se habilita cuando termines el paso anterior.</p>` : x.q.map(q => { const id = x.k+'.'+q[0], v = r[id];
+      return `<div class="ay-q${v?' '+v:''}"><p class="t">${q[1]}</p>${q[2]?`<p class="h">${q[2]}</p>`:''}
+        <div class="bt"><button type="button" data-id="${id}" data-v="si">✅ Sí, listo</button><button type="button" data-id="${id}" data-v="no">❌ No / me trabé</button></div>
+        <div class="ay-fix"><b>Cómo resolverlo:</b><ul>${q[3].map(l=>`<li>${l}</li>`).join('')}</ul><div class="bt" style="display:flex"><button type="button" data-id="${id}" data-v="si">✅ Ya lo resolví</button></div></div></div>`; }).join('');
+    return `<section class="ay-step${done?' done':''}${lock?' lock':''}"><h3><span class="n">${done?'✓':i+1}</span>${x.t}</h3>${x.gate && !lock && !done?`<p class="lockmsg">⚠️ ${x.gate}</p>`:''}${qs}<div class="ay-done">¡Paso ${i+1} completo! ${i+1<steps.length?'Seguí con el siguiente. 👇':'Ya estás adentro de la facultad. ¡Bienvenido/a! 💙'}</div></section>`;
+  }).join('');
+  const pct = all ? Math.round(ok*100/all) : 0;
+  box.innerHTML = `<div class="ay-top"><p style="margin:0">Marcá cada punto a medida que lo vas haciendo. Si algo no te sale, tocá <b>"No / me trabé"</b> y te decimos cómo resolverlo.</p>
+    <div class="ay-path" role="group" aria-label="Tu situación">${AY_PATHS.map(([k,t])=>`<button type="button" data-path="${k}" aria-pressed="${k===path}">${t}</button>`).join('')}</div>
+    <div class="ay-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Avance"><i style="width:${pct}%"></i></div><small>${pct}% completado</small></div>${html}
+    <p style="margin:0">¿Seguís con dudas? Leé el <a href="https://bit.ly/ManualdelIngresante2027" rel="noopener" style="color:#fff;font-weight:700">Manual del ingresante</a> o escribí a <a href="mailto:cineu@fcefyn.unc.edu.ar" style="color:#fff;font-weight:700">cineu@fcefyn.unc.edu.ar</a>.</p>
+    <button type="button" class="ay-reset" data-reset="1">Empezar de nuevo</button>`;
+};
+const bindAyuda = () => {
+  const box = document.getElementById('ay'); if (!box) return;
+  renderAyuda();
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    const st = ayLoad(); st.r = st.r || {};
+    if (b.dataset.path) st.path = b.dataset.path;
+    else if (b.dataset.reset) { st.r = {}; }
+    else if (b.dataset.id) st.r[b.dataset.id] = b.dataset.v;
+    aySave(st); renderAyuda();
+  });
+};
 const EXTRA = {
+  ayuda: {parent:'ingreso', t:'¿Te trabaste <span class="of">con la inscripción?</span>', d:'Seguí los pasos uno por uno y te decimos qué hacer si algo no sale.', body:AYUDA},
   deportes: {parent:'habitar', t:'Deportes', d:'Elegí entre los equipos de la facultad y las actividades de la Universidad.', body:DEPORTES},
   feria: {parent:'servicios', t:'Feria del Libro <span class="of">digital</span>', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', body:FERIA},
   tarjeta: {parent:'servicios', t:'Tarjeta <span class="of">de descuentos</span>', d:'Descuentos en comercios para estudiantes de la FCEFyN.', body:TARJETA},
@@ -710,7 +819,7 @@ const EXTRA = {
   paralelas: {parent:'ingreso', t:'Clases paralelas <span class="of">de apoyo</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
-const SE_EXTRA = {intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
+const SE_EXTRA = {ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
 /* Envío a la hoja "Inscripciones página web ABM" (Apps Script) */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyah5KrOFFjgRwKUyeaga684hv7-sjBVNfwbCp2CF3rqgMdXF1izJKK65NN82mEPpX7/exec';
 const enviar = async data => {
@@ -766,7 +875,7 @@ const route = () => {
     head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp') document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindForm(); bindApu(); bindSumate();
+    bindForm(); bindApu(); bindSumate(); bindAyuda();
   } else {
     head.parentElement.classList.remove('sub');
     head.innerHTML = `<h1>Todo lo que necesitás en la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><nav class="portal" aria-label="Secciones">${ORDER.map(tile).join('')}</nav>`;
