@@ -610,7 +610,7 @@ const COMPARTIR = () => `<div class="fc gracias"><p><b>¡Gracias por sumar mater
   <div class="two"><div class="f"><label for="a-anio">¿En qué año la cursaste? *</label><select id="a-anio"><option value="">Elegí</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>Otro</option></select></div>
   <fieldset class="f"><legend>¿Qué es? * <small style="font-weight:400">(podés marcar más de una)</small></legend><div class="chips">${chips('a-tipo',TIPOS_APU,'checkbox')}</div></fieldset></div>
   <div class="f"><label for="a-files">Archivos * <small style="font-weight:400">(PDF, imágenes, Word, PowerPoint, Excel o ZIP)</small></label><input id="a-files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.txt">
-  <p class="aviso5">📎 <b>Máximo 5 archivos por envío</b> (hasta 30 MB cada uno). Si tenés más, mandá este formulario de nuevo con los que faltan.</p><ul id="a-list" class="flist"></ul></div>
+  <p class="aviso5">📎 <b>Máximo 5 archivos por envío</b> (hasta 35 MB cada uno). Si tenés más, mandá este formulario de nuevo con los que faltan.</p><ul id="a-list" class="flist"></ul></div>
   <div class="two"><div class="f"><label for="a-nombre">Tu nombre <small style="font-weight:400">(opcional)</small></label><input id="a-nombre" autocomplete="name"></div>
   <div class="f"><label for="a-mail">Mail * <small style="font-weight:400">(para avisarte cuando se publique)</small></label><input id="a-mail" type="email" autocomplete="email"></div></div>
   <div class="f"><label for="a-com">Comentario</label><textarea id="a-com" rows="2" placeholder="Profe, cuatrimestre, si está resuelto…"></textarea></div>
@@ -627,7 +627,7 @@ const SIN_APUNTES = () => { const m = hashParam('m');
   <p>Esperamos contar con apuntes de esta materia lo antes posible. 💙</p>
   <p style="margin-top:18px"><a class="btn" href="#compartir${m ? '?m=' + encodeURIComponent(m) : ''}">Sumar mis apuntes</a></p></div>
   <p class="note"><a href="#apunteca">← Volver a la Apunteca</a></p>`; };
-const MAX_ARCH = 5, MAX_MB = 30;
+const MAX_ARCH = 5, MAX_MB = 35;
 const leer64 = f => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(f); });
 const bindCompartir = () => {
   const f = document.getElementById('fapu'); if (!f) return;
@@ -668,7 +668,7 @@ const bindCompartir = () => {
     const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
     $('a-ok').classList.add('on'); $('a-ok').innerHTML = '⏳ <b>Subiendo tus archivos…</b> Puede tardar hasta un minuto por archivo. No cierres esta página.';
     try {
-      // un archivo por envío al script, así cada uno puede pesar hasta 30 MB
+      // un archivo por envío al script, así cada uno puede pesar hasta 35 MB
       const envio = new Date().toISOString().replace(/\D/g,'').slice(2,14) + '-' + Math.floor(Math.random()*900+100);
       for (let i = 0; i < fs.length; i++) {
         btn.textContent = fs.length > 1 ? `Subiendo ${i+1} de ${fs.length}…` : 'Subiendo…';
