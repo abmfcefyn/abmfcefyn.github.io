@@ -271,6 +271,11 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .acomp li{border:2px solid rgba(255,255,255,.4);border-radius:16px;padding:16px;display:grid;gap:4px;color:#fff}
 .acomp li b{font:900 16px Montserrat,sans-serif;text-transform:uppercase}
 .acomp li span{font-size:15px;opacity:.9}
+.nuevos{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;background:#fff;color:#14192B;border-left:6px solid #3E7BE6;border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.nuevos b{font:900 14px Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}.nuevos a{color:#1A409E;font-weight:700}.nuevos small{width:100%;color:#5A6278}
+[hidden]{display:none!important}.form .two{align-items:start}.form .btn:disabled{opacity:.5;cursor:not-allowed}
+.gracias{margin-bottom:18px}.aviso5{margin:6px 0 0;font-size:14px;background:#E8EEFB;color:#14192B;border-radius:8px;padding:8px 10px}
+.flist{margin:6px 0 0;padding-left:18px;font-size:14px}.flist .mal{color:#C0392B;text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -545,32 +550,116 @@ const carPage = c => {
 S.carreras = {t:'Carreras', i:'cap', d:'Cada carrera con sus planes viejo y nuevo, correlativas, plan de contingencia y reglamentos.', body:() =>
   GRUPOS.map(([g,t]) => group(t, CAR.filter(c=>c.g===g).map(c=>({e:c.e, t:c.n, d:c.ti, u:'#carrera-'+c.k})))).join('')};
 
-/* Apunteca: materias de ejemplo del ciclo básico; cada una abrirá su carpeta de Drive */
+/* Apunteca: una carpeta por materia (código del plan), datos en data/apunteca.json */
 const APU_ROOT = 'https://drive.google.com/drive/folders/1RcJzy73OZv8C52CC5bgIyUKOMHDh9pSt';
-const APU = [
- ['Nivelación','Ambientación Universitaria'],['Nivelación','Física y Química'],['Nivelación','Matemática'],
- ['1.er año','Análisis Matemático 1'],['1.er año','Álgebra Lineal'],['1.er año','Física 1'],['1.er año','Taller y Laboratorio'],['1.er año','Módulo de Inglés'],
- ['2.º año','Análisis Matemático 2'],['2.º año','Análisis Matemático 3'],['2.º año','Física 2'],['2.º año','Probabilidad y Estadística'],
- ['Últimos años','Ingeniería Económica y Legal'],['Últimos años','Higiene y Seguridad']
-];
-S.apunteca = {t:'Apunteca <span class="of">+apuntes</span>', i:'book', d:'Resúmenes, parciales y finales de cada materia, compartidos por estudiantes.', body:() =>
-  `<div class="search"><input id="q" type="search" placeholder="Buscá tu materia" aria-label="Buscar materia"><select id="yr" aria-label="Año"><option value="">Todos los años</option>${[...new Set(APU.map(a=>a[0]))].map(y=>`<option>${y}</option>`).join('')}</select></div>
-  <div id="apu"></div>
-  <p class="note">Materias de ejemplo del ciclo básico. Cada una va a abrir su propia carpeta de Drive cuando tengamos la estructura de +APUNTES; por ahora todas abren la carpeta principal.</p>`
+const APU_URL = ''; // web app de la Apunteca (subidas + nuevos apuntes)
+const DRIVE = id => 'https://drive.google.com/drive/folders/' + id;
+let APU_DATA = null;
+const apuData = () => APU_DATA ? Promise.resolve(APU_DATA) : fetch('data/apunteca.json').then(r => r.json()).then(d => (APU_DATA = d));
+const sinT = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const CORTO = c => c.replace('Ingeniería en ','Ing. ').replace('Ingeniería ','Ing. ').replace('Licenciatura en ','Lic. ').replace('Tecnicatura en ','Tec. ').replace('Profesorado en Ciencias Biológicas','Prof. Cs. Biológicas').replace('Ciencias Biológicas','Cs. Biológicas');
+S.apunteca = {t:'Apunteca <span class="of">+apuntes</span>', i:'book', d:'Resúmenes, parciales, prácticos y libros de cada materia, compartidos por estudiantes.', body:() =>
+  `<div id="apu-new"></div>
+  <div class="search"><input id="q" type="search" placeholder="Buscá tu materia o su código" aria-label="Buscar materia"><select id="car" aria-label="Carrera"><option value="">Todas las carreras</option>${CARRERAS.filter(c=>c!=='Otra').map(c=>`<option>${c}</option>`).join('')}</select></div>
+  <div id="apu"><p class="note">Cargando materias…</p></div>
+  <p class="note">Cada materia tiene su carpeta con el código del plan de estudios, y adentro: Resúmenes · Parciales y finales · Prácticos y guías · Libros y teóricos. Las materias que se comparten entre carreras tienen una sola carpeta.</p>`
   + group('Sumá <span class="of">tus apuntes</span>', [
-    {i:'folder', t:'Carpeta +APUNTES', d:'La carpeta completa de Drive, como hoy.', u:APU_ROOT, b:'Abrir Drive'},
-    {i:'pen', t:'Compartí un apunte', d:'Subí tu resumen o parcial para que lo revise el ABM.', u:P}
+    {i:'pen', e:'📤', t:'Compartí un apunte', d:'Subí hasta 5 archivos por vez. Los revisamos y te avisamos por mail cuando estén publicados.', u:'#compartir', b:'Subir apuntes'},
+    {i:'folder', t:'Carpeta completa', d:'Toda la Apunteca en Drive.', u:APU_ROOT, b:'Abrir Drive'}
   ])};
+const apuCard = m => ({i:'book', t:esc(m.f), d:esc(m.k[0]==='Todas' ? 'Ingreso (CINEU), todas las carreras' : m.k.length > 3 ? 'Compartida por ' + m.k.length + ' carreras' : m.k.map(CORTO).join(' · ')), u:m.id ? DRIVE(m.id) : APU_ROOT, b:'Ver apuntes'});
 const bindApu = () => {
   const box = document.getElementById('apu'); if (!box) return;
-  const q = document.getElementById('q'), yr = document.getElementById('yr');
-  const draw = () => {
-    const t = q.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-    const list = APU.filter(([y,m]) => (!yr.value || y===yr.value) && m.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(t));
-    const years = [...new Set(list.map(a=>a[0]))];
-    box.innerHTML = list.length ? years.map(y => group(esc(y), list.filter(a=>a[0]===y).map(([,m]) => ({i:'book', t:esc(m), d:'Resúmenes, parciales y finales.', u:APU_ROOT, b:'Ver apuntes'})))).join('') : '<p class="empty">No encontramos esa materia. Probá con otra palabra o escribinos para sumarla.</p>';
-  };
-  q.addEventListener('input', draw); yr.addEventListener('change', draw); draw();
+  const q = document.getElementById('q'), car = document.getElementById('car');
+  apuData().then(d => {
+    const draw = () => {
+      const t = sinT(q.value.trim()), c = car.value;
+      if (!t && !c) { box.innerHTML = '<p class="empty">Elegí tu carrera o escribí el nombre (o el código) de una materia.</p>' + group('Para empezar', [apuCard(d.materias[0])]); return; }
+      const list = d.materias.filter(m => (!c || m.k.includes(c) || m.k[0]==='Todas') && (!t || sinT(m.f + ' ' + m.c + ' ' + m.o.join(' ')).includes(t)));
+      box.innerHTML = list.length ? group(c ? esc(c) : 'Resultados', list.slice(0, 80).map(apuCard)) + (list.length > 80 ? '<p class="note">Hay más resultados: escribí un poco más del nombre.</p>' : '')
+        : '<p class="empty">No encontramos esa materia. Probá con otra palabra o con el código del plan.</p>';
+    };
+    q.addEventListener('input', draw); car.addEventListener('change', draw);
+    const pre = decodeURIComponent((location.hash.split('?q=')[1] || '')); if (pre) q.value = pre;
+    draw();
+  }).catch(() => { box.innerHTML = '<p class="empty">No pudimos cargar las materias. <a href="' + APU_ROOT + '">Abrí la Apunteca en Drive</a>.</p>'; });
+  const nb = document.getElementById('apu-new');
+  if (APU_URL && nb) fetch(APU_URL).then(r => r.json()).then(r => {
+    if (!r.nuevos || !r.nuevos.length) return;
+    nb.innerHTML = `<div class="nuevos" role="status"><b>🆕 Nuevos apuntes</b><span>${r.nuevos.map(n => `<a href="#apunteca?q=${encodeURIComponent(n.materia)}" data-m="${esc(n.materia)}">${esc(n.materia)}</a>`).join(' · ')}</span><small>Subidos en los últimos 30 días</small></div>`;
+    nb.querySelectorAll('a[data-m]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); q.value = a.dataset.m; car.value = ''; q.dispatchEvent(new Event('input')); }));
+  }).catch(() => {});
+};
+const TIPOS_APU = ['Resúmenes','Parciales y finales','Prácticos y guías','Libros y teóricos'];
+const COMPARTIR = () => `<div class="fc gracias"><p><b>¡Gracias por sumar material a la Apunteca! 💙</b></p>
+  <p>Cada resumen, parcial o guía que compartís le facilita la cursada a un montón de estudiantes de la FCEFyN. La Apunteca existe porque estudiantes como vos deciden compartir lo que tienen.</p>
+  <p>Antes de publicarlo, <b>alguien del equipo revisa cada archivo</b> y lo ubica en la carpeta de su materia. Cuando esté disponible <b>te avisamos por mail</b>.</p></div>
+  <form class="form" id="fapu" novalidate>
+  <h3 style="font:900 22px Montserrat,sans-serif;text-transform:uppercase">Compartí un apunte 📤</h3>
+  <div class="two"><div class="f"><label for="a-car">Carrera *</label><select id="a-car"><option value="">Elegí tu carrera</option>${CARRERAS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+  <fieldset class="f"><legend>Plan de estudios *</legend><div class="chips">${chips('a-plan',['Plan nuevo','Plan viejo'],'radio')}</div></fieldset></div>
+  <div class="f"><label for="a-mat">Materia *</label><select id="a-mat" disabled><option value="">Primero elegí tu carrera</option></select></div>
+  <div class="f" id="a-otra-w" hidden><label for="a-otra">Escribí el nombre de la materia *</label><input id="a-otra" placeholder="Como figura en tu plan"></div>
+  <p class="note" id="a-viejo" hidden>Si cursás el plan viejo y tu materia cambió de nombre, elegí la equivalente del plan nuevo. Si no la encontrás, elegí "Otra materia" y escribila.</p>
+  <div class="two"><div class="f"><label for="a-anio">Año de cursado *</label><select id="a-anio"><option value="">Elegí</option><option>Ingreso (CINEU)</option><option>1º año</option><option>2º año</option><option>3º año</option><option>4º año</option><option>5º año</option><option>6º año</option></select></div>
+  <fieldset class="f"><legend>¿Qué es? *</legend><div class="chips">${chips('a-tipo',TIPOS_APU,'radio')}</div></fieldset></div>
+  <div class="f"><label for="a-files">Archivos * <small style="font-weight:400">(PDF, imágenes, Word, PowerPoint, Excel o ZIP)</small></label><input id="a-files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.txt">
+  <p class="aviso5">📎 <b>Máximo 5 archivos por envío</b> (hasta 10 MB cada uno). Si tenés más, mandá este formulario de nuevo con los que faltan.</p><ul id="a-list" class="flist"></ul></div>
+  <div class="two"><div class="f"><label for="a-nombre">Tu nombre <small style="font-weight:400">(opcional)</small></label><input id="a-nombre" autocomplete="name"></div>
+  <div class="f"><label for="a-mail">Mail * <small style="font-weight:400">(para avisarte cuando se publique)</small></label><input id="a-mail" type="email" autocomplete="email"></div></div>
+  <div class="f"><label for="a-com">Comentario</label><textarea id="a-com" rows="2" placeholder="Profe, cuatrimestre, si está resuelto…"></textarea></div>
+  <p class="err" id="a-err" role="alert"></p>
+  ${APU_URL ? '' : '<p class="note"><b>Muy pronto</b> vas a poder enviar tus apuntes desde acá. Estamos terminando de conectar la Apunteca.</p>'}
+  <button class="btn" type="submit" ${APU_URL ? '' : 'disabled'}>Enviar apuntes</button>
+  <div class="ok" id="a-ok" role="status"></div>
+</form>`;
+const MAX_ARCH = 5, MAX_MB = 10;
+const leer64 = f => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(f); });
+const bindCompartir = () => {
+  const f = document.getElementById('fapu'); if (!f) return;
+  const $ = id => document.getElementById(id);
+  const car = $('a-car'), mat = $('a-mat'), files = $('a-files');
+  apuData().then(d => {
+    const fill = () => {
+      const c = car.value;
+      if (!c) { mat.disabled = true; mat.innerHTML = '<option value="">Primero elegí tu carrera</option>'; return; }
+      const list = d.materias.filter(m => c === 'Otra' || m.k.includes(c) || m.k[0]==='Todas');
+      mat.disabled = false;
+      mat.innerHTML = '<option value="">Elegí la materia</option>' + list.map(m => `<option>${esc(m.f)}</option>`).join('') + '<option value="__otra">Otra materia (escribila)</option>';
+    };
+    car.addEventListener('change', fill);
+  });
+  mat.addEventListener('change', () => { $('a-otra-w').hidden = mat.value !== '__otra'; });
+  f.addEventListener('change', ev => { if (ev.target.name === 'a-plan') $('a-viejo').hidden = ev.target.value !== 'Plan viejo'; });
+  files.addEventListener('change', () => {
+    const fs = [...files.files];
+    $('a-list').innerHTML = fs.map((x, i) => `<li class="${i >= MAX_ARCH || x.size > MAX_MB*1048576 ? 'mal' : ''}">${esc(x.name)} <small>${(x.size/1048576).toFixed(1)} MB</small></li>`).join('');
+    $('a-err').textContent = fs.length > MAX_ARCH ? `Elegiste ${fs.length} archivos: el máximo es ${MAX_ARCH}. Mandá los demás en otro envío.` : '';
+  });
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const v = id => $(id).value.trim();
+    const plan = f.querySelector('input[name="a-plan"]:checked'), tipo = f.querySelector('input[name="a-tipo"]:checked');
+    const materia = mat.value === '__otra' ? v('a-otra') : mat.value;
+    const fs = [...files.files];
+    let msg = '';
+    if (!car.value || !plan || !materia || !v('a-anio') || !tipo || !v('a-mail')) msg = 'Completá todos los campos con asterisco.';
+    else if (!fs.length) msg = 'Elegí al menos un archivo.';
+    else if (fs.length > MAX_ARCH) msg = `El máximo es ${MAX_ARCH} archivos por envío. Mandá los demás en otro envío.`;
+    else if (fs.some(x => x.size > MAX_MB*1048576)) msg = `Cada archivo puede pesar hasta ${MAX_MB} MB.`;
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('a-mail'))) msg = 'Revisá el mail.';
+    $('a-err').textContent = msg; if (msg || !APU_URL) return;
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Subiendo…';
+    try {
+      const archivos = await Promise.all(fs.map(async x => ({nombre:x.name, mime:x.type, base64: await leer64(x)})));
+      await fetch(APU_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify({carrera:car.value, plan:plan.value, materia, anio:v('a-anio'), tipo:tipo.value, nombre:v('a-nombre'), mail:v('a-mail'), comentario:v('a-com'), archivos})});
+      const ok = $('a-ok');
+      ok.innerHTML = `<b>¡Gracias${v('a-nombre') ? ', ' + esc(v('a-nombre').split(' ')[0]) : ''}! 💙</b> Recibimos ${fs.length === 1 ? 'tu archivo' : 'tus ' + fs.length + ' archivos'} de <b>${esc(materia)}</b>. Alguien del equipo lo va a revisar y te avisamos a <b>${esc(v('a-mail'))}</b> cuando esté en la Apunteca.<br><br>¿Tenés más? Elegí otros archivos y volvé a enviar.`;
+      ok.classList.add('on'); files.value = ''; $('a-list').innerHTML = '';
+    } catch (e) { $('a-err').textContent = 'No pudimos subir tus archivos. Probá de nuevo en un rato o escribinos por Instagram.'; }
+    btn.disabled = false; btn.textContent = 'Enviar apuntes';
+  });
 };
 const QUIENES = `<section class="qs" aria-labelledby="qs-h"><h2 id="qs-h">¿Quiénes <span class="of">somos?</span></h2>
   <p>Somos un grupo de estudiantes que trabajamos día a día para mejorar nuestra facultad. Hoy conducimos el Centro de Estudiantes con el acompañamiento de las 19 carreras de nuestra facultad.</p>
@@ -860,6 +949,7 @@ const EXTRA = {
   'becas-unc': {parent:'becas', t:'Becas <span class="of">de la UNC</span>', d:'Todas las becas de la Universidad, una por una.', body:BECAS_UNC},
   imprenta: {parent:'servicios', t:'Imprenta <span class="of">del centro</span>', d:'Tus apuntes impresos al costo, en 48 horas hábiles.', body:IMPRENTA},
   fotocopiadora: {parent:'servicios', t:'Fotocopiadora <span class="of">del centro</span>', d:'Imprimí gratis tus apuntes, todos los días.', body:FOTO},
+  compartir: {parent:'apunteca', t:'Compartí <span class="of">un apunte</span>', d:'Sumá tu material a la Apunteca: lo revisamos y te avisamos cuando esté publicado.', body:COMPARTIR},
   sumate: {t:'Sumate <span class="of">al centro</span>', d:'El centro lo hacemos entre todos. Contanos quién sos y en qué te gustaría participar.', body:SUMATE},
   'nuevos-planes': {parent:'planes', t:'Conocé <span class="of">los nuevos planes</span>', d:'El plan de estudios vigente de cada carrera. Tocá para descargarlo.', body:() => GRUPOS.map(([g,t]) => group(t, CAR.filter(c=>c.g===g).map(c=>({e:c.e, t:c.n, d:c.np[0]+(c.np[2]?' en PDF':' en la página de la facultad'), u:c.np[2]||c.np[1], b:'Descargar'})))).join('')},
   inscripcion: {parent:'ingreso', t:'Clases <span class="of">de apoyo</span>', d:'Academia ABM: clases paralelas 100% gratuitas para vos.', body:formHTML},
@@ -868,7 +958,7 @@ const EXTRA = {
   paralelas: {parent:'ingreso', t:'Clases paralelas <span class="of">de apoyo</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
-const SE_EXTRA = {ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
+const SE_EXTRA = {compartir:'📤', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
 /* Envío a la hoja "Inscripciones página web ABM" (Apps Script) */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyah5KrOFFjgRwKUyeaga684hv7-sjBVNfwbCp2CF3rqgMdXF1izJKK65NN82mEPpX7/exec';
 const enviar = async data => {
@@ -908,7 +998,7 @@ const head = document.getElementById('head'), body = document.getElementById('bo
 const tile = k => { const s = S[k]; return `<a class="tile${k==='ingreso'?' big':''}" href="#${k}"><span class="emo" aria-hidden="true">${SE[k]||E[s.i]}</span><div><h3>${s.t}</h3><p>${s.d}</p></div><span class="arr" aria-hidden="true">→</span></a>`; };
 
 const route = () => {
-  const k = (location.hash || '#inicio').slice(1);
+  const k = (location.hash || '#inicio').slice(1).split('?')[0];
   if (k === 'falta') return;
   const ck = k.startsWith('carrera-') && CAR.find(c => 'carrera-'+c.k === k);
   if (ck) {
@@ -924,7 +1014,7 @@ const route = () => {
     head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp') document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindForm(); bindApu(); bindSumate(); bindAyuda();
+    bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir();
   } else {
     head.parentElement.classList.remove('sub');
     head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><nav class="portal" aria-label="Secciones">${ORDER.slice(0,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
