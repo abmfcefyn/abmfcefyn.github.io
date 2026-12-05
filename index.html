@@ -213,6 +213,18 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .join .go b{color:#FF8A2A;font-size:22px}
 @media(max-width:680px){.join{grid-template-columns:1fr}.join .go{justify-content:center}}
 .fc{max-width:760px;display:grid;gap:18px}
+.cat{margin:28px 0 8px}.cat h2{margin:0 0 6px;font:900 clamp(24px,3.4vw,36px)/1.05 Montserrat,sans-serif;text-transform:uppercase;color:#fff}
+.cat>p{margin:0 0 14px;color:#C9D3EE;max-width:70ch}
+.libros{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.libro{background:#fff;color:#16213E;border-radius:16px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.libro .tg{font:800 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#1A409E}
+.libro h3{margin:0;font:800 16px/1.25 Montserrat,sans-serif}
+.libro .pr{font:900 20px Montserrat,sans-serif;color:#1A409E}
+.libro .pr small{font:700 11px Inter,sans-serif;background:#E8EEFB;color:#1A409E;border-radius:99px;padding:3px 8px;margin-left:6px;vertical-align:middle;text-transform:uppercase}
+.libro p{margin:0;font-size:14px;color:#4A5577}
+.libro a{justify-self:start;margin-top:4px;font:700 14px Inter,sans-serif;color:#fff;background:#25A35A;border-radius:99px;padding:8px 14px;text-decoration:none}
+.libro a.pl{background:#1A409E}
+.cat .mas{margin-top:12px}
 .fc .big{display:flex;align-items:center;gap:18px;background:#fff;color:#1A409E;border-radius:20px;padding:clamp(20px,3vw,32px)}
 .fc .big .n{font:900 clamp(56px,9vw,92px)/.9 Montserrat,sans-serif}
 .fc .big b{display:block;font:900 clamp(20px,2.6vw,28px)/1.1 Montserrat,sans-serif;text-transform:uppercase}
@@ -261,6 +273,17 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .qs h2{margin:0;font:900 clamp(28px,4.4vw,48px)/1 Montserrat,sans-serif;text-transform:uppercase;color:#fff}
 .qs p{margin:0;font-size:clamp(16px,1.6vw,19px);line-height:1.6;max-width:70ch;color:#fff}
 .qs .ref{font:900 1.05em Montserrat,sans-serif;letter-spacing:.04em}
+.mesas{margin:clamp(22px,3vw,32px) 0 0;padding:clamp(20px,3vw,34px);border-radius:22px;border:2px solid rgba(255,255,255,.5);background:var(--abm);display:grid;gap:16px}
+.mesas h2{margin:0;font:900 clamp(24px,3.6vw,40px)/1 Montserrat,sans-serif;text-transform:uppercase;color:#fff}
+.mesas .ll{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.mesas .l{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;color:#fff}
+.mesas .l b{display:block;font:800 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.85}
+.mesas .l span{display:block;font:900 clamp(18px,2vw,22px)/1.2 Montserrat,sans-serif;margin-top:4px}
+.mesas .l.ya{opacity:.45}.mesas .l.ya span{text-decoration:line-through}
+.mesas .no{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;color:#fff;font-size:clamp(17px,1.8vw,21px);font-weight:700}
+.mesas .no .ar{color:#F7931E;font-size:1.4em;line-height:1}
+.mesas .no .btn{background:#fff;color:#1A409E}
+.mesas small{color:#fff;opacity:.8}
 .mods{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:28px}
 .mod{background:#fff;color:#14192B;border-radius:18px;padding:clamp(16px,2.4vw,24px);display:grid;gap:8px;align-content:start}
 .mod h3{margin:0;font:900 20px Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}
@@ -684,6 +707,11 @@ const bindCompartir = () => {
     btn.disabled = false; btn.textContent = 'Enviar apuntes';
   });
 };
+const MESAS_LL = [['Diciembre · 1.º llamado','30 nov al 4 dic 2026','2026-12-04'],['Diciembre · 2.º llamado','14 al 18 dic 2026','2026-12-18'],['Febrero · 1.º llamado','1 al 5 feb 2027','2027-02-05'],['Febrero · 2.º llamado','15 al 19 feb 2027','2027-02-19']];
+const MESAS = () => { const hoy = new Date().toISOString().slice(0,10); const ep = x => x[0].split(' ')[0], vivas = new Set(MESAS_LL.filter(x => x[2] >= hoy).map(ep)), ll = MESAS_LL.filter(x => vivas.has(ep(x)));
+  return ll.length ? `<section class="mesas" aria-labelledby="ms-h"><h2 id="ms-h">Próximas <span class="of">mesas de examen</span> 📝</h2><div class="ll">${ll.map(([t,f,h]) => `<div class="l${h < hoy ? ' ya' : ''}"><b>${t}</b><span>${f}</span></div>`).join('')}</div>
+  <div class="no"><span>¿No sabés qué día rendís?</span><span class="ar" aria-hidden="true">➜</span><a class="btn" href="https://docs.google.com/document/d/1XosXeq4XRsyV9oxpa-px-o4ycYT0Qwcxs1RNpcG1BBA/edit" rel="noopener">Ver cronograma de finales <b>→</b></a></div>
+  <small>Fechas del calendario académico 2026 de la FCEFyN. La inscripción a cada mesa se hace por SIU Guaraní.</small></section>` : ''; };
 const QUIENES = `<section class="qs" aria-labelledby="qs-h"><h2 id="qs-h">¿Quiénes <span class="of">somos?</span></h2>
   <p>Somos un grupo de estudiantes que trabajamos día a día para mejorar nuestra facultad. Hoy conducimos el Centro de Estudiantes con el acompañamiento de las 19 carreras de nuestra facultad.</p>
   <p>Somos <span class="ref">REFORMISTAS</span>: creemos en la importancia de la excelencia académica, asumimos la responsabilidad de nuestro rol de representación en el Centro y en los Consejos, y entendemos lo importante de devolverle a la sociedad lo que aprendemos en la universidad, buscando soluciones concretas mediante la ciencia y la tecnología y llevando las innovaciones a la gente a través de la extensión universitaria.</p></section>`;
@@ -807,6 +835,38 @@ const IMPRENTA = () => `<div class="fc">
   <p>Los pedidos tardan <b>48 horas hábiles</b> en estar listos.</p>
   <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1iHn5DoSNUQa0MRRnhjjrVcJRUIhbtH-em-2NRDXeeoY/viewform" rel="noopener">Hacé tu pedido acá <b>→</b></a><div><small>¿Querés imprimir pocas hojas?</small><div><a href="#fotocopiadora" style="color:#fff;font-weight:700">Usá la fotocopiadora gratis →</a></div></div></div>
 </div>`;
+const FERIA_PL = [['Primer año','1Mk84D9fkjI1LHIHsSkyM45WLglaP0rzlhbJaT50jiG8'],['Segundo año','1nAefgarUbKl3gIkzvLvwoeUKtajXb3jAjL5mu32UnxQ'],['Tercer año','12gkmuLDHEyNRl2OzruVjfyfXDC8ilL-lN_Hvv-dCfes'],['Cuarto y quinto año','1f5OxuGkxwAZvwrU-BA3gUhk7qI20g9NCNclcUv7F1PQ'],['Tableros','18vZtpPjA-NRPPYdzvhg8IdGwUF3AkrJIA7pidvy0uys']];
+let _feria = null;
+const feriaData = () => _feria || (_feria = (() => {
+  const d = new Date(); d.setFullYear(d.getFullYear() - 1); const desde = d.toISOString().slice(0,10);
+  const gv = (id, q) => fetch(`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json&tq=${encodeURIComponent(q)}`).then(r => r.text()).then(t => JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)).table.rows || []);
+  const val = c => c == null ? '' : String(c.f != null && typeof c.v !== 'string' ? (typeof c.v === 'number' && c.v > 1e8 ? c.v : c.f) : c.v != null ? c.v : '').trim();
+  return Promise.all(FERIA_PL.map(([anio, id]) => {
+    const tab = anio === 'Tableros';
+    const q = tab ? `select A,B,C,D,E,F where B is not null and A > date '${desde}' order by A desc` : `select A,B,C,D,E,F,G,H where C is not null and A > date '${desde}' order by A desc`;
+    return gv(id, q).then(rows => rows.map(r => { const c = r.c.map(val);
+      return tab ? {anio, id, materia:'Tablero', libro:c[1], precio:c[3], formato:'', estado:c[2] ? 'Incluye: ' + c[2] : '', nombre:c[4], tel:c[5]}
+                 : {anio, id, materia:c[1], libro:c[2], precio:c[3], formato:c[4], estado:c[5], nombre:c[6], tel:c[7]}; })).catch(() => null);
+  })).then(r => r.some(x => x) ? r.flat().filter(Boolean) : null);
+})());
+const waLink = (tel, libro) => { let n = String(tel).replace(/\D/g,''); if (n.startsWith('54')) n = n.slice(2); if (n.startsWith('0')) n = n.slice(1); if (n.startsWith('9') && n.length === 11) n = n.slice(1); n = n.replace(/^(\d{2,4})15(\d{6,8})$/, '$1$2'); return n.length === 10 ? `https://wa.me/549${n}?text=${encodeURIComponent('¡Hola! Vi tu publicación de "' + libro + '" en la Feria del Libro del ABM. ¿Sigue disponible?')}` : ''; };
+const bindFeria = () => {
+  const box = document.getElementById('libros'); if (!box) return;
+  const q = document.getElementById('fq'), fa = document.getElementById('fa'), mas = document.getElementById('fmas'); let lim = 24;
+  feriaData().then(all => {
+    if (!all) { box.innerHTML = '<p class="note">No pudimos cargar las publicaciones. Abrí la planilla de tu año más abajo.</p>'; return; }
+    const pinta = () => {
+      const t = sinT(q.value.trim()), a = fa.value;
+      const r = all.filter(x => (!a || x.anio === a) && (!t || sinT(x.materia + ' ' + x.libro + ' ' + x.estado).includes(t)));
+      box.innerHTML = r.length ? r.slice(0, lim).map(x => { const w = waLink(x.tel, x.libro), pr = String(x.precio).replace(/^\$\s*/, '');
+        return `<article class="libro"><span class="tg">${x.anio === 'Tableros' ? 'Tableros' : esc(x.materia) + ' · ' + esc(x.anio)}</span><h3>${esc(x.libro)}</h3><div class="pr">${pr ? '$' + esc(pr) : 'Consultar'}${x.formato ? `<small>${esc(x.formato.toLowerCase())}</small>` : ''}</div>${x.estado ? `<p>${esc(x.estado)}</p>` : ''}${x.nombre ? `<p>Vende: ${esc(x.nombre.split(' ')[0])}</p>` : ''}${w ? `<a href="${w}" rel="noopener">Escribile por WhatsApp</a>` : `<a class="pl" href="https://docs.google.com/spreadsheets/d/${x.id}/edit" rel="noopener">Ver contacto en la planilla</a>`}</article>`; }).join('')
+        : '<p class="note">No encontramos publicaciones con esa búsqueda. ¡Probá con otra palabra o mirá la planilla del año!</p>';
+      mas.innerHTML = r.length > lim ? `<button class="btn" type="button">Ver más (${r.length - lim})</button>` : '';
+      if (mas.firstChild) mas.firstChild.onclick = () => { lim += 24; pinta(); };
+    };
+    q.oninput = fa.onchange = () => { lim = 24; pinta(); }; pinta();
+  });
+};
 const FERIA = () => `<div class="fc">
   <div class="big"><span class="em">📖</span><div><b>Feria del Libro digital</b><span>libros, apuntes y tableros de estudiante a estudiante</span></div></div>
   <p>La Feria del Libro del centro es <b>100% digital</b>: un lugar para que los libros, apuntes y tableros que ya no usás le sirvan a otro estudiante de la FCEFyN.</p>
@@ -816,7 +876,12 @@ const FERIA = () => `<div class="fc">
   <li>Tu publicación aparece en la planilla de ese año.</li>
   <li><b>Si comprás:</b> abrí la planilla del año, buscá la materia y escribile directamente a quien vende.</li>
   <li>El precio y la entrega los arreglan entre ustedes.</li></ol>
-</div>` + group('Quiero <span class="of">comprar</span>', [
+</div>
+<section class="cat" aria-labelledby="cat-h"><h2 id="cat-h">Disponible <span class="of">ahora</span></h2>
+  <p>Lo que publicaron en el último año. Buscá por materia o libro y escribile directo a quien vende.</p>
+  <div class="search"><input id="fq" type="search" placeholder="Buscá una materia o un libro" aria-label="Buscar en la feria"><select id="fa" aria-label="Año"><option value="">Todos los años</option>${FERIA_PL.map(x => `<option>${x[0]}</option>`).join('')}</select></div>
+  <div id="libros" class="libros"><p class="note">Cargando publicaciones…</p></div><div class="mas" id="fmas"></div>
+</section>` + group('Quiero <span class="of">comprar</span>', [
     {e:'1️⃣', t:'Primer año', d:'Libros y apuntes en venta.', u:'https://docs.google.com/spreadsheets/d/1Mk84D9fkjI1LHIHsSkyM45WLglaP0rzlhbJaT50jiG8/edit?usp=sharing', b:'Ver planilla'},
     {e:'2️⃣', t:'Segundo año', d:'Libros y apuntes en venta.', u:'https://docs.google.com/spreadsheets/d/1nAefgarUbKl3gIkzvLvwoeUKtajXb3jAjL5mu32UnxQ/edit?usp=sharing', b:'Ver planilla'},
     {e:'3️⃣', t:'Tercer año', d:'Libros y apuntes en venta.', u:'https://docs.google.com/spreadsheets/d/12gkmuLDHEyNRl2OzruVjfyfXDC8ilL-lN_Hvv-dCfes/edit?usp=sharing', b:'Ver planilla'},
@@ -1038,11 +1103,11 @@ const route = () => {
     head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir();
+    bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); bindFeria();
   } else {
     head.parentElement.classList.remove('sub');
     head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><nav class="portal" aria-label="Secciones">${ORDER.slice(0,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
-    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a><div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
+    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>${MESAS()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
       {i:'pen', t:'Inscripción a clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#inscripcion', hi:1, b:'Inscribirme'},
       {i:'user', t:'SIU Guaraní', d:'Materias, exámenes y certificados.', u:'https://autogestion.guarani.unc.edu.ar/'},
       {i:'lap', t:'Aula Virtual', d:'Material de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
