@@ -302,7 +302,7 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .nuevos b{font:900 14px Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}.nuevos a{color:#1A409E;font-weight:700}.nuevos small{width:100%;color:#5A6278}
 [hidden]{display:none!important}.form .two{align-items:start}.form .btn:disabled{opacity:.5;cursor:not-allowed}
 .gracias{margin-bottom:18px}.aviso5{margin:6px 0 0;font-size:14px;background:#E8EEFB;color:#14192B;border-radius:8px;padding:8px 10px}
-.flist{margin:6px 0 0;padding-left:18px;font-size:14px}.flist .mal{color:#C0392B;text-decoration:line-through}
+.flist{margin:6px 0 0;padding-left:18px;font-size:14px}.flist .qx{border:0;background:none;color:#C0392B;font-weight:700;cursor:pointer;padding:2px 6px;font-size:14px}.flist .mal{color:#C0392B;text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -636,7 +636,7 @@ const COMPARTIR = () => `<div class="fc gracias"><p><b>¡Gracias por sumar mater
   <div class="two"><div class="f"><label for="a-anio">¿En qué año la cursaste? *</label><select id="a-anio"><option value="">Elegí</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>Otro</option></select></div>
   <fieldset class="f"><legend>¿Qué es? * <small style="font-weight:400">(podés marcar más de una)</small></legend><div class="chips">${chips('a-tipo',TIPOS_APU,'checkbox')}</div></fieldset></div>
   <div class="f"><label for="a-files">Archivos * <small style="font-weight:400">(PDF, imágenes, Word, PowerPoint, Excel o ZIP)</small></label><input id="a-files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.txt">
-  <p class="aviso5">📎 <b>Máximo 5 archivos por envío</b> (hasta 35 MB cada uno). Si tenés más, mandá este formulario de nuevo con los que faltan.</p><ul id="a-list" class="flist"></ul></div>
+  <p class="aviso5">📎 <b>Máximo 5 archivos por envío</b> (hasta 35 MB cada uno). Podés agregarlos de a uno o varios juntos. Si tenés más, mandá este formulario de nuevo con los que faltan.</p><ul id="a-list" class="flist"></ul></div>
   <div class="two"><div class="f"><label for="a-nombre">Tu nombre <small style="font-weight:400">(opcional)</small></label><input id="a-nombre" autocomplete="name"></div>
   <div class="f"><label for="a-mail">Mail * <small style="font-weight:400">(para avisarte cuando se publique)</small></label><input id="a-mail" type="email" autocomplete="email"></div></div>
   <div class="f"><label for="a-com">Comentario</label><textarea id="a-com" rows="2" placeholder="Profe, cuatrimestre, si está resuelto…"></textarea></div>
@@ -673,17 +673,22 @@ const bindCompartir = () => {
   });
   mat.addEventListener('change', () => { $('a-otra-w').hidden = mat.value !== '__otra'; });
   f.addEventListener('change', ev => { if (ev.target.name === 'a-plan') $('a-viejo').hidden = ev.target.value !== 'Plan viejo'; });
+  let sel = [];
+  const pintaSel = () => {
+    $('a-list').innerHTML = sel.map((x, i) => `<li class="${i >= MAX_ARCH || x.size > MAX_MB*1048576 ? 'mal' : ''}">${esc(x.name)} <small>${(x.size/1048576).toFixed(1)} MB</small> <button type="button" class="qx" data-i="${i}" aria-label="Quitar ${esc(x.name)}">✕</button></li>`).join('');
+    $('a-err').textContent = sel.length > MAX_ARCH ? `Elegiste ${sel.length} archivos: el máximo es ${MAX_ARCH}. Quitá algunos o mandalos en otro envío.` : '';
+  };
   files.addEventListener('change', () => {
-    const fs = [...files.files];
-    $('a-list').innerHTML = fs.map((x, i) => `<li class="${i >= MAX_ARCH || x.size > MAX_MB*1048576 ? 'mal' : ''}">${esc(x.name)} <small>${(x.size/1048576).toFixed(1)} MB</small></li>`).join('');
-    $('a-err').textContent = fs.length > MAX_ARCH ? `Elegiste ${fs.length} archivos: el máximo es ${MAX_ARCH}. Mandá los demás en otro envío.` : '';
+    [...files.files].forEach(x => { if (!sel.some(y => y.name === x.name && y.size === x.size)) sel.push(x); });
+    files.value = ''; pintaSel();
   });
+  $('a-list').addEventListener('click', ev => { const b = ev.target.closest('.qx'); if (b) { sel.splice(+b.dataset.i, 1); pintaSel(); } });
   f.addEventListener('submit', async ev => {
     ev.preventDefault();
     const v = id => $(id).value.trim();
     const plan = f.querySelector('input[name="a-plan"]:checked'), tipos = [...f.querySelectorAll('input[name="a-tipo"]:checked')].map(x => x.value);
     const materia = mat.value === '__otra' ? v('a-otra') : mat.value;
-    const fs = [...files.files];
+    const fs = sel.slice();
     let msg = '';
     if (!car.value || !plan || !materia || !v('a-anio') || !tipos.length || !v('a-mail')) msg = 'Completá todos los campos con asterisco.';
     else if (!fs.length) msg = 'Elegí al menos un archivo.';
@@ -705,7 +710,7 @@ const bindCompartir = () => {
       }
       const ok = $('a-ok');
       ok.innerHTML = `<b>¡Gracias${v('a-nombre') ? ', ' + esc(v('a-nombre').split(' ')[0]) : ''}! 💙</b> Recibimos ${fs.length === 1 ? 'tu archivo' : 'tus ' + fs.length + ' archivos'} de <b>${esc(materia)}</b>. Alguien del equipo lo va a revisar y te avisamos a <b>${esc(v('a-mail'))}</b> cuando esté en la Apunteca.<br><br>¿Tenés más? Elegí otros archivos y volvé a enviar.`;
-      ok.classList.add('on'); files.value = ''; $('a-list').innerHTML = '';
+      ok.classList.add('on'); files.value = ''; sel = []; $('a-list').innerHTML = '';
     } catch (e) { $('a-ok').classList.remove('on'); $('a-ok').innerHTML = ''; $('a-err').textContent = 'No pudimos subir tus archivos. Probá de nuevo en un rato o escribinos por Instagram.'; }
     btn.disabled = false; btn.textContent = 'Enviar apuntes';
   });
