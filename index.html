@@ -731,8 +731,8 @@ const PRE = 'https://preinscripcion.guarani.unc.edu.ar/preinscripcion/';
 const DESP = 'Escribí a Despacho de Estudiantes: <a href="mailto:inscripcionesbio@fcefyn.unc.edu.ar">inscripcionesbio@fcefyn.unc.edu.ar</a> si vas a Biología o Profesorado, o <a href="mailto:inscripciones@fcefyn.unc.edu.ar">inscripciones@fcefyn.unc.edu.ar</a> para Ingenierías, Geología, Tecnicaturas o Hidrometeorología.';
 const AY_PATHS = [['primera','Me inscribo por primera vez a la UNC'],['otra','Vengo de otra carrera de la UNC'],['ext','Terminé el secundario en el exterior']];
 const AY = [
- {k:'p1', t:'Preinscripción por Guaraní', only:['primera','ext'], q:[
-  ['usr','¿Creaste tu usuario en la página de preinscripción?','Con tu mail, una clave y tus datos tal cual figuran en el DNI.', [`Entrá a <a href="${PRE}" rel="noopener">preinscripcion.guarani.unc.edu.ar</a> y tocá <b>Registrate</b>.`, 'Escribí nombre y apellido <b>tal cual están en el documento</b>: después no se pueden cambiar y solo se acepta una preinscripción por DNI.', 'Anotate la respuesta de la pregunta secreta, respetando mayúsculas y signos.', 'Marcá "No soy un robot" y tocá <b>Generar usuario</b>.']],
+ {k:'p1', t:'Preinscripción por Guaraní', only:['primera','ext'], gate:'Ojo con la página: la preinscripción se hace en <b>preinscripcion.guarani.unc.edu.ar/preinscripcion</b>. No es <b>autogestion.guarani.unc.edu.ar</b>: esa es para inscribirte a materias, más adelante.', q:[
+  ['usr','¿Creaste tu usuario en la página de preinscripción?','En preinscripcion.guarani.unc.edu.ar, con tu mail, una clave y tus datos tal cual figuran en el DNI.', [`Entrá a <a href="${PRE}" rel="noopener">preinscripcion.guarani.unc.edu.ar/preinscripcion</a> (no a autogestión) y tocá <b>Registrate</b>.`, 'Escribí nombre y apellido <b>tal cual están en el documento</b>: después no se pueden cambiar y solo se acepta una preinscripción por DNI.', 'Anotate la respuesta de la pregunta secreta, respetando mayúsculas y signos.', 'Marcá "No soy un robot" y tocá <b>Generar usuario</b>.']],
   ['mail','¿Confirmaste tu cuenta desde el mail que te llegó?','', ['Buscá el mail en <b>correo no deseado (spam)</b>.', 'Abrí el enlace del mail para confirmar tu usuario y clave, y volvé a la página de preinscripción.']],
   ['car','¿Elegiste tu carrera?','', ['Solo se puede en las fechas de inscripción del Calendario CINEU.', 'Entrá con tu mail y clave y tocá <b>Elegir carrera</b>.', 'Elegí: Facultad de Ciencias Exactas, Físicas y Naturales, tu carrera, Sede única, Presencial y el período. Tocá <b>Aceptar</b>.']],
   ['dat','¿Cargaste tus datos personales y tocaste Guardar en cada sección?','', ['Tocá <b>Guardar</b> cada vez que terminás una sección; si no, no se guarda.', 'Si todavía no vivís en Córdoba, poné tu domicilio actual y actualizalo en Guaraní cuando te mudes.', `Si tu escuela no aparece en la lista: ${DESP} Mandá el nombre completo y la dirección de la escuela (mejor si adjuntás el certificado) y esperá que la den de alta.`]],
@@ -754,7 +754,7 @@ const AY = [
   ['gua','¿Vinculaste tu usuario UNC con Guaraní?','', ['Entrá a <a href="https://mi.unc.edu.ar" rel="noopener">mi.unc.edu.ar</a> y abrí el menú (las tres líneas de arriba a la izquierda).', 'Tocá <b>Trámites → Guaraní: Iniciar trámite → Habilitar servicio</b>.']]
  ]},
  {k:'p3', t:'Inscripción a materias', q:[
-  ['ent','¿Pudiste entrar a Guaraní con "Ingresar con Usuario UNC"?','', ['Entrá a <a href="https://autogestion.guarani.unc.edu.ar/" rel="noopener">autogestion.guarani.unc.edu.ar</a> y usá tu usuario y contraseña del mail UNC.', 'Si no te deja, revisá que hayas vinculado Guaraní (último punto del paso anterior).']],
+  ['ent','¿Pudiste entrar a Guaraní con "Ingresar con Usuario UNC"?','Ahora sí es autogestion.guarani.unc.edu.ar, no la página de preinscripción.', ['Entrá a <a href="https://autogestion.guarani.unc.edu.ar/" rel="noopener">autogestion.guarani.unc.edu.ar</a> y usá tu usuario y contraseña del mail UNC.', 'Si no te deja, revisá que hayas vinculado Guaraní (último punto del paso anterior).']],
   ['ing','¿Te inscribiste en comisiones que dicen "Ingresante"?','', ['Si sos ingresante, elegí siempre comisiones <b>Ingresante</b>, no "Recursante" ni "Reparcializado".', 'Para cambiarte: <b>Inscripción a materias</b> → elegí la materia → <b>Dar de baja</b>, y después inscribite en la comisión correcta.']],
   ['cup','¿Encontraste lugar en alguna comisión?','', ['Si la barra está en <b>rojo</b>, esa comisión está llena: probá otra de ingresantes.', 'Si no queda cupo en <b>ninguna</b> comisión de ingresantes, escribí a <a href="mailto:cineu@fcefyn.unc.edu.ar">cineu@fcefyn.unc.edu.ar</a> con tu carrera y la materia.']],
   ['rep','¿Ves tus materias en Reportes → Mis inscripciones?','', ['Si no aparecen, la inscripción no se hizo: volvé a <b>Inscripción a materias</b> e inscribite de nuevo.']]
@@ -764,6 +764,8 @@ const AY = [
   ['mat','¿Ves tus materias adentro?','', ['Las materias se cargan entre 24 y 48 horas antes de que empiece el cursado.', 'Si ya empezó y no las ves, escribile al coordinador o docente de la materia.']]
  ]}
 ];
+/* capturas del manual por pregunta: 'p1.usr': [['img/ayuda/archivo.png','descripción']] */
+const AY_IMG = {};
 const AY_KEY = 'abm-ayuda-inscripcion';
 const ayLoad = () => { try { return JSON.parse(localStorage.getItem(AY_KEY)) || {}; } catch(e) { return {}; } };
 const aySave = st => { try { localStorage.setItem(AY_KEY, JSON.stringify(st)); } catch(e) {} };
@@ -780,7 +782,7 @@ const renderAyuda = () => {
     const qs = lock ? `<p class="lockmsg">Se habilita cuando termines el paso anterior.</p>` : x.q.map(q => { const id = x.k+'.'+q[0], v = r[id];
       return `<div class="ay-q${v?' '+v:''}"><p class="t">${q[1]}</p>${q[2]?`<p class="h">${q[2]}</p>`:''}
         <div class="bt"><button type="button" data-id="${id}" data-v="si">✅ Sí, listo</button><button type="button" data-id="${id}" data-v="no">❌ No / me trabé</button></div>
-        <div class="ay-fix"><b>Cómo resolverlo:</b><ul>${q[3].map(l=>`<li>${l}</li>`).join('')}</ul><div class="bt" style="display:flex"><button type="button" data-id="${id}" data-v="si">✅ Ya lo resolví</button></div></div></div>`; }).join('');
+        <div class="ay-fix"><b>Cómo resolverlo:</b><ul>${q[3].map(l=>`<li>${l}</li>`).join('')}</ul>${(AY_IMG[id]||[]).map(([src,alt])=>`<img src="${src}" alt="${alt}" loading="lazy" style="max-width:100%;border:1px solid #D9DEEA;border-radius:10px">`).join('')}<div class="bt" style="display:flex"><button type="button" data-id="${id}" data-v="si">✅ Ya lo resolví</button></div></div></div>`; }).join('');
     return `<section class="ay-step${done?' done':''}${lock?' lock':''}"><h3><span class="n">${done?'✓':i+1}</span>${x.t}</h3>${x.gate && !lock && !done?`<p class="lockmsg">⚠️ ${x.gate}</p>`:''}${qs}<div class="ay-done">¡Paso ${i+1} completo! ${i+1<steps.length?'Seguí con el siguiente. 👇':'Ya estás adentro de la facultad. ¡Bienvenido/a! 💙'}</div></section>`;
   }).join('');
   const pct = all ? Math.round(ok*100/all) : 0;
