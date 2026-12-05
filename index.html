@@ -150,6 +150,7 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .card.hi p,.tile.big p{color:#3A4A78}
 .card.hi .ico svg,.tile.big svg{stroke:var(--abm)}
 .card.hi::after,.tile.big .arr{color:var(--or)}
+.card.hi .ico,.tile.big .ico{background:transparent!important;box-shadow:none!important;filter:none!important}
 .tile .of,.card .of{color:#fff}
 .tile.big .of,.card.hi .of{color:var(--abm)}
 .tag{background:#FDEBD8;color:#8A4606}
@@ -338,11 +339,11 @@ ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la informac
     {e:'⚡', t:'Intensivo Física y Química 2027', d:'Del 18 al 22 de enero, antes de que empiece el cursado.', u:'#intensivo', b:'Ver fechas'},
     {e:'📅', t:'Clases paralelas de apoyo', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero.', u:'#paralelas', b:'Ver fechas'},
     {i:'print', t:'Comprá tu material del ingreso', d:'Descargalo o compralo impreso en la imprenta del Centro de Estudiantes.', u:'#material', b:'Ver opciones'},
-    {e:`<span class="walogo">${waIcon}</span>`, t:'Grupo oficial Ingreso 2027', d:'Medio de comunicación oficial y único del Centro de Estudiantes de la FCEFyN.', u:'https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu', b:'Unirme'},
+    {e:'💬', t:'Grupo oficial Ingreso 2027', d:'Medio de comunicación oficial y único del Centro de Estudiantes de la FCEFyN.', u:'https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu', b:'Unirme'},
     {e:'🎥', t:'Clases grabadas', d:'Mirá de nuevo las clases paralelas de apoyo del ABM.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'},
     {e:'✍🏻', t:'Simulacros de parcial', d:'Practicá con simulacros de cada materia.', u:'https://drive.google.com/drive/folders/14jvNjkVxfpX8Ew2wtP4JjIi0JL3IVynQ', b:'Practicar'},
     {e:'🤝🏼', t:'Sumate al Centro de Estudiantes', d:'Participá desde el primer día: ingreso, Academia, eventos y más.', u:'#sumate', b:'Quiero sumarme'},
-    {i:'star', t:'Becas para ingresantes 2027', d:'Cuáles hay y sus requisitos.', u:P, b:'Ver becas'}
+    {i:'star', t:'Becas para ingresantes 2027', d:'Las becas de la UNC: comedor, residencia, económicas y más.', u:'#becas-unc', b:'Ver becas'}
   ]) + MODALIDADES + group('Información <span class="of">importante</span>', [
     {i:'book', t:'Guía para el Ingreso 2027', d:'Todo lo que necesitás saber para ingresar a la FCEFyN.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/guia-para-el-ingreso/'},
     {i:'doc', t:'Cómo inscribirte al CINEU', d:'Instructivos paso a paso de la inscripción.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/instructivos-de-inscripcion-cineu/'},
@@ -358,12 +359,12 @@ herramientas: {t:'Herramientas <span class="of">para vos</span>', i:'lap', d:'Lo
     {i:'print', t:'Encargá tus apuntes', d:'Apuntes impresos al costo, listos en 48 hs hábiles.', u:'#imprenta', b:'Encargar'},
     {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y finales de cada materia.', u:'#apunteca'},
     {i:'cal', t:'Calendario académico 2027', d:'Inicio de clases, turnos de examen y recesos.', u:F+'/documents/6833/Calendario_Academico_Administrativo_2027.pdf', b:'Ver PDF'},
-    {i:'cal', t:'Horarios de cursado', d:'Horarios de cada carrera en el sitio de la facultad.', u:F+'/estudi%C3%A1-con-nosotros/'},
+    {i:'cal', t:'Horarios de cursado', d:'Horarios de cada carrera en el sitio de la facultad.', u:'https://fcefyn.unc.edu.ar/search/?query=informacion+academica'},
     {e:'📝', t:'Cronograma de exámenes finales', d:'Fechas de los finales de cada materia.', u:'https://docs.google.com/document/d/1XosXeq4XRsyV9oxpa-px-o4ycYT0Qwcxs1RNpcG1BBA/edit'},
     {i:'stamp', t:'Portal de asistencia', d:'Registro de asistencia de la facultad.', u:'https://asistencia.portal.fcefyn.unc.edu.ar/'},
     {i:'mail', t:'Mails docentes', d:'Planilla con los mails de los profes, por materia.', u:'https://docs.google.com/spreadsheets/d/1yUdT82Tg5O8fBL-VGWrw6YMcNeVT9T-uU-IZlLqfhwk/edit'},
-    {e:'💼', t:'Régimen de estudiante trabajador', d:'Cómo inscribirte si trabajás o tenés personas a cargo.', u:F+'/documents/6667/Instructivo_Regimen_Estudiantes_Trabajadores.pdf', b:'Ver instructivo'},
-    {e:'🤝', t:'Compromiso Social Estudiantil', d:'Programa de Educación en Ciencia y Tecnología de la Secretaría de Extensión.', u:'https://pfi.seu.unc.edu.ar/convocatoria-cse-programa-educacion-en-ciencia-y-tecnologia-2026/'},
+    {e:'💼', t:'Régimen de estudiante trabajador', d:'Cómo inscribirte si trabajás o tenés personas a cargo.', u:F+'/facultad/secretarias/asuntos-estudiantiles/regimen-de-alumnos-trabajadores-o-con-estudiantes-cargo/', b:'Ver más'},
+    {e:'🤝', t:'Compromiso Social Estudiantil', d:'Completá las 30hs de CSE con nuestros proyectos', u:'https://pfi.seu.unc.edu.ar/convocatoria-cse-programa-educacion-en-ciencia-y-tecnologia-2026/'},
     {i:'bag', t:'Tienda online ABM', d:'Bolsón, cuadernos y merch del centro.', u:'https://abmunc.empretienda.com.ar/'}
   ])},
 servicios: {t:'Servicios <span class="of">del centro</span>', i:'bag', d:'Tienda, apuntes, fotocopiadora, Feria del Libro y beneficios ABM.', body:() =>
@@ -384,7 +385,7 @@ habitar: {t:'Habitar <span class="of">la FCEFyN</span>', i:'heart', d:'Comedor, 
     {i:'heart', t:'PASOS, obra social estudiantil', d:'La cobertura de salud de la UNC para estudiantes.', u:F+'/facultad/secretarias/asuntos-estudiantiles/pasos-la-obra-social-de-la-unc-para-estudiantes/'},
     {i:'folder', t:'Solicitud de locker', d:'Pedí un locker a través de Asuntos Estudiantiles.', u:F+'/facultad/secretarias/asuntos-estudiantiles/solicita-tu-locker/', s:'revisar'},
     {e:'⚽', t:'Deportes', d:'Deportes de la FCEFyN y de la UNC: disciplinas, inscripción y apto médico.', u:'#deportes', b:'Ver deportes'},
-    {i:'doc', t:'Régimen de estudiante trabajador', d:'Si trabajás o tenés personas a cargo: instructivo vigente.', u:F+'/documents/6667/Instructivo_Regimen_Estudiantes_Trabajadores.pdf', b:'Ver PDF'}
+    {i:'doc', t:'Régimen de estudiante trabajador', d:'Si trabajás o tenés personas a cargo.', u:F+'/facultad/secretarias/asuntos-estudiantiles/regimen-de-alumnos-trabajadores-o-con-estudiantes-cargo/', b:'Ver más'}
   ])},
 tramites: {t:'Trámites', i:'stamp', d:'Equivalencias, regímenes, licencias, certificados y títulos.', body:() =>
   group('', [
@@ -406,11 +407,11 @@ tramites: {t:'Trámites', i:'stamp', d:'Equivalencias, regímenes, licencias, ce
     {i:'doc', t:'Certificado de inscripción', d:'A confirmar si sigue vigente.', u:F+'/facultad/secretarias/asuntos-estudiantiles/certificado-de-inscripcion-a-carreras-de-grado/', s:'revisar'},
     {i:'doc', t:'Autenticación de documentos', d:'A confirmar si sigue vigente.', u:F+'/facultad/secretarias/asuntos-estudiantiles/autenticacion-de-documento/', s:'revisar'}
   ])},
-whatsapp: {t:'Grupos de <span class="of">WhatsApp</span>', i:'chat', d:'Los grupos de cada materia, por semestre, más el del ingreso y los avisos del ABM.', body:() =>
+whatsapp: {t:'Grupos de <span class="of">WhatsApp</span>', i:'chat', d:'Los grupos de cada materia, por semestre.', body:() =>
   group('Grupos <span class="of">por materia</span>', [
     {i:'chat', e:'1️⃣', t:'Grupos del 1.er semestre', d:'Lista de grupos de WhatsApp de cada materia del primer semestre.', u:'https://docs.google.com/document/d/1CSyK-bQ5JLlFp8EiycVV3l46UnWoySSy8pG8UTXpoIg/edit', b:'Ver grupos', hi:1},
     {i:'chat', e:'2️⃣', t:'Grupos del 2.º semestre', d:'Lista de grupos de WhatsApp de cada materia del segundo semestre.', u:'https://docs.google.com/document/d/1fTouXvpqg4qmSwWRgEvUZo_irdHyTaZxR2p0QM3y3j0/edit', b:'Ver grupos', hi:1}
-  ]) + `<h2 style="margin:34px 0 14px">Comunidades</h2><div class="wa" id="g-wa"></div>`},
+  ])},
 planes: {t:'Nuevos planes <span class="of">de estudio</span>', i:'doc', d:'Qué cambia, cómo pasarte y el plan de contingencia de tu carrera.', body:() =>
   group('', [
     {i:'doc', t:'Conocé los nuevos planes', d:'El plan nuevo de cada carrera, incluidas Biología y Geología.', u:'#nuevos-planes', b:'Ver planes', hi:1},
@@ -427,12 +428,12 @@ becas: {t:'Becas <span class="of">y oportunidades</span>', i:'star', d:'Becas, p
     {e:'🎖️', t:'Becas Manuel Belgrano', d:'Beca nacional para carreras estratégicas, como las ingenierías.', u:'https://argentina.gob.ar/becas-manuel-belgrano'}
   ]) + group('Experiencia <span class="of">y trabajo</span>', [
     {e:'💼', t:'Portal de empleo FCEFyN', d:'Búsquedas laborales y pasantías para estudiantes y graduados.', u:F+'/facultad/secretarias/secretaria-de-graduados/portal-empleo/', hi:1},
-    {i:'bag', t:'Pasantías rentadas', d:'Programa de pasantías pagas de la FCEFyN.', u:F+'/facultad/secretarias/extension/pasantias-rentadas/'},
+    {i:'bag', t:'Pasantías rentadas', d:'Programa de pasantías remuneradas de la FCEFyN.', u:F+'/facultad/secretarias/extension/pasantias-rentadas/'},
     {i:'doc', t:'Práctica Profesional Supervisada', d:'Cómo hacer tu PPS. En verano se reciben acuerdos hasta el 15 de enero.', u:F+'/facultad/secretarias/extension/practica-profesional-supervisada/'},
+    {e:'👩🏻‍🏫', t:'Ayudantías de docencia de pregrado', d:'Llamados para ser practicante en la docencia de una materia.', u:F+'/facultad/secretarias/asuntos-estudiantiles/llamado-seleccion-de-practicantes-en-docencia-de-pregrado/'},
     {i:'lap', t:'Ayudantías de investigación', d:'Sumate a un proyecto de investigación de la facultad.', u:F+'/facultad/secretarias/investigacion-y-desarrollo/ayudantias-de-investigacion/'},
-    {i:'user', t:'Ayudantías estudiantiles rentadas', d:'Llamados internos para ayudantías pagas.', u:F+'/facultad/secretarias/academica/llamados-a-seleccion-interna-para-estudiantes/'},
-    {e:'🤝', t:'Proyectos PECYT', d:'Compromiso Social Estudiantil: Educación en Ciencia y Tecnología.', u:'https://pfi.seu.unc.edu.ar/convocatoria-cse-programa-educacion-en-ciencia-y-tecnologia-2026/', s:'viejo'},
-    {i:'lap', t:'Proyectos PIDT', d:'Programa de Innovación y Desarrollo Tecnológico.', u:'https://pfi.seu.unc.edu.ar/cse-programa-de-innovacion-y-desarrollo-tecnologico-2026/', s:'cerrado'}
+    {i:'user', t:'Ayudantías estudiantiles rentadas', d:'Llamados internos para ayudantías remuneradas.', u:F+'/facultad/secretarias/academica/llamados-a-seleccion-interna-para-estudiantes/'},
+    {e:'🤝', t:'Proyectos PECYT', d:'Compromiso Social Estudiantil: Educación en Ciencia y Tecnología.', u:'https://pfi.seu.unc.edu.ar/convocatoria-cse-programa-educacion-en-ciencia-y-tecnologia-2026/', s:'viejo'}
   ])}
 };
 
@@ -444,7 +445,7 @@ const CAMBIO = 'https://docs.google.com/forms/d/e/1FAIpQLSekrhfhILf_lte1WuXK1CU_
 const REG = [
   {i:'doc', t:'Régimen de alumnos', d:'Texto ordenado: regularidad, exámenes y condiciones.', u:D+'659/Regimen_Alumnos_Texto_Ordenado.pdf', b:'Ver PDF'},
   {i:'doc', t:'Rendimiento académico mínimo', d:'Ordenanza 004-HCD-2006.', u:D+'658/Ord_004_HCD_2006_Regimen_Rend_Acad_Min.pdf', b:'Ver PDF'},
-  {i:'doc', t:'Estudiante trabajador', d:'Si trabajás o tenés personas a cargo.', u:D+'6667/Instructivo_Regimen_Estudiantes_Trabajadores.pdf', b:'Ver PDF'},
+  {i:'doc', t:'Estudiante trabajador', d:'Si trabajás o tenés personas a cargo.', u:F+'/facultad/secretarias/asuntos-estudiantiles/regimen-de-alumnos-trabajadores-o-con-estudiantes-cargo/', b:'Ver más'},
   {i:'bag', t:'Práctica Profesional Supervisada', d:'Requisitos y trámite de la PPS en la facultad.', u:F+'/facultad/secretarias/extension/practica-profesional-supervisada/'}
 ];
 /* reglamentos propios de cada escuela */
@@ -1013,7 +1014,7 @@ const route = () => {
     head.parentElement.classList.add('sub');
     head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>`;
     body.innerHTML = s.body();
-    if (k === 'whatsapp') document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
+    if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
     bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir();
   } else {
     head.parentElement.classList.remove('sub');
