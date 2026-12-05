@@ -568,7 +568,8 @@ S.apunteca = {t:'Apunteca <span class="of">+apuntes</span>', i:'book', d:'Resúm
     {i:'pen', e:'📤', t:'Compartí un apunte', d:'Subí hasta 5 archivos por vez. Los revisamos y te avisamos por mail cuando estén publicados.', u:'#compartir', b:'Subir apuntes'},
     {i:'folder', t:'Carpeta completa', d:'Toda la Apunteca en Drive.', u:APU_ROOT, b:'Abrir Drive'}
   ])};
-const apuCard = m => ({i:'book', t:esc(m.f), d:esc(m.k[0]==='Todas' ? 'Ingreso (CINEU), todas las carreras' : m.k.length > 3 ? 'Compartida por ' + m.k.length + ' carreras' : m.k.map(CORTO).join(' · ')), u:m.id ? DRIVE(m.id) : APU_ROOT, b:'Ver apuntes'});
+const PLAN_APU = m => m.p==='viejo' ? 'Plan viejo' : m.p==='nuevo' ? 'Plan nuevo' : '';
+const apuCard = m => ({i:'book', t:esc(m.f), d:(PLAN_APU(m) ? '<b>'+PLAN_APU(m)+'</b> · ' : '') + esc(m.k[0]==='Todas' ? 'Ingreso (CINEU), todas las carreras' : m.k.length > 3 ? 'Compartida por ' + m.k.length + ' carreras' : m.k.map(CORTO).join(' · ')), u:m.id ? DRIVE(m.id) : APU_ROOT, b:'Ver apuntes'});
 const bindApu = () => {
   const box = document.getElementById('apu'); if (!box) return;
   const q = document.getElementById('q'), car = document.getElementById('car');
@@ -601,7 +602,7 @@ const COMPARTIR = () => `<div class="fc gracias"><p><b>¡Gracias por sumar mater
   <fieldset class="f"><legend>Plan de estudios *</legend><div class="chips">${chips('a-plan',['Plan nuevo','Plan viejo'],'radio')}</div></fieldset></div>
   <div class="f"><label for="a-mat">Materia *</label><select id="a-mat" disabled><option value="">Primero elegí tu carrera</option></select></div>
   <div class="f" id="a-otra-w" hidden><label for="a-otra">Escribí el nombre de la materia *</label><input id="a-otra" placeholder="Como figura en tu plan"></div>
-  <p class="note" id="a-viejo" hidden>Si cursás el plan viejo y tu materia cambió de nombre, elegí la equivalente del plan nuevo. Si no la encontrás, elegí "Otra materia" y escribila.</p>
+  <p class="note" id="a-viejo" hidden>En 1.º y 2.º año de las ingenierías está el plan nuevo, y de 3.º en adelante el plan viejo (cada materia lo dice en la lista). Si no encontrás la tuya, elegí "Otra materia" y escribila.</p>
   <div class="two"><div class="f"><label for="a-anio">Año de cursado *</label><select id="a-anio"><option value="">Elegí</option><option>Ingreso (CINEU)</option><option>1º año</option><option>2º año</option><option>3º año</option><option>4º año</option><option>5º año</option><option>6º año</option></select></div>
   <fieldset class="f"><legend>¿Qué es? *</legend><div class="chips">${chips('a-tipo',TIPOS_APU,'radio')}</div></fieldset></div>
   <div class="f"><label for="a-files">Archivos * <small style="font-weight:400">(PDF, imágenes, Word, PowerPoint, Excel o ZIP)</small></label><input id="a-files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.txt">
@@ -626,7 +627,7 @@ const bindCompartir = () => {
       if (!c) { mat.disabled = true; mat.innerHTML = '<option value="">Primero elegí tu carrera</option>'; return; }
       const list = d.materias.filter(m => c === 'Otra' || m.k.includes(c) || m.k[0]==='Todas');
       mat.disabled = false;
-      mat.innerHTML = '<option value="">Elegí la materia</option>' + list.map(m => `<option>${esc(m.f)}</option>`).join('') + '<option value="__otra">Otra materia (escribila)</option>';
+      mat.innerHTML = '<option value="">Elegí la materia</option>' + list.map(m => `<option value="${esc(m.f)}">${esc(m.f)}${PLAN_APU(m) ? ' · ' + PLAN_APU(m).toLowerCase() : ''}</option>`).join('') + '<option value="__otra">Otra materia (escribila)</option>';
     };
     car.addEventListener('change', fill);
   });
