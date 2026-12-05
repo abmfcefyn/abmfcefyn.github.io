@@ -593,7 +593,7 @@ const bindApu = () => {
   const nb = document.getElementById('apu-new');
   if (nb) apuEstado().then(r => {
     if (!r || !r.nuevos || !r.nuevos.length) return;
-    nb.innerHTML = `<div class="nuevos" role="status"><b>🆕 Nuevos apuntes</b><span>${r.nuevos.map(n => `<a href="#apunteca?q=${encodeURIComponent(n.materia)}" data-m="${esc(n.materia)}">${esc(n.materia)}</a>`).join(' · ')}</span><small>Subidos en los últimos 30 días</small></div>`;
+    nb.innerHTML = `<div class="nuevos" role="status"><b>🆕 Nuevos apuntes</b><span>${r.nuevos.map(n => `<a href="#apunteca?q=${encodeURIComponent(n.materia)}" data-m="${esc(n.materia)}">${esc(n.materia)}</a>`).join(' · ')}</span></div>`;
     nb.querySelectorAll('a[data-m]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); q.value = a.dataset.m; car.value = ''; q.dispatchEvent(new Event('input')); }));
   }).catch(() => {});
 };
