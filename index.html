@@ -673,8 +673,9 @@ const bindCompartir = () => {
       for (let i = 0; i < fs.length; i++) {
         btn.textContent = fs.length > 1 ? `Subiendo ${i+1} de ${fs.length}…` : 'Subiendo…';
         const x = fs[i];
-        await fetch(APU_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'},
-          body:JSON.stringify({envio, parte:i+1, total:fs.length, carrera:car.value, plan:plan.value, materia, anio:v('a-anio'), tipo:tipos.join(', '), nombre:v('a-nombre'), mail:v('a-mail'), comentario:v('a-com'), archivos:[{nombre:x.name, mime:x.type, base64: await leer64(x)}]})});
+        const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 150000);
+        await fetch(APU_URL, {method:'POST', mode:'no-cors', signal:ctl.signal, headers:{'Content-Type':'text/plain;charset=utf-8'},
+          body:JSON.stringify({envio, parte:i+1, total:fs.length, carrera:car.value, plan:plan.value, materia, anio:v('a-anio'), tipo:tipos.join(', '), nombre:v('a-nombre'), mail:v('a-mail'), comentario:v('a-com'), archivos:[{nombre:x.name, mime:x.type, base64: await leer64(x)}]})}).finally(() => clearTimeout(tm));
       }
       const ok = $('a-ok');
       ok.innerHTML = `<b>¡Gracias${v('a-nombre') ? ', ' + esc(v('a-nombre').split(' ')[0]) : ''}! 💙</b> Recibimos ${fs.length === 1 ? 'tu archivo' : 'tus ' + fs.length + ' archivos'} de <b>${esc(materia)}</b>. Alguien del equipo lo va a revisar y te avisamos a <b>${esc(v('a-mail'))}</b> cuando esté en la Apunteca.<br><br>¿Tenés más? Elegí otros archivos y volvé a enviar.`;
