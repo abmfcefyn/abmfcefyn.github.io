@@ -283,7 +283,8 @@ const S = {
 ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la información necesaria para ingresantes.', body:() =>
   group('', [
     {i:'pen', t:'Inscribite a las clases de apoyo', d:'Academia ABM: clases paralelas 100% gratuitas para vos.', u:'#inscripcion', b:'Inscribirme', hi:1},
-    {i:'cal', t:'Cronograma de clases', d:'Calendario día por día del intensivo, del 18 de enero al 24 de febrero.', u:'#cronograma', b:'Ver calendario'},
+    {e:'⚡', t:'Intensivo Física y Química 2027', d:'Del 18 al 22 de enero, antes de que empiece el cursado.', u:'#intensivo', b:'Ver fechas'},
+    {e:'📅', t:'Clases paralelas de apoyo', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero.', u:'#paralelas', b:'Ver fechas'},
     {i:'print', t:'Comprá tu material del ingreso', d:'Descargalo o compralo impreso en la imprenta del Centro de Estudiantes.', u:'#material', b:'Ver opciones'},
     {e:`<span class="walogo">${waIcon}</span>`, t:'Grupo oficial Ingreso 2027', d:'Medio de comunicación oficial y único del Centro de Estudiantes de la FCEFyN.', u:'https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu', b:'Unirme'},
     {e:'🎥', t:'Clases grabadas', d:'Mirá de nuevo las clases paralelas de apoyo del ABM.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'},
@@ -526,77 +527,47 @@ const bindApu = () => {
 };
 const ORDER = ['ingreso','carreras','apunteca','herramientas','servicios','habitar','tramites','whatsapp','planes','becas'];
 
-/* Intensivo de verano: datos del "Cronograma detallado" de la Planificación CINEU 2027 */
-const T3 = 'Turnos 10 y 14 hs presencial, 20 hs virtual';
-const CAL = {
-  '0-18':[['fis','Física','10 hs presencial · 17 hs virtual']], '0-19':[['fis','Física','10 hs presencial · 17 hs virtual']],
-  '0-20':[['qui','Química','10 hs presencial · 17 hs virtual'],['ext','Meet de consultas con la SAE','Por la tarde']], '0-21':[['qui','Química','10 hs presencial · 17 hs virtual']],
-  '0-22':[['ext','Visita guiada','UNC y FCEFyN']],
-  '0-25':[['fis','Física',T3]], '0-26':[['fis','Física',T3]], '0-27':[['fis','Física',T3]], '0-28':[['fis','Repaso de Física',T3]],
-  '0-29':[['sim','Simulacro de Física',T3]], '0-30':[['par','Parcial de Física','Jornada recreativa y fiesta']],
-  '1-1':[['qui','Química',T3],['ext','Apoyo de Ambientación','Virtual']], '1-2':[['qui','Química',T3],['par','Parcial 1 de Ambientación',''],['ext','Apoyo de Biología','Virtual']],
-  '1-3':[['qui','Química',T3],['par','Parcial 1 de Biología','Solo Cs. Biológicas y Profesorado']], '1-4':[['qui','Repaso de Química',T3]],
-  '1-5':[['sim','Simulacro de Química',T3]], '1-6':[['par','Parcial de Química','Jornada recreativa y fiesta']],
-  '1-8':[['mat','Matemática','Feriado de Carnaval: clases virtuales']], '1-9':[['mat','Matemática','Feriado de Carnaval: clases virtuales']], '1-10':[['mat','Matemática',T3]], '1-11':[['mat','Matemática',T3]],
-  '1-12':[['sim','Simulacro de Matemática',T3]], '1-13':[['par','Parcial 1 de Matemática','Jornada recreativa y fiesta']],
-  '1-15':[['mat','Matemática',T3],['ext','Apoyo de Ambientación','Virtual']], '1-16':[['mat','Matemática',T3],['par','Parcial 2 de Ambientación',''],['ext','Apoyo de Biología','Virtual']],
-  '1-17':[['mat','Matemática',T3],['par','Parcial de Biología','Solo Cs. Biológicas y Profesorado']], '1-18':[['mat','Matemática',T3]],
-  '1-19':[['sim','Simulacro de Matemática',T3]], '1-20':[['par','Parcial 2 de Matemática','Jornada recreativa y fiesta']],
-  '1-22':[['fin','Finales y recuperatorios','Ambientación y Biología']], '1-23':[['fin','Finales y recuperatorios','Física y Química']], '1-24':[['fin','Finales y recuperatorios','Matemática']]
-};
-const DIAS = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
-const MES = ['ene','feb'];
-const SEMANAS = ['Semana 0','Semana 1 · Física','Semana 2 · Química','Semana 3 · Matemática','Semana 4 · Matemática','Semana 5 · Finales'];
-const crono = () => {
-  const start = new Date(2027,0,18);
-  let html = '<div class="cal" role="table" aria-label="Calendario del intensivo"><div class="cal-h" role="row"><span></span>' + DIAS.map(d=>`<span role="columnheader">${d}</span>`).join('') + '</div>';
-  for (let w = 0; w < 6; w++) {
-    html += `<div class="cal-w" role="row"><span class="cal-wk">${SEMANAS[w]}</span>`;
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(start); d.setDate(start.getDate() + w*7 + i);
-      const ev = CAL[d.getMonth()+'-'+d.getDate()] || [];
-      html += `<div class="cal-d${ev.length?'':' none'}" role="cell"><b>${DIAS[i]} ${d.getDate()} ${MES[d.getMonth()]}</b>${ev.map(([c,t,x])=>`<span class="ev ${c}">${t}${x?`<small>${x}</small>`:''}</span>`).join('')}</div>`;
-    }
-    html += '</div>';
-  }
-  html += '</div><div class="cal-ley"><span class="ev fis">Física</span><span class="ev qui">Química</span><span class="ev mat">Matemática</span><span class="ev sim">Simulacro</span><span class="ev par">Parcial</span><span class="ev fin">Final</span><span class="ev ext">Apoyo y actividades</span></div>';
-  return html + `<p class="note">Presencial en la FCEFyN, Ciudad Universitaria. Datos de la Planificación CINEU 2027 (cronograma detallado).</p><p><a class="btn" href="#inscripcion">Inscribirme al intensivo</a></p>`;
-};
+/* Clases de apoyo del ingreso: intensivo + clases paralelas */
+const INTENSIVO = () => `<div class="intro">
+  <h2>Intensivo <span class="of">Física y Química 2027</span></h2>
+  <ul class="weeks">
+    <li><span class="d">18–22 ene</span><div><b>Física y Química</b><span>Clases intensivas antes de que empiece el cursado. Turnos de 10 hs presencial en la FCEFyN (Ciudad Universitaria) o 17 hs virtual.</span></div></li>
+  </ul>
+</div>`;
+const PARALELAS = () => `<div class="intro">
+  <h2>Clases paralelas <span class="of">de apoyo</span></h2>
+  <ul class="weeks">
+    <li><span class="d">25–30 ene</span><div><b>Física</b></div></li>
+    <li><span class="d">1–6 feb</span><div><b>Química</b></div></li>
+    <li><span class="d">8–20 feb</span><div><b>Matemática</b></div></li>
+    <li><span class="d">22–24 feb</span><div><b>Finales y recuperatorios</b></div></li>
+  </ul>
+  <p>Turnos de 10 y 14 hs presencial en la FCEFyN (Ciudad Universitaria) y 20 hs virtual. Podés elegir un turno distinto para cada materia.</p>
+</div>`;
+const FECHAS = () => INTENSIVO() + PARALELAS();
+const crono = () => FECHAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`;
 
 const CARRERAS = ['Ingeniería Aeroespacial','Ingeniería en Agrimensura','Ingeniería Ambiental','Ingeniería Biomédica','Ingeniería Civil','Ingeniería en Computación','Ingeniería Electromecánica','Ingeniería Electrónica','Ingeniería Industrial','Ingeniería Mecánica','Ingeniería Química','Constructor','Ciencias Biológicas','Profesorado en Ciencias Biológicas','Geología','Tecnicatura en Análisis Químico Industrial','Tecnicatura en Sistemas Digitales','Tecnicatura en Mecánica Electricista','Licenciatura en Hidrometeorología','Otra'];
 const chips = (name, arr, type) => arr.map((x,i) => `<label><input type="${type}" name="${name}" id="${name}${i}" value="${x}">${x}</label>`).join('');
 const TURNOS = ['10 hs, presencial','14 hs, presencial','20 hs, virtual'];
-const MATS = [['fisica','Física','25 al 30 de enero'],['quimica','Química','1 al 6 de febrero'],['matematica','Matemática','8 al 19 de febrero']];
-const intro = () => `<div class="intro">
-  <h2>Intensivo <span class="of">de verano 2027</span></h2>
-  <p>Del <b>18 de enero al 24 de febrero</b>. Clases de <b>Física, Química y Matemática</b> en tres turnos: 10 y 14 hs presencial en la FCEFyN (Ciudad Universitaria) y 20 hs virtual. Además, apoyo virtual de Ambientación Universitaria y Biología. Podés elegir un turno distinto para cada materia.</p>
-  <ul class="weeks">
-    <li><span class="d">18–22 ene</span><div><b>Semana 0</b><span>Física (lun y mar) y Química (mié y jue), 10 hs presencial o 17 hs virtual. Viernes 22: visita guiada.</span></div></li>
-    <li><span class="d">25–30 ene</span><div><b>Física</b><span>Clases, repaso jueves 28, simulacro viernes 29 y parcial sábado 30.</span></div></li>
-    <li><span class="d">1–6 feb</span><div><b>Química</b><span>Clases, repaso jueves 4, simulacro viernes 5 y parcial sábado 6. Apoyo de Ambientación (lun 1) y Biología (mar 2).</span></div></li>
-    <li><span class="d">8–13 feb</span><div><b>Matemática, parte 1</b><span>Clases (lunes 8 y martes 9 son feriado de Carnaval: hay clases virtuales), simulacro viernes 12 y parcial sábado 13.</span></div></li>
-    <li><span class="d">15–20 feb</span><div><b>Matemática, parte 2</b><span>Clases, simulacro viernes 19 y parcial sábado 20. Apoyo de Ambientación (lun 15) y Biología (mar 16).</span></div></li>
-    <li><span class="d">22–24 feb</span><div><b>Finales y recuperatorios</b><span>Ambientación y Biología (lun 22), Física y Química (mar 23), Matemática (mié 24).</span></div></li>
-  </ul>
-  <p><a class="back" style="color:#9DB8FF" href="#cronograma">Ver el calendario día por día →</a></p>
-</div>`;
+const MATS = [['fisica','Física','25 al 30 de enero'],['quimica','Química','1 al 6 de febrero'],['matematica','Matemática','8 al 20 de febrero']];
+const intro = () => `<div class="intro"><h2>Clases de apoyo <span class="of">del ingreso</span></h2><p>Del <b>18 de enero al 24 de febrero</b>, 100% gratuitas. Primero el intensivo de Física y Química y después las clases paralelas de cada materia.</p></div>` + FECHAS();
 const formHTML = () => intro() + `<form class="form" id="form" novalidate>
-  <h3 style="font:900 22px Montserrat,sans-serif;text-transform:uppercase">Inscripción al intensivo</h3>
+  <h3 style="font:900 22px Montserrat,sans-serif;text-transform:uppercase">Inscripción a las clases de apoyo</h3>
   <div class="two"><div class="f"><label for="nombre">Nombre y apellido *</label><input id="nombre" autocomplete="name"></div>
   <div class="f"><label for="dni">DNI *</label><input id="dni" inputmode="numeric"></div></div>
   <div class="two"><div class="f"><label for="mail">Mail *</label><input id="mail" type="email" autocomplete="email"></div>
   <div class="f"><label for="wsp">WhatsApp *</label><input id="wsp" type="tel" autocomplete="tel" placeholder="351 555 0123"></div></div>
   <div class="f"><label for="carrera">Carrera *</label><select id="carrera"><option value="">Elegí tu carrera</option>${CARRERAS.map(c=>`<option>${c}</option>`).join('')}</select></div>
-  <fieldset class="f"><legend>Elegí tu turno en cada materia *</legend>
+  <fieldset class="f"><legend>Intensivo Física y Química · 18 al 22 de enero</legend><div class="mt"><div class="mt-r"><div><b>Física y Química</b><small>18 al 22 de enero</small></div><select id="t-intensivo" aria-label="Turno del intensivo"><option value="">No voy a cursar</option><option>10 hs, presencial</option><option>17 hs, virtual</option></select></div></div></fieldset>
+  <fieldset class="f"><legend>Clases paralelas de apoyo: elegí tu turno en cada materia</legend>
     <div class="mt">${MATS.map(([id,n,f]) => `<div class="mt-r"><div><b>${n}</b><small>${f}</small></div><select id="t-${id}" aria-label="Turno de ${n}"><option value="">No voy a cursar</option>${TURNOS.map(t=>`<option>${t}</option>`).join('')}</select></div>`).join('')}</div>
   </fieldset>
   <fieldset class="f"><legend>Apoyo extra (virtual)</legend><div class="chips">${chips('extra',['Ambientación universitaria','Biología'],'checkbox')}</div></fieldset>
   <p class="err" id="err" role="alert"></p>
   <button class="btn" type="submit">Inscribirme</button>
   <div class="ok" id="ok" role="status"></div>
-  <p class="note">Prototipo: las inscripciones se guardan solo en tu navegador para mostrar cómo llegan a la hoja. En la página final se guardan en Google Sheets.</p>
-</form>
-<div id="sheetWrap" hidden><h3 style="margin:24px 0 8px">Así llegarían a la hoja de cálculo</h3><div class="scroll"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>DNI</th><th>Mail</th><th>WhatsApp</th><th>Carrera</th><th>Física</th><th>Química</th><th>Matemática</th><th>Apoyo extra</th></tr></thead><tbody id="sheet"></tbody></table></div></div>`;
+</form>`;
 const MATERIAL = () => group('', [
   {i:'folder', e:'⬇️', t:'Descargar el material', d:'Cuadernillos oficiales del CINEU en la página de la facultad.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/material-de-estudio/', b:'Descargar', hi:1},
   {i:'print', e:'📘', t:'Reservá tu cuadernillo impreso', d:'Encargalo en la imprenta del Centro de Estudiantes y retiralo en la facultad.', u:'https://forms.gle/hY8tMwVbSzJNWxU88', b:'Reservar'},
@@ -619,11 +590,10 @@ const SUMATE = () => `<form class="form" id="fsum" novalidate>
   <p class="err" id="s-err" role="alert"></p>
   <button class="btn" type="submit">Quiero sumarme</button>
   <div class="ok" id="s-ok" role="status"></div>
-  <p class="note">Prototipo: los datos se guardan solo en tu navegador. En la página final llegan a una hoja de Google Sheets del centro.</p>
 </form>`;
 const bindSumate = () => {
   const f = document.getElementById('fsum'); if (!f) return;
-  f.addEventListener('submit', ev => {
+  f.addEventListener('submit', async ev => {
     ev.preventDefault();
     const v = id => document.getElementById(id).value.trim();
     const ints = [...f.querySelectorAll('input[name=int]:checked')].map(x=>x.value);
@@ -634,11 +604,15 @@ const bindSumate = () => {
     document.getElementById('s-err').textContent = msg;
     if (msg) return;
     const t = f.querySelector('input[name=tiempo]:checked');
-    const row = {f:new Date().toISOString(), n:v('s-nombre'), w:v('s-wsp'), m:v('s-mail'), a:v('s-anio'), c:v('s-carrera'), i:ints.join(', '), t:t?t.value:'', x:v('s-msg')};
-    try { const k='abm-sumate-demo'; const r=JSON.parse(localStorage.getItem(k)||'[]'); r.push(row); localStorage.setItem(k, JSON.stringify(r)); } catch(e) {}
-    const ok = document.getElementById('s-ok');
-    ok.innerHTML = `<b>¡Bienvenido/a, ${esc(row.n.split(' ')[0])}! 💙</b> Ya tenemos tus datos. Alguien del centro te va a escribir al WhatsApp para contarte cómo sumarte.`;
-    ok.classList.add('on'); f.reset();
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Enviando…';
+    const row = {tipo:'sumate', nombre:v('s-nombre'), whatsapp:v('s-wsp'), mail:v('s-mail'), anio:v('s-anio'), carrera:v('s-carrera'), intereses:ints.join(', '), tiempo:t?t.value:'', comentario:v('s-msg')};
+    try {
+      await enviar(row);
+      const ok = document.getElementById('s-ok');
+      ok.innerHTML = `<b>¡Bienvenido/a, ${esc(row.nombre.split(' ')[0])}! 💙</b> Ya tenemos tus datos. Alguien del centro te va a escribir al WhatsApp para contarte cómo sumarte.`;
+      ok.classList.add('on'); f.reset();
+    } catch(e) { document.getElementById('s-err').textContent = FALLO; }
+    btn.disabled = false; btn.textContent = 'Quiero sumarme';
   });
 };
 const FOTO = () => `<div class="fc">
@@ -730,19 +704,24 @@ const EXTRA = {
   fotocopiadora: {parent:'servicios', t:'Fotocopiadora <span class="of">del centro</span>', d:'Imprimí gratis tus apuntes, todos los días.', body:FOTO},
   sumate: {t:'Sumate <span class="of">al centro</span>', d:'El centro lo hacemos entre todos. Contanos quién sos y en qué te gustaría participar.', body:SUMATE},
   'nuevos-planes': {parent:'planes', t:'Conocé <span class="of">los nuevos planes</span>', d:'El plan de estudios vigente de cada carrera. Tocá para descargarlo.', body:() => GRUPOS.map(([g,t]) => group(t, CAR.filter(c=>c.g===g).map(c=>({e:c.e, t:c.n, d:c.np[0]+(c.np[2]?' en PDF':' en la página de la facultad'), u:c.np[2]||c.np[1], b:'Descargar'})))).join('')},
-  inscripcion: {parent:'ingreso', t:'Inscripción <span class="of">al intensivo</span>', d:'Academia ABM: clases paralelas 100% gratuitas para vos.', body:formHTML},
-  cronograma: {parent:'ingreso', t:'Cronograma <span class="of">de clases</span>', d:'El intensivo día por día, con clases, simulacros, parciales y finales.', body:crono},
+  inscripcion: {parent:'ingreso', t:'Clases <span class="of">de apoyo</span>', d:'Academia ABM: clases paralelas 100% gratuitas para vos.', body:formHTML},
+  cronograma: {parent:'ingreso', t:'Fechas <span class="of">de las clases</span>', d:'Del 18 de enero al 24 de febrero.', body:crono},
+  intensivo: {parent:'ingreso', t:'Intensivo <span class="of">Física y Química</span>', d:'Del 18 al 22 de enero de 2027.', body:() => INTENSIVO() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
+  paralelas: {parent:'ingreso', t:'Clases paralelas <span class="of">de apoyo</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
-const SE_EXTRA = {deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
-const KEY = 'abm-intensivo-demo';
-const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e) { return []; } };
-const renderSheet = () => { const w = document.getElementById('sheetWrap'); if (!w) return; const rows = load(); w.hidden = !rows.length;
-  document.getElementById('sheet').innerHTML = rows.map(r => `<tr>${[r.f,r.n,r.dni,r.m,r.w,r.c,r.fi,r.qu,r.ma,r.ex].map(v=>`<td>${esc(v||'—')}</td>`).join('')}</tr>`).join(''); };
+const SE_EXTRA = {intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
+/* Envío a la hoja "Inscripciones página web ABM" (Apps Script) */
+const SHEET_URL = '';
+const enviar = async data => {
+  if (!SHEET_URL) throw new Error('sin conexión');
+  const r = await fetch(SHEET_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(data)});
+  if (!r.ok) throw new Error('error');
+};
+const FALLO = 'No pudimos enviar tus datos. Probá de nuevo en un rato o escribinos por Instagram.';
 const bindForm = () => {
   const form = document.getElementById('form'); if (!form) return;
-  renderSheet();
-  form.addEventListener('submit', ev => {
+  form.addEventListener('submit', async ev => {
     ev.preventDefault();
     const v = id => document.getElementById(id).value.trim();
     const ex = [...form.querySelectorAll('input[name=extra]:checked')].map(x => x.value);
@@ -750,16 +729,18 @@ const bindForm = () => {
     if (!v('nombre') || !v('dni') || !v('mail') || !v('wsp') || !v('carrera')) msg = 'Completá todos los campos con asterisco.';
     else if (!/^\d{7,9}$/.test(v('dni').replace(/\./g,''))) msg = 'Revisá el DNI: solo números, sin puntos.';
     else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('mail'))) msg = 'Revisá el mail.';
-    else if (!v('t-fisica') && !v('t-quimica') && !v('t-matematica') && !ex.length) msg = 'Elegí un turno en al menos una materia.';
-    document.getElementById('err').textContent = msg;
+    else if (!v('t-intensivo') && !v('t-fisica') && !v('t-quimica') && !v('t-matematica') && !ex.length) msg = 'Elegí un turno en al menos una materia.';
+    const err = document.getElementById('err'); err.textContent = msg;
     if (msg) return;
-    const now = new Date();
-    const row = {f: now.toLocaleDateString('es-AR')+' '+now.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}), n:v('nombre'), dni:v('dni'), m:v('mail'), w:v('wsp'), c:v('carrera'), fi:v('t-fisica'), qu:v('t-quimica'), ma:v('t-matematica'), ex:ex.join(', ')};
-    const rows = load(); rows.push(row);
-    try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch(e) {}
-    const ok = document.getElementById('ok');
-    ok.innerHTML = `<b>¡Listo, ${esc(row.n.split(' ')[0])}!</b> Quedaste inscripto/a al intensivo. Te vamos a escribir al WhatsApp con el grupo y los horarios.`;
-    ok.classList.add('on'); form.reset(); renderSheet();
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Enviando…';
+    const data = {tipo:'clases', nombre:v('nombre'), dni:v('dni').replace(/\./g,''), mail:v('mail'), whatsapp:v('wsp'), carrera:v('carrera'), intensivo:v('t-intensivo'), fisica:v('t-fisica'), quimica:v('t-quimica'), matematica:v('t-matematica'), extra:ex.join(', ')};
+    try {
+      await enviar(data);
+      const ok = document.getElementById('ok');
+      ok.innerHTML = `<b>¡Listo, ${esc(data.nombre.split(' ')[0])}!</b> Ya quedaste inscripto/a a las clases de apoyo. Te vamos a escribir al WhatsApp con el grupo y los horarios.`;
+      ok.classList.add('on'); form.reset();
+    } catch(e) { err.textContent = FALLO; }
+    btn.disabled = false; btn.textContent = 'Inscribirme';
   });
 };
 
@@ -791,7 +772,7 @@ const route = () => {
     head.parentElement.classList.remove('sub');
     head.innerHTML = `<h1>Todo lo que necesitás en la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><nav class="portal" aria-label="Secciones">${ORDER.map(tile).join('')}</nav>`;
     body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a><div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
-      {i:'pen', t:'Inscripción a clases de apoyo', d:'Ingreso 2027, modalidad verano.', u:'#inscripcion', hi:1, b:'Inscribirme'},
+      {i:'pen', t:'Inscripción a clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#inscripcion', hi:1, b:'Inscribirme'},
       {i:'user', t:'SIU Guaraní', d:'Materias, exámenes y certificados.', u:'https://autogestion.guarani.unc.edu.ar/'},
       {i:'lap', t:'Aula Virtual', d:'Material de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
       {i:'book', t:'Apunteca', d:'Apuntes de cada materia.', u:'#apunteca'},
