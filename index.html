@@ -553,7 +553,7 @@ S.carreras = {t:'Carreras', i:'cap', d:'Cada carrera con sus planes viejo y nuev
 
 /* Apunteca: una carpeta por materia (código del plan), datos en data/apunteca.json */
 const APU_ROOT = 'https://drive.google.com/drive/folders/1RcJzy73OZv8C52CC5bgIyUKOMHDh9pSt';
-const APU_URL = ''; // web app de la Apunteca (subidas + nuevos apuntes)
+const APU_URL = 'https://script.google.com/macros/s/AKfycbxGjoALtUAYtfFkzhMeJODYQ_px9Gj9-9ZL6BzM88GcmvF6JeR2caB7cYT7bi8Dc-KH/exec'; // web app de la Apunteca (subidas + nuevos apuntes)
 const DRIVE = id => 'https://drive.google.com/drive/folders/' + id;
 let APU_DATA = null;
 const apuData = () => APU_DATA ? Promise.resolve(APU_DATA) : fetch('data/apunteca.json').then(r => r.json()).then(d => (APU_DATA = d));
