@@ -248,6 +248,15 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .libro p{margin:0;font-size:14px;color:#4A5577}
 .libro a{justify-self:start;margin-top:4px;font:700 14px Inter,sans-serif;color:#fff;background:#25A35A;border-radius:99px;padding:8px 14px;text-decoration:none}
 .libro a.pl{background:#1A409E}
+.libro.fl{padding:0;overflow:hidden;gap:0}.libro.fl img,.libro.fl .nofoto{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#E8EEFB}
+.libro .nofoto{display:grid!important;place-items:center;font-size:54px}
+.libro .fb{display:grid;gap:6px;padding:12px 16px 14px;align-content:start}.libro .fc2{font-size:12px;color:#6A7594}
+.libro .rep{justify-self:start;background:none;border:0;color:#8A93AD;font:600 12px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.libro .repf{display:flex;gap:6px;flex-wrap:wrap}.libro .repf select{font:13px Inter,sans-serif;padding:4px;border-radius:8px;border:1px solid #C9D3EA}.libro .repf button{font:700 12px Inter,sans-serif;background:#1A409E;color:#fff;border:0;border-radius:99px;padding:5px 10px;cursor:pointer}
+.btn.sec{background:#fff;color:#1A409E;border:2px solid #1A409E}.fc .lk{background:none;border:0;color:#fff;text-decoration:underline;font:600 14px Inter,sans-serif;cursor:pointer;padding:0}
+.fhome .libros{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.fhint{background:#E6EEFF;border:2px solid #7FA7F2;color:#14192B;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}.fhint a{color:#1A409E;font-weight:800}
+.qps li .fq{font:700 12px Inter,sans-serif;color:#1A409E;background:#E6EEFF;border-radius:99px;padding:2px 8px;text-decoration:none;white-space:nowrap}
 .cat .mas{margin-top:12px}
 .fc .big{display:flex;align-items:center;gap:18px;background:#fff;color:#1A409E;border-radius:20px;padding:clamp(20px,3vw,32px)}
 .fc .big .n{font:900 clamp(56px,9vw,92px)/.9 Montserrat,sans-serif}
@@ -699,6 +708,8 @@ const bindApu = () => {
       const list = d.materias.filter(m => (!c || m.k.includes(c) || m.k[0]==='Todas') && (!t || sinT(m.f + ' ' + m.c + ' ' + m.o.join(' ')).includes(t)));
       box.innerHTML = list.length ? group(c ? esc(c) : 'Resultados', list.slice(0, 80).map(card)) + (list.length > 80 ? '<p class="note">Hay más resultados: escribí un poco más del nombre.</p>' : '')
         : '<p class="empty">No encontramos esa materia. Probá con otra palabra o con el código del plan.</p>';
+      if (FERIA_URL && list.length && list.length <= 80) feriaCuenta([...new Set(list.map(m => m.f.replace(/\s*\([^)]*\)\s*$/, '')))]).then(cn => { const ks = Object.keys(cn); if (!ks.length || sinT(q.value.trim()) !== t || car.value !== c) return; const n = ks.reduce((x, y) => x + cn[y], 0);
+        box.insertAdjacentHTML('afterbegin', `<p class="fhint">📖 En la <b>Feria del Libro</b> hay ${n} ${n === 1 ? 'publicación' : 'publicaciones'} de ${ks.length === 1 ? esc(ks[0]) : 'estas materias'}. <a href="#feria?q=${encodeURIComponent(ks.length === 1 ? ks[0] : q.value.trim())}">Ver en la feria →</a></p>`); });
     };
     q.addEventListener('input', draw); car.addEventListener('change', draw);
     const pre = decodeURIComponent((location.hash.split('?q=')[1] || '')); if (pre) q.value = pre;
@@ -1062,6 +1073,126 @@ const IMPRENTA = () => `<div class="fc">
   <p>Los pedidos tardan <b>48 horas hábiles</b> en estar listos.</p>
   <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1iHn5DoSNUQa0MRRnhjjrVcJRUIhbtH-em-2NRDXeeoY/viewform" rel="noopener">Hacé tu pedido acá <b>→</b></a><div><small>¿Querés imprimir pocas hojas?</small><div><a href="#fotocopiadora" style="color:#fff;font-weight:700">Usá la fotocopiadora gratis →</a></div></div></div>
 </div>`;
+/* ===== Feria del Libro digital 2.0 · web app en la cuenta feriaabm (feria-apps-script.txt) ===== */
+const FERIA_URL = ''; // URL /exec de la web app de la feria. Vacía = se muestra la feria vieja (planillas por año)
+let _fpubs = null;
+const feriaPubs = () => _fpubs || (_fpubs = FERIA_URL ? fetch(FERIA_URL + '?accion=lista').then(r => r.json()).then(d => d.ok ? d.pubs : null).catch(() => null) : Promise.resolve(null));
+const FTIPOS = ['Libro','Apunte o resumen','Tablero o útiles','Otro'];
+const FESTADOS = ['Como nuevo','Buen estado','Con marcas o subrayado','Gastado, pero sirve'];
+const fMias = () => { try { return JSON.parse(localStorage.getItem('feria-mias') || '[]'); } catch (e) { return []; } };
+const rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join('');
+const fPrecio = p => { const s = String(p).replace(/^\$\s*/, '').trim(); return s ? '$' + esc(s) : 'Consultar'; };
+const fWa = x => x.wa ? `https://wa.me/${x.wa}?text=${encodeURIComponent('¡Hola ' + (x.nom || '') + '! Vi tu publicación de "' + x.tit + '" en la Feria del Libro del ABM. ¿Sigue disponible?')}` : '';
+const fCard = (x, mini) => `<article class="libro fl">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="nofoto" aria-hidden="true">${x.tipo && /tablero/i.test(x.tipo) ? '📐' : x.tipo && /apunte/i.test(x.tipo) ? '📝' : '📖'}</div>`}
+  <div class="fb"><span class="tg">${esc(String(x.mat || x.tipo || '').replace(/\s*\([^)]*\)\s*$/, ''))}</span><h3>${esc(x.tit)}</h3><div class="pr">${fPrecio(x.pr)}${x.fmt ? `<small>${esc(String(x.fmt).toLowerCase())}</small>` : ''}</div>
+  ${mini ? '' : `${x.est ? `<p>${esc(x.est)}</p>` : ''}${x.car ? `<p class="fc2">${esc(x.car)}</p>` : ''}${x.nom ? `<p>Vende: ${esc(x.nom)}</p>` : ''}`}
+  ${fWa(x) ? `<a href="${fWa(x)}" rel="noopener">Escribile por WhatsApp</a>` : ''}
+  ${mini ? '' : `<button type="button" class="rep" data-id="${esc(x.id)}">Reportar</button><div class="repf" hidden></div>`}</div></article>`;
+const FERIA_N = () => `<div class="fc">
+  <div class="big"><span class="em">📖</span><div><b>Feria del Libro digital</b><span>libros, apuntes y tableros de estudiante a estudiante</span></div></div>
+  <p>Un lugar para que los libros, apuntes y tableros que ya no usás le sirvan a otro estudiante de la FCEFyN. Los materiales de la carrera son caros: reutilizarlos cuida el bolsillo de todos y también el ambiente. 💙</p>
+  <div class="cta"><a class="btn" href="#feria-publicar">📤 Publicar algo para vender <b>→</b></a><a href="#feria-mia" style="color:#fff;font-weight:700">Mis publicaciones →</a></div>
+  <p class="note" style="color:#C9D6F5">Publicás en un minuto, sale al toque y te llega un mail para marcarla como vendida. El precio y la entrega los arreglan entre ustedes.</p>
+</div>
+<section class="cat" aria-labelledby="cat-h"><h2 id="cat-h">Disponible <span class="of">ahora</span></h2>
+  <div class="search"><input id="fq" type="search" placeholder="Buscá una materia o un libro" aria-label="Buscar en la feria"><select id="fcar" aria-label="Carrera"><option value="">Todas las carreras</option></select><select id="ftipo" aria-label="Tipo"><option value="">Todo</option>${FTIPOS.map(t => `<option>${t}</option>`).join('')}</select></div>
+  <div id="libros" class="libros"><p class="note">Cargando publicaciones…</p></div><div class="mas" id="fmas"></div>
+</section>`;
+const bindReportes = box => box.addEventListener('click', ev => {
+  const b = ev.target.closest('.rep'); if (!b) return;
+  const f = b.nextElementSibling; f.hidden = !f.hidden; if (f.hidden || f.innerHTML) return;
+  f.innerHTML = `<select aria-label="Motivo"><option>Ya se vendió</option><option>Datos falsos o engañosos</option><option>No es material de estudio</option><option>Contenido inapropiado</option></select><button type="button">Enviar reporte</button>`;
+  f.querySelector('button').onclick = () => { f.innerHTML = '<small>¡Gracias! Lo revisamos.</small>'; fetch(`${FERIA_URL}?accion=reportar&id=${encodeURIComponent(b.dataset.id)}&motivo=${encodeURIComponent(f.querySelector('select') ? f.querySelector('select').value : '')}`).catch(() => {}); };
+});
+const bindFeriaN = () => {
+  const box = document.getElementById('libros'); if (!box || !FERIA_URL) return;
+  const q = document.getElementById('fq'), car = document.getElementById('fcar'), tipo = document.getElementById('ftipo'), mas = document.getElementById('fmas'); let lim = 24;
+  const pm = hashParam('q'); if (pm) q.value = pm;
+  bindReportes(box);
+  feriaPubs().then(all => {
+    if (!all) { box.innerHTML = '<p class="note">No pudimos cargar las publicaciones. Probá de nuevo en un rato.</p>'; return; }
+    [...new Set(all.map(x => x.car).filter(Boolean))].sort().forEach(c => car.insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
+    const pinta = () => {
+      const t = sinT(q.value.trim()), c = car.value, ti = tipo.value;
+      const r = all.filter(x => (!c || x.car === c) && (!ti || x.tipo === ti) && (!t || sinT(x.mat + ' ' + x.tit + ' ' + x.est + ' ' + x.car).includes(t)));
+      box.innerHTML = r.length ? r.slice(0, lim).map(x => fCard(x)).join('') : `<p class="note">${all.length ? 'No encontramos publicaciones con esa búsqueda. Probá con otra palabra.' : 'Todavía no hay publicaciones.'} ¿Tenés algo para vender? <a href="#feria-publicar" style="color:#fff">Publicalo acá</a>.</p>`;
+      mas.innerHTML = r.length > lim ? `<button class="btn" type="button">Ver más (${r.length - lim})</button>` : '';
+      if (mas.firstChild) mas.firstChild.onclick = () => { lim += 24; pinta(); };
+    };
+    q.oninput = car.onchange = tipo.onchange = () => { lim = 24; pinta(); }; pinta();
+  });
+};
+const FERIA_PUB = () => `<form class="form" id="ffer" novalidate>
+  <h3 style="font:900 22px Montserrat,sans-serif;text-transform:uppercase">Publicá en la feria 📤</h3>
+  <fieldset class="f"><legend>¿Qué vendés? *</legend><div class="chips">${chips('p-tipo', FTIPOS, 'radio')}</div></fieldset>
+  <div class="two"><div class="f"><label for="p-car">Carrera *</label><select id="p-car"><option value="">Elegí la carrera</option>${CARRERAS.map(c => `<option>${c}</option>`).join('')}</select></div>
+  <div class="f"><label for="p-mat">Materia *</label><select id="p-mat" disabled><option value="">Primero elegí la carrera</option></select></div></div>
+  <div class="f" id="p-otra-w" hidden><label for="p-otra">Escribí la materia</label><input id="p-otra" maxlength="120"></div>
+  <div class="f"><label for="p-tit">Título *</label><input id="p-tit" maxlength="150" placeholder="Ej: Cálculo, Stewart 7.ª edición · Tablero 60x80 con regla paralela"></div>
+  <div class="two"><fieldset class="f"><legend>¿Original o fotocopia?</legend><div class="chips">${chips('p-fmt', ['Original','Fotocopia','No aplica'], 'radio')}</div></fieldset>
+  <div class="f"><label for="p-est">Estado *</label><select id="p-est"><option value="">Elegí</option>${FESTADOS.map(e => `<option>${e}</option>`).join('')}</select></div></div>
+  <div class="two"><div class="f"><label for="p-det">Detalles <small style="font-weight:400">(opcional)</small></label><input id="p-det" maxlength="150" placeholder="Ej: incluye ejercicios resueltos"></div>
+  <div class="f"><label for="p-pr">Precio *</label><input id="p-pr" inputmode="numeric" maxlength="12" placeholder="Ej: 15000"></div></div>
+  <div class="f"><label for="p-foto">Foto <small style="font-weight:400">(opcional, ¡ayuda mucho a vender!)</small></label><input id="p-foto" type="file" accept="image/*"><img id="p-prev" alt="" hidden style="max-width:180px;border-radius:12px;margin-top:8px"></div>
+  <div class="two"><div class="f"><label for="p-nom">Tu nombre *</label><input id="p-nom" autocomplete="name" maxlength="60"></div>
+  <div class="f"><label for="p-wa">WhatsApp *</label><input id="p-wa" type="tel" autocomplete="tel" placeholder="Ej: 351 1234567"></div></div>
+  <div class="f"><label for="p-mail">Mail * <small style="font-weight:400">(te mandamos el link para marcarla como vendida)</small></label><input id="p-mail" type="email" autocomplete="email"></div>
+  <p class="note">Tu número no se muestra escrito en la página: los interesados te escriben con el botón de WhatsApp. Solo se ve tu nombre de pila. La publicación dura 4 meses y te avisamos antes de que venza.</p>
+  <p class="err" id="p-err" role="alert"></p>
+  <button class="btn" type="submit" ${FERIA_URL ? '' : 'disabled'}>Publicar</button>
+  ${FERIA_URL ? '' : '<p class="note"><b>Muy pronto</b> vas a poder publicar desde acá.</p>'}
+</form><div id="p-ok" hidden></div>`;
+const achicar = file => new Promise((ok, mal) => { const img = new Image(); img.onload = () => { const k = Math.min(1, 1200 / Math.max(img.width, img.height)); const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k); cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(img.src); ok(cv.toDataURL('image/jpeg', 0.8).split(',')[1]); }; img.onerror = mal; img.src = URL.createObjectURL(file); });
+const bindFeriaPub = () => {
+  const f = document.getElementById('ffer'); if (!f) return;
+  const $ = id => document.getElementById(id), car = $('p-car'), mat = $('p-mat');
+  apuData().then(d => { car.onchange = () => { const c = car.value; if (!c) { mat.disabled = true; mat.innerHTML = '<option value="">Primero elegí la carrera</option>'; return; }
+    const list = d.materias.filter(m => c === 'Otra' || m.k.includes(c) || m.k[0] === 'Todas').slice().sort((a, b) => a.f.localeCompare(b.f, 'es'));
+    mat.disabled = false; mat.innerHTML = '<option value="">Elegí la materia</option>' + list.map(m => `<option value="${esc(m.f)}">${esc(m.f)}</option>`).join('') + '<option value="__otra">Otra materia (escribila)</option><option value="__no">No es de una materia (tablero, útiles…)</option>'; }; });
+  mat.onchange = () => { $('p-otra-w').hidden = mat.value !== '__otra'; };
+  $('p-foto').onchange = () => { const x = $('p-foto').files[0]; $('p-prev').hidden = !x; if (x) $('p-prev').src = URL.createObjectURL(x); };
+  f.onsubmit = async ev => {
+    ev.preventDefault(); const err = $('p-err'), val = id => $(id).value.trim(), radio = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+    const tipo = radio('p-tipo'), m = mat.value === '__otra' ? val('p-otra') : mat.value === '__no' ? '' : mat.value, wa = val('p-wa').replace(/\D/g, '');
+    const msg = !tipo ? 'Elegí qué vendés.' : !car.value ? 'Elegí la carrera.' : (!mat.value || (mat.value === '__otra' && !m)) ? 'Elegí la materia.' : !val('p-tit') ? 'Escribí el título.' : !val('p-est') ? 'Elegí el estado.' : !val('p-pr') ? 'Poné el precio.' : !val('p-nom') ? 'Escribí tu nombre.' : wa.length < 10 ? 'Revisá tu WhatsApp (con característica, ej: 351 1234567).' : !/^\S+@\S+\.\S+$/.test(val('p-mail')) ? 'Revisá tu mail.' : '';
+    err.textContent = msg; if (msg || !FERIA_URL) return;
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Publicando…';
+    try {
+      const foto = $('p-foto').files[0] ? await achicar($('p-foto').files[0]) : '';
+      const id = rnd(12), t = rnd(24);
+      const datos = {accion:'publicar', id, t, tipo, car:car.value, mat:m || tipo, tit:val('p-tit'), fmt:radio('p-fmt') === 'No aplica' ? '' : radio('p-fmt'), est:val('p-est') + (val('p-det') ? '. ' + val('p-det') : ''), pr:val('p-pr'), nom:val('p-nom'), wa, mail:val('p-mail'), foto};
+      await fetch(FERIA_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos)});
+      const mias = fMias(); mias.unshift({id, t, tit:datos.tit}); try { localStorage.setItem('feria-mias', JSON.stringify(mias.slice(0, 30))); } catch (e) {}
+      _fpubs = null; f.hidden = true;
+      $('p-ok').hidden = false; $('p-ok').innerHTML = `<div class="fc gracias"><p><b>¡Listo, ya está publicada! 🎉</b></p><p>Ya aparece en la feria (si no la ves, actualizá la página). Te mandamos un mail a <b>${esc(datos.mail)}</b> con el link para marcarla como vendida, cambiar el precio o bajarla (si no lo ves, revisá spam).</p><div class="cta"><a class="btn" href="#feria-mia?id=${id}&t=${t}">Ver mi publicación <b>→</b></a><a href="#feria" style="color:#fff;font-weight:700">Ir a la feria →</a></div></div>`;
+      window.scrollTo(0, 0);
+    } catch (e) { err.textContent = 'No pudimos publicar. Revisá tu conexión y probá de nuevo.'; btn.disabled = false; btn.textContent = 'Publicar'; }
+  };
+};
+const FERIA_MIA = () => `<div id="mia"><p class="note">Cargando…</p></div>`;
+const bindFeriaMia = () => {
+  const box = document.getElementById('mia'); if (!box) return;
+  const id = hashParam('id'), t = hashParam('t'), mias = fMias();
+  const lista = () => mias.length ? group('Publicadas desde este dispositivo', mias.map(x => ({e:'📖', t:esc(x.tit), d:'Tocá para manejarla.', u:`#feria-mia?id=${x.id}&t=${x.t}`, b:'Abrir'}))) : '';
+  if (!id || !t || !FERIA_URL) { box.innerHTML = `<div class="fc"><p>Para manejar una publicación usá el link que te llegó por mail cuando publicaste.</p><div class="cta"><a class="btn" href="#feria-publicar">Publicar algo <b>→</b></a></div></div>` + lista(); return; }
+  const EST = {activa:'✅ Activa', vendida:'🎉 Vendida', baja:'Dada de baja', oculta:'Oculta por el centro', vencida:'Vencida'};
+  const pinta = d => {
+    if (!d || !d.ok) { box.innerHTML = `<div class="fc"><p>${esc((d && d.error) || 'No pudimos cargar la publicación.')}</p></div>` + lista(); return; }
+    const p = d.pub, act = p.estado === 'activa';
+    box.innerHTML = `<div class="fc mia">${p.foto ? `<img src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer" style="max-width:220px;border-radius:14px">` : ''}<p class="tg">${esc(p.mat || '')}</p><h3 style="margin:0;font:900 24px Montserrat,sans-serif">${esc(p.tit)}</h3>
+      <p><b>${fPrecio(p.pr)}</b> · ${EST[p.estado] || esc(p.estado)}${act ? ` · visible hasta el ${esc(p.vence)}` : ''}</p>
+      ${act || p.estado === 'vencida' ? `<div class="cta">${act ? '<button class="btn" data-a="vendida" type="button">🎉 Ya lo vendí</button>' : ''}<button class="btn sec" data-a="renovar" type="button">🔄 Renovar 4 meses</button></div>
+      ${act ? `<div class="two" style="margin-top:12px"><div class="f"><label for="m-pr">Cambiar precio</label><input id="m-pr" inputmode="numeric" value="${esc(String(p.pr).replace(/^\$\s*/, ''))}"></div><div class="f" style="align-self:end"><button class="btn sec" data-a="precio" type="button">Guardar precio</button></div></div>
+      <p><button class="lk" data-a="baja" type="button">Bajar la publicación</button></p>` : ''}<p class="note" style="color:#C9D6F5">Al marcarla como vendida o bajarla, se borra la foto y deja de verse en la feria.</p>` : ''}</div>` + lista();
+    box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { b.disabled = true; const a = b.dataset.a;
+      fetch(`${FERIA_URL}?accion=${a}&id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}${a === 'precio' ? '&pr=' + encodeURIComponent(document.getElementById('m-pr').value) : ''}`).then(r => r.json()).then(d => { _fpubs = null; pinta(d); }).catch(() => { b.disabled = false; }); });
+  };
+  fetch(`${FERIA_URL}?accion=ver&id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}`).then(r => r.json()).then(pinta).catch(() => pinta(null));
+};
+const FERIA_HOME = () => FERIA_URL ? `<section class="cat fhome" id="fhome" hidden aria-labelledby="fh-h"><h2 id="fh-h">Novedades <span class="of">de la feria</span> 📖</h2><div class="libros" id="fh-l"></div><p style="margin-top:12px"><a class="btn" href="#feria">Ver toda la feria <b>→</b></a> <a href="#feria-publicar" style="color:#fff;font-weight:700;margin-left:10px">Publicar algo →</a></p></section>` : '';
+const bindFeriaHome = () => { const s = document.getElementById('fhome'); if (!s) return; feriaPubs().then(all => { if (!all || !all.length) return; document.getElementById('fh-l').innerHTML = all.slice(0, 4).map(x => fCard(x, true)).join(''); s.hidden = false; }); };
+const fKey = n => sinT(String(n || '').replace(/\s*\([^)]*\)\s*$/, '').trim());
+const feriaCuenta = nombres => feriaPubs().then(all => { if (!all) return {}; const out = {}; nombres.forEach(n => { const k = fKey(n); const c = all.filter(x => fKey(x.mat) === k).length; if (c) out[n] = c; }); return out; });
 const FERIA_PL = [['Primer año','1Mk84D9fkjI1LHIHsSkyM45WLglaP0rzlhbJaT50jiG8'],['Segundo año','1nAefgarUbKl3gIkzvLvwoeUKtajXb3jAjL5mu32UnxQ'],['Tercer año','12gkmuLDHEyNRl2OzruVjfyfXDC8ilL-lN_Hvv-dCfes'],['Cuarto y quinto año','1f5OxuGkxwAZvwrU-BA3gUhk7qI20g9NCNclcUv7F1PQ'],['Tableros','18vZtpPjA-NRPPYdzvhg8IdGwUF3AkrJIA7pidvy0uys']];
 let _feria = null;
 const feriaData = () => _feria || (_feria = (() => {
@@ -1273,10 +1404,11 @@ const bindQPC = () => {
   const pinta = () => {
     if (!k) { res.innerHTML = ''; list.innerHTML = ''; return; }
     const cursar = mats.filter(m => !st[m.m] && !reqRaro(m) && !ok(m).length), rendir = mats.filter(m => st[m.m] === 'reg' && !okF(m).length);
-    const chip = m => `<li>${m.m}</li>`;
+    const chip = m => `<li data-fm="${esc(m.m)}">${m.m}</li>`;
     res.innerHTML = `<div class="qpc-sum"><div class="qps"><h3>✅ Podés cursar <b>${cursar.length}</b></h3>${cursar.length ? `<ul>${cursar.map(chip).join('')}</ul>` : '<p>Marcá tus materias para ver qué podés cursar.</p>'}</div>
       <div class="qps"><h3>📝 Podés rendir el final <b>${rendir.length}</b></h3>${rendir.length ? `<ul>${rendir.map(chip).join('')}</ul>` : '<p>Cuando marques materias como Regular, acá te mostramos cuáles ya podés rendir.</p>'}</div></div>
       <div class="qpc-act"><span>${nAprob()} aprobadas · ${mats.filter(m => st[m.m] === 'reg').length} regulares</span><button type="button" class="lk" id="qpc-reset">Borrar todo</button></div>`;
+    if (FERIA_URL) feriaCuenta(cursar.map(m => m.m)).then(c => res.querySelectorAll('li[data-fm]').forEach(li => { const n = c[li.dataset.fm]; if (n && !li.querySelector('.fq')) li.insertAdjacentHTML('beforeend', ` <a class="fq" href="#feria?q=${encodeURIComponent(li.dataset.fm)}">📖 ${n} en la feria</a>`); }));
     document.getElementById('qpc-reset').onclick = () => { st = {}; mats.filter(m => m.a === 'CINEU').forEach(m => st[m.m] = 'apr'); guarda(); pinta(); };
     const anios = [...new Set(mats.map(m => m.a))];
     list.innerHTML = anios.map(a => `<div class="qy"><h3>${a === 'CINEU' ? 'Ingreso (CINEU)' : a + '.º año'}</h3>${mats.filter(m => m.a === a).map((m, i) => {
@@ -1305,7 +1437,7 @@ const bindQPC = () => {
         : !c5.length ? '👉 Solo debés materias de 1.º a 4.º año: según el plan de contingencia tenés que <b>pedir el cambio al plan nuevo</b> antes del 1.er semestre 2027.'
         : !c14.length ? '👉 Solo debés materias de 5.º año: <b>no tenés que pedir el cambio de plan</b>. Priorizá las regularizadas y las de 5.º, que se dictan por última vez.'
         : '👉 Debés materias de 5.º y de años anteriores: te corresponde el <b>plan de contingencia</b>. Revisá abajo cuáles se dictan en 2027 y analizá con tu escuela si te conviene el cambio de plan.';
-      const chip = m => `<li>${m.m}</li>`;
+      const chip = m => `<li data-fm="${esc(m.m)}">${m.m}</li>`;
       res.innerHTML = `<div class="qpc-sum"><div class="qps" style="grid-column:1/-1"><h3>🧭 Tu situación</h3><p style="color:#14192B;font-size:15px">${rec}</p></div>
         <div class="qps"><h3>📚 Las podés cursar en 2027 <b>${cursa.length}</b></h3>${cursa.length ? `<ul>${cursa.map(chip).join('')}</ul>` : '<p>Marcá las que debés.</p>'}</div>
         <div class="qps"><h3>⏳ Solo final (no se dictan) <b>${libre.length}</b></h3>${libre.length ? `<ul>${libre.map(m => `<li>${m.m} · hasta feb ${fin(m)}</li>`).join('')}</ul>` : '<p>Ninguna por ahora.</p>'}</div></div>
@@ -1354,7 +1486,9 @@ const EXTRA = {
   'intensivos-verano': {parent:'herramientas', t:'Intensivos <span class="of">de verano</span>', d:'Redictados y reparcializados en enero y febrero 2027.', body:INTV},
   ayuda: {parent:'ingreso', t:'¿Te trabaste <span class="of">con la inscripción?</span>', d:'Seguí los pasos uno por uno y te decimos qué hacer si algo no sale.', body:AYUDA},
   deportes: {parent:'habitar', t:'Deportes', d:'Elegí entre los equipos de la facultad y las actividades de la Universidad.', body:DEPORTES},
-  feria: {parent:'servicios', t:'Feria del Libro <span class="of">digital</span>', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', body:FERIA},
+  feria: {parent:'servicios', t:'Feria del Libro <span class="of">digital</span>', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', body:() => FERIA_URL ? FERIA_N() : FERIA()},
+  'feria-publicar': {parent:'feria', t:'Publicá en <span class="of">la feria</span>', d:'Vendé tu libro, apunte o tablero: sale al toque y con foto.', body:FERIA_PUB},
+  'feria-mia': {parent:'feria', t:'Mis <span class="of">publicaciones</span>', d:'Marcala como vendida, cambiá el precio, renovala o bajala.', body:FERIA_MIA},
   tarjeta: {parent:'servicios', t:'Tarjeta <span class="of">de descuentos</span>', d:'Descuentos en comercios para estudiantes de la FCEFyN.', body:TARJETA},
   bicicletero: {parent:'servicios', t:'Bicicletero <span class="of">seguro</span>', d:'Dejá tu bici o monopatín en un lugar seguro, gratis todo el año.', body:BICI},
   'becas-unc': {parent:'becas', t:'Becas <span class="of">de la UNC</span>', d:'Todas las becas de la Universidad, una por una.', body:BECAS_UNC},
@@ -1370,7 +1504,7 @@ const EXTRA = {
   paralelas: {parent:'ingreso', t:'Clases paralelas <span class="of">de apoyo</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
-const SE_EXTRA = {'que-puedo-cursar':'🧩', 'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
+const SE_EXTRA = {'que-puedo-cursar':'🧩', 'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', 'feria-publicar':'📤', 'feria-mia':'🗂️', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
 /* Envío a la hoja "Inscripciones página web ABM" (Apps Script) */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyah5KrOFFjgRwKUyeaga684hv7-sjBVNfwbCp2CF3rqgMdXF1izJKK65NN82mEPpX7/exec';
 const enviar = async data => {
@@ -1418,7 +1552,7 @@ const indice = () => {
   const secs = Object.entries(S).concat(Object.entries(EXTRA));
   secs.forEach(([k, x]) => {
     const sec = sinHTML(x.t);
-    add(x.t, x.d, '#' + k, x.parent ? sinHTML(S[x.parent].t) : 'Sección');
+    add(x.t, x.d, '#' + k, x.parent ? sinHTML((S[x.parent] || EXTRA[x.parent]).t) : 'Sección');
     try { tmp.innerHTML = x.body(); tmp.querySelectorAll('a.card, .wa-list a, a.tile').forEach(a => add((a.querySelector('h3') || a).innerHTML, (a.querySelector('p') || {}).innerHTML || '', a.getAttribute('href'), sec)); } catch (e) {}
   });
   CAR.forEach(c => { add(c.n, c.ti + ' · plan, correlativas y contingencia', '#carrera-' + c.k, 'Carreras');
@@ -1427,7 +1561,7 @@ const indice = () => {
 };
 const buscar = q => { const t = sinT(q.trim()).split(' ').filter(Boolean); if (!t.length) return []; return indice().filter(x => t.every(w => x.n.includes(w))).sort((a, b) => (sinT(b.t).includes(t[0]) - sinT(a.t).includes(t[0])) || (a.u.startsWith('#') ? -1 : 1)).slice(0, 8); };
 const pintaRes = (q, box) => { const r = buscar(q); box.innerHTML = !q.trim() ? '' : r.length ? r.map(x => `<a href="${esc(x.u)}" ${x.u.startsWith('#') ? '' : 'rel="noopener"'}><span>${esc(x.sec)}</span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('') : '<p>No encontramos nada con esa búsqueda. Probá con otra palabra o escribinos por Instagram.</p>'; };
-const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','ayuda','cronograma','sumate'], apunteca:['compartir'], herramientas:['que-puedo-cursar','intensivos-verano'], servicios:['imprenta','fotocopiadora','feria','tarjeta','bicicletero'], habitar:['deportes'], becas:['becas-unc'], planes:['nuevos-planes']};
+const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','ayuda','cronograma','sumate'], apunteca:['compartir'], herramientas:['que-puedo-cursar','intensivos-verano'], servicios:['imprenta','fotocopiadora','feria','feria-publicar','tarjeta','bicicletero'], habitar:['deportes'], becas:['becas-unc'], planes:['nuevos-planes']};
 const menuInit = () => {
   const btn = document.getElementById('mbtn'), m = document.getElementById('menu'), q = document.getElementById('mq'), res = document.getElementById('mres');
   document.getElementById('mgrid').innerHTML = ORDER.map(k => `<div class="mg"><h4><a href="#${k}">${SE[k] || ''} ${sinHTML(S[k].t)}</a></h4>${(MENU_SUB[k] || []).filter(x => EXTRA[x]).map(x => `<a class="sub" href="#${x}">${sinHTML(EXTRA[x].t)}</a>`).join('')}</div>`).join('') + `<div class="mg"><h4><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">📸 Contactanos</a></h4><a class="sub" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram</a></div>`;
@@ -1451,23 +1585,23 @@ const route = () => {
   }
   const s = S[k] || EXTRA[k];
   if (s) {
-    const back = EXTRA[k] && s.parent ? `<a class="back" href="#${s.parent}">← ${S[s.parent].t.replace(/<[^>]+>/g,'')}</a>` : `<a class="back" href="#inicio">← Inicio</a>`;
+    const back = EXTRA[k] && s.parent ? `<a class="back" href="#${s.parent}">← ${(S[s.parent] || EXTRA[s.parent]).t.replace(/<[^>]+>/g,'')}</a>` : `<a class="back" href="#inicio">← Inicio</a>`;
     head.parentElement.classList.add('sub');
     head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); bindFeria(); bindCal(); bindBecas(); bindQPC();
+    bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC();
   } else {
     head.parentElement.classList.remove('sub');
     head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div>${HOME_TOP()}<nav class="portal p1" aria-label="Ingreso">${tile(ORDER[0])}</nav>${AGENDA_HTML()}<nav class="portal" aria-label="Secciones">${ORDER.slice(1,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
-    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>${MESAS()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
+    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>${MESAS()}${FERIA_HOME()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
       {i:'pen', t:'Inscripción a clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#inscripcion', hi:1, b:'Inscribirme'},
       {i:'user', t:'SIU Guaraní', d:'Materias, exámenes y certificados.', u:'https://autogestion.guarani.unc.edu.ar/'},
       {i:'lap', t:'Aula Virtual', d:'Material de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
       {i:'book', t:'Apunteca', d:'Apuntes de cada materia.', u:'#apunteca'},
       {i:'cap', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras'}
     ])}</div>`;
-    bindHSearch(); bindAgenda();
+    bindHSearch(); bindAgenda(); bindFeriaHome();
   }
   window.scrollTo(0, 0);
 };
