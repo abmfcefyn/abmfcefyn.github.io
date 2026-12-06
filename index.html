@@ -315,6 +315,29 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .card .fch{margin:2px 0 0;font:700 13px/1.35 Inter,sans-serif;color:#FFC27A}.card.hi .fch{color:#B25E0A}.card .fch.on{color:#7FD99A}.card.hi .fch.on{color:#1E7A3A}
 .bec-rev{margin:0 0 18px;font-size:14px;color:#C9D3EE}.bec-nov .bec-rev{margin:0;color:#4A5577}
 .agenda{margin:clamp(22px,3vw,30px) 0 0;display:grid;gap:14px}
+.qpc{display:grid;gap:18px}
+.qpc-top{padding:clamp(18px,3vw,32px);border-radius:22px;border:2px solid rgba(255,255,255,.5);background:var(--abm);color:#fff}
+.qpc-top h2{margin:0 0 8px;font:900 clamp(24px,3.6vw,40px)/1.05 Montserrat,sans-serif;text-transform:uppercase}
+.qpc-top p{margin:0 0 14px}.qpc-top .search{margin:0}
+.qpc-sum{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.qs{background:#fff;color:#14192B;border-radius:18px;padding:16px 18px}
+.qs h3{margin:0 0 8px;font:900 18px Montserrat,sans-serif;text-transform:uppercase;color:#1A409E;display:flex;gap:8px;align-items:center}
+.qs h3 b{background:#1A409E;color:#fff;border-radius:99px;padding:2px 10px;font-size:15px}
+.qs ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.qs li{background:#E6EEFF;border-radius:99px;padding:5px 11px;font-size:14px;font-weight:600}
+.qs p{margin:0;font-size:14px;color:#4A5370}
+.qpc-act{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#C9D6F5;font-size:14px;margin-top:6px}
+.qpc-act .lk{background:none;border:0;color:#fff;text-decoration:underline;font:600 14px Inter,sans-serif;cursor:pointer}
+.qy h3{font:900 20px Montserrat,sans-serif;text-transform:uppercase;color:#fff;margin:18px 0 10px}
+.qm{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;background:#fff;color:#14192B;border-radius:14px;padding:10px 12px;margin-bottom:6px;border-left:6px solid #C9D3EA}
+.qm.s-reg{border-left-color:#7FA7F2}.qm.s-apr{border-left-color:#1A409E;background:#F1F5FF}
+.qn{display:grid;gap:3px;flex:1 1 260px;min-width:0}.qn b{font-size:16px}.qn small{color:#5A6380;font-size:12px;font-weight:500}
+.qe{font-size:13px;font-weight:600}.qe.si{color:#0F7B3E}.qe.no{color:#8A4B00}.qe.ok{color:#1A409E}
+.qr{font-size:12px;color:#5A6380}
+.qb{display:flex;gap:4px;background:#EEF2FA;border-radius:99px;padding:3px;flex:none}
+.qb label{cursor:pointer}.qb input{position:absolute;opacity:0;pointer-events:none}
+.qb span{display:block;padding:7px 11px;border-radius:99px;font:700 13px Inter,sans-serif;color:#3A4466;white-space:nowrap}
+.qb input:checked+span{background:#1A409E;color:#fff}.qb input:focus-visible+span{outline:2px solid #FF8A00}
 .ivb{display:flex;align-items:center;gap:16px;margin:clamp(18px,3vw,26px) 0 0;max-width:900px;padding:16px 20px;border-radius:20px;background:#E6EEFF;color:#16213E;text-decoration:none;border:2px solid #7FA7F2}.ivb .em{font-size:36px}.ivb div{flex:1;min-width:0}.ivb .go{flex:none}.ivb b{display:block;font:900 clamp(18px,2.4vw,24px) Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}.ivb span{font-size:15px}.ivb .go{margin-left:auto;font:800 15px Montserrat,sans-serif;color:#1A409E;white-space:nowrap}@media(max-width:560px){.ivb{flex-wrap:wrap}.ivb .go{margin-left:0}}
 .agenda h2{margin:0;font:900 clamp(24px,3.6vw,40px)/1 Montserrat,sans-serif;text-transform:uppercase;color:#fff}
 .ag-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
@@ -446,6 +469,7 @@ ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la informac
   ])},
 herramientas: {t:'Herramientas <span class="of">para vos</span>', i:'lap', d:'Todo lo que necesitás como estudiante de la FCEFyN, en un solo lugar.', body:() =>
   CAL_HTML() + group('Accesos <span class="of">rápidos</span>', [
+    {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá tus materias y mirá qué podés cursar y qué finales rendir según las correlativas.', u:'#que-puedo-cursar', b:'Probar', hi:1},
     {e:'☀️', t:'Intensivos de verano 2027 <span class="pabm">PROYECTO ABM</span>', d:'Redictados y reparcializados. La inscripción abre el 16/12 y el 21/12.', u:'#intensivos-verano', b:'Ver materias', hi:1},
     {i:'user', t:'SIU Guaraní', d:'Inscripción a materias y exámenes, certificados e historia académica.', u:'https://autogestion.guarani.unc.edu.ar/'},
     {i:'lap', t:'Aula Virtual', d:'Material y consultas de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
@@ -610,6 +634,7 @@ const carPage = c => {
   const two = !!c.op;
   const nuevo = [
     {i:'doc', t:two?'Plan de estudios '+c.np[0].slice(5):'Plan de estudios', d:c.np[2]?c.np[0]+' en PDF.':'Materias del '+c.np[0]+' en la página de la facultad.', u:c.np[2]||c.np[1], hi:1, b:'Descargar'},
+    QPC_K.includes(c.k) && {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá tus materias y mirá qué podés cursar y rendir.', u:'#que-puedo-cursar?c='+c.k},
     c.cor && {i:'doc', t:'Correlativas', d:two?'Correlatividades del plan viejo al nuevo, en un solo documento.':'Qué necesitás aprobar para cursar cada materia.', u:c.cor},
     c.tra && {i:'pen', t:'Plan de transición', d:'Cómo pasan tus materias del plan viejo al nuevo.', u:c.tra},
     c.eq && {i:'folder', t:'Equivalencias', d:'Equivalencias internas entre planes y carreras.', u:c.eq},
@@ -1216,6 +1241,62 @@ const renderAyuda = () => {
     <p style="margin:0">¿Seguís con dudas? Leé el <a href="https://bit.ly/ManualdelIngresante2027" rel="noopener" style="color:#fff;font-weight:700">Manual del ingresante</a> o escribí a <a href="mailto:cineu@fcefyn.unc.edu.ar" style="color:#fff;font-weight:700">cineu@fcefyn.unc.edu.ar</a>.</p>
     <button type="button" class="ay-reset" data-reset="1">Empezar de nuevo</button>`;
 };
+/* ¿Qué puedo cursar? · data/correlativas-2025.json (plan 2025, transcripto de los PDF oficiales) */
+const QPC_K = ['aeroespacial','agrimensura','ambiental','biomedica','civil','computacion','electromecanica','electronica','industrial','mecanica','quimica','constructor','sistemas-digitales','analisis-quimico'];
+let QPC_D = null;
+const QPC = () => `<section class="qpc" aria-label="¿Qué puedo cursar?">
+  <div class="qpc-top"><p>Elegí tu carrera y marcá cómo vas con cada materia. Te mostramos qué podés cursar el próximo semestre y qué finales podés rendir. Se guarda solo en tu celu o compu.</p>
+  <div class="search"><select id="qpc-car" aria-label="Carrera"><option value="">Elegí tu carrera (plan 2025)</option>${QPC_K.map(k => CAR.find(c => c.k === k)).filter(Boolean).map(c => `<option value="${c.k}">${c.n}</option>`).join('')}</select></div></div>
+  <div id="qpc-res" aria-live="polite"></div>
+  <div id="qpc-list"></div>
+  <p class="note">Regla del Régimen de alumnos de la FCEFyN: para <b>cursar</b> una materia necesitás sus correlativas <b>regularizadas o aprobadas</b>; para <b>rendir el final</b>, sus correlativas <b>aprobadas</b>. Correlativas del plan 2025 tomadas de los documentos oficiales de cada carrera (los encontrás en <a href="#carreras">Carreras</a>). Es una ayuda orientativa: ante cualquier diferencia vale lo que diga la facultad y SIU Guaraní. Si sos de plan viejo, revisá tu plan de transición.</p>
+</section>`;
+const bindQPC = () => {
+  const sel = document.getElementById('qpc-car'); if (!sel) return;
+  const res = document.getElementById('qpc-res'), list = document.getElementById('qpc-list');
+  const ST = ['', 'reg', 'apr'], LBL = {'':'No la tengo', reg:'Regular', apr:'Aprobada'};
+  let k = '', mats = [], st = {};
+  const guarda = () => { try { localStorage.setItem('qpc-' + k, JSON.stringify(st)); localStorage.setItem('qpc-car', k); } catch (e) {} };
+  const nTiene = () => mats.filter(m => st[m.m] && m.a !== 'CINEU').length;
+  const reqN = m => { const x = m.r && !/%|RTF|según|todas/i.test(m.r) && m.r.match(/(\d+)\s*(asignaturas|materias)/i); return x ? +x[1] : 0; };
+  const reqRaro = m => m.r && !reqN(m);
+  const ok = (m, nivel) => { const f = m.c.filter(c => nivel === 'apr' ? st[c] !== 'apr' : !st[c]); if (reqN(m) && nTiene() < reqN(m)) f.push(reqN(m) + ' materias (llevás ' + nTiene() + ')'); return f; };
+  const nAprob = () => mats.filter(m => st[m.m] === 'apr' && m.a !== 'CINEU').length;
+  const req = m => reqRaro(m) ? `<span class="qr">⚠️ Requisito: ${m.r}. Revisalo en SIU Guaraní o en tu escuela.</span>` : (m.r ? `<span class="qr">Requisito: ${m.r} (contamos regulares y aprobadas)</span>` : '');
+  const pinta = () => {
+    if (!k) { res.innerHTML = ''; list.innerHTML = ''; return; }
+    const cursar = mats.filter(m => !st[m.m] && !reqRaro(m) && !ok(m).length), rendir = mats.filter(m => st[m.m] === 'reg' && !ok(m, 'apr').length);
+    const chip = m => `<li>${m.m}</li>`;
+    res.innerHTML = `<div class="qpc-sum"><div class="qs"><h3>✅ Podés cursar <b>${cursar.length}</b></h3>${cursar.length ? `<ul>${cursar.map(chip).join('')}</ul>` : '<p>Marcá tus materias para ver qué podés cursar.</p>'}</div>
+      <div class="qs"><h3>📝 Podés rendir el final <b>${rendir.length}</b></h3>${rendir.length ? `<ul>${rendir.map(chip).join('')}</ul>` : '<p>Cuando marques materias como Regular, acá te mostramos cuáles ya podés rendir.</p>'}</div></div>
+      <div class="qpc-act"><span>${nAprob()} aprobadas · ${mats.filter(m => st[m.m] === 'reg').length} regulares</span><button type="button" class="lk" id="qpc-reset">Borrar todo</button></div>`;
+    document.getElementById('qpc-reset').onclick = () => { st = {}; mats.filter(m => m.a === 'CINEU').forEach(m => st[m.m] = 'apr'); guarda(); pinta(); };
+    const anios = [...new Set(mats.map(m => m.a))];
+    list.innerHTML = anios.map(a => `<div class="qy"><h3>${a === 'CINEU' ? 'Ingreso (CINEU)' : a + '.º año'}</h3>${mats.filter(m => m.a === a).map((m, i) => {
+      const s = st[m.m] || '', f = ok(m), fa = ok(m, 'apr');
+      const est = s === 'apr' ? '<span class="qe ok">Aprobada 🎉</span>'
+        : s === 'reg' ? (fa.length ? `<span class="qe no">Para rendir te falta aprobar: ${fa.join(', ')}</span>` : '<span class="qe si">Podés rendir el final</span>')
+        : (f.length ? `<span class="qe no">🔒 Te falta: ${f.join(', ')}</span>` : reqRaro(m) ? '<span class="qe no">Depende de un requisito especial</span>' : '<span class="qe si">Podés cursarla</span>');
+      const id = 'q' + mats.indexOf(m);
+      return `<div class="qm${s ? ' s-' + s : ''}"><div class="qn"><b>${m.m}${m.s ? ` <small>· ${m.s}.º sem.</small>` : ''}</b>${est}${req(m)}</div>
+        <div class="qb" role="radiogroup" aria-label="${m.m}">${ST.map(v => `<label><input type="radio" name="${id}" value="${v}"${s === v ? ' checked' : ''} data-m="${mats.indexOf(m)}"><span>${LBL[v]}</span></label>`).join('')}</div></div>`;
+    }).join('')}</div>`).join('');
+    list.querySelectorAll('input').forEach(r => r.onchange = () => { const m = mats[+r.dataset.m]; if (r.value) st[m.m] = r.value; else delete st[m.m]; guarda(); const y = window.scrollY; pinta(); window.scrollTo(0, y); });
+  };
+  const carga = async v => {
+    k = v; if (!k) { pinta(); return; }
+    res.innerHTML = '<p>Cargando correlativas…</p>';
+    try { QPC_D = QPC_D || await (await fetch('data/correlativas-2025.json', {cache:'no-cache'})).json(); } catch (e) { res.innerHTML = '<p>No pudimos cargar las correlativas. Probá de nuevo en un rato.</p>'; return; }
+    mats = (QPC_D.carreras[k] || []);
+    try { st = JSON.parse(localStorage.getItem('qpc-' + k) || 'null'); } catch (e) { st = null; }
+    if (!st) { st = {}; mats.filter(m => m.a === 'CINEU').forEach(m => st[m.m] = 'apr'); }
+    guarda(); pinta();
+  };
+  sel.onchange = () => carga(sel.value);
+  const q = new URLSearchParams((location.hash.split('?')[1] || '')).get('c');
+  let ini = q && QPC_K.includes(q) ? q : ''; if (!ini) try { ini = localStorage.getItem('qpc-car') || ''; } catch (e) {}
+  if (ini) { sel.value = ini; carga(ini); }
+};
 const bindAyuda = () => {
   const box = document.getElementById('ay'); if (!box) return;
   renderAyuda();
@@ -1229,6 +1310,7 @@ const bindAyuda = () => {
   });
 };
 const EXTRA = {
+  'que-puedo-cursar': {parent:'herramientas', t:'¿Qué puedo <span class="of">cursar</span>?', d:'Marcá tus materias y mirá qué podés cursar y qué finales podés rendir según las correlativas.', body:QPC},
   'intensivos-verano': {parent:'herramientas', t:'Intensivos <span class="of">de verano</span>', d:'Redictados y reparcializados en enero y febrero 2027.', body:INTV},
   ayuda: {parent:'ingreso', t:'¿Te trabaste <span class="of">con la inscripción?</span>', d:'Seguí los pasos uno por uno y te decimos qué hacer si algo no sale.', body:AYUDA},
   deportes: {parent:'habitar', t:'Deportes', d:'Elegí entre los equipos de la facultad y las actividades de la Universidad.', body:DEPORTES},
@@ -1248,7 +1330,7 @@ const EXTRA = {
   paralelas: {parent:'ingreso', t:'Clases paralelas <span class="of">de apoyo</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
-const SE_EXTRA = {'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
+const SE_EXTRA = {'que-puedo-cursar':'🧩', 'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
 /* Envío a la hoja "Inscripciones página web ABM" (Apps Script) */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyah5KrOFFjgRwKUyeaga684hv7-sjBVNfwbCp2CF3rqgMdXF1izJKK65NN82mEPpX7/exec';
 const enviar = async data => {
@@ -1305,7 +1387,7 @@ const indice = () => {
 };
 const buscar = q => { const t = sinT(q.trim()).split(' ').filter(Boolean); if (!t.length) return []; return indice().filter(x => t.every(w => x.n.includes(w))).sort((a, b) => (sinT(b.t).includes(t[0]) - sinT(a.t).includes(t[0])) || (a.u.startsWith('#') ? -1 : 1)).slice(0, 8); };
 const pintaRes = (q, box) => { const r = buscar(q); box.innerHTML = !q.trim() ? '' : r.length ? r.map(x => `<a href="${esc(x.u)}" ${x.u.startsWith('#') ? '' : 'rel="noopener"'}><span>${esc(x.sec)}</span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('') : '<p>No encontramos nada con esa búsqueda. Probá con otra palabra o escribinos por Instagram.</p>'; };
-const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','ayuda','cronograma','sumate'], apunteca:['compartir'], herramientas:['intensivos-verano'], servicios:['imprenta','fotocopiadora','feria','tarjeta','bicicletero'], habitar:['deportes'], becas:['becas-unc'], planes:['nuevos-planes']};
+const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','ayuda','cronograma','sumate'], apunteca:['compartir'], herramientas:['que-puedo-cursar','intensivos-verano'], servicios:['imprenta','fotocopiadora','feria','tarjeta','bicicletero'], habitar:['deportes'], becas:['becas-unc'], planes:['nuevos-planes']};
 const menuInit = () => {
   const btn = document.getElementById('mbtn'), m = document.getElementById('menu'), q = document.getElementById('mq'), res = document.getElementById('mres');
   document.getElementById('mgrid').innerHTML = ORDER.map(k => `<div class="mg"><h4><a href="#${k}">${SE[k] || ''} ${sinHTML(S[k].t)}</a></h4>${(MENU_SUB[k] || []).filter(x => EXTRA[x]).map(x => `<a class="sub" href="#${x}">${sinHTML(EXTRA[x].t)}</a>`).join('')}</div>`).join('') + `<div class="mg"><h4><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">📸 Contactanos</a></h4><a class="sub" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram</a></div>`;
@@ -1334,7 +1416,7 @@ const route = () => {
     head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); bindFeria(); bindCal(); bindBecas();
+    bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); bindFeria(); bindCal(); bindBecas(); bindQPC();
   } else {
     head.parentElement.classList.remove('sub');
     head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div>${HOME_TOP()}<nav class="portal" aria-label="Secciones">${ORDER.slice(0,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
