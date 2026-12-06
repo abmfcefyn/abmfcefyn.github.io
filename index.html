@@ -1078,6 +1078,10 @@ const FERIA_URL = 'https://script.google.com/macros/s/AKfycbyyf_t15mT0tksozkos8t
 let _fpubs = null;
 const feriaPubs = () => _fpubs || (_fpubs = FERIA_URL ? fetch(FERIA_URL + '?accion=lista').then(r => r.json()).then(d => d.ok ? d.pubs : null).catch(() => null) : Promise.resolve(null));
 const FTIPOS = ['Libro','Apunte o resumen','Tablero o útiles','Otro'];
+const FANIOS = ['Ingreso (CINEU)','1.º año','2.º año','3.º año','4.º año','5.º año'];
+const FANIO_V = {'Primer año':['1.º año'], 'Segundo año':['2.º año'], 'Tercer año':['3.º año'], 'Cuarto y quinto año':['4.º año','5.º año']};
+const fAnio = x => x.anio ? [String(x.anio)] : (FANIO_V[x.car] || []);
+const fCat = x => { const t = String(x.tipo || '') + ' ' + (x.mat === 'Tablero' ? 'tablero' : ''); return /tablero|útil/i.test(t) ? 'Tablero o útiles' : /^libro/i.test(t) ? 'Libro' : /apunte|resumen/i.test(t) ? 'Apunte o resumen' : 'Otro'; };
 const FESTADOS = ['Como nuevo','Buen estado','Con marcas o subrayado','Gastado, pero sirve'];
 const fMias = () => { try { return JSON.parse(localStorage.getItem('feria-mias') || '[]'); } catch (e) { return []; } };
 const rnd = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghijklmnopqrstuvwxyz0123456789'[b % 36]).join('');
@@ -1085,7 +1089,7 @@ const fPrecio = p => { const s = String(p).replace(/^\$\s*/, '').trim(); return 
 const fWa = x => x.wa ? `https://wa.me/${x.wa}?text=${encodeURIComponent('¡Hola ' + (x.nom || '') + '! Vi tu publicación de "' + x.tit + '" en la Feria del Libro del ABM. ¿Sigue disponible?')}` : '';
 const fCard = (x, mini) => `<article class="libro fl">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="nofoto" aria-hidden="true">${x.tipo && /tablero/i.test(x.tipo) ? '📐' : x.tipo && /apunte/i.test(x.tipo) ? '📝' : '📖'}</div>`}
   <div class="fb"><span class="tg">${esc(String(x.mat || x.tipo || '').replace(/\s*\([^)]*\)\s*$/, ''))}</span><h3>${esc(x.tit)}</h3><div class="pr">${fPrecio(x.pr)}${x.fmt ? `<small>${esc(String(x.fmt).toLowerCase())}</small>` : ''}</div>
-  ${mini ? '' : `${x.est ? `<p>${esc(x.est)}</p>` : ''}${x.car ? `<p class="fc2">${esc(x.car)}</p>` : ''}${x.nom ? `<p>Vende: ${esc(x.nom)}</p>` : ''}`}
+  ${mini ? '' : `${x.est ? `<p>${esc(x.est)}</p>` : ''}${(fAnio(x).length || (x.car && !FANIO_V[x.car] && x.car !== 'Tableros')) ? `<p class="fc2">${[fAnio(x).join(' / '), FANIO_V[x.car] || x.car === 'Tableros' ? '' : x.car].filter(Boolean).map(esc).join(' · ')}</p>` : ''}${x.nom ? `<p>Vende: ${esc(x.nom)}</p>` : ''}`}
   ${fWa(x) ? `<a href="${fWa(x)}" rel="noopener">Escribile por WhatsApp</a>` : ''}
   ${mini ? '' : `<button type="button" class="rep" data-id="${esc(x.id)}">Reportar</button><div class="repf" hidden></div>`}</div></article>`;
 const FERIA_N = () => `<div class="fc">
@@ -1095,7 +1099,7 @@ const FERIA_N = () => `<div class="fc">
   <p class="note" style="color:#C9D6F5">Publicás en un minuto, sale al toque y te llega un mail para marcarla como vendida. El precio y la entrega los arreglan entre ustedes.</p>
 </div>
 <section class="cat" aria-labelledby="cat-h"><h2 id="cat-h">Disponible <span class="of">ahora</span></h2>
-  <div class="search"><input id="fq" type="search" placeholder="Buscá una materia o un libro" aria-label="Buscar en la feria"><select id="fcar" aria-label="Carrera"><option value="">Todas las carreras</option></select><select id="ftipo" aria-label="Tipo"><option value="">Todo</option>${FTIPOS.map(t => `<option>${t}</option>`).join('')}</select></div>
+  <div class="search"><input id="fq" type="search" placeholder="Buscá una materia o un libro" aria-label="Buscar en la feria"><select id="fanio" aria-label="Año"><option value="">Todos los años</option>${FANIOS.map(a => `<option>${a}</option>`).join('')}</select><select id="ftipo" aria-label="Tipo"><option value="">Todo</option>${FTIPOS.map(t => `<option>${t}</option>`).join('')}</select></div>
   <div id="libros" class="libros"><p class="note">Cargando publicaciones…</p></div><div class="mas" id="fmas"></div>
 </section>`;
 const bindReportes = box => box.addEventListener('click', ev => {
@@ -1106,20 +1110,19 @@ const bindReportes = box => box.addEventListener('click', ev => {
 });
 const bindFeriaN = () => {
   const box = document.getElementById('libros'); if (!box || !FERIA_URL) return;
-  const q = document.getElementById('fq'), car = document.getElementById('fcar'), tipo = document.getElementById('ftipo'), mas = document.getElementById('fmas'); let lim = 24;
+  const q = document.getElementById('fq'), anio = document.getElementById('fanio'), tipo = document.getElementById('ftipo'), mas = document.getElementById('fmas'); let lim = 24;
   const pm = hashParam('q'); if (pm) q.value = pm;
   bindReportes(box);
   feriaPubs().then(all => {
     if (!all) { box.innerHTML = '<p class="note">No pudimos cargar las publicaciones. Probá de nuevo en un rato.</p>'; return; }
-    [...new Set(all.map(x => x.car).filter(Boolean))].sort().forEach(c => car.insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
     const pinta = () => {
-      const t = sinT(q.value.trim()), c = car.value, ti = tipo.value;
-      const r = all.filter(x => (!c || x.car === c) && (!ti || x.tipo === ti) && (!t || sinT(x.mat + ' ' + x.tit + ' ' + x.est + ' ' + x.car).includes(t)));
+      const t = sinT(q.value.trim()), a = anio.value, ti = tipo.value;
+      const r = all.filter(x => (!a || fAnio(x).includes(a)) && (!ti || fCat(x) === ti) && (!t || sinT([x.mat, x.tit, x.est, x.car].join(' ')).includes(t)));
       box.innerHTML = r.length ? r.slice(0, lim).map(x => fCard(x)).join('') : `<p class="note">${all.length ? 'No encontramos publicaciones con esa búsqueda. Probá con otra palabra.' : 'Todavía no hay publicaciones.'} ¿Tenés algo para vender? <a href="#feria-publicar" style="color:#fff">Publicalo acá</a>.</p>`;
       mas.innerHTML = r.length > lim ? `<button class="btn" type="button">Ver más (${r.length - lim})</button>` : '';
       if (mas.firstChild) mas.firstChild.onclick = () => { lim += 24; pinta(); };
     };
-    q.oninput = car.onchange = tipo.onchange = () => { lim = 24; pinta(); }; pinta();
+    q.oninput = anio.onchange = tipo.onchange = () => { lim = 24; pinta(); }; pinta();
   });
 };
 const FERIA_PUB = () => `<form class="form" id="ffer" novalidate>
@@ -1128,6 +1131,7 @@ const FERIA_PUB = () => `<form class="form" id="ffer" novalidate>
   <div class="two"><div class="f"><label for="p-car">Carrera *</label><select id="p-car"><option value="">Elegí la carrera</option>${CARRERAS.map(c => `<option>${c}</option>`).join('')}</select></div>
   <div class="f"><label for="p-mat">Materia *</label><select id="p-mat" disabled><option value="">Primero elegí la carrera</option></select></div></div>
   <div class="f" id="p-otra-w" hidden><label for="p-otra">Escribí la materia</label><input id="p-otra" maxlength="120"></div>
+  <div class="f"><label for="p-anio">¿De qué año es la materia? *</label><select id="p-anio"><option value="">Elegí el año</option>${FANIOS.map(a => `<option>${a}</option>`).join('')}<option value="__no">No aplica (tablero, útiles…)</option></select></div>
   <div class="f"><label for="p-tit">Título *</label><input id="p-tit" maxlength="150" placeholder="Ej: Cálculo, Stewart 7.ª edición · Tablero 60x80 con regla paralela"></div>
   <div class="two"><fieldset class="f"><legend>¿Original o fotocopia?</legend><div class="chips">${chips('p-fmt', ['Original','Fotocopia','No aplica'], 'radio')}</div></fieldset>
   <div class="f"><label for="p-est">Estado *</label><select id="p-est"><option value="">Elegí</option>${FESTADOS.map(e => `<option>${e}</option>`).join('')}</select></div></div>
@@ -1154,13 +1158,13 @@ const bindFeriaPub = () => {
   f.onsubmit = async ev => {
     ev.preventDefault(); const err = $('p-err'), val = id => $(id).value.trim(), radio = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
     const tipo = radio('p-tipo'), m = mat.value === '__otra' ? val('p-otra') : mat.value === '__no' ? '' : mat.value, wa = val('p-wa').replace(/\D/g, '');
-    const msg = !tipo ? 'Elegí qué vendés.' : !car.value ? 'Elegí la carrera.' : (!mat.value || (mat.value === '__otra' && !m)) ? 'Elegí la materia.' : !val('p-tit') ? 'Escribí el título.' : !val('p-est') ? 'Elegí el estado.' : !val('p-pr') ? 'Poné el precio.' : !val('p-nom') ? 'Escribí tu nombre.' : wa.length < 10 ? 'Revisá tu WhatsApp (con característica, ej: 351 1234567).' : !/^\S+@\S+\.\S+$/.test(val('p-mail')) ? 'Revisá tu mail.' : '';
+    const msg = !tipo ? 'Elegí qué vendés.' : !car.value ? 'Elegí la carrera.' : (!mat.value || (mat.value === '__otra' && !m)) ? 'Elegí la materia.' : !val('p-anio') ? 'Elegí de qué año es la materia.' : !val('p-tit') ? 'Escribí el título.' : !val('p-est') ? 'Elegí el estado.' : !val('p-pr') ? 'Poné el precio.' : !val('p-nom') ? 'Escribí tu nombre.' : wa.length < 10 ? 'Revisá tu WhatsApp (con característica, ej: 351 1234567).' : !/^\S+@\S+\.\S+$/.test(val('p-mail')) ? 'Revisá tu mail.' : '';
     err.textContent = msg; if (msg || !FERIA_URL) return;
     const btn = f.querySelector('button[type=submit]'); btn.disabled = true; btn.textContent = 'Publicando…';
     try {
       const foto = $('p-foto').files[0] ? await achicar($('p-foto').files[0]) : '';
       const id = rnd(12), t = rnd(24);
-      const datos = {accion:'publicar', id, t, tipo, car:car.value, mat:m || tipo, tit:val('p-tit'), fmt:radio('p-fmt') === 'No aplica' ? '' : radio('p-fmt'), est:val('p-est') + (val('p-det') ? '. ' + val('p-det') : ''), pr:val('p-pr'), nom:val('p-nom'), wa, mail:val('p-mail'), foto};
+      const datos = {accion:'publicar', id, t, tipo, car:car.value, anio:val('p-anio') === '__no' ? '' : val('p-anio'), mat:m || tipo, tit:val('p-tit'), fmt:radio('p-fmt') === 'No aplica' ? '' : radio('p-fmt'), est:val('p-est') + (val('p-det') ? '. ' + val('p-det') : ''), pr:val('p-pr'), nom:val('p-nom'), wa, mail:val('p-mail'), foto};
       await fetch(FERIA_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos)});
       const mias = fMias(); mias.unshift({id, t, tit:datos.tit}); try { localStorage.setItem('feria-mias', JSON.stringify(mias.slice(0, 30))); } catch (e) {}
       _fpubs = null; f.hidden = true;
