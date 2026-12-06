@@ -311,6 +311,7 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .bec-nov h2{margin:0;font:900 clamp(20px,3vw,30px)/1.1 Montserrat,sans-serif;text-transform:uppercase;color:#1A409E}.bec-nov h2 .of{color:#1A409E}
 .bec-nov ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.bec-nov li{display:grid;gap:2px;border-left:4px solid var(--or);padding-left:12px}
 .bec-nov li a{font:700 16px Inter,sans-serif;color:#16213E}.bec-nov li small{color:#4A5577}.bec-nov p{margin:0}
+.pabm{display:inline-block;vertical-align:middle;font:900 11px/1 Montserrat,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#1b1206!important;background:var(--or);border-radius:99px;padding:5px 10px;white-space:nowrap}.fc .pabm{justify-self:start;font-size:13px!important;padding:7px 14px}
 .card .fch{margin:2px 0 0;font:700 13px/1.35 Inter,sans-serif;color:#FFC27A}.card.hi .fch{color:#B25E0A}.card .fch.on{color:#7FD99A}.card.hi .fch.on{color:#1E7A3A}
 .bec-rev{margin:0 0 18px;font-size:14px;color:#C9D3EE}.bec-nov .bec-rev{margin:0;color:#4A5577}
 .agenda{margin:clamp(22px,3vw,30px) 0 0;display:grid;gap:14px}
@@ -445,7 +446,7 @@ ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la informac
   ])},
 herramientas: {t:'Herramientas <span class="of">para vos</span>', i:'lap', d:'Todo lo que necesitás como estudiante de la FCEFyN, en un solo lugar.', body:() =>
   CAL_HTML() + group('Accesos <span class="of">rápidos</span>', [
-    {e:'☀️', t:'Intensivos de verano 2027', d:'Redictados y reparcializados de la facultad. La inscripción abre el 16/12 y el 21/12.', u:'#intensivos-verano', b:'Ver materias', hi:1},
+    {e:'☀️', t:'Intensivos de verano 2027 <span class="pabm">PROYECTO ABM</span>', d:'Redictados y reparcializados de la facultad. La inscripción abre el 16/12 y el 21/12.', u:'#intensivos-verano', b:'Ver materias', hi:1},
     {i:'user', t:'SIU Guaraní', d:'Inscripción a materias y exámenes, certificados e historia académica.', u:'https://autogestion.guarani.unc.edu.ar/'},
     {i:'lap', t:'Aula Virtual', d:'Material y consultas de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
     {i:'print', t:'Encargá tus apuntes', d:'Apuntes impresos al costo, listos en 48 hs hábiles.', u:'#imprenta', b:'Encargar'},
@@ -475,7 +476,7 @@ habitar: {t:'Habitar <span class="of">la FCEFyN</span>', i:'heart', d:'Comedor, 
     {i:'cal', t:'Comedor Universitario', d:'Reservas de 8 a 11 hs. Almuerzo en Ciudad Universitaria de 12 a 14:30.', u:'https://www.unc.edu.ar/vida-estudiantil/comedor-universitario-2026', s:'viejo'},
     {i:'map', t:'Boleto Educativo Gratuito', d:'Cómo tramitar el transporte gratis para estudiantes.', u:F+'/facultad/secretarias/asuntos-estudiantiles/boleto-educativo-gratuito/'},
     {i:'heart', t:'PASOS, obra social estudiantil', d:'La cobertura de salud de la UNC para estudiantes.', u:F+'/facultad/secretarias/asuntos-estudiantiles/pasos-la-obra-social-de-la-unc-para-estudiantes/'},
-    {i:'folder', t:'Solicitud de locker', d:'Pedí un locker a través de Asuntos Estudiantiles.', u:F+'/facultad/secretarias/asuntos-estudiantiles/solicita-tu-locker/', s:'revisar'},
+    {i:'folder', t:'Solicitud de locker', d:'Se pide en Asuntos Estudiantiles (lunes a viernes de 8 a 17 hs). La página de la facu sobre lockers ya no está disponible.', u:F+'/facultad/secretarias/asuntos-estudiantiles/tramites-estudiantes/', b:'Ver Asuntos Estudiantiles'},
     {e:'⚽', t:'Deportes', d:'Deportes de la FCEFyN y de la UNC: disciplinas, inscripción y apto médico.', u:'#deportes', b:'Ver deportes'},
     {i:'doc', t:'Régimen de estudiante trabajador', d:'Si trabajás o tenés personas a cargo.', u:F+'/facultad/secretarias/asuntos-estudiantiles/regimen-de-alumnos-trabajadores-o-con-estudiantes-cargo/', b:'Ver más'}
   ])},
@@ -849,8 +850,10 @@ const INT_V = [
   ['Física 2 (Ingenierías)','Redictado','150','100 libres que ya la cursaron y 50 regulares.','2 al 22 de febrero, clases por Meet de lunes a viernes de 18 a 20 hs. Parciales presenciales 6/2 y 13/2, recuperatorio 18/2, coloquios 19 y 20/2.','21/12, 10 hs'],
   ['Análisis Matemático 1','Reparcializado','100','Regulares. Prioridad: más actividad en 2026 y Centros Regionales.','1 al 22 de febrero. Parciales presenciales los sábados 6/2, 13/2 y 20/2 a las 9 hs.','21/12, 10 hs']
 ];
-const INTV = () => `<div class="fc"><div class="big"><span class="em">☀️</span><div><b>Intensivos de verano 2027</b><span>cursos de la facultad para regularizar o promocionar en el verano</span></div></div>
-  <p>La Secretaría Académica de la FCEFyN abre cursos intensivos en verano. Pueden ser de <b>redictado</b> (volvés a cursar) o <b>reparcializados</b> (rendís de nuevo los parciales).</p>
+const INTV = () => `<div class="fc"><div class="big"><span class="em">☀️</span><div><b>Intensivos de verano 2027</b><span>para avanzar en la carrera durante el verano</span></div></div>
+  <span class="pabm">⭐ PROYECTO ABM</span>
+  <p>Año a año, desde el Centro de Estudiantes buscamos garantizar los intensivos de verano: una herramienta que permite avanzar en la carrera y sostener las trayectorias formativas. Los dicta la Secretaría Académica de la FCEFyN y pueden ser de <b>redictado</b> (volvés a cursar) o <b>reparcializados</b> (rendís de nuevo los parciales).</p>
+  <p>Este año, a partir de nuestro pedido, se dictan <b>Álgebra Lineal, Física 1, Física 2, Análisis Matemático 1 y Análisis Matemático 2</b>. 💙</p>
   <h3>Cómo anotarte</h3>
   <ol><li>Te anotás con un formulario. <b>Podés elegir una sola materia.</b></li>
   <li><b>Análisis Matemático 2:</b> del miércoles 16/12 a las 10 hs al viernes 18/12 a las 10 hs.</li>
@@ -908,7 +911,7 @@ const bindBecas = () => {
     box.innerHTML = `<section class="bec-nov"><h2>🔔 Novedades <span class="of">de las últimas semanas</span></h2>${nov.length ? `<ul>${nov.map(c => `<li><a href="${esc(c.url)}" rel="noopener">${esc(c.titulo)}</a><small>Nueva · ${fCorta(c.visto)}</small></li>`).join('')}</ul>` : ''}${camb.length ? `<p>${camb.length === 1 ? 'Una página se actualizó' : camb.length + ' páginas se actualizaron'}: buscá la etiqueta <b>🔔 Actualizado</b> en las tarjetas.</p>` : ''}<p class="bec-rev">Revisamos estas páginas cada 15 días. Última revisión: ${fCorta(est.revisado)}.</p></section>`;
   });
 };
-const HOME_TOP = () => `${AGENDA_HTML()}${hoyISO() <= '2027-02-22' ? `<a class="ivb" href="#intensivos-verano"><span class="em">☀️</span><div><b>Intensivos de verano 2027</b><span>Redictados y reparcializados de Álgebra, Física 1 y 2 y Análisis 1 y 2. ${hoyISO() < '2026-12-24' ? 'Inscripción: Análisis 2 desde el 16/12 y el resto desde el 21/12, a las 10 hs.' : 'Cursado del 29/1 al 22/2.'}</span></div><span class="go">Ver materias <b>→</b></span></a>` : ''}`;
+const HOME_TOP = () => `${AGENDA_HTML()}${hoyISO() <= '2027-02-22' ? `<a class="ivb" href="#intensivos-verano"><span class="em">☀️</span><div><b>Intensivos de verano 2027 <span class="pabm">⭐ PROYECTO ABM</span></b><span>Redictados y reparcializados de Álgebra, Física 1 y 2 y Análisis 1 y 2. ${hoyISO() < '2026-12-24' ? 'Inscripción: Análisis 2 desde el 16/12 y el resto desde el 21/12, a las 10 hs.' : 'Cursado del 29/1 al 22/2.'}</span></div><span class="go">Ver materias <b>→</b></span></a>` : ''}`;
 const QUIENES = `<section class="qs" aria-labelledby="qs-h"><h2 id="qs-h">¿Quiénes <span class="of">somos?</span></h2>
   <p>Somos un grupo de estudiantes que trabajamos día a día para mejorar nuestra facultad. Hoy conducimos el Centro de Estudiantes con el acompañamiento de las 19 carreras de nuestra facultad.</p>
   <p>Somos <span class="ref">REFORMISTAS</span>: creemos en la importancia de la excelencia académica, asumimos la responsabilidad de nuestro rol de representación en el Centro y en los Consejos, y entendemos lo importante de devolverle a la sociedad lo que aprendemos en la universidad, buscando soluciones concretas mediante la ciencia y la tecnología y llevando las innovaciones a la gente a través de la extensión universitaria.</p></section>`;

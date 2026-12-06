@@ -13,7 +13,7 @@ for _ in range(3):
 urls = set(re.findall(r"'(https://fcefyn\.unc\.edu\.ar[^'\s]*)'", s))
 for b, rest in re.findall(r"\b(\w+)\+'([^'\s]*)'", s):
     if b in bases: urls.add(bases[b] + rest)
-urls = {u for u in urls if not u.endswith('=') and '${' not in u}
+urls = {u for u in urls if not u.endswith('=') and '${' not in u and u.rstrip('/') not in ('https://fcefyn.unc.edu.ar', 'https://fcefyn.unc.edu.ar/documents')}
 
 class NoRedir(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k): return None
