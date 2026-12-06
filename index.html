@@ -88,7 +88,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 .tile.big svg{stroke:var(--abm)}
 .tile.big .of{font-size:1.3em}
 .tile .arr{position:absolute;right:18px;bottom:16px;font:800 22px Montserrat,sans-serif}
-@media(min-width:820px){.tile.big{grid-column:span 2;grid-row:span 2;min-height:314px;justify-content:flex-end}.tile.big h3{font-size:40px}.tile.big svg{width:56px;height:56px;margin-bottom:auto}}
+@media(min-width:820px){.tile.big{grid-column:span 2;grid-row:span 2;min-height:314px;justify-content:flex-end}.tile.big h3{font-size:40px}
+.portal.p1{grid-template-columns:1fr}.portal.p1 .tile.big{grid-column:auto;grid-row:auto;min-height:200px}.tile.big svg{width:56px;height:56px;margin-bottom:auto}}
 .sec-h{display:grid;gap:8px;max-width:70ch}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 .group+.group{margin-top:34px}
@@ -320,12 +321,12 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .qpc-top h2{margin:0 0 8px;font:900 clamp(24px,3.6vw,40px)/1.05 Montserrat,sans-serif;text-transform:uppercase}
 .qpc-top p{margin:0 0 14px}.qpc-top .search{margin:0}
 .qpc-sum{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.qs{background:#fff;color:#14192B;border-radius:18px;padding:16px 18px}
-.qs h3{margin:0 0 8px;font:900 18px Montserrat,sans-serif;text-transform:uppercase;color:#1A409E;display:flex;gap:8px;align-items:center}
-.qs h3 b{background:#1A409E;color:#fff;border-radius:99px;padding:2px 10px;font-size:15px}
-.qs ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.qs li{background:#E6EEFF;border-radius:99px;padding:5px 11px;font-size:14px;font-weight:600}
-.qs p{margin:0;font-size:14px;color:#4A5370}
+.qps{background:#fff;color:#14192B;border-radius:18px;padding:16px 18px}
+.qps h3{margin:0 0 8px;font:900 18px Montserrat,sans-serif;text-transform:uppercase;color:#1A409E;display:flex;gap:8px;align-items:center}
+.qps h3 b{background:#1A409E;color:#fff;border-radius:99px;padding:2px 10px;font-size:15px}
+.qps ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.qps li{background:#E6EEFF;border-radius:99px;padding:5px 11px;font-size:14px;font-weight:600}
+.qps p{margin:0;font-size:14px;color:#4A5370}
 .qpc-act{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#C9D6F5;font-size:14px;margin-top:6px}
 .qpc-act .lk{background:none;border:0;color:#fff;text-decoration:underline;font:600 14px Inter,sans-serif;cursor:pointer}
 .qy h3{font:900 20px Montserrat,sans-serif;text-transform:uppercase;color:#fff;margin:18px 0 10px}
@@ -1249,7 +1250,7 @@ const QPC = () => `<section class="qpc" aria-label="¿Qué puedo cursar?">
   <div class="search"><select id="qpc-car" aria-label="Carrera"><option value="">Elegí tu carrera (plan 2025)</option>${QPC_K.map(k => CAR.find(c => c.k === k)).filter(Boolean).map(c => `<option value="${c.k}">${c.n}</option>`).join('')}</select></div></div>
   <div id="qpc-res" aria-live="polite"></div>
   <div id="qpc-list"></div>
-  <p class="note">Regla del Régimen de alumnos de la FCEFyN: para <b>cursar</b> una materia necesitás sus correlativas <b>regularizadas o aprobadas</b>; para <b>rendir el final</b>, sus correlativas <b>aprobadas</b>. Correlativas del plan 2025 tomadas de los documentos oficiales de cada carrera (los encontrás en <a href="#carreras">Carreras</a>). Es una ayuda orientativa: ante cualquier diferencia vale lo que diga la facultad y SIU Guaraní. Si sos de plan viejo, revisá tu plan de transición.</p>
+  <p class="note"><span class="pabm">⭐ PROYECTO ABM</span> Con la <b>Reforma Académica</b> (2022), que modificó el texto ordenado del Régimen de alumnos, tanto para <b>cursar</b> como para <b>rendir el final</b> de una materia alcanza con tener sus correlativas <b>regularizadas</b> (o aprobadas). Correlativas del plan 2025 tomadas de los documentos oficiales de cada carrera (los encontrás en <a href="#carreras">Carreras</a>). Es una ayuda orientativa: ante cualquier diferencia vale lo que diga la facultad y SIU Guaraní. Si sos de plan viejo, revisá tu plan de transición.</p>
 </section>`;
 const bindQPC = () => {
   const sel = document.getElementById('qpc-car'); if (!sel) return;
@@ -1265,17 +1266,17 @@ const bindQPC = () => {
   const req = m => reqRaro(m) ? `<span class="qr">⚠️ Requisito: ${m.r}. Revisalo en SIU Guaraní o en tu escuela.</span>` : (m.r ? `<span class="qr">Requisito: ${m.r} (contamos regulares y aprobadas)</span>` : '');
   const pinta = () => {
     if (!k) { res.innerHTML = ''; list.innerHTML = ''; return; }
-    const cursar = mats.filter(m => !st[m.m] && !reqRaro(m) && !ok(m).length), rendir = mats.filter(m => st[m.m] === 'reg' && !ok(m, 'apr').length);
+    const cursar = mats.filter(m => !st[m.m] && !reqRaro(m) && !ok(m).length), rendir = mats.filter(m => st[m.m] === 'reg' && !ok(m).length);
     const chip = m => `<li>${m.m}</li>`;
-    res.innerHTML = `<div class="qpc-sum"><div class="qs"><h3>✅ Podés cursar <b>${cursar.length}</b></h3>${cursar.length ? `<ul>${cursar.map(chip).join('')}</ul>` : '<p>Marcá tus materias para ver qué podés cursar.</p>'}</div>
-      <div class="qs"><h3>📝 Podés rendir el final <b>${rendir.length}</b></h3>${rendir.length ? `<ul>${rendir.map(chip).join('')}</ul>` : '<p>Cuando marques materias como Regular, acá te mostramos cuáles ya podés rendir.</p>'}</div></div>
+    res.innerHTML = `<div class="qpc-sum"><div class="qps"><h3>✅ Podés cursar <b>${cursar.length}</b></h3>${cursar.length ? `<ul>${cursar.map(chip).join('')}</ul>` : '<p>Marcá tus materias para ver qué podés cursar.</p>'}</div>
+      <div class="qps"><h3>📝 Podés rendir el final <b>${rendir.length}</b></h3>${rendir.length ? `<ul>${rendir.map(chip).join('')}</ul>` : '<p>Cuando marques materias como Regular, acá te mostramos cuáles ya podés rendir.</p>'}</div></div>
       <div class="qpc-act"><span>${nAprob()} aprobadas · ${mats.filter(m => st[m.m] === 'reg').length} regulares</span><button type="button" class="lk" id="qpc-reset">Borrar todo</button></div>`;
     document.getElementById('qpc-reset').onclick = () => { st = {}; mats.filter(m => m.a === 'CINEU').forEach(m => st[m.m] = 'apr'); guarda(); pinta(); };
     const anios = [...new Set(mats.map(m => m.a))];
     list.innerHTML = anios.map(a => `<div class="qy"><h3>${a === 'CINEU' ? 'Ingreso (CINEU)' : a + '.º año'}</h3>${mats.filter(m => m.a === a).map((m, i) => {
       const s = st[m.m] || '', f = ok(m), fa = ok(m, 'apr');
       const est = s === 'apr' ? '<span class="qe ok">Aprobada 🎉</span>'
-        : s === 'reg' ? (fa.length ? `<span class="qe no">Para rendir te falta aprobar: ${fa.join(', ')}</span>` : '<span class="qe si">Podés rendir el final</span>')
+        : s === 'reg' ? (f.length ? `<span class="qe no">Para rendir te falta regularizar: ${f.join(', ')}</span>` : '<span class="qe si">Podés rendir el final</span>')
         : (f.length ? `<span class="qe no">🔒 Te falta: ${f.join(', ')}</span>` : reqRaro(m) ? '<span class="qe no">Depende de un requisito especial</span>' : '<span class="qe si">Podés cursarla</span>');
       const id = 'q' + mats.indexOf(m);
       return `<div class="qm${s ? ' s-' + s : ''}"><div class="qn"><b>${m.m}${m.s ? ` <small>· ${m.s}.º sem.</small>` : ''}</b>${est}${req(m)}</div>
@@ -1419,8 +1420,8 @@ const route = () => {
     bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); bindFeria(); bindCal(); bindBecas(); bindQPC();
   } else {
     head.parentElement.classList.remove('sub');
-    head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div>${HOME_TOP()}<nav class="portal" aria-label="Secciones">${ORDER.slice(0,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
-    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>${AGENDA_HTML()}${MESAS()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
+    head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div>${HOME_TOP()}<nav class="portal p1" aria-label="Ingreso">${tile(ORDER[0])}</nav>${AGENDA_HTML()}<nav class="portal" aria-label="Secciones">${ORDER.slice(1,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
+    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>${MESAS()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px">${group('', [
       {i:'pen', t:'Inscripción a clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#inscripcion', hi:1, b:'Inscribirme'},
       {i:'user', t:'SIU Guaraní', d:'Materias, exámenes y certificados.', u:'https://autogestion.guarani.unc.edu.ar/'},
       {i:'lap', t:'Aula Virtual', d:'Material de cada cátedra.', u:'https://fcefyn.aulavirtual.unc.edu.ar/'},
