@@ -644,6 +644,7 @@ const carPage = c => {
   const viejo = two ? [
     {i:'doc', t:'Plan de estudios '+c.op[0].slice(5), d:c.op[2]?c.op[0]+' en PDF.':c.op[0]+' en la página de la facultad.', u:c.op[2]||c.op[1], hi:1, b:'Descargar'},
     c.con && {i:'cal', t:'Plan de contingencia 2027', d:'Cómo se cursan en 2027 las materias del plan viejo.', u:c.con},
+    QPC_V.includes(c.k) && {e:'🧩', t:'¿Qué se dicta en 2027?', d:'Marcá las materias que debés y mirá cuáles podés cursar y hasta cuándo rendir.', u:'#que-puedo-cursar?c='+c.k+'-viejo'},
     c.cor && {i:'doc', t:'Correlativas', d:'Mismo documento: incluye las del plan viejo.', u:c.cor},
     c.oeq && {i:'folder', t:'Equivalencias', d:'Equivalencias internas del plan viejo.', u:c.oeq}
   ].filter(Boolean) : [];
@@ -1244,12 +1245,14 @@ const renderAyuda = () => {
 };
 /* ¿Qué puedo cursar? · data/correlativas-2025.json (plan 2025, transcripto de los PDF oficiales) */
 const QPC_K = ['aeroespacial','agrimensura','ambiental','biomedica','civil','computacion','electromecanica','electronica','industrial','mecanica','quimica','biologicas-2015','geologia-2012','constructor','sistemas-digitales','analisis-quimico'];
+const QPC_V = ['aeroespacial','agrimensura','ambiental','biomedica','civil','computacion','electromecanica','electronica','industrial','mecanica','quimica'];
+let QPC_PV = null;
 const QPC_CAR = {'biologicas':'biologicas-2015','geologia':'geologia-2012'};
 const qpcNom = k => { const c = CAR.find(x => x.k === k || QPC_CAR[x.k] === k); return c ? c.n + (QPC_CAR[c.k] === k ? ' (plan ' + k.slice(-4) + ')' : ' (plan 2025)') : k; };
 let QPC_D = null;
 const QPC = () => `<section class="qpc" aria-label="¿Qué puedo cursar?">
   <div class="qpc-top"><p>Elegí tu carrera y marcá cómo vas con cada materia. Te mostramos qué podés cursar el próximo semestre y qué finales podés rendir. Se guarda solo en tu celu o compu.</p>
-  <div class="search"><select id="qpc-car" aria-label="Carrera"><option value="">Elegí tu carrera</option>${QPC_K.map(k => `<option value="${k}">${qpcNom(k)}</option>`).join('')}</select></div></div>
+  <div class="search"><select id="qpc-car" aria-label="Carrera"><option value="">Elegí tu carrera</option><optgroup label="Plan nuevo y carreras con un solo plan">${QPC_K.map(k => `<option value="${k}">${qpcNom(k)}</option>`).join('')}</optgroup><optgroup label="Plan viejo de ingenierías: qué se dicta en 2027">${QPC_V.map(k => `<option value="${k}-viejo">${CAR.find(c => c.k === k).n} (plan viejo)</option>`).join('')}</optgroup></select></div></div>
   <div id="qpc-res" aria-live="polite"></div>
   <div id="qpc-list"></div>
   <p class="note"><span class="pabm">⭐ PROYECTO ABM</span> Con la <b>Reforma Académica</b> (2022), que modificó el texto ordenado del Régimen de alumnos, en las ingenierías y tecnicaturas, tanto para <b>cursar</b> como para <b>rendir el final</b> de una materia alcanza con tener sus correlativas <b>regularizadas</b> (o aprobadas). Las materias del CINEU solo se aprueban. En Ciencias Biológicas y Geológicas rige el Régimen de alumnos de Ciencias Naturales: para rendir, las correlativas tienen que estar <b>aprobadas</b>. Correlativas tomadas de los documentos oficiales de cada carrera (plan 2025; Biológicas plan 2015; Geológicas plan 2012 con la adecuación 2022) (los encontrás en <a href="#carreras">Carreras</a>). Es una ayuda orientativa: ante cualquier diferencia vale lo que diga la facultad y SIU Guaraní. Si sos de plan viejo, revisá tu plan de transición.</p>
@@ -1287,7 +1290,40 @@ const bindQPC = () => {
     }).join('')}</div>`).join('');
     list.querySelectorAll('input').forEach(r => r.onchange = () => { const m = mats[+r.dataset.m]; if (r.value) st[m.m] = r.value; else delete st[m.m]; guarda(); const y = window.scrollY; pinta(); window.scrollTo(0, y); });
   };
+  const viejo = async v => {
+    res.innerHTML = '<p>Cargando plan de contingencia…</p>'; list.innerHTML = '';
+    try { QPC_PV = QPC_PV || await (await fetch('data/plan-viejo-2027.json', {cache:'no-cache'})).json(); } catch (e) { res.innerHTML = '<p>No pudimos cargar los datos. Probá de nuevo en un rato.</p>'; return; }
+    const ck = v.replace('-viejo', ''), d = QPC_PV.carreras[ck], key = 'qpv-' + ck;
+    let sv = {}; try { sv = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+    const fin = m => d.fin[Math.ceil(m.s / 2) - 1], SEMQ = {1:'1.er semestre', 2:'2.º semestre', 0:'todo el año'};
+    const sit = m => m.t === 'x' ? `<span class="qe no">No se dicta más. Si la tenés regular, rendís el final hasta febrero de ${fin(m)}; si no, se cursa en el plan nuevo.</span>`
+      : m.t === 'u' ? `<span class="qe si">Se dicta por última vez en el ${SEMQ[m.q]} de 2027</span>` : '<span class="qe si">Se dicta en 2027 (5.º año, último dictado)</span>';
+    const pintaV = () => {
+      const debo = d.m.filter(m => sv[m.m] === 'debo'), c14 = debo.filter(m => m.s <= 8), c5 = debo.filter(m => m.s >= 9);
+      const cursa = debo.filter(m => m.t !== 'x'), libre = debo.filter(m => m.t === 'x');
+      const rec = !debo.length ? 'Marcá las materias que todavía debés y te decimos qué te conviene.'
+        : !c5.length ? '👉 Solo debés materias de 1.º a 4.º año: según el plan de contingencia tenés que <b>pedir el cambio al plan nuevo</b> antes del 1.er semestre 2027.'
+        : !c14.length ? '👉 Solo debés materias de 5.º año: <b>no tenés que pedir el cambio de plan</b>. Priorizá las regularizadas y las de 5.º, que se dictan por última vez.'
+        : '👉 Debés materias de 5.º y de años anteriores: te corresponde el <b>plan de contingencia</b>. Revisá abajo cuáles se dictan en 2027 y analizá con tu escuela si te conviene el cambio de plan.';
+      const chip = m => `<li>${m.m}</li>`;
+      res.innerHTML = `<div class="qpc-sum"><div class="qps" style="grid-column:1/-1"><h3>🧭 Tu situación</h3><p style="color:#14192B;font-size:15px">${rec}</p></div>
+        <div class="qps"><h3>📚 Las podés cursar en 2027 <b>${cursa.length}</b></h3>${cursa.length ? `<ul>${cursa.map(chip).join('')}</ul>` : '<p>Marcá las que debés.</p>'}</div>
+        <div class="qps"><h3>⏳ Solo final (no se dictan) <b>${libre.length}</b></h3>${libre.length ? `<ul>${libre.map(m => `<li>${m.m} · hasta feb ${fin(m)}</li>`).join('')}</ul>` : '<p>Ninguna por ahora.</p>'}</div></div>
+        <div class="qpc-act"><span>Plan ${d.plan} · fuente: <a href="${d.con}" rel="noopener" style="color:#fff">plan de contingencia 2027</a></span><button type="button" class="lk" id="qpc-reset">Borrar todo</button></div>`;
+      document.getElementById('qpc-reset').onclick = () => { sv = {}; try { localStorage.setItem(key, '{}'); } catch (e) {} pintaV(); };
+      const anios = [...new Set(d.m.map(m => Math.ceil(m.s / 2)))].sort();
+      list.innerHTML = anios.map(a => `<div class="qy"><h3>${a}.º año</h3>${d.m.filter(m => Math.ceil(m.s / 2) === a).sort((x, y) => x.s - y.s).map(m => {
+        const st2 = sv[m.m] || '', i = d.m.indexOf(m);
+        return `<div class="qm${st2 === 'apr' ? ' s-apr' : st2 === 'debo' ? ' s-reg' : ''}"><div class="qn"><b>${m.m} <small>· ${m.s}.º sem.</small></b>${st2 === 'apr' ? '<span class="qe ok">Aprobada 🎉</span>' : sit(m)}</div>
+          <div class="qb" role="radiogroup" aria-label="${m.m}">${[['', '—'], ['debo', 'La debo'], ['apr', 'Aprobada']].map(([v2, l]) => `<label><input type="radio" name="v${i}" value="${v2}"${st2 === v2 ? ' checked' : ''} data-i="${i}"><span>${l}</span></label>`).join('')}</div></div>`;
+      }).join('')}</div>`).join('') + '<p class="note">Las materias de 1.º a 4.º año que no figuran en el plan de contingencia ya no se dictan para el plan viejo. Los finales del plan viejo siguen: 1.º y 2.º año hasta febrero 2027, 3.º hasta febrero 2028, 4.º hasta febrero 2029 y 5.º hasta febrero 2030.</p>';
+      list.querySelectorAll('input').forEach(r => r.onchange = () => { const m = d.m[+r.dataset.i]; if (r.value) sv[m.m] = r.value; else delete sv[m.m]; try { localStorage.setItem(key, JSON.stringify(sv)); } catch (e) {} const y = window.scrollY; pintaV(); window.scrollTo(0, y); });
+    };
+    pintaV();
+  };
   const carga = async v => {
+    try { localStorage.setItem('qpc-car', v); } catch (e) {}
+    if (/-viejo$/.test(v)) { k = ''; return viejo(v); }
     k = v; if (!k) { pinta(); return; }
     res.innerHTML = '<p>Cargando correlativas…</p>';
     try { QPC_D = QPC_D || await (await fetch('data/correlativas-2025.json', {cache:'no-cache'})).json(); } catch (e) { res.innerHTML = '<p>No pudimos cargar las correlativas. Probá de nuevo en un rato.</p>'; return; }
@@ -1298,7 +1334,7 @@ const bindQPC = () => {
   };
   sel.onchange = () => carga(sel.value);
   const q = new URLSearchParams((location.hash.split('?')[1] || '')).get('c');
-  let ini = q && QPC_K.includes(q) ? q : ''; if (!ini) try { ini = localStorage.getItem('qpc-car') || ''; } catch (e) {}
+  let ini = q && (QPC_K.includes(q) || /-viejo$/.test(q)) ? q : ''; if (!ini) try { ini = localStorage.getItem('qpc-car') || ''; } catch (e) {}
   if (ini) { sel.value = ini; carga(ini); }
 };
 const bindAyuda = () => {
