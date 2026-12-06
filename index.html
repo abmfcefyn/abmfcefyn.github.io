@@ -1074,7 +1074,7 @@ const IMPRENTA = () => `<div class="fc">
   <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1iHn5DoSNUQa0MRRnhjjrVcJRUIhbtH-em-2NRDXeeoY/viewform" rel="noopener">Hacé tu pedido acá <b>→</b></a><div><small>¿Querés imprimir pocas hojas?</small><div><a href="#fotocopiadora" style="color:#fff;font-weight:700">Usá la fotocopiadora gratis →</a></div></div></div>
 </div>`;
 /* ===== Feria del Libro digital 2.0 · web app en la cuenta feriaabm (feria-apps-script.txt) ===== */
-const FERIA_URL = ''; // URL /exec de la web app de la feria. Vacía = se muestra la feria vieja (planillas por año)
+const FERIA_URL = 'https://script.google.com/macros/s/AKfycbyyf_t15mT0tksozkos8tXfjQ4XeqKdY3uukakNJJ-2zmy10CK8Uzv5rUs1n9VfIgvEAQ/exec'; // URL /exec de la web app de la feria. Vacía = se muestra la feria vieja (planillas por año)
 let _fpubs = null;
 const feriaPubs = () => _fpubs || (_fpubs = FERIA_URL ? fetch(FERIA_URL + '?accion=lista').then(r => r.json()).then(d => d.ok ? d.pubs : null).catch(() => null) : Promise.resolve(null));
 const FTIPOS = ['Libro','Apunte o resumen','Tablero o útiles','Otro'];
