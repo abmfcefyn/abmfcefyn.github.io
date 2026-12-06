@@ -353,7 +353,7 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .ag-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .ag-l article{display:grid;grid-template-columns:64px 1fr;gap:14px;background:#fff;color:#16213E;border-radius:18px;padding:14px}
 .ag-l .ad{background:var(--abm);color:#fff;border-radius:14px;display:grid;place-content:center;text-align:center;height:68px}
-.ag-l .ad b{font:900 28px/1 Montserrat,sans-serif}.ag-l .ad span{font:800 12px Montserrat,sans-serif;text-transform:uppercase}
+.ag-l .ad b{font:900 28px/1 Montserrat,sans-serif}.ag-l .ad span{font:800 12px Montserrat,sans-serif;text-transform:uppercase}.ag-l .ad.nv{font-size:32px}.ag-l .pabm{display:inline-block;margin:2px 0 4px}
 .ag-l h3{margin:0 0 4px;font:800 16px/1.25 Montserrat,sans-serif}.ag-l p{margin:0;font-size:13px;color:#4A5577}.ag-l p.dd{margin-top:4px;color:#16213E}
 .ag-l .ab{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.ag-l .ab a{font:700 13px Inter,sans-serif;background:var(--abm);color:#fff;border-radius:99px;padding:6px 12px;text-decoration:none}.ag-l .ab a.mas{background:#E8EEFB;color:#1A409E}.ag-l .ab a.ins{background:var(--or);color:#1b1206}
 .intv{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.intv article{background:#fff;color:#16213E;border-radius:16px;padding:16px;display:grid;gap:6px;align-content:start}.intv .tg{font:800 11px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#1A409E}.intv h3{margin:0;font:900 19px Montserrat,sans-serif}.intv p{margin:0;font-size:14px;line-height:1.45}
@@ -959,10 +959,11 @@ const novData = () => _nov || (_nov = fetch(`https://docs.google.com/spreadsheet
   return rows.map(r => { const c = r.c || []; return {t:txt(c[0]), d:txt(c[1]), u:txt(c[2]).replace(/^https:\/\/abmfcefyn\.github\.io\/?(?=#|$)/, '') || '', b:txt(c[3]), e:txt(c[4]), p:/^s[ií]/i.test(txt(c[5])), ok:/^s[ií]/i.test(txt(c[6])), desde:fecha(c[7]), hasta:fecha(c[8])}; })
     .filter(n => n.t && n.ok && (!n.desde || n.desde <= hoy) && (!n.hasta || n.hasta >= hoy));
 }).catch(() => null));
-const novItem = n => { const ok = /^(#|https:\/\/)/.test(n.u), tag = ok ? 'a' : 'div';
-  return `<${tag} class="ivb"${ok ? ` href="${esc(n.u)}"${n.u.startsWith('#') ? '' : ' rel="noopener"'}` : ''}>${n.e ? `<span class="em">${esc(n.e)}</span>` : ''}<div><b>${esc(n.t)}${n.p ? ' <span class="pabm">⭐ PROYECTO ABM</span>' : ''}</b>${n.d ? `<span>${esc(n.d)}</span>` : ''}</div>${ok ? `<span class="go">${esc(n.b || 'Ver más')} <b>→</b></span>` : ''}</${tag}>`; };
-const HOME_TOP = () => `<section class="novs" id="novs" aria-label="Novedades">${HOME_TOP_FIJO()}</section>`;
-const bindNovedades = () => { const box = document.getElementById('novs'); if (!box) return; novData().then(r => { if (r) box.innerHTML = r.map(novItem).join(''); }); };
+const novItem = n => { const ok = /^(#|https:\/\/)/.test(n.u);
+  return `<article><div class="ad nv" aria-hidden="true">${esc(n.e || '📣')}</div><div class="ai"><h3>${esc(n.t)}</h3>${n.p ? '<span class="pabm">⭐ PROYECTO ABM</span>' : ''}${n.d ? `<p class="dd">${esc(n.d)}</p>` : ''}${ok ? `<div class="ab"><a href="${esc(n.u)}"${n.u.startsWith('#') ? '' : ' rel="noopener"'}>${esc(n.b || 'Ver más')} →</a></div>` : ''}</div></article>`; };
+const NOV_FIJO = () => hoyISO() <= '2027-02-22' ? [{t:'Intensivos de verano 2027', d:'Redictados y reparcializados de Álgebra, Física y Análisis.', u:'#intensivos-verano', b:'Ver materias', e:'☀️', p:true}] : [];
+const HOME_TOP = () => `<section class="agenda novs" id="novs" aria-labelledby="nv-h"${NOV_FIJO().length ? '' : ' hidden'}><h2 id="nv-h">Novedades <span class="of">del centro</span> ✨</h2><div class="ag-l" id="nov-l">${NOV_FIJO().map(novItem).join('')}</div></section>`;
+const bindNovedades = () => { const sec = document.getElementById('novs'); if (!sec) return; novData().then(r => { if (!r) return; document.getElementById('nov-l').innerHTML = r.map(novItem).join(''); sec.hidden = !r.length; }); };
 const TOP_FIJO = [
       {i:'pen', t:'Inscripción a clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#inscripcion', hi:1, b:'Inscribirme'},
       {i:'user', t:'SIU Guaraní', d:'Materias, exámenes y certificados.', u:'https://autogestion.guarani.unc.edu.ar/'},
