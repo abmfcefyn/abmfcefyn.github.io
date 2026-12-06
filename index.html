@@ -635,7 +635,7 @@ const carPage = c => {
   const two = !!c.op;
   const nuevo = [
     {i:'doc', t:two?'Plan de estudios '+c.np[0].slice(5):'Plan de estudios', d:c.np[2]?c.np[0]+' en PDF.':'Materias del '+c.np[0]+' en la página de la facultad.', u:c.np[2]||c.np[1], hi:1, b:'Descargar'},
-    QPC_K.includes(c.k) && {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá tus materias y mirá qué podés cursar y rendir.', u:'#que-puedo-cursar?c='+c.k},
+    (QPC_K.includes(c.k) || QPC_CAR[c.k]) && {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá tus materias y mirá qué podés cursar y rendir.', u:'#que-puedo-cursar?c='+(QPC_CAR[c.k] || c.k)},
     c.cor && {i:'doc', t:'Correlativas', d:two?'Correlatividades del plan viejo al nuevo, en un solo documento.':'Qué necesitás aprobar para cursar cada materia.', u:c.cor},
     c.tra && {i:'pen', t:'Plan de transición', d:'Cómo pasan tus materias del plan viejo al nuevo.', u:c.tra},
     c.eq && {i:'folder', t:'Equivalencias', d:'Equivalencias internas entre planes y carreras.', u:c.eq},
@@ -1243,14 +1243,16 @@ const renderAyuda = () => {
     <button type="button" class="ay-reset" data-reset="1">Empezar de nuevo</button>`;
 };
 /* ¿Qué puedo cursar? · data/correlativas-2025.json (plan 2025, transcripto de los PDF oficiales) */
-const QPC_K = ['aeroespacial','agrimensura','ambiental','biomedica','civil','computacion','electromecanica','electronica','industrial','mecanica','quimica','constructor','sistemas-digitales','analisis-quimico'];
+const QPC_K = ['aeroespacial','agrimensura','ambiental','biomedica','civil','computacion','electromecanica','electronica','industrial','mecanica','quimica','biologicas-2015','geologia-2012','constructor','sistemas-digitales','analisis-quimico'];
+const QPC_CAR = {'biologicas':'biologicas-2015','geologia':'geologia-2012'};
+const qpcNom = k => { const c = CAR.find(x => x.k === k || QPC_CAR[x.k] === k); return c ? c.n + (QPC_CAR[c.k] === k ? ' (plan ' + k.slice(-4) + ')' : ' (plan 2025)') : k; };
 let QPC_D = null;
 const QPC = () => `<section class="qpc" aria-label="¿Qué puedo cursar?">
   <div class="qpc-top"><p>Elegí tu carrera y marcá cómo vas con cada materia. Te mostramos qué podés cursar el próximo semestre y qué finales podés rendir. Se guarda solo en tu celu o compu.</p>
-  <div class="search"><select id="qpc-car" aria-label="Carrera"><option value="">Elegí tu carrera (plan 2025)</option>${QPC_K.map(k => CAR.find(c => c.k === k)).filter(Boolean).map(c => `<option value="${c.k}">${c.n}</option>`).join('')}</select></div></div>
+  <div class="search"><select id="qpc-car" aria-label="Carrera"><option value="">Elegí tu carrera</option>${QPC_K.map(k => `<option value="${k}">${qpcNom(k)}</option>`).join('')}</select></div></div>
   <div id="qpc-res" aria-live="polite"></div>
   <div id="qpc-list"></div>
-  <p class="note"><span class="pabm">⭐ PROYECTO ABM</span> Con la <b>Reforma Académica</b> (2022), que modificó el texto ordenado del Régimen de alumnos, tanto para <b>cursar</b> como para <b>rendir el final</b> de una materia alcanza con tener sus correlativas <b>regularizadas</b> (o aprobadas). Correlativas del plan 2025 tomadas de los documentos oficiales de cada carrera (los encontrás en <a href="#carreras">Carreras</a>). Es una ayuda orientativa: ante cualquier diferencia vale lo que diga la facultad y SIU Guaraní. Si sos de plan viejo, revisá tu plan de transición.</p>
+  <p class="note"><span class="pabm">⭐ PROYECTO ABM</span> Con la <b>Reforma Académica</b> (2022), que modificó el texto ordenado del Régimen de alumnos, en las ingenierías y tecnicaturas, tanto para <b>cursar</b> como para <b>rendir el final</b> de una materia alcanza con tener sus correlativas <b>regularizadas</b> (o aprobadas). Las materias del CINEU solo se aprueban. En Ciencias Biológicas y Geológicas rige el Régimen de alumnos de Ciencias Naturales: para rendir, las correlativas tienen que estar <b>aprobadas</b>. Correlativas tomadas de los documentos oficiales de cada carrera (plan 2025; Biológicas plan 2015; Geológicas plan 2012 con la adecuación 2022) (los encontrás en <a href="#carreras">Carreras</a>). Es una ayuda orientativa: ante cualquier diferencia vale lo que diga la facultad y SIU Guaraní. Si sos de plan viejo, revisá tu plan de transición.</p>
 </section>`;
 const bindQPC = () => {
   const sel = document.getElementById('qpc-car'); if (!sel) return;
@@ -1262,11 +1264,12 @@ const bindQPC = () => {
   const reqN = m => { const x = m.r && !/%|RTF|según|todas/i.test(m.r) && m.r.match(/(\d+)\s*(asignaturas|materias)/i); return x ? +x[1] : 0; };
   const reqRaro = m => m.r && !reqN(m);
   const ok = (m, nivel) => { const f = m.c.filter(c => nivel === 'apr' ? st[c] !== 'apr' : !st[c]); if (reqN(m) && nTiene() < reqN(m)) f.push(reqN(m) + ' materias (llevás ' + nTiene() + ')'); return f; };
+  const okF = m => m.f ? m.f.filter(c => st[c] !== 'apr') : ok(m);
   const nAprob = () => mats.filter(m => st[m.m] === 'apr' && m.a !== 'CINEU').length;
   const req = m => reqRaro(m) ? `<span class="qr">⚠️ Requisito: ${m.r}. Revisalo en SIU Guaraní o en tu escuela.</span>` : (m.r ? `<span class="qr">Requisito: ${m.r} (contamos regulares y aprobadas)</span>` : '');
   const pinta = () => {
     if (!k) { res.innerHTML = ''; list.innerHTML = ''; return; }
-    const cursar = mats.filter(m => !st[m.m] && !reqRaro(m) && !ok(m).length), rendir = mats.filter(m => st[m.m] === 'reg' && !ok(m).length);
+    const cursar = mats.filter(m => !st[m.m] && !reqRaro(m) && !ok(m).length), rendir = mats.filter(m => st[m.m] === 'reg' && !okF(m).length);
     const chip = m => `<li>${m.m}</li>`;
     res.innerHTML = `<div class="qpc-sum"><div class="qps"><h3>✅ Podés cursar <b>${cursar.length}</b></h3>${cursar.length ? `<ul>${cursar.map(chip).join('')}</ul>` : '<p>Marcá tus materias para ver qué podés cursar.</p>'}</div>
       <div class="qps"><h3>📝 Podés rendir el final <b>${rendir.length}</b></h3>${rendir.length ? `<ul>${rendir.map(chip).join('')}</ul>` : '<p>Cuando marques materias como Regular, acá te mostramos cuáles ya podés rendir.</p>'}</div></div>
@@ -1274,13 +1277,13 @@ const bindQPC = () => {
     document.getElementById('qpc-reset').onclick = () => { st = {}; mats.filter(m => m.a === 'CINEU').forEach(m => st[m.m] = 'apr'); guarda(); pinta(); };
     const anios = [...new Set(mats.map(m => m.a))];
     list.innerHTML = anios.map(a => `<div class="qy"><h3>${a === 'CINEU' ? 'Ingreso (CINEU)' : a + '.º año'}</h3>${mats.filter(m => m.a === a).map((m, i) => {
-      const s = st[m.m] || '', f = ok(m), fa = ok(m, 'apr');
+      const s = st[m.m] || '', f = ok(m), fa = okF(m);
       const est = s === 'apr' ? '<span class="qe ok">Aprobada 🎉</span>'
-        : s === 'reg' ? (f.length ? `<span class="qe no">Para rendir te falta regularizar: ${f.join(', ')}</span>` : '<span class="qe si">Podés rendir el final</span>')
+        : s === 'reg' ? (fa.length ? `<span class="qe no">Para rendir te falta ${m.f ? 'aprobar' : 'regularizar'}: ${fa.join(', ')}</span>` : '<span class="qe si">Podés rendir el final</span>')
         : (f.length ? `<span class="qe no">🔒 Te falta: ${f.join(', ')}</span>` : reqRaro(m) ? '<span class="qe no">Depende de un requisito especial</span>' : '<span class="qe si">Podés cursarla</span>');
       const id = 'q' + mats.indexOf(m);
       return `<div class="qm${s ? ' s-' + s : ''}"><div class="qn"><b>${m.m}${m.s ? ` <small>· ${m.s}.º sem.</small>` : ''}</b>${est}${req(m)}</div>
-        <div class="qb" role="radiogroup" aria-label="${m.m}">${ST.map(v => `<label><input type="radio" name="${id}" value="${v}"${s === v ? ' checked' : ''} data-m="${mats.indexOf(m)}"><span>${LBL[v]}</span></label>`).join('')}</div></div>`;
+        <div class="qb" role="radiogroup" aria-label="${m.m}">${ST.filter(v => !(m.a === 'CINEU' && v === 'reg')).map(v => `<label><input type="radio" name="${id}" value="${v}"${s === v ? ' checked' : ''} data-m="${mats.indexOf(m)}"><span>${LBL[v]}</span></label>`).join('')}</div></div>`;
     }).join('')}</div>`).join('');
     list.querySelectorAll('input').forEach(r => r.onchange = () => { const m = mats[+r.dataset.m]; if (r.value) st[m.m] = r.value; else delete st[m.m]; guarda(); const y = window.scrollY; pinta(); window.scrollTo(0, y); });
   };
