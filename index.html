@@ -520,6 +520,62 @@ a.card.lk:active{transform:none;background:rgba(255,255,255,.12)}
 
 .group+.calx{margin-top:clamp(24px,3.4vw,34px)}
 .calx+.group{margin-top:clamp(24px,3.4vw,34px)}
+
+/* Etapa 4: páginas de lectura en fondo claro (el inicio y los encabezados siguen azules) */
+main.claro{background:#F4F6FB;color:#14192B;--ink:#14192B;--mute:#4A5370;--line:#D9DEEA;--card:#fff;--bg:#fff;--sky:#E8EEFB;--abm2:#2D5BD0}
+main.claro .group>h2,main.claro .sec-h h2{color:var(--abm)}
+main.claro .group>h2 .of,main.claro .sec-h h2 .of{color:#2D5BD0}
+main.claro .note{color:#4A5370}
+main.claro .lks{background:#fff;border:1px solid #D9DEEA;box-shadow:0 1px 2px rgba(20,25,43,.05)}
+main.claro .card.lk{color:#14192B;border-top-color:#E6EAF3;background:#fff}
+main.claro .card.lk .ico{background:#E8EEFB}
+main.claro .card.lk .ico svg{stroke:var(--abm)}
+main.claro .card.lk .ico .num{color:var(--abm)}
+main.claro .card.lk h3{color:#14192B}
+main.claro .card.lk p{color:#5A6380}
+main.claro .card.lk .ld{color:#2D5BD0}
+@media(hover:hover) and (pointer:fine){main.claro a.card.lk:hover{background:#F1F5FF;border-color:#E6EAF3}main.claro a.card.lk:hover .ld{color:var(--abm)}}
+main.claro a.card.lk:active{background:#E8EEFB}
+main.claro .card.hi{border-color:#C9D6F5;box-shadow:0 1px 3px rgba(20,25,43,.08)}
+main.claro .card p{color:#DCE5FA}main.claro .card.hi p{color:#3A4A78}
+main.claro .search input,main.claro .search select{background:#fff;color:#14192B;border-color:#9DB8FF}
+main.claro .search input::placeholder{color:#6B7390}
+main.claro .weeks li{border-color:#E1E6F0}main.claro .weeks .d{color:var(--abm)}main.claro .weeks span{color:#4A5370}
+main.claro #sheetWrap{color:#14192B}main.claro #sheetWrap th{color:#4A5370}main.claro #sheetWrap td,main.claro #sheetWrap th{border-color:#E1E6F0}
+main.claro .qs{background:#fff;border-color:#D9DEEA}main.claro .qs p{color:#2A3352}
+main.claro .qs-mas{color:var(--abm)}
+
+main.claro .intro h2,main.claro .cat>h2,main.claro .acomp h2,main.claro .qs h2{color:var(--abm)}
+main.claro .intro h2 .of,main.claro .cat>h2 .of,main.claro .acomp h2 .of,main.claro .qs h2 .of{color:#2D5BD0}
+main.claro .intro p{color:#2A3352}
+main.claro .empty,main.claro .bec-rev{color:#4A5370}
+main.claro .acomp li{border-color:#C9D6F5;background:#fff;color:#14192B}
+main.claro .ay{background:var(--abm);color:#fff;border-radius:22px;padding:clamp(18px,3vw,32px);max-width:860px}
+main.claro .ay a{color:#fff}
+main.claro .fc{background:#fff;color:#14192B;border:1px solid #D9DEEA;border-radius:22px;padding:clamp(18px,3vw,32px);max-width:860px;box-shadow:0 1px 3px rgba(20,25,43,.06)}
+main.claro .fc h3,main.claro .fc .mail,main.claro .fc a:not(.btn),main.claro .fc .lk{color:var(--abm)}
+main.claro .fc p,main.claro .fc li{color:#2A3352}
+main.claro .fc .note,main.claro .fc p.note{color:#4A5370!important}
+main.claro .fc .cta .btn,main.claro .fc .btn{background:var(--abm);color:#fff}
+main.claro .fc .cta .btn b,main.claro .fc .btn b{color:#FFB066}
+main.claro .group>p>a{color:var(--abm)}
+
+.lnk-cal{color:#fff}main.claro .lnk-cal{color:var(--abm)}
+
+/* Encabezados de sección con más identidad */
+.hero.sub .wrap{position:relative}
+.hero.sub h1 .of{font-size:1.22em}
+.hero-ico{position:absolute;right:0;top:50%;transform:translateY(-50%) rotate(-8deg);width:clamp(110px,16vw,210px);height:clamp(110px,16vw,210px);pointer-events:none}
+.hero-ico svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.14}
+.hero.sub h1,.hero.sub p,.hero.sub .facts{position:relative;max-width:min(60ch,calc(100% - clamp(90px,14vw,190px)))}
+@media(max-width:600px){.hero-ico{width:84px;height:84px;top:6px;transform:rotate(-8deg)}.hero.sub h1,.hero.sub p,.hero.sub .facts{max-width:none}.hero.sub h1{padding-right:64px}}
+/* Pie de página nuevo */
+footer .wrap{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:26px 28px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer ul a{text-decoration:none;font-size:15px}
+@media(hover:hover) and (pointer:fine){footer ul a:hover,.fsum a:hover{text-decoration:underline}}
+.fbrand p{max-width:34ch}
+.fsum{margin-top:10px!important}.fsum a{font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -545,9 +601,10 @@ a.card.lk:active{transform:none;background:rgba(255,255,255,.12)}
 
 <footer class="band">
   <div class="wrap">
-    <div><h3>ABM FCEFyN - Conducción del Centro de Estudiantes</h3><p>Facultad de Ciencias Exactas, Físicas y Naturales, UNC. Ciudad Universitaria, Córdoba.</p></div>
-    <div><h3>Seguinos</h3><p>Instagram: <a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">@abm_fcefyn</a></p></div>
-    <div><h3>Contacto</h3><p>Escribinos por Instagram o pasá por el centro.</p></div>
+    <div class="fbrand"><h3>ABM FCEFyN</h3><p>Conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales, UNC. Ciudad Universitaria, Córdoba.</p></div>
+    <nav class="fnav" aria-label="Secciones"><h3>Secciones</h3><ul><li><a href="#ingreso">Ingreso 2027</a></li><li><a href="#cursado">Para tu cursado</a></li><li><a href="#tramites">Trámites y becas</a></li><li><a href="#vida">Vida en la facu</a></li><li><a href="#centro">El centro</a></li></ul></nav>
+    <div><h3>Seguinos</h3><ul class="fnav-l"><li><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Instagram @abm_fcefyn</a></li><li><a href="https://www.instagram.com/ingreso_fcefyn/" rel="noopener">Instagram @ingreso_fcefyn</a></li></ul></div>
+    <div><h3>Contacto</h3><p>Escribinos por Instagram o pasá por el centro.</p><p class="fsum"><a href="#sumate">Sumate al centro →</a></p></div>
     <div class="flogo"><img src="data:image/png;base64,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" alt="ABM FCEFyN" width="116" height="49" style="height:49px;width:auto;padding-right:14px;border-right:2px solid #fff"><span>Conducción del Centro<br>de Estudiantes</span></div>
   </div>
 </footer>
@@ -1157,7 +1214,7 @@ const MODALIDADES = `<div class="group"><h2>Modalidades <span class="of">del ing
     <li>Clases del 25 de enero al 20 de febrero de 2027.</li>
     <li>Finales y recuperatorios: 22, 23 y 24 de febrero de 2027.</li>
     <li>Matriculación tardía, solo para rendir en febrero: 2 al 4 de febrero de 2027.</li></ul></article>
-</div><p style="margin:-14px 0 0"><a href="https://docs.google.com/document/d/1h-FRuucFll_01KPqk2SNJRNmRWFblc0ysvb2uwyTnSs/edit" rel="noopener" style="color:#fff;font-weight:700">Ver el calendario oficial completo →</a></p></div>
+</div><p style="margin:-14px 0 0"><a href="https://docs.google.com/document/d/1h-FRuucFll_01KPqk2SNJRNmRWFblc0ysvb2uwyTnSs/edit" rel="noopener" class="lnk-cal" style="font-weight:700">Ver el calendario oficial completo →</a></p></div>
 <section class="acomp"><h2>En cada paso, <span class="of">te acompañamos</span> 💙</h2><ol>
   <li><b>📝 Antes de empezar</b><span>Te ayudamos con la inscripción y respondemos tus dudas en el grupo oficial.</span></li>
   <li><b>📚 Durante el cursado</b><span>Intensivo, clases paralelas gratuitas, material, simulacros y clases grabadas.</span></li>
@@ -1265,7 +1322,7 @@ const IMPRENTA = () => `<div class="fc">
   <p>La imprenta del Centro de Estudiantes imprime tus apuntes <b>al costo</b>: no buscamos ganancia, solo cubrir lo que cuesta imprimir.</p>
   <p>Lo hacemos porque creemos que estudiar no tiene que ser un gasto extra, y queremos cuidar el bolsillo de cada estudiante de la FCEFyN y acompañarlo durante toda la carrera. 💙</p>
   <p>Los pedidos tardan <b>48 horas hábiles</b> en estar listos.</p>
-  <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1iHn5DoSNUQa0MRRnhjjrVcJRUIhbtH-em-2NRDXeeoY/viewform" rel="noopener">Hacé tu pedido acá <b>→</b></a><div><small>¿Querés imprimir pocas hojas?</small><div><a href="#fotocopiadora" style="color:#fff;font-weight:700">Usá la fotocopiadora gratis →</a></div></div></div>
+  <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1iHn5DoSNUQa0MRRnhjjrVcJRUIhbtH-em-2NRDXeeoY/viewform" rel="noopener">Hacé tu pedido acá <b>→</b></a><div><small>¿Querés imprimir pocas hojas?</small><div><a href="#fotocopiadora" class="lnk-cal" style="font-weight:700">Usá la fotocopiadora gratis →</a></div></div></div>
 </div>`;
 /* ===== Feria del Libro digital 2.0 · web app en la cuenta feriaabm (feria-apps-script.txt) ===== */
 const FERIA_URL = 'https://script.google.com/macros/s/AKfycbyyf_t15mT0tksozkos8tXfjQ4XeqKdY3uukakNJJ-2zmy10CK8Uzv5rUs1n9VfIgvEAQ/exec'; // URL /exec de la web app de la feria. Vacía = se muestra la feria vieja (planillas por año)
@@ -1289,7 +1346,7 @@ const fCard = (x, mini) => `<article class="libro fl">${x.foto ? `<img src="${es
 const FERIA_N = () => `<div class="fc">
   <div class="big"><span class="em">📖</span><div><b>Feria del Libro digital</b><span>libros, apuntes y tableros de estudiante a estudiante</span></div></div>
   <p>Un lugar para que los libros, apuntes y tableros que ya no usás le sirvan a otro estudiante de la FCEFyN. Los materiales de la carrera son caros: reutilizarlos cuida el bolsillo de todos y también el ambiente. 💙</p>
-  <div class="cta"><a class="btn" href="#feria-publicar">📤 Publicar algo para vender <b>→</b></a><a href="#feria-mia" style="color:#fff;font-weight:700">Mis publicaciones →</a></div>
+  <div class="cta"><a class="btn" href="#feria-publicar">📤 Publicar algo para vender <b>→</b></a><a href="#feria-mia" class="lnk-cal" style="font-weight:700">Mis publicaciones →</a></div>
   <p class="note" style="color:#C9D6F5">Publicás en un minuto, sale al toque y te llega un mail para marcarla como vendida. El precio y la entrega los arreglan entre ustedes.</p>
 </div>
 <section class="cat" aria-labelledby="cat-h"><h2 id="cat-h">Disponible <span class="of">ahora</span></h2>
@@ -1362,7 +1419,7 @@ const bindFeriaPub = () => {
       await fetch(FERIA_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos)});
       const mias = fMias(); mias.unshift({id, t, tit:datos.tit}); try { localStorage.setItem('feria-mias', JSON.stringify(mias.slice(0, 30))); } catch (e) {}
       _fpubs = null; f.hidden = true;
-      $('p-ok').hidden = false; $('p-ok').innerHTML = `<div class="fc gracias"><p><b>¡Listo, ya está publicada! 🎉</b></p><p>Ya aparece en la feria (si no la ves, actualizá la página). Te mandamos un mail a <b>${esc(datos.mail)}</b> con el link para marcarla como vendida, cambiar el precio o bajarla (si no lo ves, revisá spam).</p><div class="cta"><a class="btn" href="#feria-mia?id=${id}&t=${t}">Ver mi publicación <b>→</b></a><a href="#feria" style="color:#fff;font-weight:700">Ir a la feria →</a></div></div>`;
+      $('p-ok').hidden = false; $('p-ok').innerHTML = `<div class="fc gracias"><p><b>¡Listo, ya está publicada! 🎉</b></p><p>Ya aparece en la feria (si no la ves, actualizá la página). Te mandamos un mail a <b>${esc(datos.mail)}</b> con el link para marcarla como vendida, cambiar el precio o bajarla (si no lo ves, revisá spam).</p><div class="cta"><a class="btn" href="#feria-mia?id=${id}&t=${t}">Ver mi publicación <b>→</b></a><a href="#feria" class="lnk-cal" style="font-weight:700">Ir a la feria →</a></div></div>`;
       window.scrollTo(0, 0);
     } catch (e) { err.textContent = 'No pudimos publicar. Revisá tu conexión y probá de nuevo.'; btn.disabled = false; btn.textContent = 'Publicar'; }
   };
@@ -1468,7 +1525,7 @@ const BICI = () => `<div class="fc">
   <ol><li>Completá el formulario de inscripción de la facultad (tiene carácter de declaración jurada).</li>
   <li>Acercate a registrar tu huella de 9 a 13 hs.</li>
   <li>Listo: ya podés usarlo gratis todo el año.</li></ol>
-  <div class="cta"><a class="btn" href="https://forms.gle/Zt5dPQKXvWQE6wxH9" rel="noopener">Registrate acá <b>→</b></a><div><a href="https://fcefyn.unc.edu.ar/facultad/secretarias/asuntos-estudiantiles/noticias-asuntos-estudiantiles/bicicletero-seguro-registra-tu-huella/" rel="noopener" style="color:#fff;font-weight:700">Info oficial de la facultad →</a></div></div>
+  <div class="cta"><a class="btn" href="https://forms.gle/Zt5dPQKXvWQE6wxH9" rel="noopener">Registrate acá <b>→</b></a><div><a href="https://fcefyn.unc.edu.ar/facultad/secretarias/asuntos-estudiantiles/noticias-asuntos-estudiantiles/bicicletero-seguro-registra-tu-huella/" rel="noopener" class="lnk-cal" style="font-weight:700">Info oficial de la facultad →</a></div></div>
 </div>`;
 const BU = F+'/facultad/secretarias/asuntos-estudiantiles/noticias-asuntos-estudiantiles/becas-estudiantiles-2026/';
 const BECAS_UNC = () => `<div class="fc"><p>Estas son las becas de la Universidad. Cada tarjeta resume para qué es; las fechas y requisitos completos están en la publicación oficial de la facultad. La mayoría se pide por SIU Guaraní.</p></div>` + group('Becas <span class="of">económicas</span>', [
@@ -1569,7 +1626,7 @@ const renderAyuda = () => {
   box.innerHTML = `<div class="ay-top"><p style="margin:0">Marcá cada punto a medida que lo vas haciendo. Si algo no te sale, tocá <b>"No / me trabé"</b> y te decimos cómo resolverlo.</p>
     <div class="ay-path" role="group" aria-label="Tu situación">${AY_PATHS.map(([k,t])=>`<button type="button" data-path="${k}" aria-pressed="${k===path}">${t}</button>`).join('')}</div>
     <div class="ay-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Avance"><i style="width:${pct}%"></i></div><small>${pct}% completado</small></div>${html}
-    <p style="margin:0">¿Seguís con dudas? Leé el <a href="https://bit.ly/ManualdelIngresante2027" rel="noopener" style="color:#fff;font-weight:700">Manual del ingresante</a> o escribí a <a href="mailto:cineu@fcefyn.unc.edu.ar" style="color:#fff;font-weight:700">cineu@fcefyn.unc.edu.ar</a>.</p>
+    <p style="margin:0">¿Seguís con dudas? Leé el <a href="https://bit.ly/ManualdelIngresante2027" rel="noopener" class="lnk-cal" style="font-weight:700">Manual del ingresante</a> o escribí a <a href="mailto:cineu@fcefyn.unc.edu.ar" class="lnk-cal" style="font-weight:700">cineu@fcefyn.unc.edu.ar</a>.</p>
     <button type="button" class="ay-reset" data-reset="1">Empezar de nuevo</button>`;
 };
 /* ¿Qué puedo cursar? · data/correlativas-2025.json (plan 2025, transcripto de los PDF oficiales) */
@@ -1799,8 +1856,8 @@ const route = () => {
   if (k === 'falta') return;
   const ck = k.startsWith('carrera-') && CAR.find(c => 'carrera-'+c.k === k);
   if (ck) {
-    head.parentElement.classList.add('sub');
-    head.innerHTML = `<a class="back" href="#carreras">← Carreras</a><h1>${ck.n} <span class="emo" aria-hidden="true">🎓</span></h1><p>${ck.d}</p><div class="facts"><span>${ck.ti}</span>${ck.dur?`<span>${ck.dur}</span>`:''}${ck.pl?`<span>${ck.pl}</span>`:''}</div>`;
+    head.parentElement.classList.add('sub'); document.querySelector('main').classList.add('claro');
+    head.innerHTML = `<a class="back" href="#carreras">← Carreras</a><h1>${ck.n} <span class="emo" aria-hidden="true">🎓</span></h1><p>${ck.d}</p><span class="hero-ico" aria-hidden="true">${svgI(EMO_ICO[ck.e] || 'graduation-cap')}</span><div class="facts"><span>${ck.ti}</span>${ck.dur?`<span>${ck.dur}</span>`:''}${ck.pl?`<span>${ck.pl}</span>`:''}</div>`;
     body.innerHTML = carPage(ck); contar('#' + k, ck.n);
     window.scrollTo(0,0); return;
   }
@@ -1808,13 +1865,14 @@ const route = () => {
   if (s) contar('#' + k, sinHTML(s.t));
   if (s) {
     const back = s.parent ? `<a class="back" href="#${s.parent}">← ${(S[s.parent] || EXTRA[s.parent]).t.replace(/<[^>]+>/g,'')}</a>` : `<a class="back" href="#inicio">← Inicio</a>`;
-    head.parentElement.classList.add('sub');
-    head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>`;
+    head.parentElement.classList.add('sub'); document.querySelector('main').classList.add('claro');
+    let rk = k; for (let i = 0; i < 4 && !ORDER.includes(rk); i++) rk = (S[rk] || EXTRA[rk] || {}).parent || 'inicio';
+    head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p><span class="hero-ico" aria-hidden="true">${svgI(SEC_ICO[rk] || 'graduation-cap')}</span>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
     bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC();
   } else {
-    head.parentElement.classList.remove('sub');
+    head.parentElement.classList.remove('sub'); document.querySelector('main').classList.remove('claro');
     const pf = perfil(), mom = MOMENTO(pf); _momU = new Set(mom.map(c => c.u));
     const orden = pf === 'cur' ? ORDEN_CUR : ORDER;
     head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p class="hp">Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div>${PUERTAS(pf)}${mom.length ? `<div class="mom">${mom.map(momItem).join('')}</div>` : ''}`;
