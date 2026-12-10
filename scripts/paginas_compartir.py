@@ -1,55 +1,67 @@
 #!/usr/bin/env python3
-"""Genera una página corta por sección (abmfcefyn.github.io/<seccion>/) con la
-vista previa para WhatsApp e Instagram (og:title, og:image...). Cada página
-lleva al instante a la sección real de index.html (#<seccion>).
+"""Genera una página real por sección (abmfcefyn.github.io/<seccion>/).
+
+Cada página es una copia de index.html que arranca directo en su sección
+(window.ABM_START) y trae su propio título, descripción, link canónico y vista
+previa para WhatsApp e Instagram. Así Google puede mostrar cada sección por
+separado y los links cortos se comparten con su imagen.
 
 Uso: python3 scripts/paginas_compartir.py   (lee data/paginas.json)
-Para sumar una página, agregala a data/paginas.json y volvé a correrlo.
+- Se corre solo con cada cambio en main (.github/workflows/paginas.yml), así que
+  alcanza con editar index.html o data/paginas.json.
+- Para sumar una página: agregala a data/paginas.json (path, hash, t, d, img y,
+  si querés, gt/gd = título y descripción para Google) y sumá la entrada en
+  LINDOS de index.html.
+- También rearma sitemap.xml.
 Imágenes: img/og/<img>.jpg (1200x630).
-Llevan noindex: son atajos para compartir; en Google figura solo la portada
-(las secciones son #hash). Por eso NO van en sitemap.xml.
 """
-import html, json, os, shutil
+import datetime, html, json, os, re
 
 BASE = 'https://abmfcefyn.github.io'
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PLANTILLA = '''<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{t} · ABM FCEFyN</title>
-<meta name="description" content="{d}">
-<meta name="robots" content="noindex,follow">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ABM FCEFyN - Conducción del Centro de Estudiantes">
-<meta property="og:locale" content="es_AR">
-<meta property="og:title" content="{t}">
-<meta property="og:description" content="{d}">
-<meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/img/og/{img}.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<meta http-equiv="refresh" content="0; url=/#{hash}">
-<script>location.replace('/#{hash}');</script>
-</head>
-<body style="font-family:system-ui,sans-serif;background:#0C1530;color:#fff;padding:24px">
-<p><a href="/#{hash}" style="color:#fff">Ir a {t} →</a></p>
-</body>
-</html>
-'''
+
+
+def meta(s, attr, key, valor):
+    pat = re.compile(r'<meta %s="%s" content="[^"]*">' % (attr, re.escape(key)))
+    assert pat.search(s), key
+    return pat.sub(lambda m: '<meta %s="%s" content="%s">' % (attr, key, valor), s, count=1)
+
+
+def pagina(base_html, p):
+    e = lambda v: html.escape(str(v), quote=True)
+    url = f"{BASE}/{p['path']}/"
+    canon = f"{BASE}/{p['canon']}/" if p.get('canon') else url
+    gt, gd = p.get('gt') or p['t'], p.get('gd') or p['d']
+    s = base_html
+    s = re.sub(r'<title>.*?</title>', lambda m: f'<title>{e(gt)} · ABM FCEFyN</title>', s, count=1)
+    s = meta(s, 'name', 'description', e(gd))
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', lambda m: f'<link rel="canonical" href="{canon}">', s, count=1)
+    s = meta(s, 'property', 'og:title', e(p['t']))
+    s = meta(s, 'property', 'og:description', e(p['d']))
+    s = meta(s, 'property', 'og:url', url)
+    s = meta(s, 'property', 'og:image', f"{BASE}/img/og/{p['img']}.jpg")
+    arranque = ('<base href="/">\n<script>window.ABM_START=%s;</script>' % json.dumps(p['hash']))
+    assert '<!--BASE-->' in s
+    s = s.replace('<!--BASE-->', arranque, 1)
+    return s
+
 
 def main():
+    base_html = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
     pags = json.load(open(os.path.join(RAIZ, 'data', 'paginas.json'), encoding='utf-8'))
     for p in pags:
         carpeta = os.path.join(RAIZ, *p['path'].split('/'))
         os.makedirs(carpeta, exist_ok=True)
-        e = {k: html.escape(str(v), quote=True) for k, v in p.items()}
         with open(os.path.join(carpeta, 'index.html'), 'w', encoding='utf-8') as f:
-            f.write(PLANTILLA.format(BASE=BASE, url=f"{BASE}/{p['path']}/", **e))
-    print(f'{len(pags)} páginas generadas')
+            f.write(pagina(base_html, p))
+    urls = [f'{BASE}/'] + [f"{BASE}/{p['path']}/" for p in pags if not p.get('canon')]
+    with open(os.path.join(RAIZ, 'sitemap.xml'), 'w', encoding='utf-8') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+        for u in urls:
+            f.write(f'  <url>\n    <loc>{u}</loc>\n  </url>\n')
+        f.write('</urlset>\n')
+    print(f'{len(pags)} páginas generadas, {len(urls)} en sitemap.xml')
+
 
 if __name__ == '__main__':
     main()
