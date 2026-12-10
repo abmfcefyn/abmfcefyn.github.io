@@ -1,0 +1,282 @@
+[
+ {
+  "path": "ingreso",
+  "hash": "ingreso",
+  "t": "Ingreso 2027",
+  "d": "Toda la información necesaria para ingresantes.",
+  "img": "ingreso"
+ },
+ {
+  "path": "cursado",
+  "hash": "cursado",
+  "t": "Para tu cursado",
+  "d": "Tu carrera, correlativas, apuntes, calendario, mesas y grupos de WhatsApp.",
+  "img": "cursado"
+ },
+ {
+  "path": "tramites",
+  "hash": "tramites",
+  "t": "Trámites y becas",
+  "d": "Becas, equivalencias, regímenes, certificados, pasantías y ayudantías.",
+  "img": "tramites"
+ },
+ {
+  "path": "becas",
+  "hash": "tramites",
+  "t": "Trámites y becas",
+  "d": "Becas, equivalencias, regímenes, certificados, pasantías y ayudantías.",
+  "img": "tramites"
+ },
+ {
+  "path": "becas-unc",
+  "hash": "becas-unc",
+  "t": "Becas de la UNC",
+  "d": "Todas las becas de la Universidad, una por una.",
+  "img": "tramites"
+ },
+ {
+  "path": "vida",
+  "hash": "vida",
+  "t": "Vida en la facu",
+  "d": "Servicios del centro, comedor, boleto, salud, deportes y el edificio.",
+  "img": "vida"
+ },
+ {
+  "path": "centro",
+  "hash": "centro",
+  "t": "El centro",
+  "d": "Quiénes somos, cómo sumarte y dónde encontrarnos.",
+  "img": "centro"
+ },
+ {
+  "path": "sumate",
+  "hash": "sumate",
+  "t": "Sumate al centro",
+  "d": "El centro lo hacemos entre todos. Contanos quién sos y en qué te gustaría participar.",
+  "img": "centro"
+ },
+ {
+  "path": "carreras",
+  "hash": "carreras",
+  "t": "Carreras",
+  "d": "Cada carrera con sus planes viejo y nuevo, correlativas, plan de contingencia y reglamentos.",
+  "img": "carreras"
+ },
+ {
+  "path": "apunteca",
+  "hash": "apunteca",
+  "t": "Apunteca +apuntes",
+  "d": "Resúmenes, parciales, prácticos y libros de cada materia, compartidos por estudiantes.",
+  "img": "cursado"
+ },
+ {
+  "path": "que-puedo-cursar",
+  "hash": "que-puedo-cursar",
+  "t": "¿Qué puedo cursar?",
+  "d": "Marcá tus materias y mirá qué podés cursar y qué finales podés rendir según las correlativas.",
+  "img": "cursado"
+ },
+ {
+  "path": "intensivos-verano",
+  "hash": "intensivos-verano",
+  "t": "Intensivos de verano",
+  "d": "Redictados y reparcializados en enero y febrero 2027.",
+  "img": "cursado"
+ },
+ {
+  "path": "inscripcion",
+  "hash": "inscripcion",
+  "t": "Clases de apoyo",
+  "d": "Academia ABM: clases paralelas 100% gratuitas para vos.",
+  "img": "ingreso"
+ },
+ {
+  "path": "cronograma",
+  "hash": "cronograma",
+  "t": "Fechas de las clases",
+  "d": "Del 18 de enero al 24 de febrero.",
+  "img": "ingreso"
+ },
+ {
+  "path": "ayuda",
+  "hash": "ayuda",
+  "t": "¿Te trabaste con la inscripción?",
+  "d": "Seguí los pasos uno por uno y te decimos qué hacer si algo no sale.",
+  "img": "ingreso"
+ },
+ {
+  "path": "feria",
+  "hash": "feria",
+  "t": "Feria del Libro digital",
+  "d": "Comprá y vendé libros, apuntes y tableros usados entre estudiantes.",
+  "img": "vida"
+ },
+ {
+  "path": "fotocopiadora",
+  "hash": "fotocopiadora",
+  "t": "Fotocopiadora del centro",
+  "d": "Imprimí gratis tus apuntes, todos los días.",
+  "img": "vida"
+ },
+ {
+  "path": "imprenta",
+  "hash": "imprenta",
+  "t": "Imprenta del centro",
+  "d": "Tus apuntes impresos al costo, en 48 horas hábiles.",
+  "img": "vida"
+ },
+ {
+  "path": "deportes",
+  "hash": "deportes",
+  "t": "Deportes",
+  "d": "Elegí entre los equipos de la facultad y las actividades de la Universidad.",
+  "img": "vida"
+ },
+ {
+  "path": "tarjeta",
+  "hash": "tarjeta",
+  "t": "Tarjeta de descuentos",
+  "d": "Descuentos en comercios para estudiantes de la FCEFyN.",
+  "img": "vida"
+ },
+ {
+  "path": "bicicletero",
+  "hash": "bicicletero",
+  "t": "Bicicletero seguro",
+  "d": "Dejá tu bici o monopatín en un lugar seguro, gratis todo el año.",
+  "img": "vida"
+ },
+ {
+  "path": "carreras/aeroespacial",
+  "hash": "carrera-aeroespacial",
+  "t": "Ingeniería Aeroespacial",
+  "d": "Diseño, cálculo y construcción de aeronaves y vehículos espaciales, su mantenimiento y el diseño de aeropuertos. En el plan viejo la carrera se llama Ingeniería Aeronáutica. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/agrimensura",
+  "hash": "carrera-agrimensura",
+  "t": "Ingeniería en Agrimensura",
+  "d": "La relación de las personas con el territorio: medición y valuación de propiedades urbanas y rurales. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/ambiental",
+  "hash": "carrera-ambiental",
+  "t": "Ingeniería Ambiental",
+  "d": "Obras para evitar la contaminación y aprovechar recursos naturales, reciclaje y evaluación de impacto ambiental. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/biomedica",
+  "hash": "carrera-biomedica",
+  "t": "Ingeniería Biomédica",
+  "d": "Equipamiento tecnológico para la biología y la medicina, y dispositivos de asistencia para personas con discapacidad. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/civil",
+  "hash": "carrera-civil",
+  "t": "Ingeniería Civil",
+  "d": "Diseño, construcción y mantenimiento de rutas, puentes, presas, puertos y redes de agua y saneamiento. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/computacion",
+  "hash": "carrera-computacion",
+  "t": "Ingeniería en Computación",
+  "d": "Diseño de hardware digital, redes y equipos de cómputo, y software para dispositivos digitales y sus interfaces. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/electromecanica",
+  "hash": "carrera-electromecanica",
+  "t": "Ingeniería Electromecánica",
+  "d": "Generación, transmisión y distribución de energía, instalaciones eléctricas, automatización y sistemas mecánicos y térmicos. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/electronica",
+  "hash": "carrera-electronica",
+  "t": "Ingeniería Electrónica",
+  "d": "Circuitos y sistemas electrónicos para la industria automatizada, las comunicaciones y la salud. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/industrial",
+  "hash": "carrera-industrial",
+  "t": "Ingeniería Industrial",
+  "d": "Producción de bienes y servicios: tecnología y organización para sistemas productivos más eficientes. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/mecanica",
+  "hash": "carrera-mecanica",
+  "t": "Ingeniería Mecánica",
+  "d": "Máquinas, instalaciones y sistemas térmicos y de fluidos: maquinaria agrícola, equipos industriales y motores. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/quimica",
+  "hash": "carrera-quimica",
+  "t": "Ingeniería Química",
+  "d": "Industrias químicas, alimenticias, petroleras y cosméticas, nuevos materiales y plantas propias. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/biologicas",
+  "hash": "carrera-biologicas",
+  "t": "Ciencias Biológicas",
+  "d": "Evaluar y manejar ecosistemas y recursos naturales, áreas protegidas, plagas y especies, con laboratorio y salidas de campo. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/profesorado-biologia",
+  "hash": "carrera-profesorado-biologia",
+  "t": "Profesorado en Ciencias Biológicas",
+  "d": "Docentes de nivel secundario y superior en Biología, con título supletorio para otras Ciencias Naturales. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/geologia",
+  "hash": "carrera-geologia",
+  "t": "Ciencias Geológicas",
+  "d": "Minerales, rocas, fósiles, suelos y estructuras terrestres, aplicados a recursos naturales y riesgos geológicos. Incluye talleres de campo, PPS y trabajo final. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/hidrometeorologia",
+  "hash": "carrera-hidrometeorologia",
+  "t": "Licenciatura en Hidrometeorología",
+  "d": "Carrera nueva con FAMAF: datos del ciclo del agua, fenómenos extremos y modelos de predicción. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/constructor",
+  "hash": "carrera-constructor",
+  "t": "Constructor",
+  "d": "Diseño de viviendas y edificios, cálculo de estructuras, dirección de obras y peritajes. No abre inscripción para el ingreso 2027. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/sistemas-digitales",
+  "hash": "carrera-sistemas-digitales",
+  "t": "Tecnicatura en Sistemas Digitales",
+  "d": "Análisis, diseño, simulación y construcción de circuitos y sistemas digitales, y mediciones eléctricas. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/analisis-quimico",
+  "hash": "carrera-analisis-quimico",
+  "t": "Tecnicatura en Análisis Químico Industrial",
+  "d": "Análisis químico clásico e instrumental, ensayos de materias primas y efluentes, seguridad y residuos industriales. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ },
+ {
+  "path": "carreras/mecanica-electricista",
+  "hash": "carrera-mecanica-electricista",
+  "t": "Tecnicatura en Mecánica Electricista",
+  "d": "21 asignaturas: nivelación y seis materias anuales por año. Plan, correlativas y contingencia.",
+  "img": "carreras"
+ }
+]
