@@ -7,6 +7,18 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Todo lo que necesitás de la FCEFyN en un solo lugar: ingreso, carreras, apuntes, trámites, becas y servicios del Centro de Estudiantes.">
+<link rel="canonical" href="https://abmfcefyn.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ABM FCEFyN - Conducción del Centro de Estudiantes">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Todo lo que necesitás de la FCEFyN, en un solo lugar">
+<meta property="og:description" content="Ingreso, carreras, apuntes, trámites, becas y servicios del Centro de Estudiantes.">
+<meta property="og:url" content="https://abmfcefyn.github.io/">
+<meta property="og:image" content="https://abmfcefyn.github.io/img/og/inicio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Caveat+Brush&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -576,6 +588,12 @@ footer ul a{text-decoration:none;font-size:15px}
 @media(hover:hover) and (pointer:fine){footer ul a:hover,.fsum a:hover{text-decoration:underline}}
 .fbrand p{max-width:34ch}
 .fsum{margin-top:10px!important}.fsum a{font-weight:700;text-decoration:none}
+
+.share{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .18s var(--ease),background-color .18s var(--ease)}
+.share svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover) and (pointer:fine){.share:hover{background:rgba(255,255,255,.16)}}
+.share:active{transform:scale(.97)}
+.hero.sub .facts{margin-top:14px}
 </style>
 </head>
 <body>
@@ -1849,6 +1867,10 @@ const MOMENTO = pf => { const hoy = hoyISO(), verano = hoy <= '2027-02-24';
     {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y prácticos de cada materia.', u:'#apunteca', b:'Buscar apuntes'}];
   return []; };
 const momItem = c => `<a class="mi${c.hi ? ' hi' : ''}" href="${esc(c.u)}"${c.u.startsWith('#') ? '' : ' rel="noopener"'}><span class="pe" aria-hidden="true">${icoDe(c)}</span><span class="mt"><b>${c.t}</b><small>${c.d}</small></span><span class="mb">${c.b} <i aria-hidden="true">${c.u.startsWith('#') ? '→' : '↗'}</i></span></a>`;
+const LINDOS = {"ingreso": "ingreso", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
+const btnCompartir = k => LINDOS[k] ? `<button class="share" type="button" data-u="https://abmfcefyn.github.io/${LINDOS[k]}/">${svgI('send')} Compartir</button>` : '';
+const bindCompartirLink = () => document.querySelectorAll('.share').forEach(b => b.onclick = async () => { const u = b.dataset.u, t = document.title;
+  try { if (navigator.share) { await navigator.share({title:t, url:u}); return; } await navigator.clipboard.writeText(u); b.textContent = '✓ Link copiado'; setTimeout(() => { b.innerHTML = `${svgI('send')} Compartir`; }, 2000); } catch (e) {} });
 const ALIAS = {herramientas:'cursado', whatsapp:'cursado', planes:'cursado', servicios:'vida', habitar:'vida', becas:'tramites'};
 const route = () => {
   const k = (location.hash || '#inicio').slice(1).split('?')[0];
@@ -1857,8 +1879,8 @@ const route = () => {
   const ck = k.startsWith('carrera-') && CAR.find(c => 'carrera-'+c.k === k);
   if (ck) {
     head.parentElement.classList.add('sub'); document.querySelector('main').classList.add('claro');
-    head.innerHTML = `<a class="back" href="#carreras">← Carreras</a><h1>${ck.n} <span class="emo" aria-hidden="true">🎓</span></h1><p>${ck.d}</p><span class="hero-ico" aria-hidden="true">${svgI(EMO_ICO[ck.e] || 'graduation-cap')}</span><div class="facts"><span>${ck.ti}</span>${ck.dur?`<span>${ck.dur}</span>`:''}${ck.pl?`<span>${ck.pl}</span>`:''}</div>`;
-    body.innerHTML = carPage(ck); contar('#' + k, ck.n);
+    head.innerHTML = `<a class="back" href="#carreras">← Carreras</a><h1>${ck.n} <span class="emo" aria-hidden="true">🎓</span></h1><p>${ck.d}</p><span class="hero-ico" aria-hidden="true">${svgI(EMO_ICO[ck.e] || 'graduation-cap')}</span>${btnCompartir('carrera-' + ck.k)}<div class="facts"><span>${ck.ti}</span>${ck.dur?`<span>${ck.dur}</span>`:''}${ck.pl?`<span>${ck.pl}</span>`:''}</div>`;
+    body.innerHTML = carPage(ck); bindCompartirLink(); contar('#' + k, ck.n);
     window.scrollTo(0,0); return;
   }
   const s = S[k] || EXTRA[k];
@@ -1867,10 +1889,10 @@ const route = () => {
     const back = s.parent ? `<a class="back" href="#${s.parent}">← ${(S[s.parent] || EXTRA[s.parent]).t.replace(/<[^>]+>/g,'')}</a>` : `<a class="back" href="#inicio">← Inicio</a>`;
     head.parentElement.classList.add('sub'); document.querySelector('main').classList.add('claro');
     let rk = k; for (let i = 0; i < 4 && !ORDER.includes(rk); i++) rk = (S[rk] || EXTRA[rk] || {}).parent || 'inicio';
-    head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p><span class="hero-ico" aria-hidden="true">${svgI(SEC_ICO[rk] || 'graduation-cap')}</span>`;
+    head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>${btnCompartir(k)}<span class="hero-ico" aria-hidden="true">${svgI(SEC_ICO[rk] || 'graduation-cap')}</span>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC();
+    bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC();
   } else {
     head.parentElement.classList.remove('sub'); document.querySelector('main').classList.remove('claro');
     const pf = perfil(), mom = MOMENTO(pf); _momU = new Set(mom.map(c => c.u));
