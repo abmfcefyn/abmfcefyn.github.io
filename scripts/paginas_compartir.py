@@ -6,6 +6,8 @@ lleva al instante a la sección real de index.html (#<seccion>).
 Uso: python3 scripts/paginas_compartir.py   (lee data/paginas.json)
 Para sumar una página, agregala a data/paginas.json y volvé a correrlo.
 Imágenes: img/og/<img>.jpg (1200x630).
+Llevan noindex: son atajos para compartir; en Google figura solo la portada
+(las secciones son #hash). Por eso NO van en sitemap.xml.
 """
 import html, json, os, shutil
 
@@ -18,7 +20,7 @@ PLANTILLA = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t} · ABM FCEFyN</title>
 <meta name="description" content="{d}">
-<link rel="canonical" href="{url}">
+<meta name="robots" content="noindex,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ABM FCEFyN - Conducción del Centro de Estudiantes">
 <meta property="og:locale" content="es_AR">
