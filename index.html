@@ -416,6 +416,78 @@ a,button,label,summary,select{-webkit-tap-highlight-color:transparent;touch-acti
 @media(prefers-reduced-motion:reduce){.tile,a.card,.join,.btn,.mbtn,.go,.ivb,.ag-l .ab a,.calx .chips button,.ay-path button,.ay-q .bt button,.libro .repf button,.qb span,.ay-bar i{transition:none}
 .tile:active,a.card:active,.join:active,.btn:active,.mbtn:active,.ivb:active,.ag-l .ab a:active{transform:none}
 .menu:not([hidden]){animation:none}}
+
+/* Inicio: dos puertas y accesos del momento (etapa 1 del rediseño) */
+.puertas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0;max-width:720px}
+.puertas button{display:flex;align-items:center;gap:12px;text-align:left;min-height:72px;padding:12px 16px;border-radius:16px;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font:inherit}
+.puertas .pe{font-size:28px;line-height:1;flex:none}
+.puertas b{display:block;font:900 16px/1.15 Montserrat,sans-serif;text-transform:uppercase}
+.puertas small{display:block;margin-top:3px;font-size:13px;color:#DCE5FA}
+.puertas button[aria-pressed=true]{background:#fff;color:var(--abm);border-color:#fff}
+.puertas button[aria-pressed=true] small{color:#3A4A78}
+.puertas.elegida button{min-height:48px;padding:8px 14px}
+.puertas.elegida small{display:none}
+.puertas.elegida .pe{font-size:20px}
+.puertas.elegida b{font-size:14px}
+@media(hover:hover) and (pointer:fine){.puertas button:hover{border-color:#fff;background:rgba(255,255,255,.16)}.puertas button[aria-pressed=true]:hover{background:#fff}}
+.puertas button:active{transform:scale(.97)}
+.mom{display:grid;gap:10px;margin:14px 0 0;max-width:720px}
+.mi{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--abm);border:2px solid #4A78E0;color:#fff;text-decoration:none;transition:transform .18s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease)}
+.mi .pe{font-size:26px;line-height:1}
+.mi b{display:block;font:900 15px/1.15 Montserrat,sans-serif;text-transform:uppercase}
+.mi small{display:block;margin-top:3px;font-size:13px;color:#DCE5FA}
+.mi .mt{min-width:0}
+.mi .mb{font:800 13px Montserrat,sans-serif;text-transform:uppercase;white-space:nowrap}
+.mi .mb i{font-style:normal;color:var(--or)}
+.mi.hi{background:#fff;border-color:#fff;color:var(--abm)}
+.mi.hi small{color:#3A4A78}
+@media(hover:hover) and (pointer:fine){.mi:hover{border-color:#9DB8FF;transform:translateY(-2px)}}
+.mi:active{transform:scale(.985)}
+.nov-mas{margin-top:12px;font:700 15px Inter,sans-serif;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:99px;padding:9px 18px;cursor:pointer}
+.nov-mas:active{transform:scale(.97)}
+.secs{margin-top:clamp(28px,4vw,44px)}
+.secs h2{color:#fff;font-size:clamp(24px,3.6vw,40px)}
+.secs .portal{margin-top:14px}
+.centro{margin-top:clamp(34px,5vw,56px);display:grid;gap:18px}
+.centro .qs,.centro .join{margin:0}
+@media(max-width:600px){
+ .hero .hp{display:none}
+ .hero h1{font-size:clamp(26px,8vw,34px)}
+ .puertas{grid-template-columns:1fr}
+ .puertas.elegida{grid-template-columns:1fr 1fr}
+ .puertas.elegida button{padding:8px 10px;gap:8px}
+ .puertas.elegida b{font-size:12.5px}
+ .mi{grid-template-columns:auto 1fr;padding:12px}
+ .mi .mb{display:none}
+ .secs .portal{grid-template-columns:1fr 1fr;gap:10px}
+ .secs .tile{min-height:0;padding:14px 12px 14px;gap:8px}
+ .secs .tile p,.secs .tile .arr{display:none}
+ .secs .tile h3{font-size:14px}
+ .secs .tile .emo{font-size:26px}
+ .secs .tile.big{grid-column:1/-1}
+ .secs .tile.big h3{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){.mi,.puertas button,.nov-mas{transition:none}.mi:active,.puertas button:active,.nov-mas:active{transform:none}}
+
+@media(max-width:600px){
+ .secs .tile.big ~ .tile:last-child:nth-child(even){grid-column:1/-1}
+ #top-l .grid{grid-template-columns:1fr 1fr;gap:10px}
+ #top-l .card{min-height:0;padding:14px 12px}
+ #top-l .card p,#top-l .card::after,#top-l .card .go{display:none}
+ #top-l .card h3{font-size:14px}
+ .mesas .ll{grid-template-columns:1fr 1fr;gap:8px}
+ .mesas .l{padding:10px 12px}
+ .mesas .l b{font-size:11px}
+ .mesas .l span{font-size:15px}
+ .centro .qs:not(.abierto) p+p{display:none}
+ .centro .qs:not(.abierto) p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+.qs-mas{display:none;justify-self:start;font:700 15px Inter,sans-serif;color:#fff;background:transparent;border:0;text-decoration:underline;padding:0;cursor:pointer}
+@media(max-width:600px){.centro .qs:not(.abierto) .qs-mas{display:block}}
+
+@media(min-width:601px) and (max-width:999px){.secs .portal{grid-template-columns:1fr 1fr}.secs .tile.big{grid-column:1/-1;grid-row:auto;min-height:150px}.secs .tile.big ~ .tile:last-child:nth-child(even){grid-column:1/-1;min-height:0}}
+@media(min-width:1000px){.secs .portal{grid-template-columns:repeat(5,1fr)}.secs .tile.big{grid-column:auto;grid-row:auto;min-height:150px;justify-content:space-between}.secs .tile.big h3{font-size:clamp(19px,1.8vw,22px)}.secs .tile.big .emo{font-size:34px}}
+.secs+.cat,.secs+.sec-h,#fhome+.sec-h{margin-top:clamp(28px,4vw,44px)}
 </style>
 </head>
 <body>
@@ -984,8 +1056,14 @@ const novData = () => _nov || (_nov = fetch(`https://docs.google.com/spreadsheet
 const novItem = n => { const ok = /^(#|https:\/\/)/.test(n.u);
   return `<article><div class="ad nv" aria-hidden="true">${esc(n.e || '📣')}</div><div class="ai"><h3>${esc(n.t)}</h3>${n.p ? '<span class="pabm">⭐ PROYECTO ABM</span>' : ''}${n.d ? `<p class="dd">${esc(n.d)}</p>` : ''}${ok ? `<div class="ab"><a href="${esc(n.u)}"${n.u.startsWith('#') ? '' : ' rel="noopener"'}>${esc(n.b || 'Ver más')} →</a></div>` : ''}</div></article>`; };
 const NOV_FIJO = () => hoyISO() <= '2027-02-22' ? [{t:'Intensivos de verano 2027', d:'Redictados y reparcializados de Álgebra, Física y Análisis.', u:'#intensivos-verano', b:'Ver materias', e:'☀️', p:true}] : [];
-const HOME_TOP = () => `<section class="agenda novs" id="novs" aria-labelledby="nv-h"${NOV_FIJO().length ? '' : ' hidden'}><h2 id="nv-h">Novedades <span class="of">del centro</span> ✨</h2><div class="ag-l" id="nov-l">${NOV_FIJO().map(novItem).join('')}</div></section>`;
-const bindNovedades = () => { const sec = document.getElementById('novs'); if (!sec) return; novData().then(r => { if (!r) return; document.getElementById('nov-l').innerHTML = r.map(novItem).join(''); sec.hidden = !r.length; }); };
+const HOME_TOP = () => `<section class="agenda novs" id="novs" aria-labelledby="nv-h"${NOV_FIJO().length ? '' : ' hidden'}><h2 id="nv-h">Novedades <span class="of">del centro</span> ✨</h2><div class="ag-l" id="nov-l"></div><button class="nov-mas" id="nov-mas" type="button" hidden></button></section>`;
+const NOV_MAX = 3;
+const pintaNov = r => { const box = document.getElementById('nov-l'), sec = document.getElementById('novs'); if (!box) return;
+  box.innerHTML = r.slice(0, NOV_MAX).map(novItem).join(''); sec.hidden = !r.length;
+  const mas = document.getElementById('nov-mas'); if (!mas) return; mas.hidden = r.length <= NOV_MAX;
+  mas.textContent = r.length - NOV_MAX === 1 ? 'Ver 1 novedad más' : `Ver ${r.length - NOV_MAX} novedades más`;
+  mas.onclick = () => { box.insertAdjacentHTML('beforeend', r.slice(NOV_MAX).map(novItem).join('')); mas.hidden = true; }; };
+const bindNovedades = () => { const sec = document.getElementById('novs'); if (!sec) return; pintaNov(NOV_FIJO()); novData().then(r => { if (r) pintaNov(r); }); };
 const TOP_FIJO = [
       {i:'pen', t:'Inscripción a clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#inscripcion', hi:1, b:'Inscribirme'},
       {i:'user', t:'SIU Guaraní', d:'Materias, exámenes y certificados.', u:'https://autogestion.guarani.unc.edu.ar/'},
@@ -1007,8 +1085,8 @@ const bindTop = () => { const box = document.getElementById('top-l'); if (!box |
     d.top.filter(x => x.n >= 3).forEach(x => { if (cards.length >= 6) return;
       const k = x.u.startsWith('#') ? x.u.slice(1) : '', s2 = k && (S[k] || EXTRA[k]), car = k.startsWith('carrera-') && CAR.find(c => 'carrera-' + c.k === k), f = ix.find(y => y.u === x.u);
       if (k && !s2 && !car) return;
-      cards.push({e:k ? (SE[k] || SE_EXTRA[k] || (car ? '🎓' : '') || '') : '🔗', i:s2 && s2.i, t:esc(s2 ? sinHTML(s2.t) : car ? car.n : (f ? f.t : x.t)), d:esc(s2 ? sinHTML(s2.d) : car ? 'Plan, correlativas y contingencia.' : (f ? f.d : '')), u:x.u}); });
-    TOP_FIJO.forEach(c => { if (cards.length < 5 && !cards.some(x => x.u === c.u)) cards.push(c); });
+      if (_momU.has(x.u)) return; cards.push({e:k ? (SE[k] || SE_EXTRA[k] || (car ? '🎓' : '') || '') : '🔗', i:s2 && s2.i, t:esc(s2 ? sinHTML(s2.t) : car ? car.n : (f ? f.t : x.t)), d:esc(s2 ? sinHTML(s2.d) : car ? 'Plan, correlativas y contingencia.' : (f ? f.d : '')), u:x.u}); });
+    TOP_FIJO.forEach(c => { if (cards.length < 5 && !_momU.has(c.u) && !cards.some(x => x.u === c.u)) cards.push(c); });
     box.innerHTML = group('', cards.slice(0, 6));
   }).catch(() => {});
 };
@@ -1607,7 +1685,7 @@ const waIcon = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 2
 const WA = [['Ingreso 2027','Grupo oficial de ingresantes','https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu'],['Avisos del ABM','Solo anuncios · falta link']];
 
 const head = document.getElementById('head'), body = document.getElementById('body');
-const tile = k => { const s = S[k]; return `<a class="tile${k==='ingreso'?' big':''}" href="#${k}"><span class="emo" aria-hidden="true">${SE[k]||E[s.i]}</span><div><h3>${s.t}</h3><p>${s.d}</p></div><span class="arr" aria-hidden="true">→</span></a>`; };
+const tile = (k, big) => { const s = S[k]; return `<a class="tile${big?' big':''}" href="#${k}"><span class="emo" aria-hidden="true">${SE[k]||E[s.i]}</span><div><h3>${s.t}</h3><p>${s.d}</p></div><span class="arr" aria-hidden="true">→</span></a>`; };
 
 const sinHTML = t => String(t || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 let _idx = null;
@@ -1639,6 +1717,27 @@ const menuInit = () => {
   addEventListener('hashchange', () => abrir(false));
 };
 const bindHSearch = () => { const q = document.getElementById('hq'); if (q) q.oninput = () => pintaRes(q.value, document.getElementById('hres')); };
+let _momU = new Set();
+const ORDEN_CUR = ['carreras','apunteca','herramientas','tramites','becas','servicios','habitar','whatsapp','planes','ingreso'];
+const perfil = () => { try { const v = localStorage.getItem('abm-perfil'); return v === 'ing' || v === 'cur' ? v : ''; } catch (e) { return ''; } };
+const PUERTAS = pf => `<div class="puertas${pf ? ' elegida' : ''}" role="group" aria-label="¿Quién sos?">${[['ing','✍️','Soy ingresante 2027','Inscripción, cronograma y grupo oficial'],['cur','🎓','Ya curso','Tu carrera, apuntes, mesas y becas']].map(([k, e, t, d]) => `<button type="button" data-p="${k}" aria-pressed="${pf === k}"><span class="pe" aria-hidden="true">${e}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`;
+// Accesos del momento: cambian solos según el perfil y la fecha
+const MOMENTO = pf => { const hoy = hoyISO(), verano = hoy <= '2027-02-24';
+  if (pf === 'ing') return verano ? [
+    {e:'✍️', t:'Inscribite a las clases de apoyo', d:'Academia ABM: gratuitas, presenciales y virtuales.', u:'#inscripcion', b:'Inscribirme', hi:1},
+    {e:'📅', t:'Fechas de las clases', d:'Intensivo de Física y Química y clases paralelas.', u:'#cronograma', b:'Ver fechas'},
+    {e:'💬', t:'Grupo oficial Ingreso 2027', d:'El único medio oficial del centro para ingresantes.', u:'https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu', b:'Unirme'}] : [
+    {e:'🎓', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras', b:'Ver', hi:1},
+    {e:'📚', t:'Apunteca', d:'Apuntes de cada materia.', u:'#apunteca', b:'Buscar apuntes'},
+    {e:'💬', t:'Grupos de WhatsApp', d:'Los grupos de cada materia.', u:'#whatsapp', b:'Ver grupos'}];
+  if (pf === 'cur') return [
+    verano ? {e:'☀️', t:'Intensivos de verano 2027', d:'Redictados y reparcializados de Álgebra, Física y Análisis.', u:'#intensivos-verano', b:'Ver materias', hi:1}
+           : {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá lo que tenés y te decimos qué podés cursar y rendir.', u:'#que-puedo-cursar', b:'Probar', hi:1},
+    verano ? {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá lo que tenés y te decimos qué podés cursar y rendir.', u:'#que-puedo-cursar', b:'Probar'}
+           : {e:'⭐', t:'Becas abiertas', d:'Becas, pasantías y ayudantías vigentes.', u:'#becas', b:'Ver becas'},
+    {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y prácticos de cada materia.', u:'#apunteca', b:'Buscar apuntes'}];
+  return []; };
+const momItem = c => `<a class="mi${c.hi ? ' hi' : ''}" href="${esc(c.u)}"${c.u.startsWith('#') ? '' : ' rel="noopener"'}><span class="pe" aria-hidden="true">${c.e}</span><span class="mt"><b>${c.t}</b><small>${c.d}</small></span><span class="mb">${c.b} <i aria-hidden="true">${c.u.startsWith('#') ? '→' : '↗'}</i></span></a>`;
 const route = () => {
   const k = (location.hash || '#inicio').slice(1).split('?')[0];
   if (k === 'falta') return;
@@ -1660,8 +1759,12 @@ const route = () => {
     bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC();
   } else {
     head.parentElement.classList.remove('sub');
-    head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p>Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div>${HOME_TOP()}<nav class="portal p1" aria-label="Ingreso">${tile(ORDER[0])}</nav>${AGENDA_HTML()}<nav class="portal" aria-label="Secciones">${ORDER.slice(1,5).map(tile).join('')}</nav>${QUIENES}<nav class="portal" aria-label="Más secciones">${ORDER.slice(5).map(tile).join('')}</nav>`;
-    body.innerHTML = `<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>${MESAS()}${FERIA_HOME()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px" id="top-l">${group('', TOP_FIJO)}</div>`;
+    const pf = perfil(), mom = MOMENTO(pf); _momU = new Set(mom.map(c => c.u));
+    const orden = pf === 'cur' ? ORDEN_CUR : ORDER;
+    head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p class="hp">Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div>${PUERTAS(pf)}${mom.length ? `<div class="mom">${mom.map(momItem).join('')}</div>` : ''}`;
+    body.innerHTML = `${HOME_TOP()}${AGENDA_HTML()}${pf !== 'ing' ? MESAS() : ''}<section class="secs" aria-labelledby="sx-h"><h2 id="sx-h">Todas <span class="of">las secciones</span></h2><nav class="portal" aria-label="Secciones">${orden.map((k, i) => tile(k, i === 0)).join('')}</nav></section>${FERIA_HOME()}<div class="sec-h"><h2>Lo más <span class="of">buscado</span></h2></div><div style="margin-top:14px" id="top-l">${group('', TOP_FIJO.filter(c => !_momU.has(c.u)).slice(0, 4))}</div><div class="centro">${QUIENES}<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a></div>`;
+    const qs = document.querySelector('.centro .qs'); if (qs) { qs.insertAdjacentHTML('beforeend', '<button class="qs-mas" type="button">Leer más</button>'); qs.querySelector('.qs-mas').onclick = () => qs.classList.add('abierto'); }
+    document.querySelectorAll('.puertas button').forEach(b => b.onclick = () => { const v = b.dataset.p; try { localStorage.setItem('abm-perfil', v === perfil() ? '' : v); } catch (e) {} route(); });
     bindHSearch(); bindAgenda(); bindFeriaHome(); bindNovedades(); bindTop();
   }
   window.scrollTo(0, 0);
