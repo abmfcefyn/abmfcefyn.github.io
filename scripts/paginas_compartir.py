@@ -12,7 +12,7 @@ Uso: python3 scripts/paginas_compartir.py   (lee data/paginas.json)
 - Para sumar una página: agregala a data/paginas.json (path, hash, t, d, img y,
   si querés, gt/gd = título y descripción para Google) y sumá la entrada en
   LINDOS de index.html.
-- También rearma sitemap.xml.
+- También rearma sitemap.xml y 404.html (página de error con el buscador).
 Imágenes: img/og/<img>.jpg (1200x630).
 """
 import datetime, html, json, os, re
@@ -54,6 +54,12 @@ def main():
         os.makedirs(carpeta, exist_ok=True)
         with open(os.path.join(carpeta, 'index.html'), 'w', encoding='utf-8') as f:
             f.write(pagina(base_html, p))
+    # 404.html: GitHub Pages la muestra cuando alguien entra a un link que no existe
+    nf = pagina(base_html, {'path': '', 'hash': 'no-encontrada', 't': 'Página no encontrada', 'd': 'Buscá lo que necesitás en la web del Centro de Estudiantes.', 'img': 'inicio'})
+    nf = nf.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex">', 1)
+    nf = re.sub(r'<link rel="canonical" href="[^"]*">\n?', '', nf, count=1)
+    with open(os.path.join(RAIZ, '404.html'), 'w', encoding='utf-8') as f:
+        f.write(nf)
     urls = [f'{BASE}/'] + [f"{BASE}/{p['path']}/" for p in pags if not p.get('canon')]
     with open(os.path.join(RAIZ, 'sitemap.xml'), 'w', encoding='utf-8') as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
