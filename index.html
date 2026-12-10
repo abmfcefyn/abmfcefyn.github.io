@@ -658,6 +658,24 @@ footer ul a{text-decoration:none;font-size:15px}
 .carr .card h3{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 .carr>h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--gc);margin-right:10px;vertical-align:.1em;box-shadow:0 0 0 2px #1A409E}
 
+/* Pincelada blanca detrás de la palabra manuscrita del título (identidad Ingreso 2027) */
+#head h1 .of{position:relative;z-index:0;color:#1A409E;padding:0 .16em .04em}
+#head h1 .of::before{content:"";position:absolute;z-index:-1;inset:.12em -.04em .02em -.06em;background:#fff;border-radius:46% 54% 42% 58%/62% 48% 56% 44%;transform:rotate(1.5deg)}
+/* Filete editorial arriba de cada bloque */
+main .group>h2,main .sec-h h2,main .secs>h2,main .agenda>h2{border-top:3px solid currentColor;padding-top:16px}
+/* Inicio: las 5 secciones como lista numerada */
+.secs .portal{counter-reset:s;display:block;margin-top:18px}
+.secs .portal .tile{counter-increment:s;display:grid;grid-template-columns:clamp(52px,7vw,84px) 1fr 24px;align-items:center;column-gap:clamp(12px,2vw,22px);min-height:0;padding:clamp(16px,2.4vw,24px) 0;background:none;border:0;border-top:1px solid rgba(255,255,255,.22);border-radius:0;color:#fff;box-shadow:none}
+.secs .portal .tile:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.secs .portal .tile::before{content:counter(s,decimal-leading-zero);font:800 clamp(30px,4vw,48px)/1 Montserrat,sans-serif;color:rgba(255,255,255,.38);font-variant-numeric:tabular-nums;transition:color .18s var(--ease)}
+.secs .portal .tile .emo{display:none}
+.secs .portal .tile h3,.secs .portal .tile.big h3{color:#fff;font-size:clamp(19px,2.2vw,26px)}
+.secs .portal .tile .of,.secs .portal .tile.big .of{color:#fff;font-size:1.12em}
+.secs .portal .tile p,.secs .portal .tile.big p{display:block;color:#C9D6F5;font-size:clamp(14px,1.4vw,16px);margin-top:4px;max-width:60ch}
+.secs .portal .tile .arr{display:block;position:static;color:#F28C28}
+@media(hover:hover) and (pointer:fine){.secs .portal .tile:hover{transform:none;background:none}.secs .portal .tile:hover::before{color:#F28C28}}
+.secs .portal .tile:active{transform:none;opacity:.8}
+
 .share{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .18s var(--ease),background-color .18s var(--ease)}
 .share svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(hover:hover) and (pointer:fine){.share:hover{background:rgba(255,255,255,.16)}}
