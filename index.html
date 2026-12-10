@@ -267,7 +267,7 @@ main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
 .aula-r{margin:0;min-height:1.4em;color:#16213E}.aula-r b{color:#1A409E}.mapa-n,.mapa-cr{color:#4A5675;font-size:14px}
 .plano{margin:22px 0 0;max-width:1100px}.plano figcaption{font:800 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#1A409E;margin-bottom:8px}
 .plano a{display:block;overflow-x:auto;background:#fff;border:2px solid #E1E7F5;border-radius:16px;padding:10px;-webkit-overflow-scrolling:touch}
-.plano img{display:block;width:100%;min-width:760px;height:auto}
+.plano img{display:block;width:100%;height:auto}
 .plano.on a{border-color:#1A409E;box-shadow:0 0 0 3px #1A409E}
 .faq{max-width:760px;display:grid;gap:10px}
 .faq details{background:#fff;border:2px solid #E1E7F5;border-radius:16px;padding:0 18px}
@@ -635,6 +635,29 @@ footer ul a{text-decoration:none;font-size:15px}
 @media(max-width:600px){@keyframes hInIco{from{opacity:0;transform:rotate(-14deg) scale(.94)}to{opacity:1}}}
 @media(prefers-reduced-motion:reduce){#head > *{animation:none}}
 
+/* Cuenta regresiva al ingreso */
+.cuenta{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"k k" "n t" "n go";column-gap:clamp(18px,3vw,34px);row-gap:6px;align-items:center;margin:0 0 clamp(22px,3vw,30px);padding:clamp(20px,3vw,30px);border-radius:24px;background:#fff;color:#16213E;text-decoration:none;max-width:900px;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .18s var(--ease)}
+.cu-k{grid-area:k;font:800 12px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1A409E}
+.cu-n{grid-area:n;display:flex;align-items:baseline;gap:6px;color:#1A409E}
+.cu-n b{font:900 clamp(64px,9vw,104px)/.9 Montserrat,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cu-n span{font:400 clamp(28px,3.4vw,40px)/1 'Caveat Brush',cursive;color:#2D5BD0}
+.cu-t{grid-area:t;font:600 clamp(15px,1.7vw,18px)/1.4 Inter,sans-serif;align-self:end}
+.cu-go{grid-area:go;font:800 14px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#1A409E;align-self:start}.cu-go b{color:#F28C28}
+@media(hover:hover) and (pointer:fine){.cuenta:hover{transform:translateY(-2px)}}
+.cuenta:active{transform:scale(.99)}
+@media(max-width:520px){.cuenta{grid-template-areas:"k k" "n n" "t t" "go go"}}
+/* Punto en el plano */
+.pl-in{position:relative;min-width:760px}
+.pl-dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#F28C28;border:3px solid #fff;box-shadow:0 0 0 3px #F28C28,0 2px 8px rgba(0,0,0,.35);pointer-events:none;animation:plDot .32s var(--ease) both}
+@keyframes plDot{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.pl-dot{animation:none}}
+/* Color por tipo de carrera */
+.carr.g-ing{--gc:#FFB066}.carr.g-cs{--gc:#6FDCAA}.carr.g-tec{--gc:#A9C2FF}
+.carr .card{box-shadow:inset 0 5px 0 var(--gc)}
+.carr .card .ico svg{stroke:var(--gc)!important}
+.carr .card h3{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.carr>h2::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--gc);margin-right:10px;vertical-align:.1em;box-shadow:0 0 0 2px #1A409E}
+
 .share{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .18s var(--ease),background-color .18s var(--ease)}
 .share svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(hover:hover) and (pointer:fine){.share:hover{background:rgba(255,255,255,.16)}}
@@ -947,7 +970,7 @@ const carPage = c => {
     + group('Y además', mas) + group('Reglamentos', regs);
 };
 S.carreras = {parent:'cursado', t:'Carreras', i:'cap', d:'Cada carrera con sus planes viejo y nuevo, correlativas, plan de contingencia y reglamentos.', body:() =>
-  GRUPOS.map(([g,t]) => group(t, CAR.filter(c=>c.g===g).map(c=>({e:c.e, t:c.n, d:c.ti, u:'#carrera-'+c.k})))).join('').replace(/<div class="group">/g, '<div class="group carr">')};
+  GRUPOS.map(([g,t]) => group(t, CAR.filter(c=>c.g===g).map(c=>({e:c.e, t:c.n, d:c.ti, u:'#carrera-'+c.k}))).replace('<div class="group">', `<div class="group carr g-${g}">`)).join('')};
 
 /* Apunteca: una carpeta por materia (código del plan), datos en data/apunteca.json */
 const APU_ROOT = 'https://drive.google.com/drive/folders/1RcJzy73OZv8C52CC5bgIyUKOMHDh9pSt';
@@ -1243,7 +1266,9 @@ const novData = () => _nov || (_nov = fetch(`https://docs.google.com/spreadsheet
 const novItem = n => { const ok = /^(#|https:\/\/)/.test(n.u);
   return `<article><div class="ad nv" aria-hidden="true">${esc(n.e || '📣')}</div><div class="ai"><h3>${esc(n.t)}</h3>${n.p ? '<span class="pabm">⭐ PROYECTO ABM</span>' : ''}${n.d ? `<p class="dd">${esc(n.d)}</p>` : ''}${ok ? `<div class="ab"><a href="${esc(n.u)}"${n.u.startsWith('#') ? '' : ' rel="noopener"'}>${esc(n.b || 'Ver más')} →</a></div>` : ''}</div></article>`; };
 const NOV_FIJO = () => hoyISO() <= '2027-02-22' ? [{t:'Intensivos de verano 2027', d:'Redictados y reparcializados de Álgebra, Física y Análisis.', u:'#intensivos-verano', b:'Ver materias', e:'☀️', p:true}] : [];
-const HOME_TOP = () => `<section class="agenda novs" id="novs" aria-labelledby="nv-h"${NOV_FIJO().length ? '' : ' hidden'}><h2 id="nv-h">Novedades <span class="of">del centro</span> ✨</h2><div class="ag-l" id="nov-l"></div><button class="nov-mas" id="nov-mas" type="button" hidden></button></section>`;
+const CUENTA = () => { const hoy = hoyISO(), ini = '2027-01-18', n = dias(hoy, ini); if (n < 1 || perfil() === 'cur') return '';
+  return `<a class="cuenta" href="#ingreso"><span class="cu-k">Ingreso 2027</span><span class="cu-n"><b>${n}</b><span>${n === 1 ? 'día' : 'días'}</span></span><span class="cu-t">${n === 1 ? 'Falta 1 día' : 'Faltan ' + n + ' días'} para que arranque el ingreso: el lunes 18 de enero empieza el intensivo de Física y Química.</span><span class="cu-go">Inscribite a las clases de apoyo <b>→</b></span></a>`; };
+const HOME_TOP = () => `${CUENTA()}<section class="agenda novs" id="novs" aria-labelledby="nv-h"${NOV_FIJO().length ? '' : ' hidden'}><h2 id="nv-h">Novedades <span class="of">del centro</span> ✨</h2><div class="ag-l" id="nov-l"></div><button class="nov-mas" id="nov-mas" type="button" hidden></button></section>`;
 const NOV_MAX = 3;
 const pintaNov = r => { const box = document.getElementById('nov-l'), sec = document.getElementById('novs'); if (!box) return;
   box.innerHTML = r.slice(0, NOV_MAX).map(novItem).join(''); sec.hidden = !r.length;
@@ -1814,40 +1839,48 @@ const bindAyuda = () => {
   });
 };
 const AULAS_NOMBRES = [
-  ['anfiteatro anf a b c d', 'p1', 'Los anfiteatros A, B, C y D están en el <b>primer piso</b>, sobre el patio central.'],
-  ['biblioteca', 'pb', 'La <b>biblioteca</b> está en el extremo derecho del edificio (aparece en los dos planos).'],
-  ['abm centro estudiantes', 'pb', 'El <b>Centro de Estudiantes</b> está marcado como <b>ABM</b> en el plano de planta baja: la flecha señala el lugar, cerca de las aulas 104 y 203.'],
-  ['fotocopiadora fotocopias', 'p1', 'La <b>fotocopiadora</b> de la facultad está en el primer piso (en el plano dice "Fotoc."). Para la fotocopiadora solidaria del centro, mirá <a href="#fotocopiadora">cómo funciona</a>.'],
-  ['despacho alumnos', 'pb', 'El <b>Despacho de Alumnos</b> está en planta baja, entre el bar y el aula 215.'],
-  ['bar', 'pb', 'Hay dos <b>bares</b>, los dos en planta baja junto al patio central.'],
-  ['bicicletero bici', 'pb', 'El <b>bicicletero</b> está en planta baja, al lado del Laboratorio de Materiales.'],
-  ['decanato', 'p1', 'El <b>Decanato</b> está en el primer piso, junto al patio central.'],
-  ['centro computos', 'pb', 'El <b>Centro de Cómputos</b> está en planta baja, cerca de las aulas 101 a 105.'],
-  ['ingreso entrada puerta', 'pb', 'El <b>ingreso</b> principal da a la playa de estacionamiento, entre las aulas 213 y 214.']
+  ['anfiteatro anf a b c d', 'p1', 'anf', 'Los anfiteatros A, B, C y D están en el <b>primer piso</b>, sobre el patio central.'],
+  ['biblioteca', 'pb', 'biblioteca', 'La <b>biblioteca</b> está en el extremo derecho del edificio (aparece en los dos planos).'],
+  ['abm centro estudiantes', 'pb', 'abm', 'El <b>Centro de Estudiantes</b> está marcado como <b>ABM</b> en el plano de planta baja: la flecha señala el lugar, cerca de las aulas 104 y 203.'],
+  ['fotocopiadora fotocopias', 'p1', 'fotocopiadora', 'La <b>fotocopiadora</b> de la facultad está en el primer piso (en el plano dice "Fotoc."). Para la fotocopiadora solidaria del centro, mirá <a href="#fotocopiadora">cómo funciona</a>.'],
+  ['despacho alumnos', 'pb', 'despacho', 'El <b>Despacho de Alumnos</b> está en planta baja, entre el bar y el aula 215.'],
+  ['bar', 'pb', 'bar', 'Hay dos <b>bares</b>, los dos en planta baja junto al patio central.'],
+  ['bicicletero bici', 'pb', 'bicicletero', 'El <b>bicicletero</b> está en planta baja, al lado del Laboratorio de Materiales.'],
+  ['decanato', 'p1', 'decanato', 'El <b>Decanato</b> está en el primer piso, junto al patio central.'],
+  ['centro computos', 'pb', 'computos', 'El <b>Centro de Cómputos</b> está en planta baja, cerca de las aulas 101 a 105.'],
+  ['ingreso entrada puerta', 'pb', 'ingreso', 'El <b>ingreso</b> principal da a la playa de estacionamiento, entre las aulas 213 y 214.']
 ];
 const AULAS_OK = new Set([...Array(16)].map((_, i) => 100 + i).concat([200,201,202,203,204,208,209,210,211,212,213,214,215,216,218,219,220,221,222,224,225,250,251,253,254,255,256,258,260,300,301,302,303,308,309,310,500,501,502,600,605,700,701]));
+// Posición de cada aula en los planos, en % del ancho y alto de la imagen
+const PL_XY = {pb:{258:[9.5,24.3],256:[29.3,29],255:[32.9,29],254:[36.5,29],253:[40,29],113:[54.9,27.1],114:[52.3,29.4],115:[57.5,29.4],109:[62.3,28.3],110:[62.9,34.6],106:[65.9,36.5],251:[65.1,17.4],260:[68.5,15.7],250:[83.4,15.3],111:[54.2,46.9],112:[54,52.5],108:[58.6,49.2],107:[58.4,53.9],103:[65,47.9],104:[65.7,53],105:[69.5,53],101:[72.8,44.5],102:[72.8,48],100:[76.9,49.4],224:[8.5,52.2],225:[14.5,52.2],220:[14.5,60.9],221:[14.5,64.4],222:[14.5,70.5],219:[25.7,65.3],218:[29.3,65.3],216:[40.3,64.4],215:[54.8,67.3],214:[58.5,64.4],213:[65.7,70.6],212:[69.3,70.6],211:[72.9,64.8],210:[72.9,69.7],209:[76.6,69.7],204:[80.6,63.2],208:[80.6,69.7],203:[84.1,61.7],202:[88.4,61.4],201:[88.4,65.9],200:[87.8,70.2],500:[60.4,96.2],501:[63.8,96.2],600:[68.7,96.2],700:[73.7,96.2],701:[77.1,96.2],biblioteca:[88.7,44.1],bar:[41.4,42.6],despacho:[46.4,67.7],bicicletero:[43.8,50.5],computos:[69.5,46.1],ingreso:[62.3,78.5],abm:[66.3,56.8]},
+  p1:{308:[9.2,84.1],309:[9.2,88.8],310:[15.4,83.8],303:[91.1,82.7],301:[95.8,82.4],302:[95.8,88.5],300:[95.1,94.5],a:[43.8,54.5],b:[43.8,60.5],c:[43.8,66.1],d:[43.8,71.4],decanato:[27.2,63.9],fotocopiadora:[66.3,79.5],biblioteca:[95.8,59]}};
+const plPunto = (piso, key) => { document.querySelectorAll('.pl-dot').forEach(d => d.remove()); const xy = piso && key != null && (PL_XY[piso] || {})[key]; if (!xy) return;
+  const f = document.getElementById('plano-' + piso), box = f && f.querySelector('.pl-in'); if (!box) return;
+  box.insertAdjacentHTML('beforeend', `<span class="pl-dot" style="left:${xy[0]}%;top:${xy[1]}%" aria-hidden="true"></span>`);
+  const sc = f.querySelector('a'); sc.scrollLeft = Math.max(0, box.offsetWidth * xy[0] / 100 - sc.clientWidth / 2); };
 const dondeAula = q => {
   const t = sinT(q.trim()); if (!t) return '';
   const n = (t.match(/\d{3}/) || [])[0];
   if (n && !AULAS_OK.has(+n)) return [`No tenemos el aula <b>${n}</b> en los planos. Revisá el número o preguntá en el Despacho de Alumnos.`, ''];
   if (n) { const c = n[0];
-    if (c === '1' || c === '2') return [`El aula <b>${n}</b> está en el plano de <b>subsuelo y planta baja</b>. Buscá el número en el plano de abajo.`, 'pb'];
-    if (c === '3') return [`El aula <b>${n}</b> está en el <b>primer piso</b>. Las 300 a 303 quedan junto a la biblioteca; las 308 a 310, del lado de Geología.`, 'p1'];
-    if ('567'.includes(c)) return [`El aula <b>${n}</b> está en el <b>pabellón de enfrente</b>, cruzando la playa de estacionamiento (abajo en el plano de planta baja). Las 502 y 605 están en el primer piso del pabellón.`, 'pb'];
+    if (c === '1' || c === '2') return [`El aula <b>${n}</b> está en el plano de <b>subsuelo y planta baja</b>. Te lo marcamos en el plano.`, 'pb', n];
+    if (c === '3') return [`El aula <b>${n}</b> está en el <b>primer piso</b>. Las 300 a 303 quedan junto a la biblioteca; las 308 a 310, del lado de Geología.`, 'p1', n];
+    if ('567'.includes(c)) return [`El aula <b>${n}</b> está en el <b>pabellón de enfrente</b>, cruzando la playa de estacionamiento (abajo en el plano de planta baja). Las 502 y 605 están en el primer piso del pabellón.`, 'pb', n];
   }
   const m = AULAS_NOMBRES.find(([k]) => k.split(' ').some(w => w.length > 2 && t.split(' ').some(x => x.length > 2 && (w.startsWith(x) || x.startsWith(w)))) || (t.length <= 2 && k.split(' ').includes(t)));
-  return m ? [m[2], m[1]] : ['No la encontramos. Probá con el número del aula (por ejemplo 214) o con un lugar: biblioteca, bar, anfiteatro, despacho.', ''];
+  if (m) return [m[3], m[1], m[2] === 'anf' ? (t.match(/(?:^|\s)([abcd])$/) || [])[1] : m[2]];
+  return ['No la encontramos. Probá con el número del aula (por ejemplo 214) o con un lugar: biblioteca, bar, anfiteatro, despacho.', ''];
 };
 const MAPA = () => `<div class="fc mapa">
   <label class="mapa-q"><b>¿Dónde queda…?</b><input id="aula-q" type="search" inputmode="search" placeholder="Ej: 214, anfiteatro B, biblioteca" autocomplete="off"></label>
   <p id="aula-r" class="aula-r" aria-live="polite"></p>
   <p class="mapa-n">Las aulas 100 y 200 están en el plano de subsuelo y planta baja, las 300 y los anfiteatros en el primer piso, y las 500, 600 y 700 en el pabellón frente a la playa de estacionamiento. Deslizá el plano para moverte o tocalo para abrirlo en grande.</p>
 </div>
-<figure class="plano" id="plano-pb"><figcaption>Subsuelo y planta baja</figcaption><a href="img/mapa/planta-baja.png" target="_blank" rel="noopener"><img src="img/mapa/planta-baja.png" width="2075" height="1057" loading="lazy" alt="Plano de subsuelo y planta baja de la FCEFyN en Ciudad Universitaria: aulas 100 y 200, patio central, bares, Despacho de Alumnos, biblioteca, Centro de Estudiantes ABM y, cruzando la playa de estacionamiento, el pabellón de las aulas 500, 600 y 700."></a></figure>
-<figure class="plano" id="plano-p1"><figcaption>Primer piso</figcaption><a href="img/mapa/primer-piso.png" target="_blank" rel="noopener"><img src="img/mapa/primer-piso.png" width="1850" height="767" loading="lazy" alt="Plano del primer piso de la FCEFyN: anfiteatros A a D, Decanato, departamentos, fotocopiadora, biblioteca y aulas 300 a 310."></a></figure>
+<figure class="plano" id="plano-pb"><figcaption>Subsuelo y planta baja</figcaption><a href="img/mapa/planta-baja.png" target="_blank" rel="noopener"><div class="pl-in"><img src="img/mapa/planta-baja.png" width="2075" height="1057" loading="lazy" alt="Plano de subsuelo y planta baja de la FCEFyN en Ciudad Universitaria: aulas 100 y 200, patio central, bares, Despacho de Alumnos, biblioteca, Centro de Estudiantes ABM y, cruzando la playa de estacionamiento, el pabellón de las aulas 500, 600 y 700."></div></a></figure>
+<figure class="plano" id="plano-p1"><figcaption>Primer piso</figcaption><a href="img/mapa/primer-piso.png" target="_blank" rel="noopener"><div class="pl-in"><img src="img/mapa/primer-piso.png" width="1850" height="767" loading="lazy" alt="Plano del primer piso de la FCEFyN: anfiteatros A a D, Decanato, departamentos, fotocopiadora, biblioteca y aulas 300 a 310."></div></a></figure>
 <p class="mapa-cr">Planos: Secretaría de Asuntos Estudiantiles de la FCEFyN.</p>`;
 const bindMapa = () => { const q = document.getElementById('aula-q'); if (!q) return; const r = document.getElementById('aula-r');
-  const go = () => { const res = dondeAula(q.value); r.innerHTML = res ? res[0] : ''; document.querySelectorAll('.plano').forEach(f => f.classList.toggle('on', !!res && res[1] && f.id === 'plano-' + res[1])); };
+  const go = () => { const res = dondeAula(q.value); r.innerHTML = res ? res[0] : ''; document.querySelectorAll('.plano').forEach(f => f.classList.toggle('on', !!res && res[1] && f.id === 'plano-' + res[1])); plPunto(res && res[1], res && res[2]); };
   q.oninput = go; q.onkeydown = e => { if (e.key === 'Enter') { go(); const f = document.querySelector('.plano.on'); if (f) f.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'}); } }; };
 const FAQ_ING = [
   ['¿Qué es el CINEU?', `Es el Ciclo de Introducción a los Estudios Universitarios: el ingreso de la FCEFyN. Lo organiza la facultad y la inscripción se hace siguiendo los <a href="${F}/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/instructivos-de-inscripcion-cineu/" rel="noopener">instructivos oficiales</a>.`],
@@ -1985,13 +2018,14 @@ const btnCompartir = k => LINDOS[k] ? `<button class="share" type="button" data-
 const bindCompartirLink = () => document.querySelectorAll('.share').forEach(b => b.onclick = async () => { const u = b.dataset.u, t = document.title;
   try { if (navigator.share) { await navigator.share({title:t, url:u}); return; } await navigator.clipboard.writeText(u); b.textContent = '✓ Link copiado'; setTimeout(() => { b.innerHTML = `${svgI('send')} Compartir`; }, 2000); } catch (e) {} });
 const ALIAS = {herramientas:'cursado', whatsapp:'cursado', planes:'cursado', servicios:'vida', habitar:'vida', becas:'tramites'};
+const OSCURO = () => matchMedia('(prefers-color-scheme: dark)').matches; // modo oscuro del celu: páginas de lectura en azul noche
 const route = () => {
   const k = (H() || '#inicio').slice(1).split('?')[0];
   if (ALIAS[k]) { location.replace('#' + ALIAS[k]); return; }
   if (k === 'falta') return;
   const ck = k.startsWith('carrera-') && CAR.find(c => 'carrera-'+c.k === k);
   if (ck) {
-    head.parentElement.classList.add('sub'); document.querySelector('main').classList.add('claro');
+    head.parentElement.classList.add('sub'); document.querySelector('main').classList.toggle('claro', !OSCURO());
     head.innerHTML = `<a class="back" href="#carreras">← Carreras</a><h1>${ck.n} <span class="emo" aria-hidden="true">🎓</span></h1><p>${ck.d}</p><span class="hero-ico" aria-hidden="true">${svgI(EMO_ICO[ck.e] || 'graduation-cap')}</span>${btnCompartir('carrera-' + ck.k)}<div class="facts"><span>${ck.ti}</span>${ck.dur?`<span>${ck.dur}</span>`:''}${ck.pl?`<span>${ck.pl}</span>`:''}</div>`;
     body.innerHTML = carPage(ck); bindCompartirLink(); contar('#' + k, ck.n);
     window.scrollTo(0,0); return;
@@ -2000,7 +2034,7 @@ const route = () => {
   if (s) contar('#' + k, sinHTML(s.t));
   if (s) {
     const back = s.parent ? `<a class="back" href="#${s.parent}">← ${(S[s.parent] || EXTRA[s.parent]).t.replace(/<[^>]+>/g,'')}</a>` : `<a class="back" href="#inicio">← Inicio</a>`;
-    head.parentElement.classList.add('sub'); document.querySelector('main').classList.add('claro');
+    head.parentElement.classList.add('sub'); document.querySelector('main').classList.toggle('claro', !OSCURO());
     let rk = k; for (let i = 0; i < 4 && !ORDER.includes(rk); i++) rk = (S[rk] || EXTRA[rk] || {}).parent || 'inicio';
     head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>${btnCompartir(k)}<span class="hero-ico" aria-hidden="true">${svgI(SEC_ICO[k] || SEC_ICO[rk] || 'graduation-cap')}</span>`;
     body.innerHTML = s.body();
@@ -2019,6 +2053,7 @@ const route = () => {
   window.scrollTo(0, 0);
 };
 addEventListener('hashchange', route);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { const m = document.querySelector('main'); if (m && head.parentElement.classList.contains('sub')) m.classList.toggle('claro', !OSCURO()); });
 menuInit();
 route();
 }
