@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0C1530">
+<meta name="theme-color" content="#12296A">
 <meta name="apple-mobile-web-app-title" content="ABM FCEFyN">
 <meta name="description" content="Buscá lo que necesitás en la web del Centro de Estudiantes.">
 <meta name="robots" content="noindex">
@@ -36,11 +36,11 @@
 /* VOICE everyday: portal del centro de estudiantes, directo y cercano
    IDEA un tablero de botones grandes como los posteos del ABM: tocás lo que te interesa y entrás
    PICTURE la grilla de botones de sección en el inicio, con Ingreso 2027 destacado
-   COLOUR noche azul #0C1530 arriba, azul ABM #1A409E, blanco, naranja #F28C28 de acento
+   COLOUR azul medio #173A8C de fondo (barra #12296A), azul ABM #1A409E, blanco, naranja #F28C28 de acento
    TYPE Montserrat 900 mayúsculas + Caveat Brush para la palabra manuscrita + Inter
    LAYOUT inicio: título corto y grilla de botones; cada sección es su propia vista con volver al inicio */
 :root{color-scheme:light dark;
---abm:#1A409E;--night:#0C1530;
+--abm:#1A409E;--night:#12296A;
 --abm2:light-dark(#2D5BD0,#6E93F0);
 --sky:light-dark(#E8EEFB,#16213F);
 --bg:light-dark(#FFFFFF,#0C1226);
@@ -95,7 +95,7 @@ a{color:inherit}
 .hsearch{margin:22px 0 0;max-width:720px}
 @media(max-width:560px){.navr a.cta{display:none}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.hero{color:#fff;background:radial-gradient(120% 90% at 85% 0%,rgba(62,123,230,.55),transparent 60%),linear-gradient(180deg,#14234F,var(--night))}
+.hero{color:#fff;background:radial-gradient(120% 90% at 85% 0%,rgba(90,140,240,.5),transparent 60%),linear-gradient(180deg,#1E48AE,#173A8C)}
 .hero p{margin:10px 0 0;max-width:60ch;color:#DCE5FA;font-size:17px}
 .sub{padding-block:clamp(22px,3vw,40px)}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-bottom:10px;color:#DCE5FA;text-decoration:none;font-weight:600;font-size:15px}
@@ -183,8 +183,8 @@ footer a{color:#fff}
 @media(max-width:600px){.func{flex-basis:100%;display:flex;justify-content:center;margin:0;padding:18px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.15)}}
 
 /* Un solo estilo de botón en todo el portal (pedido de coherencia) */
-body{background:var(--night);color:#E9EDF7}
-main.band{background:linear-gradient(180deg,var(--night),#0A1128)}
+body{background:#173A8C;color:#E9EDF7}
+main.band{background:linear-gradient(180deg,#173A8C,#13317A)}
 .note{color:#A3ACC4}
 .card,.tile{background:var(--abm);border:2px solid #4A78E0;color:#fff;border-radius:18px;padding:20px 20px 46px;min-height:150px;box-shadow:none}
 @media(hover:hover) and (pointer:fine){a.card:hover,.tile:hover{background:#2350C0;border-color:#9DB8FF;transform:translateY(-2px)}}
