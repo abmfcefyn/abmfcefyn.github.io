@@ -13,7 +13,7 @@
   "hash": "preguntas",
   "t": "Preguntas frecuentes del ingreso",
   "d": "CINEU, clases de apoyo, material, becas, boleto y dónde queda cada aula.",
-  "img": "ingreso",
+  "img": "preguntas",
   "gt": "Preguntas frecuentes del ingreso a la FCEFyN (UNC)",
   "gd": "Qué es el CINEU, cuánto cuestan las clases de apoyo, cuándo empiezan, dónde conseguir el material, becas para ingresantes, boleto gratuito y más."
  },
@@ -40,7 +40,7 @@
   "hash": "tramites",
   "t": "Trámites y becas",
   "d": "Becas, equivalencias, regímenes, certificados, pasantías y ayudantías.",
-  "img": "tramites",
+  "img": "becas",
   "canon": "tramites"
  },
  {
@@ -48,9 +48,18 @@
   "hash": "becas-unc",
   "t": "Becas de la UNC",
   "d": "Todas las becas de la Universidad, una por una.",
-  "img": "tramites",
+  "img": "becas-unc",
   "gt": "Becas de la UNC para estudiantes de la FCEFyN",
   "gd": "Todas las becas de la Universidad Nacional de Córdoba, una por una: requisitos y cómo anotarte."
+ },
+ {
+  "path": "contactos",
+  "hash": "contactos",
+  "t": "Contactos de la facu",
+  "d": "Mails, teléfonos y horarios de las oficinas que más vas a necesitar.",
+  "img": "contactos",
+  "gt": "Contactos de la FCEFyN (UNC): SAE, Académica, Mesa de Entradas y bibliotecas",
+  "gd": "Mails, teléfonos internos y horarios de atención de la Secretaría de Asuntos Estudiantiles, Secretaría Académica, Mesa de Entradas, bibliotecas y más oficinas de la FCEFyN."
  },
  {
   "path": "vida",
@@ -66,7 +75,7 @@
   "hash": "mapa",
   "t": "Mapa de la facu",
   "d": "Buscá tu aula y mirá dónde queda en los planos de la FCEFyN.",
-  "img": "vida",
+  "img": "mapa",
   "gt": "Mapa de la FCEFyN en Ciudad Universitaria: ¿dónde queda el aula?",
   "gd": "Buscá tu aula (100, 200, 300, anfiteatros, pabellón 500 a 700) y mirá en qué piso está, con los planos de la FCEFyN."
  },
@@ -82,7 +91,7 @@
   "hash": "sumate",
   "t": "Sumate al centro",
   "d": "El centro lo hacemos entre todos. Contanos quién sos y en qué te gustaría participar.",
-  "img": "centro"
+  "img": "sumate"
  },
  {
   "path": "carreras",
@@ -98,7 +107,7 @@
   "hash": "apunteca",
   "t": "Apunteca +apuntes",
   "d": "Resúmenes, parciales, prácticos y libros de cada materia, compartidos por estudiantes.",
-  "img": "cursado",
+  "img": "apunteca",
   "gt": "Apunteca: apuntes, parciales y resúmenes de la FCEFyN",
   "gd": "Resúmenes, parciales, prácticos y libros de cada materia de la FCEFyN (UNC), compartidos por estudiantes."
  },
@@ -107,7 +116,7 @@
   "hash": "que-puedo-cursar",
   "t": "¿Qué puedo cursar?",
   "d": "Marcá tus materias y mirá qué podés cursar y qué finales podés rendir según las correlativas.",
-  "img": "cursado",
+  "img": "que-puedo-cursar",
   "gt": "¿Qué puedo cursar? Correlativas de la FCEFyN",
   "gd": "Marcá tus materias y mirá qué podés cursar y qué finales podés rendir según las correlativas de tu carrera en la FCEFyN."
  },
@@ -116,7 +125,7 @@
   "hash": "intensivos-verano",
   "t": "Intensivos de verano",
   "d": "Redictados y reparcializados en enero y febrero 2027.",
-  "img": "cursado",
+  "img": "intensivos-verano",
   "gt": "Intensivos de verano 2027 en la FCEFyN",
   "gd": "Redictados y reparcializados de Álgebra, Física y Análisis en enero y febrero 2027."
  },
@@ -125,7 +134,7 @@
   "hash": "inscripcion",
   "t": "Clases de apoyo",
   "d": "Academia ABM: clases paralelas 100% gratuitas para vos.",
-  "img": "ingreso",
+  "img": "inscripcion",
   "gt": "Clases de apoyo gratuitas para el ingreso a la FCEFyN",
   "gd": "Academia ABM: clases paralelas al CINEU, 100 % gratuitas, presenciales en Ciudad Universitaria y virtuales. Inscribite."
  },
@@ -134,21 +143,21 @@
   "hash": "cronograma",
   "t": "Fechas de las clases",
   "d": "Del 18 de enero al 24 de febrero.",
-  "img": "ingreso"
+  "img": "cronograma"
  },
  {
   "path": "ayuda",
   "hash": "ayuda",
   "t": "¿Te trabaste con la inscripción?",
   "d": "Seguí los pasos uno por uno y te decimos qué hacer si algo no sale.",
-  "img": "ingreso"
+  "img": "ayuda"
  },
  {
   "path": "feria",
   "hash": "feria",
   "t": "Feria del Libro digital",
   "d": "Comprá y vendé libros, apuntes y tableros usados entre estudiantes.",
-  "img": "vida",
+  "img": "feria",
   "gt": "Feria del Libro digital de la FCEFyN",
   "gd": "Comprá y vendé libros, apuntes y tableros usados entre estudiantes de la FCEFyN."
  },
@@ -157,7 +166,7 @@
   "hash": "fotocopiadora",
   "t": "Fotocopiadora del centro",
   "d": "Imprimí gratis tus apuntes, todos los días.",
-  "img": "vida",
+  "img": "fotocopiadora",
   "gt": "Fotocopiadora solidaria del Centro de Estudiantes FCEFyN",
   "gd": "Imprimí gratis tus apuntes todos los días en la fotocopiadora del centro."
  },
@@ -166,35 +175,35 @@
   "hash": "imprenta",
   "t": "Imprenta del centro",
   "d": "Tus apuntes impresos al costo, en 48 horas hábiles.",
-  "img": "vida"
+  "img": "imprenta"
  },
  {
   "path": "deportes",
   "hash": "deportes",
   "t": "Deportes",
   "d": "Elegí entre los equipos de la facultad y las actividades de la Universidad.",
-  "img": "vida"
+  "img": "deportes"
  },
  {
   "path": "tarjeta",
   "hash": "tarjeta",
   "t": "Tarjeta de descuentos",
   "d": "Descuentos en comercios para estudiantes de la FCEFyN.",
-  "img": "vida"
+  "img": "tarjeta"
  },
  {
   "path": "bicicletero",
   "hash": "bicicletero",
   "t": "Bicicletero seguro",
   "d": "Dejá tu bici o monopatín en un lugar seguro, gratis todo el año.",
-  "img": "vida"
+  "img": "bicicletero"
  },
  {
   "path": "carreras/aeroespacial",
   "hash": "carrera-aeroespacial",
   "t": "Ingeniería Aeroespacial",
   "d": "Diseño, cálculo y construcción de aeronaves y vehículos espaciales, su mantenimiento y el diseño de aeropuertos. En el plan viejo la carrera se llama Ingeniería Aeronáutica. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-aeroespacial",
   "gt": "Ingeniería Aeroespacial en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -202,7 +211,7 @@
   "hash": "carrera-agrimensura",
   "t": "Ingeniería en Agrimensura",
   "d": "La relación de las personas con el territorio: medición y valuación de propiedades urbanas y rurales. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-agrimensura",
   "gt": "Ingeniería en Agrimensura en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -210,7 +219,7 @@
   "hash": "carrera-ambiental",
   "t": "Ingeniería Ambiental",
   "d": "Obras para evitar la contaminación y aprovechar recursos naturales, reciclaje y evaluación de impacto ambiental. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-ambiental",
   "gt": "Ingeniería Ambiental en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -218,7 +227,7 @@
   "hash": "carrera-biomedica",
   "t": "Ingeniería Biomédica",
   "d": "Equipamiento tecnológico para la biología y la medicina, y dispositivos de asistencia para personas con discapacidad. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-biomedica",
   "gt": "Ingeniería Biomédica en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -226,7 +235,7 @@
   "hash": "carrera-civil",
   "t": "Ingeniería Civil",
   "d": "Diseño, construcción y mantenimiento de rutas, puentes, presas, puertos y redes de agua y saneamiento. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-civil",
   "gt": "Ingeniería Civil en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -234,7 +243,7 @@
   "hash": "carrera-computacion",
   "t": "Ingeniería en Computación",
   "d": "Diseño de hardware digital, redes y equipos de cómputo, y software para dispositivos digitales y sus interfaces. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-computacion",
   "gt": "Ingeniería en Computación en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -242,7 +251,7 @@
   "hash": "carrera-electromecanica",
   "t": "Ingeniería Electromecánica",
   "d": "Generación, transmisión y distribución de energía, instalaciones eléctricas, automatización y sistemas mecánicos y térmicos. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-electromecanica",
   "gt": "Ingeniería Electromecánica en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -250,7 +259,7 @@
   "hash": "carrera-electronica",
   "t": "Ingeniería Electrónica",
   "d": "Circuitos y sistemas electrónicos para la industria automatizada, las comunicaciones y la salud. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-electronica",
   "gt": "Ingeniería Electrónica en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -258,7 +267,7 @@
   "hash": "carrera-industrial",
   "t": "Ingeniería Industrial",
   "d": "Producción de bienes y servicios: tecnología y organización para sistemas productivos más eficientes. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-industrial",
   "gt": "Ingeniería Industrial en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -266,7 +275,7 @@
   "hash": "carrera-mecanica",
   "t": "Ingeniería Mecánica",
   "d": "Máquinas, instalaciones y sistemas térmicos y de fluidos: maquinaria agrícola, equipos industriales y motores. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-mecanica",
   "gt": "Ingeniería Mecánica en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -274,7 +283,7 @@
   "hash": "carrera-quimica",
   "t": "Ingeniería Química",
   "d": "Industrias químicas, alimenticias, petroleras y cosméticas, nuevos materiales y plantas propias. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-quimica",
   "gt": "Ingeniería Química en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -282,7 +291,7 @@
   "hash": "carrera-biologicas",
   "t": "Ciencias Biológicas",
   "d": "Evaluar y manejar ecosistemas y recursos naturales, áreas protegidas, plagas y especies, con laboratorio y salidas de campo. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-biologicas",
   "gt": "Ciencias Biológicas en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -290,7 +299,7 @@
   "hash": "carrera-profesorado-biologia",
   "t": "Profesorado en Ciencias Biológicas",
   "d": "Docentes de nivel secundario y superior en Biología, con título supletorio para otras Ciencias Naturales. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-profesorado-biologia",
   "gt": "Profesorado en Ciencias Biológicas en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -298,7 +307,7 @@
   "hash": "carrera-geologia",
   "t": "Ciencias Geológicas",
   "d": "Minerales, rocas, fósiles, suelos y estructuras terrestres, aplicados a recursos naturales y riesgos geológicos. Incluye talleres de campo, PPS y trabajo final. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-geologia",
   "gt": "Ciencias Geológicas en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -306,7 +315,7 @@
   "hash": "carrera-hidrometeorologia",
   "t": "Licenciatura en Hidrometeorología",
   "d": "Carrera nueva con FAMAF: datos del ciclo del agua, fenómenos extremos y modelos de predicción. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-hidrometeorologia",
   "gt": "Licenciatura en Hidrometeorología en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -314,7 +323,7 @@
   "hash": "carrera-constructor",
   "t": "Constructor",
   "d": "Diseño de viviendas y edificios, cálculo de estructuras, dirección de obras y peritajes. No abre inscripción para el ingreso 2027. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-constructor",
   "gt": "Constructor en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -322,7 +331,7 @@
   "hash": "carrera-sistemas-digitales",
   "t": "Tecnicatura en Sistemas Digitales",
   "d": "Análisis, diseño, simulación y construcción de circuitos y sistemas digitales, y mediciones eléctricas. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-sistemas-digitales",
   "gt": "Tecnicatura en Sistemas Digitales en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -330,7 +339,7 @@
   "hash": "carrera-analisis-quimico",
   "t": "Tecnicatura en Análisis Químico Industrial",
   "d": "Análisis químico clásico e instrumental, ensayos de materias primas y efluentes, seguridad y residuos industriales. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-analisis-quimico",
   "gt": "Tecnicatura en Análisis Químico Industrial en la FCEFyN (UNC): plan de estudios y correlativas"
  },
  {
@@ -338,7 +347,7 @@
   "hash": "carrera-mecanica-electricista",
   "t": "Tecnicatura en Mecánica Electricista",
   "d": "21 asignaturas: nivelación y seis materias anuales por año. Plan, correlativas y contingencia.",
-  "img": "carreras",
+  "img": "carreras-mecanica-electricista",
   "gt": "Tecnicatura en Mecánica Electricista en la FCEFyN (UNC): plan de estudios y correlativas"
  }
 ]
