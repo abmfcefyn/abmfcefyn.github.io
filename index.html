@@ -692,6 +692,23 @@ main .group>h2,main .sec-h h2,main .secs>h2,main .agenda>h2{border-top:3px solid
 @media(hover:hover) and (pointer:fine){.share:hover{background:rgba(255,255,255,.16)}}
 .share:active{transform:scale(.97)}
 .hero.sub .facts{margin-top:14px}
+/* Animaciones: barra fija con sombra, volver arriba, imán, luz que sigue al mouse, inclinación (solo compu con mouse; nada si el sistema pide menos movimiento) */
+.nav{transition:box-shadow .2s var(--ease)}
+.nav.scrolled{box-shadow:0 8px 24px rgba(0,0,0,.38)}
+.arriba{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:50px;height:50px;padding:0;border-radius:50%;border:2px solid #fff;background:#1A409E;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 3px #F28C28,0 10px 26px rgba(0,0,0,.38);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease),background-color .18s var(--ease)}
+.arriba.on{opacity:1;transform:none;pointer-events:auto}
+.arriba svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.arriba.on:active{transform:scale(.92)}
+@media(hover:hover) and (pointer:fine){.arriba:hover{background:#2350C0}.arriba:hover svg{color:#FF8A2A}}
+.hero,.mesas{position:relative;isolation:isolate}
+.hero::after,.mesas::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(460px circle at var(--sx,50%) var(--sy,50%),rgba(120,165,255,.32),transparent 70%);opacity:0;transition:opacity .35s var(--ease)}
+.mesas::after{background:radial-gradient(340px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.14),transparent 70%)}
+.hero.spot::after,.mesas.spot::after{opacity:1}
+.mag{transition:translate .25s var(--ease)}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.tilt-on{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)!important}
+}
+@media(prefers-reduced-motion:reduce){.arriba,.nav,.mag{transition:none}.hero::after,.mesas::after{display:none}}
 </style>
 </head>
 <body>
@@ -2086,6 +2103,53 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { co
 menuInit();
 route();
 }
+</script>
+<script>
+/* Animaciones: volver arriba, sombra de la barra, imán, luz y tarjetas que se inclinan */
+(() => {
+  const fino = matchMedia('(hover:hover) and (pointer:fine)'), quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const fx = () => fino.matches && !quieto.matches;
+  const nav = document.querySelector('.nav');
+  const up = document.createElement('button');
+  up.className = 'arriba'; up.type = 'button'; up.title = 'Volver arriba';
+  up.setAttribute('aria-label', 'Volver arriba'); up.setAttribute('aria-hidden', 'true'); up.tabIndex = -1;
+  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.appendChild(up);
+  let tk = false;
+  const onS = () => { tk = false; const y = window.scrollY;
+    if (nav) nav.classList.toggle('scrolled', y > 8);
+    const on = y > window.innerHeight * 1.2;
+    up.classList.toggle('on', on); up.tabIndex = on ? 0 : -1; up.setAttribute('aria-hidden', on ? 'false' : 'true'); };
+  addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(onS); } }, {passive: true});
+  addEventListener('resize', onS, {passive: true}); onS();
+  up.addEventListener('click', () => { window.scrollTo({top: 0, behavior: quieto.matches ? 'auto' : 'smooth'}); const l = document.querySelector('.logo'); if (l) l.focus({preventScroll: true}); });
+
+  const TILT = '.cuenta,.portal .tile,.mi,.ivb,a.card:not(.lk)', MAG = '.navr a.cta,.navr .mbtn,.join .go', SPOT = '.hero,.mesas';
+  let tEl = null, mEl = null, sEl = null;
+  const offT = () => { if (tEl) { tEl.classList.remove('tilt-on'); tEl.style.removeProperty('--rx'); tEl.style.removeProperty('--ry'); tEl = null; } };
+  const offM = () => { if (mEl) { mEl.style.translate = ''; mEl = null; } };
+  const offS = () => { if (sEl) { sEl.classList.remove('spot'); sEl = null; } };
+  document.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !fx()) { offT(); offM(); offS(); return; }
+    const el = e.target instanceof Element ? e.target : null;
+    let t = el && el.closest(TILT); if (t && t.closest('.secs')) t = null;
+    if (t !== tEl) offT();
+    if (t) { const r = t.getBoundingClientRect(), k = r.width > 520 ? 2 : 4;
+      const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      t.style.setProperty('--ry', (px * k * 2).toFixed(2) + 'deg'); t.style.setProperty('--rx', (-py * k * 2).toFixed(2) + 'deg');
+      t.classList.add('tilt-on'); tEl = t; }
+    const m = el && el.closest(MAG);
+    if (m !== mEl) offM();
+    if (m) { m.classList.add('mag'); const r = m.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * .3, dy = (e.clientY - r.top - r.height / 2) * .3;
+      const c = v => Math.max(-6, Math.min(6, v)).toFixed(1) + 'px';
+      m.style.translate = c(dx) + ' ' + c(dy); mEl = m; }
+    const s = el && el.closest(SPOT);
+    if (s !== sEl) offS();
+    if (s) { const r = s.getBoundingClientRect(); s.style.setProperty('--sx', (e.clientX - r.left) + 'px'); s.style.setProperty('--sy', (e.clientY - r.top) + 'px'); s.classList.add('spot'); sEl = s; }
+  }, {passive: true});
+  document.addEventListener('mouseout', e => { if (!e.relatedTarget) { offT(); offM(); offS(); } });
+})();
 </script>
 </body>
 </html>
