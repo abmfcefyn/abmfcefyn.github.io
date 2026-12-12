@@ -1583,14 +1583,19 @@ const MODALIDADES = `<div class="group"><h2>Modalidades <span class="of">del ing
 const ORDER = ['ingreso','cursado','tramites','vida','centro'];
 
 /* Clases de apoyo del ingreso: intensivo + clases paralelas */
-const INTENSIVO = () => `<div class="intro">
-  <h2>Intensivo <span class="of">Física y Química 2027</span></h2>
+const INTENSIVO = (full) => `<div class="intro">
+  <h2>Intensivo <span class="of">Física y Química 2027</span></h2>${full ? `
+  <p>Durante la semana del <b>18 al 22 de enero</b> hacemos un primer acercamiento a los temas de Física y Química del ingreso. La idea es que vayas entrando en ritmo de estudio y en el ritmo de la universidad antes de que empiecen las clases, para no arrancar en frío.</p>
+  <p>Si podés, te recomendamos fuertemente hacerlo <b>presencial</b>: es la mejor forma de conocer la facu, a tus compañeros y cómo es una clase en la universidad.</p>
+  <p>Cerramos la semana el <b>viernes 22 de enero</b> con una <b>visita guiada por la UNC y nuestra facultad</b>.</p>` : ''}
   <ul class="weeks">
     <li><span class="d">18–22 ene</span><div><b>Física y Química</b><span>Clases intensivas antes de que empiece el cursado. Turnos de 10 hs presencial en la FCEFyN (Ciudad Universitaria) o 17 hs virtual.</span></div></li>
   </ul>
 </div>`;
-const PARALELAS = () => `<div class="intro">
-  <h2>Clases <span class="of">paralelas</span></h2>
+const PARALELAS = (full) => `<div class="intro">
+  <h2>Clases <span class="of">paralelas</span></h2>${full ? `
+  <p>Las clases paralelas te acompañan mientras cursás cada materia del ingreso: <b>Física, Química y Matemática</b>. En cada una vemos todos los temas, resolvemos ejercicios y hacemos <b>simulacros de parcial en el aula</b>, para que conozcas cómo es la modalidad del examen y tengas una instancia real de práctica antes de rendir.</p>
+  <p>Todo esto para que llegues al parcial lo mejor preparado posible. Las clases son gratuitas y las dan <b>estudiantes avanzados</b> de la facultad.</p>` : ''}
   <ul class="weeks">
     <li><span class="d">25–30 ene</span><div><b>Física</b></div></li>
     <li><span class="d">1–6 feb</span><div><b>Química</b></div></li>
@@ -2187,8 +2192,8 @@ const EXTRA = {
   'nuevos-planes': {parent:'cursado', t:'Conocé <span class="of">los nuevos planes</span>', d:'El plan de estudios vigente de cada carrera. Tocá para descargarlo.', body:() => GRUPOS.map(([g,t]) => group(t, CAR.filter(c=>c.g===g).map(c=>({e:c.e, t:c.n, d:c.np[0]+(c.np[2]?' en PDF':' en la página de la facultad'), u:c.np[2]||c.np[1], b:'Descargar'})))).join('')},
   inscripcion: {parent:'ingreso', t:'Inscripción <span class="of">a las clases de apoyo</span>', d:'Academia ABM: clases de apoyo 100% gratuitas para vos.', body:formHTML},
   cronograma: {parent:'ingreso', t:'Calendario <span class="of">de las clases de apoyo</span>', d:'Del 18 de enero al 24 de febrero.', body:crono},
-  intensivo: {parent:'ingreso', t:'Intensivo <span class="of">Física y Química</span>', d:'Del 18 al 22 de enero de 2027.', body:() => INTENSIVO() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
-  paralelas: {parent:'ingreso', t:'Clases <span class="of">paralelas</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
+  intensivo: {parent:'ingreso', t:'Intensivo <span class="of">Física y Química</span>', d:'Del 18 al 22 de enero de 2027.', body:() => INTENSIVO(1) + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
+  paralelas: {parent:'ingreso', t:'Clases <span class="of">paralelas</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS(1) + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
   mapa: {parent:'vida', t:'Mapa <span class="of">de la facu</span>', d:'Buscá tu aula y mirá dónde queda en los planos de Ciudad Universitaria.', body:MAPA},
   preguntas: {parent:'ingreso', t:'Preguntas <span class="of">frecuentes</span>', d:'Lo que más nos preguntan los ingresantes, respondido en corto.', body:PREGUNTAS},
   'no-encontrada': {t:'Esta página <span class="of">no existe</span>', d:'Puede que el link esté mal escrito o que la página se haya movido. Buscá lo que necesitás o elegí una sección.', body:() => `<div class="sbox hsearch nf"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div><nav class="portal" aria-label="Secciones" style="margin-top:24px">${ORDER.map((k, i) => tile(k, i === 0)).join('')}</nav>`},
