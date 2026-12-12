@@ -18,8 +18,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ABM FCEFyN - Conducción del Centro de Estudiantes">
 <meta property="og:locale" content="es_AR">
-<meta property="og:title" content="Clases de apoyo">
-<meta property="og:description" content="Academia ABM: clases paralelas 100% gratuitas para vos.">
+<meta property="og:title" content="Inscripción a las clases de apoyo">
+<meta property="og:description" content="Academia ABM: clases de apoyo 100% gratuitas para vos.">
 <meta property="og:url" content="https://abmfcefyn.github.io/inscripcion/">
 <meta property="og:image" content="https://abmfcefyn.github.io/img/og/inscripcion.jpg">
 <meta property="og:image:width" content="1200">
@@ -780,6 +780,92 @@ main.claro .ctc .cb a.web{background:transparent;color:#1A409E;box-shadow:inset 
 .tilt-on{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)!important}
 }
 @media(prefers-reduced-motion:reduce){.arriba,.nav,.mag{transition:none}.hero::after,.mesas::after{display:none}}
+/* ===== Revisión de diseño 12/12 ===== */
+/* 1. lo que ya pasó se ve, pero marcado */
+.yap{display:inline-block;justify-self:start;align-self:start;font:800 11.5px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:99px;background:#E6E8EE;color:#4A5370}
+.mod.ya{background:#F1F3F8}
+.mod.ya h3{color:#5A6480}
+.mod li.ya{color:#6B7390;text-decoration:line-through;text-decoration-color:rgba(107,115,144,.6)}
+.mod li.ya .yat{text-decoration:none;display:inline-block;font:700 11.5px Inter,sans-serif;font-style:normal;color:#6B7390;background:#E6E8EE;border-radius:99px;padding:1px 7px;margin-left:4px}
+.mod .yap{margin-top:-2px}
+.mesas .l.ya{opacity:.62}
+.mesas .l .yap{background:rgba(255,255,255,.22);color:#fff;margin-bottom:6px}
+.fuente{margin:0;font-size:14px;color:#C9D6F5;max-width:70ch}
+main.claro .fuente{color:#4A5370}
+.fuente a{color:inherit;font-weight:700;white-space:nowrap}
+.mods{margin-bottom:14px}
+.group+.acomp,.fuente+.acomp,.group .fuente{margin-top:0}
+.group:has(.mods)+.acomp{margin-top:clamp(28px,4vw,44px)}
+/* 2. encabezado del celu */
+@media(max-width:600px){
+  .logo img{border-right:0;padding-right:0}
+  .hero.sub{position:relative}
+  .hero.sub #head{position:static}
+  .hero.sub .hero-ico{top:auto!important;bottom:-29px;right:max(5vw,16px);transform:none;width:58px;height:58px;z-index:2}
+  .hero.sub h1{padding-right:0}
+}
+/* 5. zonas para tocar más cómodas */
+footer ul a,footer .fsum a{display:inline-flex;align-items:center;min-height:40px}
+footer ul{gap:0}
+.ag-l .ab a,.qs-link{display:inline-flex;align-items:center;min-height:44px}
+.mesas .l .ag{min-height:40px}
+/* 6. lupa en el buscador */
+.sbox input[type=search]{padding-left:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A3ACC4' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:16px 50%;background-size:20px}
+/* 7. portada en compu: cuenta regresiva al lado */
+#head.home .cuenta{margin:22px 0 0}
+@media(min-width:1000px){
+  #head.home.con-cuenta{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);column-gap:clamp(40px,5vw,72px);align-items:center}
+  #head.home.con-cuenta .cuenta{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:32px;box-shadow:0 24px 60px rgba(6,16,48,.35)}
+  #head.home.con-cuenta .cu-n b{font-size:clamp(88px,8vw,116px)}
+  #head.home.con-cuenta .cu-t{font-size:16px;align-self:auto}
+}
+/* puertas con íconos de línea */
+.puertas .pe svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.puertas.elegida .pe svg{width:20px;height:20px}
+/* 10. tarjetas compactas en el celu */
+@media(max-width:600px){
+  .grid{gap:10px}
+  .group:not(.carr) .grid a.card:not(.hi):not(.lk){display:grid;grid-template-columns:34px 1fr;column-gap:14px;row-gap:4px;align-items:start;padding:16px 40px 16px 16px;min-height:0}
+  .group:not(.carr) .grid a.card:not(.hi):not(.lk) .ico{grid-row:1/3;margin:2px 0 0}
+  .group:not(.carr) .grid a.card:not(.hi):not(.lk) .ico svg{width:28px;height:28px}
+  .group:not(.carr) .grid a.card:not(.hi):not(.lk) h3{font-size:16px;margin:0}
+  .group:not(.carr) .grid a.card:not(.hi):not(.lk) p{grid-column:2;font-size:14px;line-height:1.4}
+  .group:not(.carr) .grid a.card:not(.hi):not(.lk) .fch,.group:not(.carr) .grid a.card:not(.hi):not(.lk) .pabm{grid-column:2}
+  .group:not(.carr) .grid a.card:not(.hi):not(.lk)::after{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0;bottom:auto}
+}
+/* 12. una sola tarjeta: ancho completo en compu */
+@media(min-width:700px){
+  .grid > a.card:only-child{grid-column:1/-1;display:grid;grid-template-columns:44px 1fr auto;column-gap:18px;row-gap:4px;align-items:center;min-height:0;padding:22px 26px}
+  .grid > a.card:only-child .ico{grid-row:1/3;margin:0}
+  .grid > a.card:only-child h3,.grid > a.card:only-child p{grid-column:2}
+  .grid > a.card:only-child::after{grid-column:3;grid-row:1/3;position:static;transform:none}
+  .ag-l:has(> article:only-child){grid-template-columns:minmax(0,640px)}
+}
+/* 13. escala de letra: menos tamaños, lo importante igual de grande */
+.note,.card.lk .ld,.mesas small,.fuente{font-size:14px}
+.card.lk p,.card p,.tile p{font-size:15px}
+.puertas small{font-size:14px}
+@media(max-width:600px){.mesas .l b{font-size:12px}.mesas .l span{font-size:16px}}
+/* 14. más contraste sobre azul */
+.secs .portal .tile::before{color:rgba(255,255,255,.62)}
+.mesas small{opacity:1;color:#DCE5FA}
+.card.lk p{color:#D4DEF7}
+.migas{color:#DCE5FA}
+/* 16. pie */
+footer .fdonde p{margin:0 0 6px}
+footer .fstand{color:#fff;font-weight:600}
+footer .fact{margin:18px auto 0;max-width:1240px;font-size:13px;color:#A9B8E0;text-align:center}
+/* 17. quiénes somos */
+.qs.corto{gap:10px}
+.qs.corto p{max-width:62ch}
+.qs-link{justify-self:start;color:#fff;font:800 15px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:none}
+.qs-link b{color:#F28C28}
+@media(hover:hover) and (pointer:fine){.qs-link:hover{text-decoration:underline;text-underline-offset:4px}}
+.equipo{margin:0 0 6px;border-radius:16px;overflow:hidden;aspect-ratio:1170/740;background:#E8EEFB}
+.equipo img{display:block;width:100%;height:100%;object-fit:cover}
+.mesas .l.ya .yap{text-decoration:none}
+.qs+.group{margin-top:clamp(28px,4vw,40px)}
+.centro .qs.corto p{display:block;-webkit-line-clamp:unset;overflow:visible}
 </style>
 </head>
 <body>
@@ -794,7 +880,7 @@ main.claro .ctc .cb a.web{background:transparent;color:#1A409E;box-shadow:inset 
   </div>
   <div class="menu" id="menu" hidden>
     <div class="wrap mwrap">
-      <div class="sbox"><input id="mq" type="search" placeholder="¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="mres"></div></div>
+      <div class="sbox"><input id="mq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="mres"></div></div>
       <div class="mgrid" id="mgrid"></div>
     </div>
   </div>
@@ -808,9 +894,10 @@ main.claro .ctc .cb a.web{background:transparent;color:#1A409E;box-shadow:inset 
     <div class="fbrand"><h3>ABM FCEFyN</h3><p>Conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales, UNC. Ciudad Universitaria, Córdoba.</p></div>
     <nav class="fnav" aria-label="Secciones"><h3>Secciones</h3><ul><li><a href="#ingreso">Ingreso 2027</a></li><li><a href="#cursado">Para tu cursado</a></li><li><a href="#tramites">Trámites y becas</a></li><li><a href="#vida">Vida en la facu</a></li><li><a href="#centro">El centro</a></li></ul></nav>
     <div><h3>Seguinos</h3><ul class="fnav-l"><li><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Instagram @abm_fcefyn</a></li><li><a href="https://www.instagram.com/ingreso_fcefyn/" rel="noopener">Instagram @ingreso_fcefyn</a></li></ul></div>
-    <div><h3>Contacto</h3><p>Escribinos por Instagram o pasá por el centro.</p><p class="fsum"><a href="#sumate">Sumate al centro →</a></p></div>
+    <div class="fdonde"><h3>Dónde estamos</h3><p>Av. Vélez Sarsfield 1611, Ciudad Universitaria.</p><p>Av. Vélez Sarsfield 299, Sede Centro.</p><p class="fstand">Nos encontrás en el stand azul.</p><p class="fsum"><a href="#sumate">Sumate al centro →</a></p></div>
     <div class="flogo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJsAAABCCAYAAABAUKRrAAAayklEQVR42u2debwkVXXHv6e6+73ZWAZUmKAEM6KigBtBEdEoQSUqoqLAMAQXcCHCRzQa0ShB3EAISnAJRkQUmACKDGQiyqKILGFRUdxQFERMZBgcYeYt3VUnf9S506fv3O6u7tfvDcln6vOpT2/VVbfuPfec3/mdc08JI95UNQMUeAxwEbCt/TQOiD80ep8DNdu/BxzhjxERVdVPAC8FmsACO184Zxads+om9j9NfN+ydk0Da4E1wD3AL4AfAneIyNro3hGRokf/1EQkV9WXAp+xcysw5tqgif75LfB64HflJbpfY7Y2VRU3Fp8EXgFMWt/Xuv3Nfr+kPhuNssYsB/a2zhyzC9KjQbk7ZltgbxH5bhhAO+Z64O1AATTc8YXdrPS5BhV/l0R71Z1/GvgTcI+q/hS4CrhKRO4JQldBGLYBHm/naiTa7tszDTwROFZE3hMGfRNsmU2U/YGjgLq1sxb1l29fGJsl2ai1mogUqrqtzcJpd+E82ovEnpvW2hI4vPPUKsAq4EYTXtx5g3YqeuzSYydqU8vaPg1MWZsKe11vvy8EdgMOA84GrlHV01V1aRC0PkJROIHK+7S9bm05SlX3sT6ubQKtpqq6NfB+G4PCCZm6PW4/gGSjVmr2+jJgl8i81aI9S+xBO00AL1fV3WzgxGbVFPB5+1y4G+t2Pr/3ErbMtEvd9oZrZ91e1R3nO3jS2rsj8A7galV9j5lLdZo5JWxeGOO2+s/hWlsDH1PV+W4CzqVWK0yjPccmXt0JU6++33DAyCTfVOwY8NbIxGkFIY3x3JJIuxXWuSuB22xm5ZGJ67UXfXaNdklgwiAEdSec4/aKab3tgJOB81R1W9NCWY+JScKExm0Pk2qdQZM328DX5kirBfP5ZOBoEzSPdWsVLAfZLGi1FwF7Ok2QVcRMvuPqZqqWqeqObvAzEXkY+JITksyZuVh195ypkSYpeph5dbjS/x7aVbPPAZs+DLwO+JqqPsoEThLXj7Fgr7bW7fxN4O9VdRcRafXQnCN1Cuz1eGAn17+tClh8VsxoMBlHu87PIrxEHwzjNVUT2AFYLiLqjgG4FLjbAWsdwUTJupgyicx87NTE2Atr1wPA84FPqWoDkEjgBtX8waw3Teu/f7YFre3vSQG8EjjYJlLNTcDKbchGJGU1E4hnAfsYmM0ifDZIe8IA58Ah5nCoDVgmIvcarRKA8yBetSYAbS/MUYsEOpjQRtTpHp9m5kA8ZBruDQ57VvWOU2Y1TOBp4LXAQbPpLDinYBvghAg+BDw7t8LmOu4NBmI9f1WrMHtjnBS2KXM0Xm7C7H8/H/ijfc57DGDMWWVdMJkm9sJpsGnTKhoJQIzz6vY6BsyzY48J5tRdrxiwf3Mn7GKD/gFVXWx4dja0XGb9fgzwdHOGxLVjboXN0R07AweagHgsEmuSIiEITbP/hdOG4mbQkeaBFaFjReR24EIjd/PIrHmqpWmdlDtao2Xt9HsQpqa9n3SeZtDU465tTftf4fBU3eGrzGncpxgZnerzWkXN5rX+mDkjuwLHO5gxanK+UNWnmZfdsuvWImhBD4jU0e5RkLrhQocZlliXcIk9GToWaaFmpGmyaObnwPOA/URkZWQyzgeWRTctTviC4ObGDd3mcGQ+gFapGfe3I7AX8FzDk1PuevUukYnQB/sBX+mi0WSAfg7vx03g3qSql4jIDSE6MWJy/r1mraZH7FAOJf2o6mNU9eeqOq2qU6rastcpVc1VtbDv1tur2vdNVZ1034WtsP8+bL+rqq5QVYn2hqpeZudab+cL55ywczTtfKeO8L6Xquq/2DXCtVJb4e7tRlVd4Ly7Q+z70Ef9tsL1ZW7nnbT3V6jqmKpmo+De3LgeZGOwzvVtq2J71Y2zqur52Yi02gHAExyAzSMvs+U0BBFtkXXhmTKnlSbMDD3bYbdMRJrAv0VaEqdlPPG7XFWfpKo1Va3b6zC7iMivROQY4AzXxn7bImCLEZg8dZo5EOAvBo4xTJjNUNCCU7AY+KBzhGYOAEdA4i40xyBj4xhfLQFwcycUU1E0IBa4hjPJW1EG52OS91vALc48ZwlitEmZGLDMzEwhIvmQuzpTfirwG2B+BQdoXhevuYrwFVHEwePZhp3jOFV9vI1JNjPrKQq808Jx3imZidacEc8W/vsSI3HzxO/ihC5ouDpl5sRKe990x/pZW4vokyngQFV9UhTCWg+cFdEQYQ9APcQ6D1bV7Xuw+lVHIwzoauBmqmecFDOY9JIA5pnrwyXmnXoSdlhnb3eLArVG6trO4L+Fhabe4oRJIhIyd997DupS83AetJnZcoLWSpjTcMz2lAH+GIB/HfixC2E1nZPQcv9fag7FKCMmayseO+U89WGcA+lD66w30vVVCU5vEGK+AfwT8CjHEBSbTNgcifsM8xTjRqUyAcTNwv8Ukd8Ct0f4KmfjPK6YPX+pqi40c6jWljXAN2invHhsUziTnAEHqeqCLiGkgbrB+mBewhx6ISgcZGhW4AH7cZExD5g7ymgB8HdOcGSQMbW3zzV8nDtTnW1KzRY6Zx/r7BadmRK1CHOJ02q/A35lHfEd+37aDUzm6IQiCou0gJ2tQ2KtcKXN7sIx3ZogbZ9gGm4mky14a/OBJ0WOUBCAlps8aiZ3wg1qPgBu86Ezb0p9NCNM5D1UdV/nSA06eY4wDJpHWrU2RESo4/zZEB0tphW2MLWtpJMNY/UfhG+liNxtN7YC+G9n/mI8Egt408JAhyYchW8bfhp3eE0T53i0dzQSdEqvPTNhCfHCVwPPjJh1TWhVAa4UkZZzmmQAM9rLjIsTgCnjA09Q1fGq2M1htX2B19AOsMsQobWRarbwn/3NW2n26TBxgjQBnOdM8S9NSMbsBmuJQfC4rx5oEFXdhc5skCngHKdFfZt8TloLeK2qPjZ4lwPsG7xYVT0Q+JgT6jyhkcPkWWO4kojoHcSMVjGxdSPVnwscWYUKcQ7FIsNq46593aipORO2wkDkW61heYXOCpjie8D37QbDDZxLO6M3T+A8dR5t0FrbAYf7bBCX6+YdhZrj/byJ24EyfamhquP22m/fVlV3VdXXqOqXKNOctnemvxVp83HXhotF5BchBJQIU42K9fem9t2qulMFKiQkRb6Jdhq/n6wjW+tQH9CEhsUae5tjMGkD2y/3P3iiK0SkaaYodPA1wPeBZ5vWyrpMgnCOIHAHqeoZwP+EDhaRNap6jvFfYZ1CQef6Bkww3m3muNUDAvhrLzKub0s774TTxpnTcJlzCDLgLuDjPcyZjlDQQiZGC/hz01Svd/BHE9izUNXHUQbbPZTRSIALNs5uGYR7ywaNjQYpP9w6PK/ALofIwZ2meTaAUcMKU6p6iQlb0YUqiQWgZUB/uYicGlhv++2rRkhu59rXisxpDiw2934QU9V0tEojMoHeIWm5wTlORH7tcFEt6stReHrxCjGhTG86RFVXiMg33Kq3mMAtVPXd5jRNOeWhCZI8RTCP3oxaZ6kRfq+keh5ZEJhVInJ/l5VHK4D7aC9nyxMOg+fiwo2+TlUX2fmC8N5t+KgemeA4SyF4wSG7o9Vj9+a9QXtZos/abTqPNAjUcSF5IHHPeWJAB2ECYiXQdAJcOFN+kkV5OtZDOCu1j0WApiKHIIuEOPZK5wSzHUy51K7VowM00mqTwTGIplVh6v1u4FobyGnS6wGINEZuPN+rEhGLs21mZ3TGYKEznbtv3nyCA8wjrRT4u6DxxoA/mNb91x6ZGEr1bNdYa2nUzy3a2TM+ybMJ7GFCv6EfXfxzDHifQQTtQeCK+/5BUwyDZkhXoz6cCdjRTOiE00Ix++8HpGWNug64LdAmscDbzV/kOiyV/x/igBJ5uIeoaoifBkfhB8AVtOOqOZ1rDIqINqiTXnHls3Uzu+fxiJ6JM3jPBfYUkUv6pPwM4umFdq8GfuT6vXBE8Xw646VjTkiOVdWnOGchjMPfUgbxJyOs5oUo5BpO2fefNJztF3HH6fFJ7JsNgAkwXulxCbIUp8Y1su0FcI7NrNT1CvttFXATsEWPGR23e4oyz/95UTZIAXzBgXi/HjQleL6zYkEvIrMidAbCfTJhyHvbsgL4zwa0QEGwPgT8JBKMWkQb+bUTuXGLH3ROiqrqDoZtW5F3XI8cgoaLJvwQ+LSjR0ZrRl12xxaU+fTTiRkg0c2Gho6ZY3BFt84PWRQiMglcTvfFJ7HpCeZrobntsRNzDfBfdC6m9Qx4/L6bKfWYsZUQysxRHxOU2cpXq+qhfQL+EoXkqsRGF9qAn2jXnugxjh5jTQMvD3FTm5jHW/SjRWeyq7ccEo31yRYaLCKsmI9E2NwxL6bMQ2/2UfehgYFVXykiq80L0xQz79zwrxoeaCTwmrJxinkIcL9EVZ8aNJAJ7xRlrpskOLDYVMaRjtT6hGYkcCQ0n1KuPtoK+LyqHhcErg+TrxXHYQqYLyIXmxO0MGpPL/qmBpyoqvNV9S+B5S5MSKQkcvffppnoS0Tk3+0+Wj2uMyNhC+764Q6vNBLxusJhiUA5PAh82TRYL7Y+txn3S6NHgvpvukHWaKb5+h6PBo6wGasOu10O/MxxY3U6F2pU3evW4eG+py0OG9YuFHSu7Qxs/slBw82Q4uhYwWX3dpKF+rKK5jqnXDx0spnirSKutdti7oxyWeJHgyVymixzcGJmPJtzj19g4almQpr9zY67mTbPyNo/2VK8uPBLbIYbNng3Uy7xl0QMMLUaKpiAA1X1NPMEQ7WdP6rqKWb+m2ycWNlLs8Q5//Mpc8aW2vu1dK6G99hqzGmbT6jqD0XkJ5FJHZTM3WDebMBvN1L7I3ZvtT6k9Dw77i0OFjS6YEMcNJgHfEZEblfVusV3fZC+8iTqx5OFCx9mHZjKziACmJ603M0ojWk3CyTyYrPIExqLSNgs4enEad8hG2SZiJzuvV4ROdc8xJkFH0vtvgVlouhBFrCu07kw2fNnAUrsYFzXQQmsVtW6bOQomeB+zjDinlGURLrEp8OEho1To7IEbSKGET9p2rSI7jW1qGlwYQuMs2GhlzlBG+vCsfhFtMGUbGm4osoMKJxnNRV5gESdnUWB79CeV6vqZ0VkMoRnUmGaoSj6ksL4I/BN4JuqeoF5Zkujjm64ts6z+9oP2FVEfuQiCDqAltOEI1ETkbWq+lGjjbII00o0Lt6LzhJ92q09J1kYsNYj6jFjzBYG6TAL/eA8wKyPV5ciH6vsOO3mY67+GvF3Dedx7UFZoG7DvQ0raD3SjGpmTq4B/sFBi5hhD1imMI34qi4Dk1fw5jI2XhCcG8y5jDLbpRFxbwFP5nSuXh9LYNZYaKZsolwOfD1KICAR/tOhhc1VrVliJmOKaoseJIF1avSvcpM6Luty7m4Vf0LW7BuiWTisJuvqzNhAZ6blbo+0WbeZvleUgDCoN5o6b/jfKZTrOoTOhd7dxoUennewTquBDwVSus+k1ZloNk/iLqV/ztqm3oJwrqfM5Xp2tApqtBezjjd65ScRfum2PRZYlIgoVMmc0JSQhsC+iNxFO7euFWnXKnhKIg073zkF2ahKqmY9SNyFlItD8oTX8kgVuLDk781DenyDXq/KNcR56vOGvFavWimBOD6Xstzqgsi0V0nO9E7NPOAO4IxRFxvMenz3Msq0n/wRrtWIeLcWZSbvE4gyHUZ2sXYgu06Z6gTp3HxxmKbexSGrGh9Nlh4LYTpb0niCkcreicorCpsP631YRB6gHfpLHQ+DZRkn140GQvRwOlOzq7rnOiKNMsj5fAgrN4fmyFEWXPHrEIC6DcLzKcuETfUQGJ9xPOy60Z7evFmimojcQBkTbhjtUqN6gmPgB1cBFyWcgtFqNrdE73nAvo69ryocrRHueTTj+g2Gz3gAW5A8Ku0WrUNoquoewOmOVO43oA/TjmUOitmyCpxoWLr3CYuaeK6sVeH8NYsUfLCiUzBjMxoGdbmBxOAq95NyvxjYLy0bxe5rTXTTcp4UDsz3TsAhqQ4bdrW4qi5S1Weo6knAZZThn1bCnKfauAZYnxB8HWAy95oMhZm9+8xZgM4q7N1wYJgo84AzReQHFZyCoYSwHtEdoc7a/nRWj/SxskZEwPqg9HXA/bTDNXGKtyYIREmQlv6cDcoEgCURv+OLDeZ0LjwJlayPUNWzRGR9WGRjnXiwqh7sPLbpRJvirNWtrA3bG28WNO/8BF9WiyBIA7hRRKYtYTEu2V+roLkrmUIT5hVGWR1gJj5wcP48PvRYs0hBVadgOhF1yCoLm9uWU4ZYQtp37kBsyzU6aLtQJO5XwIEGLEcNyI8FPkVnnpn0oAhCqGh3Y+8vjTrjboMJWwzRnJadux5FMmJ+MHeCtN7aMBNBqmTqTWk0Tfu+wLxT7SLUviroaSFSUKHGmw6j5bJIq21tM4IEURlX1S4is7ZKRB4YJbflTM6ljrSMeSdNaCIfonmjI3mD83Oj0QSh3Pt6w1N+Xxftk04D1hLg3bPpvpBhnfLJNLfatfOIEhn2MUj9nIVbgDNpV3GqJxRNcAquAi6s4BTEdM9A7c4SJO4TnZqPvaCGM1U+KLsO+PIsPAQiJFbGi1jyBM4Uh/EC5TBJWSLiWVEmr1Ku+4zDLj4U5/GnfxxSXP7eV7eM+7VGuRbiRKsl1+2RO/mI+y1Mqn828xichYJ2OdfghN0PfMAI6qpx5KEmR+ZI3HEzoR5jSQJH+VU3wWR9x2rcMuoym+7j5ZTPi9IEM+7L4Mc4czFwZEI4vwncSjvFud7HuRmLfvdVs/NoAFsOq50kIteFfk4MWJUqQUq1jN6Ye1tDmdWLOQBjhjHn2X3PB84WkVtCiHI2yVCPO/anrBe7zrDMNOkYm09aDK71eU4QRz5L7fVayqJ/f0XniiTtwpYHL7YJHKCqp4jIL82rzMxp+CJl8L5fcqOSTqvy1wur8P3ayw/butZepnKgnLABrYKIyGWq+j7KYs+Trt1B654WrbudVWELHsyRJvFxlUhfwqCIhKBOmSB5WSQYjFK7hTRvVb0QeKHTqB6cFwnBCG3ejjKE9Z5wrHXwhcDbzJFo9dEcWcIR8avtg4ZaRFmp6UQR+UKXFWWx+c9mo9/c+1N5BGzhJveifAyQB5IpGsLn2ofK36tE5CFHCM/GFtqwCriXjQsNxmnp8TMMAt2xxNMx9qzQFXTmxdEFV4VrhPSdCdqLmzMzSU0730tM0KomRqb4r26mdChHK6rElLn3QxUNTFiVvvIfwPIhtBP9JGKV1QFpj0syyjobF88ENA7o0v8WuMCuv95RL80ENAidEDJ/dwAOTTya6Hzg144/CiVRJ2k/E2HK/RZM0ALK5NAFlKno5wAHiMhhIvLT4OH3mYDB7IZrTTohnnZ7y1EuOkT/FVEEpHDvhxm3gFHXuYndZON1pLlzTGp1VX0mZWKf0H89YN3hIShXTt3Rw1SMVObs9etmErccwvwcqapfMopmw6OJVPUbtCs29pvRaykzdu+jzGW7GrhZRH7johNV+iM4F4vcvfXLrlnApnwWQScr0bAx6KfVAuafX6esov0tRx2QwF+exA1SOw6c6cpfzSrANI9ZzEk4lfaax0YXzZoqodCiLCbzAJ2lCD5Lmb7uYULmzOXDJly/Nzz2B+BeozNICFmVRMM7KR/CkdMur0UisuJN6ENGVcAcAPoebb+qhxOZepYXwE2P9NShR/QWShlQVmUqNvdIBdM0EzJ2Fp2CXoM80vb2OF+8HK5jrcRM7n3Ye9gU/T2ytm+eb5tMG6bGonBVzLs+7rtLUb+4vOuG43qFEAOR26NdfbW2+29H29x9bNb8/w8EV/4vtWezZpvbwVhA+5mskxFPNQ7cKiJXWELEMnNmmnSu91wpIrf5nDMr6Pc3lOT1Gspoy7dEZMIE4ADKCIJ/GrRQZupcYFkir6BcVJ45Z7BBWaP44m7ww2ipPYGdReS8IHD2fZ2yGsGtIvLzzRIwd4K2SFUXq+qh9iS+1BYqqe9uT/pbrapXquq3VfUqVb1eVZcH06WqW6vq5+yJhD9T1e+o6q32OTzFcLGq3mVPTLxWVb9r+3Wq+kWrEo6q3mxtuN5+v1ZVb1LVU4IZjjWXKwp0gf337fa5Ya9L7Ul+J26WgDk0Lfb4x7NVdYmq7qeq99njESdV9U/2aMVz7NhdVPUBVX1nCnO5c55hg/xeK2mGPXFwP1V9rX3eWlV/rKornZB2PK/evrtNVW/p9fwEH3GI3l9k7ZhW1VeG/6vqE+3+ToQBq4Vv3ob2+JWyMvkyyjjs6yiJ9KcCR9urz+4NYbZJD+Ij07Ub5cNDviAiH3e/tSh505gbC+sKupUxzYBJSzVKer3+v9F56pRk94OUpcLuEZHvu/JaulnY5pBeogyXtShXY31ERA4FblLV9ZTkbpyWPg0crapPpx27vRc4jZJo3okyFHeRDWpNRFqOZA8pTUHYX2DPbwiZ1eutHffQLl+xu6p+xQRnzPDi6SJypwnzmyijJrcA76KsKLra5OguygpJXwPOtcpXE17gs82yMOtb0ACfplz8q8BTrcwolFkzq2mnbAUlUKcMBz2ZMqF1F8poT9hCAmvLCZTXSLEZHDcH4lHANpRhMp9RjAndX1BWhNrFBNqb3BdSFnx+C/BGOp8yOCYiN9v3SykrLC1mxJnIm7fquG2V4bQJA/yfUtWdVXVvA/Vn2XG72ud39TjX0w3nfdphpFSFgy1V9aeq+h+92meY7YYu5wgOwl6q+ntVXauqJ7jfL1PVH9liHlT1KGvbDYbj/nGzZpsbQasZxnqjaYaQKfEi4FjgEsoKkgdTxmCDNpw0c0bsDdrrHZQZN29T1aNCFof9/gxV3S/SrhN9TL3PDyQqQxtq3d1gJrROmS3jMVsoY5uJyOcpH2n+HNwKvM2Ybe62x1KmcYXS+WPA08w5+IyB/eudiVSg5p/z5SICYtzYsTaGZ6rqYYabtqFcqf9tcxTCcsW/VtWLaecsFpSrzD5AO6De8GbT17czzuwdwFMoi87c6bi+kKyqrmj18ZTLHg8N7d8sbHOH2c4wAZqgfMw4lKlSC81BeFhEgma7l3Kxyo020HnkFQYh+IOqLjNC9wjKCpT3A+8HLjaheciEeV+nhYJVa7rznQysC05GwhsN2vFc2utLA5Y7C/gz56BgmdXvosyUWQXwvyXV/pzsDV9HAAAAAElFTkSuQmCC" alt="ABM FCEFyN" width="116" height="49" style="height:49px;width:auto;padding-right:14px;border-right:2px solid #fff"><span>Conducción del Centro<br>de Estudiantes</span><a class="func" href="https://www.unc.edu.ar/" rel="noopener"><img src="img/unc-blanco.png" alt="Universidad Nacional de Córdoba" width="85" height="49"></a></div>
   </div>
+  <p class="fact">Página actualizada el <span id="fact"></span></p>
 </footer>
 
 <script>
@@ -856,7 +943,7 @@ const icoDe = c => { const e = c.e || '';
   return svgI(EMO_ICO[e] || I_ICO[c.i] || (esExt(c.u) ? (/\.pdf|docs\.google|drive\.google|bit\.ly/i.test(c.u) ? 'file-text' : 'link') : 'link')); };
 const dominio = u => { if (/^mailto:/.test(u)) return 'Mail'; if (/\.pdf($|\?)/i.test(u)) return 'PDF';
   const h = (u.match(/^https?:\/\/([^/]+)/) || [])[1] || ''; const H = h.replace(/^www\./, '');
-  return /forms\.gle|docs\.google\.com\/forms/.test(u) ? 'Formulario' : /drive\.google/.test(H) ? 'Drive' : /docs\.google/.test(H) ? 'Google Docs' : /whatsapp/.test(H) ? 'WhatsApp' : /instagram/.test(H) ? 'Instagram'
+  return /forms\.gle|docs\.google\.com\/forms/.test(u) ? 'Formulario' : /google\.com\/maps/.test(u) ? 'Mapa' : /drive\.google/.test(H) ? 'Drive' : /docs\.google/.test(H) ? 'Google Docs' : /whatsapp/.test(H) ? 'WhatsApp' : /instagram/.test(H) ? 'Instagram'
     : /fcefyn\.unc\.edu\.ar$/.test(H) ? 'FCEFyN' : /unc\.edu\.ar$/.test(H) ? 'UNC' : /\.gob\.ar$/.test(H) ? 'Gobierno' : /bit\.ly/.test(H) ? 'Link' : H.split('.').slice(-3, -1).join('.') || 'Link'; };
 const esFila = c => esExt(c.u) && !c.hi;
 const card = c => { const s = c.s || (c.u===P?'falta':''), tag = s ? `<span class="tag${s==='nuevo'?' new':''}">${TAG[s]}</span>` : '';
@@ -867,14 +954,14 @@ const group = (t, arr) => { const cs = arr.filter(c => !esFila(c)), fs = arr.fil
 const S = {
 ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la información necesaria para ingresantes.', body:() =>
   group('', [
-    {i:'pen', t:'Inscribite a las clases de apoyo', d:'Academia ABM: clases paralelas 100% gratuitas para vos.', u:'#inscripcion', b:'Inscribirme', hi:1},
+    {i:'pen', t:'Inscribite a las clases de apoyo', d:'Academia ABM: clases de apoyo 100% gratuitas para vos.', u:'#inscripcion', b:'Inscribirme', hi:1},
     {e:'❓', t:'Preguntas frecuentes del ingreso', d:'CINEU, clases de apoyo, material, becas, boleto y dónde queda cada aula.', u:'#preguntas', b:'Ver respuestas'},
     {e:'🧭', t:'¿Te trabaste con la inscripción?', d:'Checklist paso a paso: te decimos qué hacer si algo no te sale.', u:'#ayuda', b:'Resolverlo'},
     {e:'⚡', t:'Intensivo Física y Química 2027', d:'Del 18 al 22 de enero, antes de que empiece el cursado.', u:'#intensivo', b:'Ver fechas'},
-    {e:'📅', t:'Clases paralelas de apoyo', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero.', u:'#paralelas', b:'Ver fechas'},
+    {e:'📅', t:'Clases paralelas', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero.', u:'#paralelas', b:'Ver fechas'},
     {i:'print', t:'Comprá tu material del ingreso', d:'Descargalo o compralo impreso en la imprenta del Centro de Estudiantes.', u:'#material', b:'Ver opciones'},
     {e:'💬', t:'Grupo oficial Ingreso 2027', d:'Medio de comunicación oficial y único del Centro de Estudiantes de la FCEFyN.', u:'https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu', b:'Unirme'},
-    {e:'🎥', t:'Clases grabadas', d:'Mirá de nuevo las clases paralelas de apoyo del ABM.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'},
+    {e:'🎥', t:'Clases grabadas', d:'Mirá de nuevo las clases paralelas del ABM.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'},
     {e:'✍🏻', t:'Simulacros de parcial', d:'Practicá con simulacros de cada materia.', u:'https://drive.google.com/drive/folders/14jvNjkVxfpX8Ew2wtP4JjIi0JL3IVynQ', b:'Practicar'},
     {e:'🤝🏼', t:'Sumate al Centro de Estudiantes', d:'Participá desde el primer día: ingreso, Academia, eventos y más.', u:'#sumate', b:'Quiero sumarme'},
     {i:'star', t:'Becas para ingresantes 2027', d:'Las becas de la UNC: comedor, residencia, económicas y más.', u:'#becas-unc', b:'Ver becas'}
@@ -924,12 +1011,21 @@ tramites: {t:'Trámites <span class="of">y becas</span>', i:'stamp', d:'Becas, e
     {e:'🌎', t:'Equivalencias externas', d:'Si venís de otra facultad o universidad.', u:F+'/facultad/secretarias/academica/area-apoyo-funcion-docente/equivalencias-externas/'},
     {e:'🗣️', t:'Equivalencias de idiomas', d:'Acreditá el idioma con un certificado.', u:F+'/facultad/secretarias/academica/area-apoyo-funcion-docente/noticias-aafd/equivalencias-de-idiomas/'},
     {e:'⏸️', t:'Licencia estudiantil', d:'Pedí licencia si tenés que frenar la cursada por un tiempo.', u:F+'/facultad/secretarias/academica/licencia-estudiantil/'},
-    {e:'📉', t:'Rendimiento académico mínimo', d:'Qué necesitás aprobar para mantener la regularidad.', u:F+'/facultad/secretarias/academica/rendimiento-academico-minimo/'},
-    {e:'💼', t:'Régimen de estudiantes trabajadores', d:'Para quienes trabajan, tienen personas a cargo o son deportistas federados.', u:F+'/facultad/secretarias/asuntos-estudiantiles/regimen-de-alumnos-trabajadores-o-con-estudiantes-cargo/'},
     {i:'doc', t:'Certificado de examen rendido', d:'Formulario en línea para pedirlo.', u:'https://forms.gle/K62Ln3EriXv4B8MaA'},
     {i:'cap', t:'Títulos y colaciones', d:'Cómo tramitar tu título y anotarte en la colación.', u:F+'/facultad/secretarias/secretaria-de-graduados/oficialia/actos-de-colacion/'},
     {i:'doc', t:'Baja de la matrícula', d:'Si decidís dejar la carrera.', u:F+'/facultad/secretarias/asuntos-estudiantiles/baja-de-la-matricula/'},
     {i:'stamp', t:'Certificado para Work and Travel', d:'Constancia de matrícula para el programa.', u:F+'/facultad/secretarias/asuntos-estudiantiles/certificado-de-matriculacion-para-work-and-travel/'}
+  ]) +
+  group('Reglamentos <span class="of">de la vida estudiantil</span>', [
+    {i:'doc', t:'Reglamentos de tu carrera', d:'Plan, correlativas, práctica supervisada, proyecto integrador y reglamentos de cada escuela.', u:'#carreras', b:'Elegí tu carrera', hi:1},
+    {i:'doc', t:'Régimen de alumnos', d:'Texto ordenado: regularidad, promoción, exámenes y condiciones.', u:D+'659/Regimen_Alumnos_Texto_Ordenado.pdf'},
+    {i:'doc', t:'Régimen de alumnos de Ciencias Naturales', d:'Biología, Geología y Profesorado tienen su propio régimen.', u:D+'657/Regimen_Alumnos_Cs_Naturales.pdf'},
+    {i:'doc', t:'Rendimiento académico mínimo', d:'Qué necesitás aprobar para mantener la condición de estudiante.', u:F+'/facultad/secretarias/academica/rendimiento-academico-minimo/'},
+    {i:'doc', t:'Régimen de estudiantes trabajadores', d:'Para quienes trabajan, tienen personas a cargo o son deportistas federados.', u:F+'/facultad/secretarias/asuntos-estudiantiles/regimen-de-alumnos-trabajadores-o-con-estudiantes-cargo/'},
+    {i:'doc', t:'Compromiso Social Estudiantil', d:'Ordenanza 4/2016 de la UNC: las horas de extensión que tenés que acreditar para recibirte.', u:'https://www.unc.edu.ar/sites/default/files/OHCS_4_2016.pdf'},
+    {i:'doc', t:'Régimen general de la PPS', d:'Resolución 389-HCD-2004: las reglas comunes de la Práctica Profesional Supervisada.', u:D+'2984/R%C3%A9gimen-general-PPS-Res.-389-HCD-2004.pdf'},
+    {i:'doc', t:'Prácticas en docencia de pregrado', d:'Resolución 652-HCD-2005: cómo ser practicante en una materia, requisitos y certificado.', u:D+'713/Reglamento_Practica_Docencia_Pregrado.pdf'},
+    {i:'heart', t:'Violencias de género y discriminación', d:'Espacio de asesoramiento y prevención de la facultad: a quién acudir y cómo.', u:F+'/facultad/general/espacio-de-asesoramiento-y-prevencion-de-violencias-de-genero-situaciones-discriminatorias-y-maltrato/'}
   ]) +
   group('Comedor <span class="of">y boleto</span>', [
     {i:'cal', t:'Comedor Universitario', d:'Reservas de 8 a 11 hs. Almuerzo en Ciudad Universitaria de 12 a 14:30.', u:'https://www.unc.edu.ar/vida-estudiantil/comedor-universitario-2026', s:'viejo'},
@@ -968,7 +1064,7 @@ vida: {t:'Vida <span class="of">en la facu</span>', i:'heart', d:'Servicios del 
     {e:'🚲', t:'Bicicletero seguro', d:'El bicicletero de la facultad, en un espacio que donó el centro.', u:'#bicicletero', b:'Cómo registrarte'}
   ])},
 centro: {t:'El <span class="of">centro</span>', i:'heart', d:'Quiénes somos, cómo sumarte y dónde encontrarnos.', body:() =>
-  QUIENES + `<a class="join" href="#sumate" style="margin-top:18px"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>` + group('Contacto', [
+  QUIENES.replace('<h2', FOTO_EQUIPO + '<h2') + group('Dónde <span class="of">encontrarnos</span>', DONDE) + `<a class="join" href="#sumate" style="margin-top:18px"><div><span class="k">Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a>` + group('Contacto', [
     {i:'chat', t:'Instagram del centro', d:'@abm_fcefyn: avisos, novedades y mensajes directos.', u:'https://www.instagram.com/abm_fcefyn/', b:'Escribinos'},
     {i:'cap', t:'Instagram del ingreso', d:'@ingreso_fcefyn: todo lo del CINEU y las clases de apoyo.', u:'https://www.instagram.com/ingreso_fcefyn/'}
   ])}
@@ -983,7 +1079,9 @@ const REG = [
   {i:'doc', t:'Régimen de alumnos', d:'Texto ordenado: regularidad, exámenes y condiciones.', u:D+'659/Regimen_Alumnos_Texto_Ordenado.pdf', b:'Ver PDF'},
   {i:'doc', t:'Rendimiento académico mínimo', d:'Ordenanza 004-HCD-2006.', u:D+'658/Ord_004_HCD_2006_Regimen_Rend_Acad_Min.pdf', b:'Ver PDF'},
   {i:'doc', t:'Estudiante trabajador', d:'Si trabajás o tenés personas a cargo.', u:F+'/facultad/secretarias/asuntos-estudiantiles/regimen-de-alumnos-trabajadores-o-con-estudiantes-cargo/', b:'Ver más'},
-  {i:'bag', t:'Práctica Profesional Supervisada', d:'Requisitos y trámite de la PPS en la facultad.', u:F+'/facultad/secretarias/extension/practica-profesional-supervisada/'}
+  {i:'bag', t:'Práctica Profesional Supervisada', d:'Requisitos y trámite de la PPS en la facultad.', u:F+'/facultad/secretarias/extension/practica-profesional-supervisada/'},
+  {i:'doc', t:'Régimen general de la PPS', d:'Resolución 389-HCD-2004: las reglas comunes de la Práctica Profesional Supervisada.', u:D+'2984/R%C3%A9gimen-general-PPS-Res.-389-HCD-2004.pdf', b:'Ver PDF'},
+  {i:'doc', t:'Compromiso Social Estudiantil', d:'Ordenanza 4/2016 de la UNC: las horas de extensión que tenés que acreditar para recibirte.', u:'https://www.unc.edu.ar/sites/default/files/OHCS_4_2016.pdf', b:'Ver PDF'}
 ];
 /* reglamentos propios de cada escuela */
 const ME = ESC+'escuela-de-ingenieria-mecanica-electricista/';
@@ -995,6 +1093,8 @@ const RS = {
   qui:[['Práctica supervisada de la escuela', ESC+'escuela-de-ingenieria-quimica/practica-profesional-supervisada-2/'],['Proyecto integrador', ESC+'escuela-de-ingenieria-quimica/proyecto-integrador-4/']],
   ind:[['Práctica supervisada de la escuela', ESC+'ingenieria-industrial/practica-profesional-supervisada-3/'],['Proyecto integrador', ESC+'ingenieria-industrial/proyecto-integrador-5/']],
   bio:[['Tesina', ESC+'biologia/tesina/'],['Comisión de tesinas', ESC+'biologia/comision-de-tesinas/']],
+  agri:[['Programa de la Práctica Profesional Supervisada', D+'5503/10-09421-Pr%C3%A1ctica_Profesional_Supervisada-v02.pdf']],
+  biomed:[['Programa de la Práctica Profesional Supervisada', D+'5526/10-09217-Pr%C3%A1ctica_Profesional_Supervisada.docx.pdf']],
   geo:[['Reglamentos de la escuela', ESC+'escuela-de-geologia/reglamentos/'],['Trabajo final', ESC+'escuela-de-geologia/trabajo-final-1/'],['Práctica supervisada de la escuela', ESC+'escuela-de-geologia/practica-profesional-supervisada-4/']]
 };
 const G = 'https://drive.google.com/file/d/';
@@ -1005,13 +1105,13 @@ const CAR = [
   cor:D+'6284/Correlatividades_-_Ingenier%C3%ADa_Aeroespacial_2025.pdf', tra:D+'5186/IA_plan_de_transici%C3%B3n.pdf', con:G+'153YjUhQcnulK7DkbB80hU9WOc2r-HDe-/view', eq:G+'1wiyBs_J2uJ6ivd3EHhuNks1PVZ_HPQy-/view', rs:'aero'},
  {k:'agrimensura', g:'ing', e:'📐🗺️', n:'Ingeniería en Agrimensura', ti:'Ingeniero/a Agrimensor', d:'La relación de las personas con el territorio: medición y valuación de propiedades urbanas y rurales.', web:ESC+'escuela-agrimensura/carrera-ingenieria-en-agrimensura/',
   np:['Plan 2025', ESC+'escuela-agrimensura/carrera-ingenieria-en-agrimensura/plan-de-estudios-2025/', D+'5198/Ing._en_Agrimensura_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'escuela-agrimensura/carrera-ingenieria-en-agrimensura/plan-de-estudios-2005/', D+'577/Agrimensura.pdf'],
-  cor:D+'6292/Correlatividades_-_Ingenier%C3%ADa_en_Agrimensura_2025.pdf', tra:D+'5199/PLAN_DE_TRANSICI%C3%93N_INGENIER%C3%8DA_EN_AGRIMENSURA_-_RESOL_Y_ANEXO.pdf', con:G+'1MrFr2BlIU3tDK3du0-ZHqYdvf0-UGXn4/view', eq:G+'1npIRc8HcbJcie2EUW7nd7baRmL0BbNUo/view'},
+  cor:D+'6292/Correlatividades_-_Ingenier%C3%ADa_en_Agrimensura_2025.pdf', tra:D+'5199/PLAN_DE_TRANSICI%C3%93N_INGENIER%C3%8DA_EN_AGRIMENSURA_-_RESOL_Y_ANEXO.pdf', con:G+'1MrFr2BlIU3tDK3du0-ZHqYdvf0-UGXn4/view', eq:G+'1npIRc8HcbJcie2EUW7nd7baRmL0BbNUo/view', rs:'agri'},
  {k:'ambiental', g:'ing', e:'🌱💧', n:'Ingeniería Ambiental', ti:'Ingeniero/a Ambiental', d:'Obras para evitar la contaminación y aprovechar recursos naturales, reciclaje y evaluación de impacto ambiental.', web:ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-ambiental/',
   np:['Plan 2025', ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-ambiental/plan-de-estudios-2025/', D+'5188/Ing._Ambiental_Plan_de_estudio_2025_ATgc4Rq.pdf'], op:['Plan 2012', ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-ambiental/plan-de-estudios-2012/', D+'593/ambiental.pdf'],
   cor:D+'6288/Correlatividades_-_Ingenier%C3%ADa_Ambiental_2025.pdf', tra:D+'6279/Plan_de_transici%C3%B3n_Ing_Ambiental_plan_nuevo.pdf', con:G+'1cqoziSdpzW1Mqu4uNAv2px1BQvjxm6P-/view', eq:G+'1AhBl5SvAWqaAqxMvwADn9JPA8aT1iK0d/view'},
  {k:'biomedica', g:'ing', e:'🩺🦾', n:'Ingeniería Biomédica', ti:'Ingeniera/o Biomédica/o', d:'Equipamiento tecnológico para la biología y la medicina, y dispositivos de asistencia para personas con discapacidad.', web:ESC+'ingenieria-biomedica/carrera-ingenieria-biomedica/',
   np:['Plan 2025', ESC+'ingenieria-biomedica/carrera-ingenieria-biomedica/plan-de-estudios-2025/', D+'5190/Ing._Biom%C3%A9dica_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'ingenieria-biomedica/carrera-ingenieria-biomedica/plan-de-estudios-2005/', D+'5761/Plan_de_estudios_Ing_Biom%C3%A9dica_22305-18_mx9Njdy.pdf'],
-  cor:D+'6289/Correlatividades_-_Ingenier%C3%ADa_Biom%C3%A9dica_2025.pdf', tra:D+'5191/PLAN_DE_TRANSICI%C3%93N_INGENIER%C3%8DA_BIOM%C3%89DICA_-_RESOL_Y_ANEXO.pdf', con:G+'1uU8y4PRKGHg3atDJ0VAzkUNr2GoN-RVB/view', eq:G+'1HAkxdWJdam2G3Z9yjh_T748VlpxVAduo/view'},
+  cor:D+'6289/Correlatividades_-_Ingenier%C3%ADa_Biom%C3%A9dica_2025.pdf', tra:D+'5191/PLAN_DE_TRANSICI%C3%93N_INGENIER%C3%8DA_BIOM%C3%89DICA_-_RESOL_Y_ANEXO.pdf', con:G+'1uU8y4PRKGHg3atDJ0VAzkUNr2GoN-RVB/view', eq:G+'1HAkxdWJdam2G3Z9yjh_T748VlpxVAduo/view', rs:'biomed'},
  {k:'civil', g:'ing', e:'🏗️🌉', n:'Ingeniería Civil', ti:'Ingeniero/a Civil', d:'Diseño, construcción y mantenimiento de rutas, puentes, presas, puertos y redes de agua y saneamiento.', web:ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-civil/',
   np:['Plan 2025', ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-civil/plan-de-estudios-2025/', D+'5192/Ing._Civil_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'escuela-de-ingenieria-civil/carrera-ingenieria-civil/plan-de-estudios-2005/', D+'1022/Plan_de_Estudios_Ingenieria_Civil_2005.pdf'],
   cor:D+'6290/Correlatividades_-_Ingenier%C3%ADa_Civil_2025.pdf', tra:D+'5193/Plan_de_Transici%C3%B3n_de_INGENIER%C3%8DA_CIVIL_-_RESOL_Y_ANEXO.pdf', con:G+'16s0fwnt8m7IlGfvTVtxEF9H7Ekivs-tj/view', eq:G+'1ID7-vzQWCupZjMEIO7lFLQxjokTgSgbN/view'},
@@ -1060,7 +1160,7 @@ const carPage = c => {
   const nuevo = [
     {i:'doc', t:two?'Plan de estudios '+c.np[0].slice(5):'Plan de estudios', d:c.np[2]?c.np[0]+' en PDF.':'Materias del '+c.np[0]+' en la página de la facultad.', u:c.np[2]||c.np[1], hi:1, b:'Descargar'},
     (QPC_K.includes(c.k) || QPC_CAR[c.k]) && {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá tus materias y mirá qué podés cursar y rendir.', u:'#que-puedo-cursar?c='+(QPC_CAR[c.k] || c.k)},
-    c.cor && {i:'doc', t:'Correlativas', d:two?'Correlatividades del plan viejo al nuevo, en un solo documento.':'Qué necesitás aprobar para cursar cada materia.', u:c.cor},
+    c.cor && {i:'doc', t:'Correlativas', d:two?'De los dos planes, viejo y nuevo, en un solo documento.':'Qué necesitás aprobar para cursar cada materia.', u:c.cor},
     c.tra && {i:'pen', t:'Plan de transición', d:'Cómo pasan tus materias del plan viejo al nuevo.', u:c.tra},
     c.eq && {i:'folder', t:'Equivalencias', d:'Equivalencias internas entre planes y carreras.', u:c.eq},
     two && {i:'doc', t:'Preguntas frecuentes', d:'Dudas comunes sobre los planes nuevos.', u:FAQ}
@@ -1069,18 +1169,16 @@ const carPage = c => {
     {i:'doc', t:'Plan de estudios '+c.op[0].slice(5), d:c.op[2]?c.op[0]+' en PDF.':c.op[0]+' en la página de la facultad.', u:c.op[2]||c.op[1], hi:1, b:'Descargar'},
     c.con && {i:'cal', t:'Plan de contingencia 2027', d:'Cómo se cursan en 2027 las materias del plan viejo.', u:c.con},
     QPC_V.includes(c.k) && {e:'🧩', t:'¿Qué se dicta en 2027?', d:'Marcá las materias que debés y mirá cuáles podés cursar y hasta cuándo rendir.', u:'#que-puedo-cursar?c='+c.k+'-viejo'},
-    c.cor && {i:'doc', t:'Correlativas', d:'Mismo documento: incluye las del plan viejo.', u:c.cor},
     c.oeq && {i:'folder', t:'Equivalencias', d:'Equivalencias internas del plan viejo.', u:c.oeq}
   ].filter(Boolean) : [];
   const mas = [
     two && {i:'pen', t:'Cómo cambiarte de plan', d:'Pasos y plazos oficiales del cambio de plan.', u:CAMBIO_INFO},
     two && {i:'pen', t:'Formulario de cambio de plan', d:'Pedí el pase al plan nuevo.', u:CAMBIO},
-    two && c.con && {i:'cal', t:'Plan de contingencia 2027', d:'Cómo se cursa en 2027 durante el cambio de plan.', u:c.con},
     {i:'book', t:'Más información sobre tu carrera', d:'Materias, perfil y toda la info oficial.', u:c.web},
     {i:'folder', e:'📚', t:'Apuntes de la carrera', d:'Resúmenes, parciales y finales en la Apunteca ABM.', u:'#apunteca'}
   ].filter(Boolean);
   const nat = ['biologicas','profesorado-biologia','geologia'].includes(c.k), prof = c.k==='profesorado-biologia';
-  const base = REG.filter(r => !(prof && r.t==='Práctica Profesional Supervisada')).map(r => nat && r.t==='Régimen de alumnos' ? {...r, t:'Régimen de alumnos de Ciencias Naturales', d:'Biología, Geología y Profesorado tienen su propio régimen.', u:D+'657/Regimen_Alumnos_Cs_Naturales.pdf'} : r);
+  const base = REG.filter(r => !(prof && /PPS|Práctica Profesional/.test(r.t))).map(r => nat && r.t==='Régimen de alumnos' ? {...r, t:'Régimen de alumnos de Ciencias Naturales', d:'Biología, Geología y Profesorado tienen su propio régimen.', u:D+'657/Regimen_Alumnos_Cs_Naturales.pdf'} : r);
   if (prof) base.push({e:'🍎', t:'Práctica de la enseñanza', d:'Tus prácticas docentes en escuelas: requisitos en la Escuela de Biología.', u:c.web});
   const regs = base.concat((RS[c.rs]||[]).map(([t,u]) => ({i:'doc', t, d:'Propio de la escuela de tu carrera.', u})));
   return (two ? group('Plan nuevo <span class="of">'+c.np[0].slice(5)+'</span>', nuevo) + group('Plan viejo <span class="of">'+c.op[0].slice(5)+'</span>', viejo)
@@ -1134,7 +1232,7 @@ const bindApu = () => {
   const nb = document.getElementById('apu-new');
   if (nb) apuEstado().then(r => {
     if (!r || !r.nuevos || !r.nuevos.length) return;
-    nb.innerHTML = `<div class="nuevos" role="status"><b>🆕 Nuevos apuntes</b><span>${r.nuevos.map(n => `<a href="#apunteca?q=${encodeURIComponent(n.materia)}" data-m="${esc(n.materia)}">${esc(n.materia)}</a>`).join(' · ')}</span></div>`;
+    nb.innerHTML = `<div class="nuevos" role="status"><b>Nuevos apuntes</b><span>${r.nuevos.map(n => `<a href="#apunteca?q=${encodeURIComponent(n.materia)}" data-m="${esc(n.materia)}">${esc(n.materia)}</a>`).join(' · ')}</span></div>`;
     nb.querySelectorAll('a[data-m]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); q.value = a.dataset.m; car.value = ''; q.dispatchEvent(new Event('input')); }));
   }).catch(() => {});
 };
@@ -1233,9 +1331,9 @@ const bindCompartir = () => {
 };
 const MESAS_LL = [['Diciembre · 1.º llamado','30 nov al 4 dic 2026','2026-12-04'],['Diciembre · 2.º llamado','14 al 18 dic 2026','2026-12-18'],['Febrero · 1.º llamado','1 al 5 feb 2027','2027-02-05'],['Febrero · 2.º llamado','15 al 19 feb 2027','2027-02-19']];
 const MESAS = () => { const hoy = new Date().toISOString().slice(0,10); const ep = x => x[0].split(' ')[0], vivas = new Set(MESAS_LL.filter(x => x[2] >= hoy).map(ep)), ll = MESAS_LL.filter(x => vivas.has(ep(x)));
-  return ll.length ? `<section class="mesas" aria-labelledby="ms-h"><h2 id="ms-h">Próximas <span class="of">mesas de examen</span> 📝</h2><div class="ll">${ll.map(([t,f,h]) => { const ev = CAL_EV.find(e => e[0] === 'exam' && e[3] === h); return `<div class="l${h < hoy ? ' ya' : ''}"><b>${t}</b><span>${f}</span>${ev && h >= hoy ? `<a class="ag" href="${gcal(ev)}" rel="noopener" title="Agregar a Google Calendar">＋ Agendar</a>` : ''}</div>`; }).join('')}</div>
+  return ll.length ? `<section class="mesas" aria-labelledby="ms-h"><h2 id="ms-h">Próximas <span class="of">mesas de examen</span></h2><div class="ll">${ll.map(([t,f,h]) => { const ev = CAL_EV.find(e => e[0] === 'exam' && e[3] === h); return `<div class="l${h < hoy ? ' ya' : ''}">${h < hoy ? YAP : ''}<b>${t}</b><span>${f}</span>${ev && h >= hoy ? `<a class="ag" href="${gcal(ev)}" rel="noopener" title="Agregar a Google Calendar">＋ Agendar</a>` : ''}</div>`; }).join('')}</div>
   <div class="no"><span>¿No sabés qué día rendís?</span><span class="ar" aria-hidden="true">➜</span><a class="btn" href="https://docs.google.com/document/d/1XosXeq4XRsyV9oxpa-px-o4ycYT0Qwcxs1RNpcG1BBA/edit" rel="noopener">Ver cronograma de finales <b>→</b></a></div>
-  <small>Fechas del calendario académico 2026 de la FCEFyN. La inscripción a cada mesa se hace por SIU Guaraní.</small></section>` : ''; };
+  <small>Fuente: calendario académico 2026 de la FCEFyN · revisado el ${REVISADO}. La inscripción a cada mesa se hace por SIU Guaraní.</small></section>` : ''; };
 const CAL_EV = [
   ['tram','Pedido de reválida para el turno de febrero','2026-11-02','2026-12-10'],
   ['exam','Mesas de diciembre · 1.º llamado','2026-11-30','2026-12-04'],
@@ -1275,7 +1373,7 @@ const hoyISO = () => { const d = new Date(); return new Date(d.getTime() - d.get
 const dias = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const gcal = ([c,t,a,b]) => { const fin = new Date(Date.parse(b) + 864e5).toISOString().slice(0,10).replace(/-/g,''); return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(t + ' (FCEFyN)')}&dates=${a.replace(/-/g,'')}/${fin}&details=${encodeURIComponent('Calendario académico FCEFyN · abmfcefyn.github.io')}`; };
 const gcalAbre = ([c,t,a,b,h]) => { const [H,M] = (h || '09:00').split(':'); const ini = a.replace(/-/g,'') + 'T' + H + M + '00'; const fin = a.replace(/-/g,'') + 'T' + String(+H + 1).padStart(2,'0') + M + '00'; return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('🔔 Abre: ' + t)}&dates=${ini}/${fin}&ctz=America/Argentina/Cordoba&details=${encodeURIComponent('Hoy abre la inscripción' + (h ? ' a las ' + h + ' hs' : '') + '. Más info: abmfcefyn.github.io')}`; };
-const CAL_HTML = () => `<section class="calx" aria-labelledby="cal-h"><h2 id="cal-h">Calendario <span class="of">académico</span> 🗓️</h2>
+const CAL_HTML = () => `<section class="calx" aria-labelledby="cal-h"><h2 id="cal-h">Calendario <span class="of">académico</span></h2>
   <div id="cal-hoy" class="cal-hoy"></div><div id="cal-tl"></div>
   <div class="chips" role="group" aria-label="Filtrar">${[['', 'Todo']].concat(Object.entries(CAL_CAT).map(([k,[e,n]]) => [k, e + ' ' + n])).map(([k,n], i) => `<button type="button" data-c="${k}" class="${i ? '' : 'on'}" aria-pressed="${i ? 'false' : 'true'}">${n}</button>`).join('')}</div>
   <ol id="cal-l" class="cal-l"></ol><div id="cal-mas"></div>
@@ -1296,7 +1394,7 @@ const bindCal = () => {
   let cat = '', lim = 6;
   const est = e => e[2] <= hoy ? `<b class="ya">En curso · ${dias(hoy, e[3]) ? 'quedan ' + dias(hoy, e[3]) + ' días' : 'último día'}</b>` : `<b>${dias(hoy, e[2]) === 1 ? 'Mañana' : 'En ' + dias(hoy, e[2]) + ' días'}</b>`;
   const prox = vig.find(e => e[0] === 'exam'), insc = vig.find(e => e[0] === 'insc');
-  document.getElementById('cal-hoy').innerHTML = [prox && ['📝 Próximas mesas', prox], insc && ['✍️ Próxima inscripción a materias', insc]].filter(Boolean).map(([k, e]) => `<div class="ch"><span>${k}</span><strong>${fRango(e[2], e[3])}</strong>${est(e)}</div>`).join('');
+  document.getElementById('cal-hoy').innerHTML = [prox && ['Próximas mesas', prox], insc && ['Próxima inscripción a materias', insc]].filter(Boolean).map(([k, e]) => `<div class="ch"><span>${k}</span><strong>${fRango(e[2], e[3])}</strong>${est(e)}</div>`).join('');
   const pinta = () => {
     const r = vig.filter(e => !cat || e[0] === cat);
     l.innerHTML = r.slice(0, lim).map(e => `<li class="c-${e[0]}${e[2] <= hoy ? ' now' : ''}"><span class="ce" aria-hidden="true">${CAL_CAT[e[0]][0]}</span><div><span class="cf">${fRango(e[2], e[3])}</span><span class="ct">${e[1]}</span>${est(e)}</div><span class="cb">${e[5] ? `<a class="mas" href="${e[5]}">Ver más</a>` : ''}${e[0] === 'insc' && e[2] > hoy ? `<a href="${gcalAbre(e)}" rel="noopener" title="Te avisa en Google Calendar el día que abre">🔔 Recordame</a>` : `<a href="${gcal(e)}" rel="noopener" title="Agregar a Google Calendar">＋ Agendar</a>`}</span></li>`).join('') || '<li>No hay fechas próximas en esta categoría.</li>';
@@ -1337,7 +1435,7 @@ const agendaData = () => _agenda || (_agenda = fetch(`https://docs.google.com/sp
   const txt = c => c == null || c.v == null ? '' : String(c.f != null && typeof c.v !== 'string' ? c.f : c.v).trim();
   const hoy = hoyISO(); return rows.map(r => { const c = r.c; return {a:fecha(c[0]), b:fecha(c[1]) || fecha(c[0]), h:txt(c[2]), t:txt(c[3]), l:txt(c[4]), d:txt(c[5]), ins:txt(c[6]), bt:txt(c[7]), u:txt(c[8]), ok:/^s[ií]/i.test(txt(c[9])), desde:fecha(c[10])}; }).filter(e => e.a && e.t && e.ok && (!e.desde || e.desde <= hoy));
 }).catch(() => null));
-const AGENDA_HTML = () => `<section class="agenda" aria-labelledby="ag-h"><h2 id="ag-h">Próximos <span class="of">eventos</span> 📣</h2><div id="ag-l" class="ag-l" aria-busy="true"><span class="visually-hidden-ag">Cargando eventos…</span>${'<div class="ag-sk" aria-hidden="true"><i></i><span></span></div>'.repeat(3)}</div></section>`;
+const AGENDA_HTML = () => `<section class="agenda" aria-labelledby="ag-h"><h2 id="ag-h">Próximos <span class="of">eventos</span></h2><div id="ag-l" class="ag-l" aria-busy="true"><span class="visually-hidden-ag">Cargando eventos…</span>${'<div class="ag-sk" aria-hidden="true"><i></i><span></span></div>'.repeat(3)}</div></section>`;
 const bindAgenda = () => {
   const box = document.getElementById('ag-l'); if (!box) return;
   const pinta = all => {
@@ -1379,7 +1477,7 @@ const bindBecas = () => {
     document.querySelectorAll('#body a.card').forEach(a => { const h = (a.getAttribute('href') || '').replace(/\/$/, ''), p = camb.find(x => x.url.replace(/\/$/, '') === h || '#' + x.k === h); if (p && !a.querySelector('.tag.upd')) a.querySelector('h3').insertAdjacentHTML('beforebegin', `<span class="tag new upd">🔔 Actualizado el ${fCorta(p.cambio)}</span>`); });
     const nov = (est.convocatorias || []).filter(c => c.visto && dias(c.visto, hoy) <= 31).reverse().slice(0, 6);
     if (!nov.length && !camb.length) { box.innerHTML = est.revisado ? `<p class="bec-rev">🔎 Revisamos estas páginas cada 15 días. Última revisión: ${fCorta(est.revisado)}. Sin novedades por ahora.</p>` : ''; return; }
-    box.innerHTML = `<section class="bec-nov"><h2>🔔 Novedades <span class="of">de las últimas semanas</span></h2>${nov.length ? `<ul>${nov.map(c => `<li><a href="${esc(c.url)}" rel="noopener">${esc(c.titulo)}</a><small>Nueva · ${fCorta(c.visto)}</small></li>`).join('')}</ul>` : ''}${camb.length ? `<p>${camb.length === 1 ? 'Una página se actualizó' : camb.length + ' páginas se actualizaron'}: buscá la etiqueta <b>🔔 Actualizado</b> en las tarjetas.</p>` : ''}<p class="bec-rev">Revisamos estas páginas cada 15 días. Última revisión: ${fCorta(est.revisado)}.</p></section>`;
+    box.innerHTML = `<section class="bec-nov"><h2>Novedades <span class="of">de las últimas semanas</span></h2>${nov.length ? `<ul>${nov.map(c => `<li><a href="${esc(c.url)}" rel="noopener">${esc(c.titulo)}</a><small>Nueva · ${fCorta(c.visto)}</small></li>`).join('')}</ul>` : ''}${camb.length ? `<p>${camb.length === 1 ? 'Una página se actualizó' : camb.length + ' páginas se actualizaron'}: buscá la etiqueta <b>🔔 Actualizado</b> en las tarjetas.</p>` : ''}<p class="bec-rev">Revisamos estas páginas cada 15 días. Última revisión: ${fCorta(est.revisado)}.</p></section>`;
   });
 };
 const HOME_TOP_FIJO = () => `${hoyISO() <= '2027-02-22' ? `<a class="ivb" href="#intensivos-verano"><span class="em">☀️</span><div><b>Intensivos de verano 2027 <span class="pabm">⭐ PROYECTO ABM</span></b><span>Redictados y reparcializados de Álgebra, Física 1 y 2 y Análisis 1 y 2. ${hoyISO() < '2026-12-24' ? 'Inscripción: Análisis 2 desde el 16/12 y el resto desde el 21/12, a las 10 hs.' : 'Cursado del 29/1 al 22/2.'}</span></div><span class="go">Ver materias <b>→</b></span></a>` : ''}`;
@@ -1422,7 +1520,7 @@ const novItem = n => { const ok = /^(#|https:\/\/)/.test(n.u), et = etiqueta(n),
 const NOV_FIJO = () => hoyISO() <= '2027-02-22' ? [{t:'Intensivos de verano 2027', d:'Redictados y reparcializados de Álgebra, Física y Análisis.', u:'#intensivos-verano', b:'Ver materias', e:'☀️', p:true}] : [];
 const CUENTA = () => { const hoy = hoyISO(), ini = '2027-01-18', n = dias(hoy, ini); if (n < 1 || perfil() === 'cur') return '';
   return `<a class="cuenta" href="#ingreso"><span class="cu-k">Ingreso 2027</span><span class="cu-n"><b>${n}</b><span>${n === 1 ? 'día' : 'días'}</span></span><span class="cu-t">${n === 1 ? 'Falta 1 día' : 'Faltan ' + n + ' días'} para que arranque el ingreso: el lunes 18 de enero empieza el intensivo de Física y Química.</span><span class="cu-go">Inscribite a las clases de apoyo <b>→</b></span></a>`; };
-const HOME_TOP = () => `<div class="nuevo-k" id="nuevo-k" role="status" hidden></div>${CUENTA()}<section class="agenda novs" id="novs" aria-labelledby="nv-h"${NOV_FIJO().length ? '' : ' hidden'}><h2 id="nv-h">Novedades <span class="of">del centro</span> ✨</h2><div class="ag-l" id="nov-l"></div><button class="nov-mas" id="nov-mas" type="button" hidden></button></section>`;
+const HOME_TOP = () => `<div class="nuevo-k" id="nuevo-k" role="status" hidden></div><section class="agenda novs" id="novs" aria-labelledby="nv-h"${NOV_FIJO().length ? '' : ' hidden'}><h2 id="nv-h">Novedades <span class="of">del centro</span></h2><div class="ag-l" id="nov-l"></div><button class="nov-mas" id="nov-mas" type="button" hidden></button></section>`;
 const NOV_MAX = 3;
 const pintaNov = r => { const box = document.getElementById('nov-l'), sec = document.getElementById('novs'); if (!box) return;
   const nu = r.filter(n => esNuevo('n', n.t)), resto = r.filter(n => !esNuevo('n', n.t)); r = nu.concat(resto);
@@ -1461,22 +1559,26 @@ const bindTop = () => { const box = document.getElementById('top-l'); if (!box |
 const QUIENES = `<section class="qs" aria-labelledby="qs-h"><h2 id="qs-h">¿Quiénes <span class="of">somos?</span></h2>
   <p>Somos un grupo de estudiantes que trabajamos día a día para mejorar nuestra facultad. Hoy conducimos el Centro de Estudiantes con el acompañamiento de las 19 carreras de nuestra facultad.</p>
   <p>Somos <span class="ref">REFORMISTAS</span>: creemos en la importancia de la excelencia académica, asumimos la responsabilidad de nuestro rol de representación en el Centro y en los Consejos, y entendemos lo importante de devolverle a la sociedad lo que aprendemos en la universidad, buscando soluciones concretas mediante la ciencia y la tecnología y llevando las innovaciones a la gente a través de la extensión universitaria.</p></section>`;
+const YA = h => h < hoyISO();
+const YAP = '<span class="yap">Ya pasó</span>';
+const REVISADO = '10/12/2026';
+const QUIENES_CORTO = `<section class="qs corto" aria-labelledby="qs-h"><h2 id="qs-h">¿Quiénes <span class="of">somos?</span></h2><p>Somos un grupo de estudiantes que trabajamos día a día para mejorar nuestra facultad. Hoy conducimos el Centro de Estudiantes con el acompañamiento de las 19 carreras.</p><a class="qs-link" href="#centro">Conocé al equipo <b aria-hidden="true">→</b></a></section>`;
+const FOTO_EQUIPO = `<figure class="equipo"><img src="img/equipo.jpg" width="1170" height="740" alt="Foto grupal del equipo del ABM, la Conducción del Centro de Estudiantes, con buzos de la UNC" loading="lazy" decoding="async"></figure>`;
+const DONDE = [
+  {i:'map', t:'Ciudad Universitaria', d:'Av. Vélez Sarsfield 1611. Nos encontrás en el stand azul.', u:'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('FCEFyN UNC, Av. Vélez Sarsfield 1611, Córdoba')},
+  {i:'map', t:'Sede Centro', d:'Av. Vélez Sarsfield 299. Nos encontrás en el stand azul.', u:'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('FCEFyN UNC, Av. Vélez Sarsfield 299, Córdoba')}
+];
 const MODALIDADES = `<div class="group"><h2>Modalidades <span class="of">del ingreso</span></h2><p style="margin:0 0 14px;max-width:70ch">El CINEU (Ciclo de Introducción a los Estudios Universitarios) se puede cursar en dos momentos del año. También podés rendir las materias directamente en examen final, sin cursarlas.</p><div class="mods">
-  <article class="mod"><span class="tag">Septiembre a diciembre 2026</span><h3>🌸 Modalidad primavera</h3><ul>
-    <li>Clases del 21 de septiembre al 14 de noviembre de 2026.</li>
-    <li>Finales y recuperatorios: 9, 10 y 11 de diciembre de 2026.</li></ul></article>
-  <article class="mod"><span class="tag">Diciembre 2026 a febrero 2027</span><h3>☀️ Modalidad verano</h3><ul>
-    <li>Matriculación: 23 al 27 de noviembre y 7 al 11 de diciembre de 2026.</li>
-    <li>Inscripción a cursadas: 14 al 18 de diciembre de 2026.</li>
-    <li>Clases del 25 de enero al 20 de febrero de 2027.</li>
-    <li>Finales y recuperatorios: 22, 23 y 24 de febrero de 2027.</li>
-    <li>Matriculación tardía, solo para rendir en febrero: 2 al 4 de febrero de 2027.</li></ul></article>
-</div><p style="margin:-14px 0 0"><a href="https://docs.google.com/document/d/1h-FRuucFll_01KPqk2SNJRNmRWFblc0ysvb2uwyTnSs/edit" rel="noopener" class="lnk-cal" style="font-weight:700">Ver el calendario oficial completo →</a></p></div>
-<section class="acomp"><h2>En cada paso, <span class="of">te acompañamos</span> 💙</h2><ol>
-  <li><b>📝 Antes de empezar</b><span>Te ayudamos con la inscripción y respondemos tus dudas en el grupo oficial.</span></li>
-  <li><b>📚 Durante el cursado</b><span>Intensivo, clases paralelas gratuitas, material, simulacros y clases grabadas.</span></li>
-  <li><b>✍️ En los exámenes</b><span>Simulacros de parcial e información para finales y recuperatorios.</span></li>
-  <li><b>🎓 Ya en tu carrera</b><span>Seguimos al lado tuyo: apuntes, trámites, becas y todo lo que necesites.</span></li>
+  <article class="mod${YA('2026-12-11') ? ' ya' : ''}"><span class="tag">Septiembre a diciembre 2026</span>${YA('2026-12-11') ? YAP : ''}<h3>Modalidad primavera</h3><ul>
+    ${[['Clases del 21 de septiembre al 14 de noviembre de 2026.','2026-11-14'],['Finales y recuperatorios: 9, 10 y 11 de diciembre de 2026.','2026-12-11']].map(([t,h]) => `<li${YA(h) ? ' class="ya"' : ''}>${t}</li>`).join('')}</ul></article>
+  <article class="mod${YA('2027-02-24') ? ' ya' : ''}"><span class="tag">Diciembre 2026 a febrero 2027</span>${YA('2027-02-24') ? YAP : ''}<h3>Modalidad verano</h3><ul>
+    ${[['Matriculación: 23 al 27 de noviembre y 7 al 11 de diciembre de 2026.','2026-12-11'],['Inscripción a cursadas: 14 al 18 de diciembre de 2026.','2026-12-18'],['Clases del 25 de enero al 20 de febrero de 2027.','2027-02-20'],['Finales y recuperatorios: 22, 23 y 24 de febrero de 2027.','2027-02-24'],['Matriculación tardía, solo para rendir en febrero: 2 al 4 de febrero de 2027.','2027-02-04']].map(([t,h]) => `<li${YA(h) ? ' class="ya"' : ''}>${t}${YA(h) ? ' <em class="yat">Ya pasó</em>' : ''}</li>`).join('')}</ul></article>
+</div><p class="fuente">Fuente: calendario oficial del CINEU 2027 · revisado el ${REVISADO}. <a href="https://docs.google.com/document/d/1h-FRuucFll_01KPqk2SNJRNmRWFblc0ysvb2uwyTnSs/edit" rel="noopener" class="lnk-cal">Ver el calendario oficial completo →</a></p></div>
+<section class="acomp"><h2>En cada paso, <span class="of">te acompañamos</span></h2><ol>
+  <li><b>Antes de empezar</b><span>Te ayudamos con la inscripción y respondemos tus dudas en el grupo oficial.</span></li>
+  <li><b>Durante el cursado</b><span>Intensivo, clases paralelas gratuitas, material, simulacros y clases grabadas.</span></li>
+  <li><b>En los exámenes</b><span>Simulacros de parcial e información para finales y recuperatorios.</span></li>
+  <li><b>Ya en tu carrera</b><span>Seguimos al lado tuyo: apuntes, trámites, becas y todo lo que necesites.</span></li>
 </ol></section>`;
 const ORDER = ['ingreso','cursado','tramites','vida','centro'];
 
@@ -1488,7 +1590,7 @@ const INTENSIVO = () => `<div class="intro">
   </ul>
 </div>`;
 const PARALELAS = () => `<div class="intro">
-  <h2>Clases paralelas <span class="of">de apoyo</span></h2>
+  <h2>Clases <span class="of">paralelas</span></h2>
   <ul class="weeks">
     <li><span class="d">25–30 ene</span><div><b>Física</b></div></li>
     <li><span class="d">1–6 feb</span><div><b>Química</b></div></li>
@@ -1513,7 +1615,7 @@ const formHTML = () => intro() + `<form class="form" id="form" novalidate>
   <div class="f"><label for="wsp">WhatsApp *</label><input id="wsp" type="tel" autocomplete="tel" placeholder="351 555 0123"></div></div>
   <div class="f"><label for="carrera">Carrera *</label><select id="carrera"><option value="">Elegí tu carrera</option>${CARRERAS.map(c=>`<option>${c}</option>`).join('')}</select></div>
   <fieldset class="f"><legend>Intensivo Física y Química · 18 al 22 de enero</legend><div class="mt"><div class="mt-r"><div><b>Física y Química</b><small>18 al 22 de enero</small></div><select id="t-intensivo" aria-label="Turno del intensivo"><option value="">No voy a cursar</option><option>10 hs, presencial</option><option>17 hs, virtual</option></select></div></div></fieldset>
-  <fieldset class="f"><legend>Clases paralelas de apoyo: elegí tu turno en cada materia</legend>
+  <fieldset class="f"><legend>Clases paralelas: elegí tu turno en cada materia</legend>
     <div class="mt">${MATS.map(([id,n,f]) => `<div class="mt-r"><div><b>${n}</b><small>${f}</small></div><select id="t-${id}" aria-label="Turno de ${n}"><option value="">No voy a cursar</option>${TURNOS.map(t=>`<option>${t}</option>`).join('')}</select></div>`).join('')}</div>
   </fieldset>
   <fieldset class="f"><legend>Apoyo extra (virtual)</legend><div class="chips">${chips('extra',['Ambientación universitaria','Biología'],'checkbox')}</div></fieldset>
@@ -1526,7 +1628,7 @@ const MATERIAL = () => group('', [
   {i:'print', e:'📘', t:'Reservá tu cuadernillo impreso', d:'Encargalo en la imprenta del Centro de Estudiantes y retiralo en la facultad.', u:'https://forms.gle/hY8tMwVbSzJNWxU88', b:'Reservar'},
   {e:'📚', t:'Material de estudio ABM', d:'Resúmenes y guías que armamos desde el centro.', u:'https://docs.google.com/document/d/1zxWwWU-PCaKN8jSWsEB56nkySP9v8ORqKXX8dncMc_M/edit?usp=sharing', b:'Abrir'},
   {e:'✍🏻', t:'Simulacros de parcial', d:'Practicá antes de cada parcial.', u:'https://drive.google.com/drive/folders/14jvNjkVxfpX8Ew2wtP4JjIi0JL3IVynQ', b:'Practicar'},
-  {e:'🎥', t:'Clases grabadas', d:'Las clases paralelas de apoyo, para verlas cuando quieras.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'}
+  {e:'🎥', t:'Clases grabadas', d:'Las clases paralelas, para verlas cuando quieras.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'}
 ]);
 
 const INTERESES = ['Acompañar a ingresantes','Dar clases en la Academia ABM','Imprenta y apuntes','Comunicación y redes','Diseño y fotografía','Eventos y cultura','Deportes','Extensión y voluntariado','Becas y bienestar estudiantil','Política universitaria y consejo'];
@@ -1701,7 +1803,7 @@ const bindFeriaMia = () => {
   };
   fetch(`${FERIA_URL}?accion=ver&id=${encodeURIComponent(id)}&t=${encodeURIComponent(t)}`).then(r => r.json()).then(pinta).catch(() => pinta(null));
 };
-const FERIA_HOME = () => FERIA_URL ? `<section class="cat fhome" id="fhome" hidden aria-labelledby="fh-h"><h2 id="fh-h">Novedades <span class="of">de la feria</span> 📖</h2><div class="libros" id="fh-l"></div><p style="margin-top:12px"><a class="btn" href="#feria">Ver toda la feria <b>→</b></a> <a href="#feria-publicar" style="color:#fff;font-weight:700;margin-left:10px">Publicar algo →</a></p></section>` : '';
+const FERIA_HOME = () => FERIA_URL ? `<section class="cat fhome" id="fhome" hidden aria-labelledby="fh-h"><h2 id="fh-h">Novedades <span class="of">de la feria</span></h2><div class="libros" id="fh-l"></div><p style="margin-top:12px"><a class="btn" href="#feria">Ver toda la feria <b>→</b></a> <a href="#feria-publicar" style="color:#fff;font-weight:700;margin-left:10px">Publicar algo →</a></p></section>` : '';
 const bindFeriaHome = () => { const s = document.getElementById('fhome'); if (!s) return; feriaPubs().then(all => { if (!all || !all.length) return; document.getElementById('fh-l').innerHTML = all.slice(0, 4).map(x => fCard(x, true)).join(''); s.hidden = false; }); };
 const fKey = n => sinT(String(n || '').replace(/\s*\([^)]*\)\s*$/, '').trim());
 const feriaCuenta = nombres => feriaPubs().then(all => { if (!all) return {}; const out = {}; nombres.forEach(n => { const k = fKey(n); const c = all.filter(x => fKey(x.mat) === k).length; if (c) out[n] = c; }); return out; });
@@ -2083,13 +2185,13 @@ const EXTRA = {
   compartir: {parent:'apunteca', t:'Compartí <span class="of">un apunte</span>', d:'Sumá tu material a la Apunteca: lo revisamos y te avisamos cuando esté publicado.', body:COMPARTIR},
   sumate: {parent:'centro', t:'Sumate <span class="of">al centro</span>', d:'El centro lo hacemos entre todos. Contanos quién sos y en qué te gustaría participar.', body:SUMATE},
   'nuevos-planes': {parent:'cursado', t:'Conocé <span class="of">los nuevos planes</span>', d:'El plan de estudios vigente de cada carrera. Tocá para descargarlo.', body:() => GRUPOS.map(([g,t]) => group(t, CAR.filter(c=>c.g===g).map(c=>({e:c.e, t:c.n, d:c.np[0]+(c.np[2]?' en PDF':' en la página de la facultad'), u:c.np[2]||c.np[1], b:'Descargar'})))).join('')},
-  inscripcion: {parent:'ingreso', t:'Clases <span class="of">de apoyo</span>', d:'Academia ABM: clases paralelas 100% gratuitas para vos.', body:formHTML},
-  cronograma: {parent:'ingreso', t:'Fechas <span class="of">de las clases</span>', d:'Del 18 de enero al 24 de febrero.', body:crono},
+  inscripcion: {parent:'ingreso', t:'Inscripción <span class="of">a las clases de apoyo</span>', d:'Academia ABM: clases de apoyo 100% gratuitas para vos.', body:formHTML},
+  cronograma: {parent:'ingreso', t:'Calendario <span class="of">de las clases de apoyo</span>', d:'Del 18 de enero al 24 de febrero.', body:crono},
   intensivo: {parent:'ingreso', t:'Intensivo <span class="of">Física y Química</span>', d:'Del 18 al 22 de enero de 2027.', body:() => INTENSIVO() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
-  paralelas: {parent:'ingreso', t:'Clases paralelas <span class="of">de apoyo</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
+  paralelas: {parent:'ingreso', t:'Clases <span class="of">paralelas</span>', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero de 2027.', body:() => PARALELAS() + `<p><a class="btn" href="#inscripcion">Inscribirme</a></p>`},
   mapa: {parent:'vida', t:'Mapa <span class="of">de la facu</span>', d:'Buscá tu aula y mirá dónde queda en los planos de Ciudad Universitaria.', body:MAPA},
   preguntas: {parent:'ingreso', t:'Preguntas <span class="of">frecuentes</span>', d:'Lo que más nos preguntan los ingresantes, respondido en corto.', body:PREGUNTAS},
-  'no-encontrada': {t:'Esta página <span class="of">no existe</span>', d:'Puede que el link esté mal escrito o que la página se haya movido. Buscá lo que necesitás o elegí una sección.', body:() => `<div class="sbox hsearch nf"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div><nav class="portal" aria-label="Secciones" style="margin-top:24px">${ORDER.map((k, i) => tile(k, i === 0)).join('')}</nav>`},
+  'no-encontrada': {t:'Esta página <span class="of">no existe</span>', d:'Puede que el link esté mal escrito o que la página se haya movido. Buscá lo que necesitás o elegí una sección.', body:() => `<div class="sbox hsearch nf"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div><nav class="portal" aria-label="Secciones" style="margin-top:24px">${ORDER.map((k, i) => tile(k, i === 0)).join('')}</nav>`},
   contactos: {parent:'tramites', t:'Contactos <span class="of">de la facu</span>', d:'Mails, teléfonos y horarios de las oficinas que más vas a necesitar.', body:CONTACTOS_HTML},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
@@ -2154,7 +2256,7 @@ const pintaRes = (q, box) => { const r = buscar(q); box.innerHTML = !q.trim() ? 
 const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','preguntas','ayuda','cronograma'], cursado:['carreras','que-puedo-cursar','apunteca','intensivos-verano','nuevos-planes'], tramites:['becas-unc','contactos'], vida:['mapa','imprenta','fotocopiadora','feria','feria-publicar','tarjeta','bicicletero','deportes'], centro:['sumate']};
 const menuInit = () => {
   const btn = document.getElementById('mbtn'), m = document.getElementById('menu'), q = document.getElementById('mq'), res = document.getElementById('mres');
-  document.getElementById('mgrid').innerHTML = ORDER.map(k => `<div class="mg"><h4><a href="#${k}">${SE[k] || ''} ${sinHTML(S[k].t)}</a></h4>${(MENU_SUB[k] || []).filter(x => EXTRA[x] || S[x]).map(x => `<a class="sub" href="#${x}">${sinHTML((EXTRA[x] || S[x]).t)}</a>`).join('')}</div>`).join('') + `<div class="mg"><h4><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">📸 Contactanos</a></h4><a class="sub" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram</a></div>`;
+  document.getElementById('mgrid').innerHTML = ORDER.map(k => `<div class="mg"><h4><a href="#${k}">${sinHTML(S[k].t)}</a></h4>${(MENU_SUB[k] || []).filter(x => EXTRA[x] || S[x]).map(x => `<a class="sub" href="#${x}">${sinHTML((EXTRA[x] || S[x]).t)}</a>`).join('')}</div>`).join('') + `<div class="mg"><h4><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Contactanos</a></h4><a class="sub" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram</a></div>`;
   const abrir = v => { m.hidden = !v; btn.setAttribute('aria-expanded', v); btn.textContent = v ? '✕ Cerrar' : '☰ Menú'; if (v) setTimeout(() => q.focus(), 30); };
   btn.onclick = () => abrir(m.hidden);
   m.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
@@ -2174,12 +2276,12 @@ const bindHSearch = () => { const q = document.getElementById('hq'); if (q) q.on
 let _momU = new Set();
 const ORDEN_CUR = ['cursado','tramites','vida','ingreso','centro'];
 const perfil = () => { try { const v = localStorage.getItem('abm-perfil'); return v === 'ing' || v === 'cur' ? v : ''; } catch (e) { return ''; } };
-const PUERTAS = pf => `<div class="puertas${pf ? ' elegida' : ''}" role="group" aria-label="¿Quién sos?">${[['ing','✍️','Soy ingresante 2027','Inscripción, cronograma y grupo oficial'],['cur','🎓','Ya curso','Tu carrera, apuntes, mesas y becas']].map(([k, e, t, d]) => `<button type="button" data-p="${k}" aria-pressed="${pf === k}"><span class="pe" aria-hidden="true">${e}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`;
+const PUERTAS = pf => `<div class="puertas${pf ? ' elegida' : ''}" role="group" aria-label="¿Quién sos?">${[['ing','pen','Soy ingresante 2027','Inscripción, cronograma y grupo oficial'],['cur','cap','Ya curso','Tu carrera, apuntes, mesas y becas']].map(([k, e, t, d]) => `<button type="button" data-p="${k}" aria-pressed="${pf === k}"><span class="pe" aria-hidden="true">${svgI(I_ICO[e])}</span><span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>`;
 // Accesos del momento: cambian solos según el perfil y la fecha
 const MOMENTO = pf => { const hoy = hoyISO(), verano = hoy <= '2027-02-24';
   if (pf === 'ing') return verano ? [
     {e:'✍️', t:'Inscribite a las clases de apoyo', d:'Academia ABM: gratuitas, presenciales y virtuales.', u:'#inscripcion', b:'Inscribirme', hi:1},
-    {e:'📅', t:'Fechas de las clases', d:'Intensivo de Física y Química y clases paralelas.', u:'#cronograma', b:'Ver fechas'},
+    {e:'📅', t:'Calendario de las clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#cronograma', b:'Ver fechas'},
     {e:'💬', t:'Grupo oficial Ingreso 2027', d:'El único medio oficial del centro para ingresantes.', u:'https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu', b:'Unirme'}] : [
     {e:'🎓', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras', b:'Ver', hi:1},
     {e:'📚', t:'Apunteca', d:'Apuntes de cada materia.', u:'#apunteca', b:'Buscar apuntes'},
@@ -2208,8 +2310,8 @@ const route = () => {
   if (k === 'falta') return;
   const ck = k.startsWith('carrera-') && CAR.find(c => 'carrera-'+c.k === k);
   if (ck) {
-    head.parentElement.classList.add('sub'); document.querySelector('main').classList.toggle('claro', !OSCURO());
-    head.innerHTML = `${migas('carreras', ck.n)}<h1>${ck.n} <span class="emo" aria-hidden="true">🎓</span></h1><p>${ck.d}</p><span class="hero-ico" aria-hidden="true">${svgI(EMO_ICO[ck.e] || 'graduation-cap')}</span>${btnCompartir('carrera-' + ck.k)}<div class="facts"><span>${ck.ti}</span>${ck.dur?`<span>${ck.dur}</span>`:''}${ck.pl?`<span>${ck.pl}</span>`:''}</div>`;
+    head.parentElement.classList.add('sub'); head.classList.remove('home', 'con-cuenta'); document.querySelector('main').classList.toggle('claro', !OSCURO());
+    head.innerHTML = `${migas('carreras', ck.n)}<h1>${ck.n}</h1><p>${ck.d}</p><span class="hero-ico" aria-hidden="true">${svgI(EMO_ICO[ck.e] || 'graduation-cap')}</span>${btnCompartir('carrera-' + ck.k)}<div class="facts"><span>${ck.ti}</span>${ck.dur?`<span>${ck.dur}</span>`:''}${ck.pl?`<span>${ck.pl}</span>`:''}</div>`;
     body.innerHTML = carPage(ck); bindCompartirLink(); contar('#' + k, ck.n);
     window.scrollTo(0,0); return;
   }
@@ -2217,9 +2319,9 @@ const route = () => {
   if (s) contar('#' + k, sinHTML(s.t));
   if (s) {
     const back = migas(k);
-    head.parentElement.classList.add('sub'); document.querySelector('main').classList.toggle('claro', !OSCURO());
+    head.parentElement.classList.add('sub'); head.classList.remove('home', 'con-cuenta'); document.querySelector('main').classList.toggle('claro', !OSCURO());
     let rk = k; for (let i = 0; i < 4 && !ORDER.includes(rk); i++) rk = (S[rk] || EXTRA[rk] || {}).parent || 'inicio';
-    head.innerHTML = `${back}<h1>${s.t} <span class="emo" aria-hidden="true">${SE[k]||SE_EXTRA[k]||''}</span></h1><p>${s.d}</p>${btnCompartir(k)}<span class="hero-ico" aria-hidden="true">${svgI(SEC_ICO[k] || SEC_ICO[rk] || 'graduation-cap')}</span>`;
+    head.innerHTML = `${back}<h1>${s.t}</h1><p>${s.d}</p>${btnCompartir(k)}<span class="hero-ico" aria-hidden="true">${svgI(SEC_ICO[k] || SEC_ICO[rk] || 'graduation-cap')}</span>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
     bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch();
@@ -2227,9 +2329,9 @@ const route = () => {
     head.parentElement.classList.remove('sub'); document.querySelector('main').classList.remove('claro');
     const pf = perfil(), mom = MOMENTO(pf); _momU = new Set(mom.map(c => c.u));
     const orden = pf === 'cur' ? ORDEN_CUR : ORDER;
-    head.innerHTML = `<h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span> <span class="emo" aria-hidden="true">💙</span></h1><p class="hp">Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="🔎 ¿Qué estás buscando? Ej: boleto, equivalencias, Guaraní" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div><div class="ult" id="ult"></div></div>${PUERTAS(pf)}${mom.length ? `<div class="mom">${mom.map(momItem).join('')}</div>` : ''}`;
-    body.innerHTML = `${HOME_TOP()}${AGENDA_HTML()}${pf !== 'ing' ? MESAS() : ''}<section class="secs" aria-labelledby="sx-h"><h2 id="sx-h">Todas <span class="of">las secciones</span></h2><nav class="portal" aria-label="Secciones">${orden.map((k, i) => tile(k, i === 0)).join('')}</nav></section>${FERIA_HOME()}<div class="centro">${QUIENES}<a class="join" href="#sumate"><div><span class="k">🤝🏼 Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a></div>`;
-    const qs = document.querySelector('.centro .qs'); if (qs) { qs.insertAdjacentHTML('beforeend', '<button class="qs-mas" type="button">Leer más</button>'); qs.querySelector('.qs-mas').onclick = () => qs.classList.add('abierto'); }
+    const cta = CUENTA(); head.classList.toggle('home', true); head.classList.toggle('con-cuenta', !!cta);
+    head.innerHTML = `<div class="h-izq"><h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span></h1><p class="hp">Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div><div class="ult" id="ult"></div></div>${PUERTAS(pf)}${mom.length ? `<div class="mom">${mom.map(momItem).join('')}</div>` : ''}</div>${cta}`;
+    body.innerHTML = `${HOME_TOP()}${AGENDA_HTML()}${pf !== 'ing' ? MESAS() : ''}<section class="secs" aria-labelledby="sx-h"><h2 id="sx-h">Todas <span class="of">las secciones</span></h2><nav class="portal" aria-label="Secciones">${orden.map((k, i) => tile(k, i === 0)).join('')}</nav></section>${FERIA_HOME()}<div class="centro">${QUIENES_CORTO}<a class="join" href="#sumate"><div><span class="k">Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a></div>`;
     document.querySelectorAll('.puertas button').forEach(b => b.onclick = () => { const v = b.dataset.p; try { localStorage.setItem('abm-perfil', v === perfil() ? '' : v); } catch (e) {} route(); });
     bindHSearch(); bindAgenda(); bindFeriaHome(); bindNovedades();
   }
@@ -2238,6 +2340,7 @@ const route = () => {
 addEventListener('hashchange', route);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { const m = document.querySelector('main'); if (m && head.parentElement.classList.contains('sub')) m.classList.toggle('claro', !OSCURO()); });
 menuInit();
+{ const f = document.getElementById('fact'), d = new Date(document.lastModified); if (f) { if (isNaN(d)) f.parentElement.hidden = true; else f.textContent = d.toLocaleDateString('es-AR', {day:'2-digit', month:'2-digit', year:'numeric'}); } }
 route();
 }
 </script>

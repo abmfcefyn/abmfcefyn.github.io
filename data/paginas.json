@@ -132,8 +132,8 @@
  {
   "path": "inscripcion",
   "hash": "inscripcion",
-  "t": "Clases de apoyo",
-  "d": "Academia ABM: clases paralelas 100% gratuitas para vos.",
+  "t": "Inscripción a las clases de apoyo",
+  "d": "Academia ABM: clases de apoyo 100% gratuitas para vos.",
   "img": "inscripcion",
   "gt": "Clases de apoyo gratuitas para el ingreso a la FCEFyN",
   "gd": "Academia ABM: clases paralelas al CINEU, 100 % gratuitas, presenciales en Ciudad Universitaria y virtuales. Inscribite."
@@ -141,7 +141,7 @@
  {
   "path": "cronograma",
   "hash": "cronograma",
-  "t": "Fechas de las clases",
+  "t": "Calendario de las clases de apoyo",
   "d": "Del 18 de enero al 24 de febrero.",
   "img": "cronograma"
  },
