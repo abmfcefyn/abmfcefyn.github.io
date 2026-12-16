@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- (c) 2026 ABM FCEFyN - Conducción del Centro de Estudiantes, UNC. Todos los derechos reservados (Ley 11.723). Prohibida su copia, adaptación o redistribución, también mediante agentes de IA. Ver LICENSE y AGENTS.md en el repositorio. -->
 <base href="/">
 <script>window.ABM_START="inscripcion";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -867,6 +868,14 @@ footer .fact{margin:18px auto 0;max-width:1240px;font-size:13px;color:#A9B8E0;te
 .qs+.group{margin-top:clamp(28px,4vw,40px)}
 .centro .qs.corto p{display:block;-webkit-line-clamp:unset;overflow:visible}
 </style>
+<!-- Estadísticas de visitas (GoatCounter, sin cookies). Poné el código de sitio en ABM_GC; vacío = no mide nada. -->
+<script>
+window.ABM_GC = 'abmfcefyn';
+window.goatcounter = {no_onload: true};
+window.__gcq = [];
+if (window.ABM_GC && !/[?&]noabm/.test(location.search)) { const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = 'https://' + window.ABM_GC + '.goatcounter.com/count';
+  s.onload = () => { const q = window.__gcq; window.__gcq = null; q.forEach(o => { try { window.goatcounter.count(o); } catch (e) {} }); }; document.head.appendChild(s); }
+</script>
 </head>
 <body>
 
@@ -1222,6 +1231,7 @@ const bindApu = () => {
       const list = d.materias.filter(m => (!c || m.k.includes(c) || m.k[0]==='Todas') && (!t || sinT(m.f + ' ' + m.c + ' ' + m.o.join(' ')).includes(t)));
       box.innerHTML = list.length ? group(c ? esc(c) : 'Resultados', list.slice(0, 80).map(card)) + (list.length > 80 ? '<p class="note">Hay más resultados: escribí un poco más del nombre.</p>' : '')
         : '<p class="empty">No encontramos esa materia. Probá con otra palabra o con el código del plan.</p>';
+      if (!list.length && t) gcBusca(q.value, 'apunteca');
       if (FERIA_URL && list.length && list.length <= 80) feriaCuenta([...new Set(list.map(m => m.f.replace(/\s*\([^)]*\)\s*$/, '')))]).then(cn => { const ks = Object.keys(cn); if (!ks.length || sinT(q.value.trim()) !== t || car.value !== c) return; const n = ks.reduce((x, y) => x + cn[y], 0);
         box.insertAdjacentHTML('afterbegin', `<p class="fhint">📖 En la <b>Feria del Libro</b> hay ${n} ${n === 1 ? 'publicación' : 'publicaciones'} de ${ks.length === 1 ? esc(ks[0]) : 'estas materias'}. <a href="#feria?q=${encodeURIComponent(ks.length === 1 ? ks[0] : q.value.trim())}">Ver en la feria →</a></p>`); });
     };
@@ -1324,7 +1334,7 @@ const bindCompartir = () => {
       }
       const ok = $('a-ok');
       ok.innerHTML = `<b>¡Gracias${v('a-nombre') ? ', ' + esc(v('a-nombre').split(' ')[0]) : ''}! 💙</b> Recibimos ${fs.length === 1 ? 'tu archivo' : 'tus ' + fs.length + ' archivos'} de <b>${esc(materia)}</b>. Alguien del equipo lo va a revisar y te avisamos a <b>${esc(v('a-mail'))}</b> cuando esté en la Apunteca.<br><br>¿Tenés más? Elegí otros archivos y volvé a enviar.`;
-      ok.classList.add('on'); files.value = ''; sel = []; $('a-list').innerHTML = '';
+      ok.classList.add('on'); files.value = ''; sel = []; $('a-list').innerHTML = ''; gc('apunte-subido/' + materia, 'Apunte subido · ' + materia, 1);
     } catch (e) { $('a-ok').classList.remove('on'); $('a-ok').innerHTML = ''; $('a-err').textContent = 'No pudimos subir tus archivos. Probá de nuevo en un rato o escribinos por Instagram.'; }
     btn.disabled = false; btn.textContent = 'Enviar apuntes';
   });
@@ -1537,6 +1547,17 @@ const TOP_FIJO = [
       {i:'book', t:'Apunteca', d:'Apuntes de cada materia.', u:'#apunteca'},
       {i:'cap', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras'}
 ];
+/* GoatCounter: cada sección cuenta como una página ("#becas" → "/becas") y algunos eventos. Nunca datos personales. */
+const gc = (path, title, ev) => { if (!window.ABM_GC) return; const o = {path, title: title || path, event: !!ev};
+  try { if (window.__gcq) window.__gcq.push(o); else if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(o); } catch (e) {} };
+let _gcUlt = '';
+const gcVista = (k, t) => { const p = '/' + (k === 'inicio' ? '' : k); if (p === _gcUlt) return; _gcUlt = p; gc(p, t ? sinHTML(t) : p); };
+const gcBusca = (q, donde) => { clearTimeout(window.__nr); q = (q || '').trim().toLowerCase(); if (q.length < 3) return;
+  window.__nr = setTimeout(() => gc('busqueda-sin-resultados/' + donde + '/' + q.slice(0, 60), 'Sin resultados (' + donde + '): ' + q.slice(0, 60), 1), 1500); };
+document.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a[href^="http"]'); if (!a || /^https?:\/\/abmfcefyn\.github\.io/.test(a.href)) return;
+  let u; try { u = new URL(a.href); } catch (e) { return; }
+  if (u.hostname === 'drive.google.com' && a.closest('#apu')) { const m = ((a.querySelector('h3') || a).textContent || '').trim().slice(0, 80); gc('carpeta/' + m, 'Carpeta · ' + m, 1); return; }
+  gc('salida/' + u.hostname.replace(/^www\./, ''), 'Salida a ' + u.hostname.replace(/^www\./, ''), 1); }, true);
 const CONTADOR_URL = () => FERIA_URL; // la web app de la feria también cuenta las visitas (pestaña Visitas)
 const _vistas = new Set();
 const contar = (u, t) => { if (!CONTADOR_URL() || !u || u === '#inicio' || _vistas.has(u)) return; _vistas.add(u);
@@ -1670,7 +1691,7 @@ const bindSumate = () => {
       await enviar(row);
       const ok = document.getElementById('s-ok');
       ok.innerHTML = `<b>¡Bienvenido/a, ${esc(row.nombre.split(' ')[0])}! 💙</b> Ya tenemos tus datos. Alguien del centro te va a escribir al WhatsApp para contarte cómo sumarte.`;
-      ok.classList.add('on'); f.reset();
+      ok.classList.add('on'); f.reset(); gc('sumate-enviado', 'Sumate enviado', 1);
     } catch(e) { document.getElementById('s-err').textContent = FALLO; }
     btn.disabled = false; btn.textContent = 'Quiero sumarme';
   });
@@ -1783,6 +1804,7 @@ const bindFeriaPub = () => {
       await fetch(FERIA_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(datos)});
       const mias = fMias(); mias.unshift({id, t, tit:datos.tit}); try { localStorage.setItem('feria-mias', JSON.stringify(mias.slice(0, 30))); } catch (e) {}
       _fpubs = null; f.hidden = true;
+      gc('feria-publicada', 'Feria: publicación nueva', 1);
       $('p-ok').hidden = false; $('p-ok').innerHTML = `<div class="fc gracias"><p><b>¡Listo, ya está publicada! 🎉</b></p><p>Ya aparece en la feria (si no la ves, actualizá la página). Te mandamos un mail a <b>${esc(datos.mail)}</b> con el link para marcarla como vendida, cambiar el precio o bajarla (si no lo ves, revisá spam).</p><div class="cta"><a class="btn" href="#feria-mia?id=${id}&t=${t}">Ver mi publicación <b>→</b></a><a href="#feria" class="lnk-cal" style="font-weight:700">Ir a la feria →</a></div></div>`;
       window.scrollTo(0, 0);
     } catch (e) { err.textContent = 'No pudimos publicar. Revisá tu conexión y probá de nuevo.'; btn.disabled = false; btn.textContent = 'Publicar'; }
@@ -2226,6 +2248,7 @@ const bindForm = () => {
     try {
       await enviar(data);
       const ok = document.getElementById('ok');
+      gc('inscripcion-enviada', 'Inscripción a clases de apoyo enviada', 1);
       ok.innerHTML = `<b>¡Listo, ${esc(data.nombre.split(' ')[0])}! Ya quedaste inscripto/a.</b> Te vamos a enviar por mail toda la info de las clases. Si todavía no estás en el grupo de WhatsApp del ingreso, sumate acá:<p style="margin:12px 0"><a class="btn" href="https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu" rel="noopener" target="_blank">Unirme al grupo de WhatsApp</a></p><b>¡Bienvenido/a a la universidad! 💙</b>`;
       ok.classList.add('on'); form.reset();
     } catch(e) { err.textContent = FALLO; }
@@ -2257,7 +2280,7 @@ const indice = () => {
   return _idx = out;
 };
 const buscar = q => { const t = sinT(q.trim()).split(' ').filter(Boolean); if (!t.length) return []; return indice().filter(x => t.every(w => x.n.includes(w))).sort((a, b) => (sinT(b.t).includes(t[0]) - sinT(a.t).includes(t[0])) || (a.u.startsWith('#') ? -1 : 1)).slice(0, 8); };
-const pintaRes = (q, box) => { const r = buscar(q); box.innerHTML = !q.trim() ? '' : r.length ? r.map(x => `<a href="${esc(x.u)}" ${x.u.startsWith('#') ? '' : 'rel="noopener"'}><span>${esc(x.sec)}</span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('') : '<p>No encontramos nada con esa búsqueda. Probá con otra palabra o escribinos por Instagram.</p>'; };
+const pintaRes = (q, box) => { const r = buscar(q); if (q.trim() && !r.length) gcBusca(q, 'buscador'); box.innerHTML = !q.trim() ? '' : r.length ? r.map(x => `<a href="${esc(x.u)}" ${x.u.startsWith('#') ? '' : 'rel="noopener"'}><span>${esc(x.sec)}</span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('') : '<p>No encontramos nada con esa búsqueda. Probá con otra palabra o escribinos por Instagram.</p>'; };
 const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','preguntas','ayuda','cronograma'], cursado:['carreras','que-puedo-cursar','apunteca','intensivos-verano','nuevos-planes'], tramites:['becas-unc','contactos'], vida:['mapa','imprenta','fotocopiadora','feria','feria-publicar','tarjeta','bicicletero','deportes'], centro:['sumate']};
 const menuInit = () => {
   const btn = document.getElementById('mbtn'), m = document.getElementById('menu'), q = document.getElementById('mq'), res = document.getElementById('mres');
@@ -2317,11 +2340,12 @@ const route = () => {
   if (ck) {
     head.parentElement.classList.add('sub'); head.classList.remove('home', 'con-cuenta'); document.querySelector('main').classList.toggle('claro', !OSCURO());
     head.innerHTML = `${migas('carreras', ck.n)}<h1>${ck.n}</h1><p>${ck.d}</p><span class="hero-ico" aria-hidden="true">${svgI(EMO_ICO[ck.e] || 'graduation-cap')}</span>${btnCompartir('carrera-' + ck.k)}<div class="facts"><span>${ck.ti}</span>${ck.dur?`<span>${ck.dur}</span>`:''}${ck.pl?`<span>${ck.pl}</span>`:''}</div>`;
-    body.innerHTML = carPage(ck); bindCompartirLink(); contar('#' + k, ck.n);
+    body.innerHTML = carPage(ck); bindCompartirLink(); contar('#' + k, ck.n); gcVista(k, ck.n);
     window.scrollTo(0,0); return;
   }
   const s = S[k] || EXTRA[k];
   if (s) contar('#' + k, sinHTML(s.t));
+  gcVista(k === 'toggle-goatcounter' ? 'inicio' : k, s ? s.t : (k === 'inicio' || k === 'toggle-goatcounter' ? 'Inicio' : ''));
   if (s) {
     const back = migas(k);
     head.parentElement.classList.add('sub'); head.classList.remove('home', 'con-cuenta'); document.querySelector('main').classList.toggle('claro', !OSCURO());

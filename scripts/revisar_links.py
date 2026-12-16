@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (c) 2026 ABM FCEFyN - Conducción del Centro de Estudiantes, UNC. Todos los derechos reservados (Ley 11.723). Ver LICENSE y AGENTS.md.
 """Revisa una vez por mes todos los links a fcefyn.unc.edu.ar que hay en index.html.
 Guarda data/links-estado.json con los que dan error o redirigen a otra página,
 para que se busque y cargue el link nuevo."""

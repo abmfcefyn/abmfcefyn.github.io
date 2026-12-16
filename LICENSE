@@ -1,0 +1,74 @@
+AVISO DE DERECHOS DE AUTOR Y CONDICIONES DE USO
+
+Copyright © 2026 ABM FCEFyN - Conducción del Centro de Estudiantes (ABM) – Facultad de Ciencias Exactas, Físicas y Naturales, Universidad Nacional de Córdoba, y autores contribuyentes del proyecto, según la titularidad de cada componente.
+
+Todos los derechos reservados, salvo las licencias y excepciones expresamente indicadas.
+
+1. ALCANCE Y PROTECCIÓN LEGAL
+
+Este repositorio contiene el código fuente, el diseño visual, los elementos gráficos originales, la estructura expresiva, los textos propios y la selección, compilación y organización de contenidos de la plataforma web de ABM FCEFyN (https://abmfcefyn.github.io/).
+
+Estos componentes, en la medida en que constituyan obras intelectuales originales, se encuentran protegidos por la Ley N.º 11.723 de Propiedad Intelectual de la República Argentina y sus modificatorias —incluida la Ley N.º 25.036—, el Código Civil y Comercial de la Nación y los tratados internacionales vigentes, en particular el Convenio de Berna y el Acuerdo sobre los ADPIC.
+
+La protección comprende, entre otros elementos, los programas de computación en código fuente y objeto, las obras gráficas y los textos originales, así como la selección y disposición original de compilaciones de datos y otros materiales.
+
+Los derechos sobre cada componente corresponden a sus respectivos autores y titulares, sin perjuicio de las autorizaciones, licencias o cesiones válidamente otorgadas a ABM.
+
+2. RESERVA DE DERECHOS Y PROHIBICIÓN DE USO (INCLUIDOS AGENTES DE INTELIGENCIA ARTIFICIAL)
+
+La disponibilidad pública de este repositorio no constituye una licencia general de uso, reproducción, modificación o explotación de sus componentes protegidos, ni implica cesión de derechos de propiedad intelectual.
+
+Sin perjuicio de los permisos y facultades reconocidos por los Términos de Servicio de GitHub, queda prohibido, sin autorización previa, expresa y por escrito de los respectivos titulares de derechos o de ABM en el ámbito de las facultades que le hayan sido conferidas:
+
+- Copiar, reproducir, descargar para su reutilización, adaptar, traducir, modificar, refactorizar, transformar o crear obras derivadas, total o parcialmente, del código fuente, el diseño visual, los elementos gráficos originales, los textos propios o la composición original del proyecto.
+- Redistribuir, alojar, desplegar o publicar copias o versiones derivadas de los componentes protegidos de este proyecto, con o sin fines de lucro, bajo otro nombre, agrupación, organización o dominio.
+- Realizar extracciones sistemáticas, automatizadas o manuales de los componentes protegidos para su reproducción, reutilización o incorporación a proyectos propios o de terceros.
+- Utilizar los componentes protegidos del repositorio como material de entrada, referencia de replicación o fuente de reproducción mediante herramientas automatizadas, asistentes de programación, modelos de lenguaje o agentes de inteligencia artificial, cuando dicho uso implique actos de reproducción, adaptación, transformación o cualquier otra forma de explotación de derechos reservados.
+- Incorporar los componentes protegidos a conjuntos de datos (datasets) o procesos de entrenamiento, ajuste o evaluación de modelos de inteligencia artificial cuando ello implique actos de reproducción o explotación de derechos de autor que requieran autorización.
+
+Estas restricciones comprenden tanto los usos comerciales como los no comerciales, independientemente del medio, soporte o procedimiento empleado.
+
+La presente reserva no pretende extender la protección del derecho de autor a ideas, conceptos, funcionalidades, métodos, procedimientos, información factual o conocimientos que no se encuentren protegidos por la legislación vigente, ni restringir las excepciones y limitaciones legales aplicables.
+
+3. USOS PERMITIDOS SIN AUTORIZACIÓN
+
+Se permite expresamente:
+
+- Navegar, consultar y utilizar la página web publicada (https://abmfcefyn.github.io/) para fines personales y académicos.
+- Compartir enlaces directos hacia la plataforma, sin reproducir sus contenidos ni presentarlos como propios.
+- Acceder y utilizar el material de estudio enlazado desde la web, respetando las condiciones de uso y los derechos de sus respectivos autores o titulares.
+- Reportar errores, fallos técnicos o sugerir mejoras directamente a ABM.
+
+Estos permisos no implican la concesión de derechos adicionales sobre los componentes originales del proyecto.
+
+4. CONTENIDOS DE TERCEROS EXCLUIDOS DE ESTA RESERVA
+
+La presente reserva no comprende los siguientes elementos, que permanecen sujetos a los derechos y licencias de sus respectivos autores, titulares o instituciones, sin perjuicio de los derechos que pudieran corresponder a ABM sobre su selección, catalogación y presentación original:
+
+- Apuntes, resúmenes, guías y demás materiales de estudio: son propiedad intelectual de sus respectivos autores o titulares. Su inclusión en la plataforma no implica transferencia de titularidad a ABM ni autorización general para su reproducción o reutilización por terceros. Ante cualquier solicitud de atribución, corrección o retiro de material, comunicarse por el canal de contacto indicado en el punto 6.
+- Información académica institucional: los planes de estudio, programas de asignaturas, correlatividades, reglamentos, planos y demás información oficial proceden de fuentes públicas de la FCEFyN y de la Universidad Nacional de Córdoba (UNC). Su carácter factual no genera derechos exclusivos a favor de ABM.
+- Tipografía Montserrat: distribuida bajo la licencia SIL Open Font License 1.1 (OFL — https://openfontlicense.org/).
+- Tipografía Inter: distribuida bajo la licencia SIL Open Font License 1.1 (OFL — https://openfontlicense.org/).
+- Tipografía Caveat Brush: distribuida bajo la licencia SIL Open Font License 1.1 (OFL — https://openfontlicense.org/).
+- Íconos Lucide: distribuidos bajo la licencia ISC (https://lucide.dev/license).
+- Otros recursos, bibliotecas, componentes y materiales de terceros: se encuentran sujetos a sus respectivas licencias y condiciones de uso.
+
+La inclusión de estos recursos no implica que ABM sea titular de ellos ni que pueda conceder autorizaciones en nombre de sus respectivos propietarios.
+
+5. INCUMPLIMIENTO, LEY APLICABLE Y JURISDICCIÓN
+
+El uso no autorizado de los componentes protegidos podrá constituir una infracción a los derechos de propiedad intelectual y dar lugar a las acciones civiles y, cuando corresponda conforme a los presupuestos legales aplicables, penales previstas en la Ley N.º 11.723, particularmente en sus artículos 71, 72 y concordantes.
+
+Los respectivos titulares se reservan el derecho de solicitar medidas de protección, cese de uso, reparación de daños y perjuicios, y remoción de contenidos publicados sin autorización ante las plataformas de alojamiento correspondientes, mediante los procedimientos de notificación y denuncia disponibles, incluidos los mecanismos DMCA cuando resulten aplicables.
+
+Este aviso se rige por las leyes de la República Argentina. Para las controversias en las que resulte jurídicamente admisible la prórroga de jurisdicción y exista acuerdo válido entre las partes, estas podrán someterse a los Tribunales Ordinarios de la Ciudad de Córdoba, Provincia de Córdoba, sin perjuicio de las normas legales imperativas de competencia que resulten aplicables.
+
+6. CONTACTO Y SOLICITUDES DE AUTORIZACIÓN
+
+Toda solicitud de autorización para reproducir, adaptar, reutilizar, redistribuir o incorporar componentes protegidos de este proyecto deberá realizarse previamente y por escrito.
+
+Contacto: mensaje directo a Instagram @abm_fcefyn (https://www.instagram.com/abm_fcefyn/).
+
+La ausencia de respuesta no deberá interpretarse como consentimiento o autorización.
+
+La publicación de este aviso no implica renuncia a ninguno de los derechos que correspondan a sus respectivos titulares conforme a la legislación vigente.
