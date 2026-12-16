@@ -174,8 +174,17 @@
   "path": "imprenta",
   "hash": "imprenta",
   "t": "Imprenta del centro",
-  "d": "Tus apuntes impresos al costo, en 48 horas hábiles.",
+  "d": "Cotizá e imprimí tus apuntes al costo, listos en 48 horas hábiles.",
   "img": "imprenta"
+ },
+ {
+  "path": "pedido",
+  "hash": "pedido",
+  "t": "Seguí tu pedido",
+  "d": "Mirá en qué está tu pedido de la imprenta del centro.",
+  "img": "imprenta",
+  "gt": "Seguí tu pedido de la imprenta ABM FCEFyN",
+  "gd": "Consultá el estado de tu pedido de apuntes en la imprenta del Centro de Estudiantes."
  },
  {
   "path": "deportes",
