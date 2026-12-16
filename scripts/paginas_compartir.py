@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (c) 2026 ABM FCEFyN - Conducción del Centro de Estudiantes, UNC. Todos los derechos reservados (Ley 11.723). Ver LICENSE y AGENTS.md.
 """Genera una página real por sección (abmfcefyn.github.io/<seccion>/).
 
 Cada página es una copia de index.html que arranca directo en su sección

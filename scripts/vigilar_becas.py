@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# (c) 2026 ABM FCEFyN - Conducción del Centro de Estudiantes, UNC. Todos los derechos reservados (Ley 11.723). Ver LICENSE y AGENTS.md.
 """Revisa cada 15 días las páginas de Becas y oportunidades y anota cuáles cambiaron.
 Lo corre GitHub Actions (.github/workflows/vigilar-becas.yml) y guarda data/becas-estado.json,
 que la página usa para mostrar el aviso "Actualizado" y las nuevas convocatorias."""
