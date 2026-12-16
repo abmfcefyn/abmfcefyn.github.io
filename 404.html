@@ -1203,10 +1203,10 @@ const CAR = [
   np:['Plan 2025', ESC+'escuela-de-ingenieria-quimica/carrera-ingenieria-quimica/plan-de-estudios-2025/', D+'5208/Ing._Qu%C3%ADmica_Plan_de_estudio_2025.pdf'], op:['Plan 2005', ESC+'escuela-de-ingenieria-quimica/carrera-ingenieria-quimica/plan-de-estudios-2005/', D+'5762/archivo_16.pdf'],
   cor:D+'6294/Correlatividades_-_Ingenier%C3%ADa_Qu%C3%ADmica_2025.pdf', tra:D+'6283/Plan_de_transici%C3%B3n_Ing_Quimica_plan_nuevo.pdf', con:G+'1_go-POLheCyprv8TKTXy8oDGA0CQXM4E/view', eq:G+'1_FgUf2UTmgpQG5FjXWbs77dnWsp7-Y82/view', rs:'qui'},
  {k:'biologicas', g:'cs', e:'🧬🌿', n:'Ciencias Biológicas', ti:'Biólogo/a', dur:'5 años con tesina', d:'Evaluar y manejar ecosistemas y recursos naturales, áreas protegidas, plagas y especies, con laboratorio y salidas de campo.', web:ESC+'biologia/ciencias-biologicas/',
-  np:['Plan 2027', ESC+'biologia/ciencias-biologicas/plan-2027/'], op:['Plan 2015', ESC+'biologia/ciencias-biologicas/plan-2015/', D+'576/Ciencias_Biologicas_bxgf4em.pdf'],
+  np:['Plan 2027', ESC+'biologia/ciencias-biologicas/plan-2027/'], cor:'https://digesto.unc.edu.ar/bitstream/handle/123456789/644244/ANEXO%20I%20%20%281%29.pdf?sequence=2', cord:'Del plan 2027, aprobadas por el Consejo Directivo (Res. 667/2026).', op:['Plan 2015', ESC+'biologia/ciencias-biologicas/plan-2015/', D+'576/Ciencias_Biologicas_bxgf4em.pdf'],
   con:G+'1l-gzcqhpdvt90xaSUmHBRfiIagkngHwS/view', oeq:G+'1txXIyKPXQ1kK01TW_bcTEZgMDu7LQmYZ/view', rs:'bio'},
  {k:'profesorado-biologia', g:'cs', e:'🍎🔬', n:'Profesorado en Ciencias Biológicas', ti:'Profesor/a en Cs. Biológicas', dur:'4 años', d:'Docentes de nivel secundario y superior en Biología, con título supletorio para otras Ciencias Naturales.', web:ESC+'biologia/carrera-profesorado-en-ciencias-biologicas/',
-  np:['Plan 2027', ESC+'biologia/carrera-profesorado-en-ciencias-biologicas/plan-2027/'], op:['Plan 1990', ESC+'biologia/carrera-profesorado-en-ciencias-biologicas/profesorado-en-ciencias-biologicas-plan-90/', D+'575/archivo_90.pdf'],
+  np:['Plan 2027', ESC+'biologia/carrera-profesorado-en-ciencias-biologicas/plan-2027/'], cor:'https://digesto.unc.edu.ar/bitstream/handle/123456789/646705/Plan%20de%20Correlatividades%20PROFESORADO%20Biolog%c3%ada%20V3.0.docx.pdf?sequence=2', cord:'Del plan 2027, aprobadas por el Consejo Directivo (Res. 690/2026).', op:['Plan 1990', ESC+'biologia/carrera-profesorado-en-ciencias-biologicas/profesorado-en-ciencias-biologicas-plan-90/', D+'575/archivo_90.pdf'],
   con:G+'1sUfQ5h911N8M3mqmilxgD7eAppzSfobP/view', oeq:G+'11JZTy_R6t5-UkAjfhqBIG0grKRXEOGZD/view'},
  {k:'geologia', g:'cs', e:'🪨⛰️', n:'Ciencias Geológicas', ti:'Geólogo/a', d:'Minerales, rocas, fósiles, suelos y estructuras terrestres, aplicados a recursos naturales y riesgos geológicos. Incluye talleres de campo, PPS y trabajo final.', web:ESC+'escuela-de-geologia/carrera-ciencias-geologicas/',
   np:['Plan 2024', ESC+'escuela-de-geologia/carrera-ciencias-geologicas/plan-2024/', D+'4389/Plan_de_Estudios_2024_Ciencias_Geologicas_2_Belen_ver.pdf'], op:['Plan 2012', ESC+'escuela-de-geologia/carrera-ciencias-geologicas/plan-2012/', D+'5047/ANEXO_I_-RES_149-HCD-12.pdf'],
@@ -1228,8 +1228,8 @@ const carPage = c => {
   const two = !!c.op;
   const nuevo = [
     {i:'doc', t:two?'Plan de estudios '+c.np[0].slice(5):'Plan de estudios', d:c.np[2]?c.np[0]+' en PDF.':'Materias del '+c.np[0]+' en la página de la facultad.', u:c.np[2]||c.np[1], hi:1, b:'Descargar'},
-    (QPC_K.includes(c.k) || QPC_CAR[c.k]) && {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá tus materias y mirá qué podés cursar y rendir.', u:'#que-puedo-cursar?c='+(QPC_CAR[c.k] || c.k)},
-    c.cor && {i:'doc', t:'Correlativas', d:two?'De los dos planes, viejo y nuevo, en un solo documento.':'Qué necesitás aprobar para cursar cada materia.', u:c.cor},
+    QPC_K.includes(c.k) && {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá tus materias y mirá qué podés cursar y rendir.', u:'#que-puedo-cursar?c='+c.k},
+    c.cor && {i:'doc', t:'Correlativas', d:c.cord||(two?'De los dos planes, viejo y nuevo, en un solo documento.':'Qué necesitás aprobar para cursar cada materia.'), u:c.cor},
     c.tra && {i:'pen', t:'Plan de transición', d:'Cómo pasan tus materias del plan viejo al nuevo.', u:c.tra},
     c.eq && {i:'folder', t:'Equivalencias', d:'Equivalencias internas entre planes y carreras.', u:c.eq},
     two && {i:'doc', t:'Preguntas frecuentes', d:'Dudas comunes sobre los planes nuevos.', u:FAQ}
@@ -1237,6 +1237,7 @@ const carPage = c => {
   const viejo = two ? [
     {i:'doc', t:'Plan de estudios '+c.op[0].slice(5), d:c.op[2]?c.op[0]+' en PDF.':c.op[0]+' en la página de la facultad.', u:c.op[2]||c.op[1], hi:1, b:'Descargar'},
     c.con && {i:'cal', t:'Plan de contingencia 2027', d:'Cómo se cursan en 2027 las materias del plan viejo.', u:c.con},
+    QPC_OLD[c.k] && {e:'🧩', t:'¿Qué puedo cursar?', d:'Con las correlativas del '+c.op[0]+': marcá tus materias y mirá qué podés cursar y rendir.', u:'#que-puedo-cursar?c='+QPC_OLD[c.k]},
     QPC_V.includes(c.k) && {e:'🧩', t:'¿Qué se dicta en 2027?', d:'Marcá las materias que debés y mirá cuáles podés cursar y hasta cuándo rendir.', u:'#que-puedo-cursar?c='+c.k+'-viejo'},
     c.oeq && {i:'folder', t:'Equivalencias', d:'Equivalencias internas del plan viejo.', u:c.oeq}
   ].filter(Boolean) : [];
@@ -2305,18 +2306,19 @@ const renderAyuda = () => {
     <button type="button" class="ay-reset" data-reset="1">Empezar de nuevo</button>`;
 };
 /* ¿Qué puedo cursar? · data/correlativas-2025.json (plan 2025, transcripto de los PDF oficiales) */
-const QPC_K = ['aeroespacial','agrimensura','ambiental','biomedica','civil','computacion','electromecanica','electronica','industrial','mecanica','quimica','biologicas-2015','geologia-2012','constructor','sistemas-digitales','analisis-quimico'];
+const QPC_K = ['aeroespacial','agrimensura','ambiental','biomedica','civil','computacion','electromecanica','electronica','industrial','mecanica','quimica','biologicas','profesorado-biologia','biologicas-2015','geologia-2012','constructor','sistemas-digitales','analisis-quimico'];
 const QPC_V = ['aeroespacial','agrimensura','ambiental','biomedica','civil','computacion','electromecanica','electronica','industrial','mecanica','quimica'];
 let QPC_PV = null;
-const QPC_CAR = {'biologicas':'biologicas-2015','geologia':'geologia-2012'};
-const qpcNom = k => { const c = CAR.find(x => x.k === k || QPC_CAR[x.k] === k); return c ? c.n + (QPC_CAR[c.k] === k ? ' (plan ' + k.slice(-4) + ')' : ' (plan 2025)') : k; };
+const QPC_OLD = Object.assign(Object.create(null), {'biologicas':'biologicas-2015','geologia':'geologia-2012'});
+const QPC_PLAN = Object.assign(Object.create(null), {'biologicas':'2027','profesorado-biologia':'2027'});
+const qpcNom = k => { const c = CAR.find(x => x.k === k || QPC_OLD[x.k] === k); return c ? c.n + (QPC_OLD[c.k] === k ? ' (plan ' + k.slice(-4) + ')' : ' (plan ' + (QPC_PLAN[k] || '2025') + ')') : k; };
 let QPC_D = null;
 const QPC = () => `<section class="qpc" aria-label="¿Qué puedo cursar?">
   <div class="qpc-top"><p>Elegí tu carrera y marcá cómo vas con cada materia. Te mostramos qué podés cursar el próximo semestre y qué finales podés rendir. Se guarda solo en tu celu o compu.</p>
   <div class="search"><select id="qpc-car" aria-label="Carrera"><option value="">Elegí tu carrera</option><optgroup label="Plan nuevo y carreras con un solo plan">${QPC_K.map(k => `<option value="${k}">${qpcNom(k)}</option>`).join('')}</optgroup><optgroup label="Plan viejo de ingenierías: qué se dicta en 2027">${QPC_V.map(k => `<option value="${k}-viejo">${CAR.find(c => c.k === k).n} (plan viejo)</option>`).join('')}</optgroup></select></div></div>
   <div id="qpc-res" aria-live="polite"></div>
   <div id="qpc-list"></div>
-  <p class="note"><span class="pabm">⭐ PROYECTO ABM</span> Con la <b>Reforma Académica</b> (2022), que modificó el texto ordenado del Régimen de alumnos, también en Ciencias Naturales, tanto para <b>cursar</b> como para <b>rendir el final</b> de una materia alcanza con tener sus correlativas <b>regularizadas</b> (o aprobadas). Las materias del CINEU solo se aprueban. Correlativas tomadas de los documentos oficiales de cada carrera (plan 2025; Biológicas plan 2015; Geológicas plan 2012 con la adecuación 2022) (los encontrás en <a href="#carreras">Carreras</a>). Es una ayuda orientativa: ante cualquier diferencia vale lo que diga la facultad y SIU Guaraní. Si sos de plan viejo, revisá tu plan de transición.</p>
+  <p class="note"><span class="pabm">⭐ PROYECTO ABM</span> Con la <b>Reforma Académica</b> (2022), que modificó el texto ordenado del Régimen de alumnos, también en Ciencias Naturales, tanto para <b>cursar</b> como para <b>rendir el final</b> de una materia alcanza con tener sus correlativas <b>regularizadas</b> (o aprobadas). Las materias del CINEU solo se aprueban. Correlativas tomadas de los documentos oficiales de cada carrera (plan 2025; Biológicas y Profesorado plan 2027; Biológicas plan 2015; Geológicas plan 2012 con la adecuación 2022) (los encontrás en <a href="#carreras">Carreras</a>). Es una ayuda orientativa: ante cualquier diferencia vale lo que diga la facultad y SIU Guaraní. Si sos de plan viejo, revisá tu plan de transición.</p>
 </section>`;
 const bindQPC = () => {
   const sel = document.getElementById('qpc-car'); if (!sel) return;
@@ -2347,7 +2349,7 @@ const bindQPC = () => {
         : s === 'reg' ? (fa.length ? `<span class="qe no">Para rendir te falta ${m.f ? 'aprobar' : 'regularizar'}: ${fa.join(', ')}</span>` : '<span class="qe si">Podés rendir el final</span>')
         : (f.length ? `<span class="qe no">🔒 Te falta: ${f.join(', ')}</span>` : reqRaro(m) ? '<span class="qe no">Depende de un requisito especial</span>' : '<span class="qe si">Podés cursarla</span>');
       const id = 'q' + mats.indexOf(m);
-      return `<div class="qm${s ? ' s-' + s : ''}"><div class="qn"><b>${m.m}${m.s ? ` <small>· ${m.s}.º sem.</small>` : ''}</b>${est}${req(m)}</div>
+      return `<div class="qm${s ? ' s-' + s : ''}"><div class="qn"><b>${m.m}${m.s ? ` <small>· ${m.s === 'anual' ? 'anual' : m.s + '.º sem.'}</small>` : ''}</b>${est}${req(m)}</div>
         <div class="qb" role="radiogroup" aria-label="${m.m}">${ST.filter(v => !(m.a === 'CINEU' && v === 'reg')).map(v => `<label><input type="radio" name="${id}" value="${v}"${s === v ? ' checked' : ''} data-m="${mats.indexOf(m)}"><span>${LBL[v]}</span></label>`).join('')}</div></div>`;
     }).join('')}</div>`).join('');
     list.querySelectorAll('input').forEach(r => r.onchange = () => { const m = mats[+r.dataset.m]; if (r.value) st[m.m] = r.value; else delete st[m.m]; guarda(); const y = window.scrollY; pinta(); window.scrollTo(0, y); });
