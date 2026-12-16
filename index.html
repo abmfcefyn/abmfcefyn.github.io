@@ -1763,7 +1763,7 @@ const FOTO = () => `<div class="fc">
   <div class="cta"><a class="btn" href="mailto:abmfotocopiadora@gmail.com?subject=Impresi%C3%B3n%20-%20Fotocopiadora%20ABM">Enviá tu archivo acá <b>→</b></a><div><small>O escribinos a</small><div class="mail">abmfotocopiadora@gmail.com</div></div></div>
 </div>`;
 /* ===== Imprenta: cotizador y pedidos · web app en la cuenta abmfotocopiadora (imprenta-apps-script.txt) ===== */
-const IMP_URL = ''; // URL /exec de la web app de la imprenta. Vacía = se muestra el formulario viejo
+const IMP_URL = 'https://script.google.com/macros/s/AKfycbx47_GCun5BpEDsAZCljeMv0zPpl4Lc2Tlsh8TUW6tAaoguN6orjxkYTR89SiZN43XU/exec'; // URL /exec de la web app de la imprenta. Vacía = se muestra el formulario viejo
 let _foto = null;
 const fotoData = () => _foto || (_foto = fetch('data/fotocopias.json', {cache:'no-cache'}).then(r => r.json()).catch(e => { _foto = null; throw e; }));
 const pesos = n => '$' + Math.round(n).toLocaleString('es-AR');
