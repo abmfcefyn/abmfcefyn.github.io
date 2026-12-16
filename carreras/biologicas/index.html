@@ -867,6 +867,67 @@ footer .fact{margin:18px auto 0;max-width:1240px;font-size:13px;color:#A9B8E0;te
 .mesas .l.ya .yap{text-decoration:none}
 .qs+.group{margin-top:clamp(28px,4vw,40px)}
 .centro .qs.corto p{display:block;-webkit-line-clamp:unset;overflow:visible}
+/* Imprenta: cotizador y seguimiento */
+.imp{max-width:760px;display:grid;gap:18px}
+.imp-top{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}
+.imp-top p{margin:0;flex:1 1 320px}
+.imp-chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;text-decoration:none;color:var(--abm2)}
+.imp-b{display:grid;gap:14px}
+.imp-b h3{font:900 18px Montserrat,sans-serif;text-transform:uppercase;margin:0;padding-top:6px;border-top:1px solid var(--line)}
+.imp-b:first-child h3,#i-pre+.imp-b h3{border-top:0;padding-top:0}
+.imp-n{font-size:14px;color:var(--mute);margin:0}
+.lnk-b{background:none;border:0;padding:0;font:600 14px Inter,sans-serif;color:var(--abm2);text-decoration:underline;cursor:pointer}
+.imp-aviso{display:grid;gap:4px;padding:14px 16px;border-radius:12px;background:var(--sky);border-left:4px solid var(--or)}
+.imp-aviso details{margin-top:6px}
+.imp-aviso summary{cursor:pointer;font-weight:600;color:var(--abm2);font-size:14px}
+.imp-aviso ul{margin:8px 0;padding-left:18px;columns:2 240px;font-size:14px}
+.imp-aviso small{color:var(--mute)}
+.imp-ops{display:grid;gap:8px}
+.imp-ops label{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.imp-ops label:has(input:checked){border-color:var(--abm2);background:var(--sky)}
+.imp-ops span{flex:1;display:grid}.imp-ops small{color:var(--mute)}.imp-ops em{font-style:normal;font-weight:800}
+.imp-ej{max-width:160px}
+.imp-pres{padding:16px;border-radius:14px;background:var(--sky);display:grid;gap:8px}
+.imp-tot{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.imp-tot span{font-weight:700}
+.imp-tot b{font:900 clamp(26px,4vw,34px) Montserrat,sans-serif;color:var(--abm2);display:inline-block;transform-origin:right center}
+.imp-tot b.pop{animation:imp-pop .45s ease-out}
+@keyframes imp-pop{40%{transform:scale(1.08)}}
+.imp-det{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.imp-prev{display:grid;gap:8px}
+.imp-hojas{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}
+.imp-hojas canvas{flex:none;height:150px;width:auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);filter:grayscale(1);animation:imp-in .3s ease-out both}
+@keyframes imp-in{from{opacity:0;transform:translateY(6px)}}
+.imp-pago{display:grid;gap:8px;padding:14px 16px;border-radius:12px;border:1px dashed var(--abm2)}
+.imp-pago div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.imp-pago small{color:var(--mute);min-width:56px}
+.imp-pago b{font-size:18px}
+.btn.sec{background:transparent;color:var(--abm2);border:2px solid var(--abm2)}
+.imp-ok{text-align:center;padding:24px 18px;display:none;gap:8px}
+.imp-ok.on{display:grid;justify-items:center}
+.imp-ok h3{font:900 22px Montserrat,sans-serif;margin:0}
+.imp-num{font:800 20px Montserrat,sans-serif;letter-spacing:.04em;margin:0;color:var(--abm2)}
+.imp-acc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.imp-check{width:64px;height:64px;fill:none;stroke:#1F9D55;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.imp-check circle{stroke-dasharray:151;stroke-dashoffset:151;animation:imp-dib .4s ease-out forwards}
+.imp-check path{stroke-dasharray:36;stroke-dashoffset:36;animation:imp-dib .3s .3s ease-out forwards}
+.sin-anim .imp-check circle,.sin-anim .imp-check path{animation:none;stroke-dashoffset:0}
+@keyframes imp-dib{to{stroke-dashoffset:0}}
+.imp-h2{font:900 clamp(20px,2.6vw,26px) Montserrat,sans-serif;text-transform:uppercase;margin:12px 0 0}
+.imp-ped{display:grid;gap:6px;margin-top:16px;max-width:720px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.imp-ped p{margin:0}
+.imp-pasos{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:0}
+.imp-pasos li{position:relative;padding:0 0 18px 30px;color:var(--mute)}
+.imp-pasos li::before{content:'';position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
+.imp-pasos li:not(:last-child)::after{content:'';position:absolute;left:9px;top:22px;bottom:2px;width:2px;background:var(--line)}
+.imp-pasos li.hecho,.imp-pasos li.ahora{color:var(--ink)}
+.imp-pasos li.hecho::before{background:var(--abm2);border-color:var(--abm2)}
+.imp-pasos li.hecho::after{background:var(--abm2)}
+.imp-pasos li.ahora::before{border-color:var(--or);background:var(--or);box-shadow:0 0 0 4px color-mix(in srgb,var(--or) 25%,transparent)}
+.imp-pasos li.ahora span{font-weight:800}
+.imp-pasos small{display:block;color:var(--mute)}
+.imp-canc{padding:12px 14px;border-radius:10px;background:light-dark(#FDECEA,#3A1A1A)}
+@media (prefers-reduced-motion:reduce){.imp-hojas canvas,.imp-tot b.pop{animation:none}}
 </style>
 <!-- Estadísticas de visitas (GoatCounter, sin cookies). Poné el código de sitio en ABM_GC; vacío = no mide nada. -->
 <script>
@@ -1053,7 +1114,7 @@ tramites: {t:'Trámites <span class="of">y becas</span>', i:'stamp', d:'Becas, e
 vida: {t:'Vida <span class="of">en la facu</span>', i:'heart', d:'Servicios del centro, comedor, boleto, salud, deportes y el edificio.', body:() =>
   group('Servicios <span class="of">del centro</span>', [
     {i:'mail', e:'🖨️', t:'Fotocopiadora del centro', d:'10 hojas gratis por día para estudiantes de la FCEFyN. Enviá tu archivo por mail.', u:'#fotocopiadora', b:'Cómo funciona', hi:1},
-    {i:'print', t:'Imprenta: encargá tus apuntes', d:'Imprenta del centro: apuntes al costo, listos en 48 hs hábiles.', u:'#imprenta', b:'Hacer pedido'},
+    {i:'print', t:'Imprenta: cotizá tus apuntes', d:'Subí tu PDF, mirá el precio al instante y encargalo al costo.', u:'#imprenta', b:'Cotizar'},
     {e:'📖', t:'Feria del Libro digital', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', u:'#feria', b:'Entrar'},
     {e:'💳', t:'Tarjeta de descuentos ABM', d:'Descuentos en comercios para estudiantes de la FCEFyN.', u:'#tarjeta', b:'Cómo pedirla'},
     {i:'bag', t:'Tienda online ABM', d:'Bolsón, cuadernos y merch del centro.', u:'https://abmunc.empretienda.com.ar/'},
@@ -1702,13 +1763,242 @@ const FOTO = () => `<div class="fc">
   <p>Es una iniciativa que sostenemos desde 2024 porque creemos que es importante cuidar el bolsillo de cada estudiante y acompañarlo durante toda la carrera. 💙</p>
   <div class="cta"><a class="btn" href="mailto:abmfotocopiadora@gmail.com?subject=Impresi%C3%B3n%20-%20Fotocopiadora%20ABM">Enviá tu archivo acá <b>→</b></a><div><small>O escribinos a</small><div class="mail">abmfotocopiadora@gmail.com</div></div></div>
 </div>`;
-const IMPRENTA = () => `<div class="fc">
+/* ===== Imprenta: cotizador y pedidos · web app en la cuenta abmfotocopiadora (imprenta-apps-script.txt) ===== */
+const IMP_URL = ''; // URL /exec de la web app de la imprenta. Vacía = se muestra el formulario viejo
+let _foto = null;
+const fotoData = () => _foto || (_foto = fetch('data/fotocopias.json', {cache:'no-cache'}).then(r => r.json()).catch(e => { _foto = null; throw e; }));
+const pesos = n => '$' + Math.round(n).toLocaleString('es-AR');
+/* Misma cuenta que el servidor (cotizar_ en el Apps Script). p páginas, k por carilla, faz 1|2 */
+const cotizar = (cfg, o) => {
+  const C = Math.ceil, p = Math.max(1, o.p | 0), k = o.k || 1, faz = o.faz === 2 ? 2 : 1;
+  let c, h;
+  if (o.portada && p > 1) { const r = C((p - 1) / k); c = 1 + r; h = 1 + (faz === 2 ? C(r / 2) : r); }
+  else { c = C(p / k); h = faz === 2 ? C(c / 2) : c; }
+  let costo = c * cfg.insumos.copia_bn + h * cfg.insumos.hoja_a4, tomos = 1;
+  const esp = [];
+  if (o.anillado) {
+    tomos = C(h / cfg.max_hojas_tomo); const base = Math.floor(h / tomos), extra = h % tomos;
+    for (let i = 0; i < tomos; i++) { const ht = base + (i < extra ? 1 : 0), e = cfg.espirales.find(x => ht <= x[0]) || cfg.espirales[cfg.espirales.length - 1]; esp.push(e[1]); costo += e[2] + 2 * cfg.insumos.tapa; }
+  }
+  const t = cfg.tramos.find(x => x[0] === null || h <= x[0]); costo += t[1];
+  const unit = Math.round(costo * t[2] / cfg.redondeo) * cfg.redondeo, ej = Math.max(1, o.ej | 0);
+  return {c, h, tomos, esp, costo, unit, ej, total: unit * ej};
+};
+const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/';
+let _pdfjs = null, _pdflib = null;
+const pdfjs = () => _pdfjs || (_pdfjs = import(PDFJS + 'pdf.min.mjs').then(m => { m.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs'; return m; }).catch(e => { _pdfjs = null; throw e; }));
+const pdflib = () => _pdflib || (_pdflib = new Promise((ok, no) => { if (window.PDFLib) return ok(window.PDFLib); const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'; s.onload = () => ok(window.PDFLib); s.onerror = () => { _pdflib = null; no(new Error('pdf-lib')); }; document.head.appendChild(s); }));
+/* Arma el archivo para imprimir en A4: 2 por carilla apaisada, 4 en grilla 2×2, portada aparte sola (con dorso en blanco si es doble faz). null = se imprime el original tal cual */
+const armarPdf = async (bytes, o) => {
+  if ((o.k || 1) === 1 && !o.portada) return null;
+  const {PDFDocument} = await pdflib();
+  const src = await PDFDocument.load(bytes, {ignoreEncryption: true}), n = src.getPageCount();
+  const out = await PDFDocument.create(), emb = await out.embedPdf(src, [...Array(n).keys()]);
+  const W = 595.28, H = 841.89, M = 14;
+  const pon = (pg, e, x, y, w, h) => { const s = Math.min(w / e.width, h / e.height); pg.drawPage(e, {x: x + (w - e.width * s) / 2, y: y + (h - e.height * s) / 2, xScale: s, yScale: s}); };
+  let i = 0;
+  if (o.portada && n > 1) { const pg = out.addPage([W, H]); pon(pg, emb[0], M, M, W - 2 * M, H - 2 * M); if (o.faz === 2) out.addPage([W, H]); i = 1; }
+  const k = o.k || 1;
+  for (; i < n; i += k) {
+    if (k === 1) { const pg = out.addPage([W, H]); pon(pg, emb[i], M, M, W - 2 * M, H - 2 * M); }
+    else if (k === 2) { const pg = out.addPage([H, W]); for (let j = 0; j < 2 && i + j < n; j++) pon(pg, emb[i + j], M + j * (H / 2), M, H / 2 - 2 * M, W - 2 * M); }
+    else { const pg = out.addPage([W, H]); for (let j = 0; j < 4 && i + j < n; j++) pon(pg, emb[i + j], M / 2 + (j % 2) * (W / 2), H / 2 * (j < 2 ? 1 : 0) + M / 2, W / 2 - M, H / 2 - M); }
+  }
+  return out.save();
+};
+const b64 = buf => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.readAsDataURL(new Blob([buf])); });
+const MAX_PDF = 20 * 1024 * 1024, MAX_COMP = 5 * 1024 * 1024;
+const IMP_FAQ = [
+  ['¿Cómo pago?', 'Por transferencia al alias que aparece en el formulario. Antes de enviar el pedido adjuntás el comprobante. No cobramos en efectivo.'],
+  ['¿Dónde y cuándo lo retiro?', 'En nuestro stand de Ciudad Universitaria, de lunes a viernes de 8 a 20 hs. Te mandamos un mail cuando esté listo. Los pedidos tardan unas 48 horas hábiles.'],
+  ['¿Imprimen a color?', 'No: todo se imprime en blanco y negro. La vista previa te muestra cómo va a quedar.'],
+  ['¿Qué archivos aceptan?', 'PDF de hasta 20 MB. Si tu archivo es más pesado, pegá un link de Google Drive compartido como "Cualquier persona con el enlace".'],
+  ['¿Puedo pedir varias copias?', 'Sí: elegí la cantidad de ejemplares y el presupuesto se actualiza solo.'],
+  ['¿Cómo sé en qué está mi pedido?', 'Entrá a <a href="#pedido">Seguí tu pedido</a> con tu número de pedido y tu mail.'],
+  ['No me llegó el mail', 'Revisá Spam o Promociones y marcalo como "No es spam". Si igual no aparece, guardá tu número de pedido y escribinos por <a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Instagram</a>.'],
+  ['Quiero imprimir pocas hojas', 'Usá la <a href="#fotocopiadora">fotocopiadora del centro</a>: 10 hojas gratis por día.']
+];
+const IMPRENTA_VIEJA = () => `<div class="fc">
   <div class="big"><span class="n">48</span><div><b>hs hábiles y listo</b><span>tus apuntes impresos, al costo</span></div></div>
   <p>La imprenta del Centro de Estudiantes imprime tus apuntes <b>al costo</b>: no buscamos ganancia, solo cubrir lo que cuesta imprimir.</p>
   <p>Lo hacemos porque creemos que estudiar no tiene que ser un gasto extra, y queremos cuidar el bolsillo de cada estudiante de la FCEFyN y acompañarlo durante toda la carrera. 💙</p>
   <p>Los pedidos tardan <b>48 horas hábiles</b> en estar listos.</p>
   <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1iHn5DoSNUQa0MRRnhjjrVcJRUIhbtH-em-2NRDXeeoY/viewform" rel="noopener">Hacé tu pedido acá <b>→</b></a><div><small>¿Querés imprimir pocas hojas?</small><div><a href="#fotocopiadora" class="lnk-cal" style="font-weight:700">Usá la fotocopiadora gratis →</a></div></div></div>
 </div>`;
+const IMPRENTA = () => !IMP_URL ? IMPRENTA_VIEJA() : `<div class="imp">
+  <div class="imp-top"><p>Imprimimos tus apuntes <b>al costo</b>, en blanco y negro y listos en unas 48 horas hábiles. Subí tu PDF, elegí cómo lo querés y mirá el precio al instante.</p><a class="imp-chip" href="#pedido">Seguí tu pedido →</a></div>
+  <form class="form" id="fimp" novalidate>
+    <div id="i-pre"></div>
+    <section class="imp-b" id="i-propio">
+      <h3>Tu propio apunte</h3>
+      <div class="f" id="i-up"><label for="i-pdf">Tu archivo en PDF (hasta 20 MB)</label><input id="i-pdf" type="file" accept="application/pdf,.pdf"><small class="imp-n" id="i-pdfn"></small></div>
+      <p class="imp-n"><button type="button" class="lnk-b" id="i-tolink">Prefiero pegar un link de Google Drive</button></p>
+      <div class="f" id="i-lk" hidden><label for="i-link">Link de Google Drive</label><input id="i-link" type="url" inputmode="url" placeholder="https://drive.google.com/…"><small class="imp-n">Compartilo como "Cualquier persona con el enlace".</small></div>
+      <div class="two"><div class="f"><label for="i-pags">Páginas del archivo *</label><input id="i-pags" type="number" min="1" inputmode="numeric" placeholder="Se cuentan solas al subir el PDF"></div>
+      <div class="f"><label for="i-mat">¿De qué materia es?</label><input id="i-mat" placeholder="Ej.: Análisis Matemático 1"></div></div>
+      <fieldset class="f"><legend>Impresión</legend><div class="chips"><label><input type="radio" name="i-faz" value="2" checked>Doble faz</label><label><input type="radio" name="i-faz" value="1">Simple faz</label></div></fieldset>
+      <fieldset class="f"><legend>Páginas por carilla</legend><div class="chips"><label><input type="radio" name="i-k" value="1" checked>1</label><label><input type="radio" name="i-k" value="2">2</label><label><input type="radio" name="i-k" value="4">4</label></div></fieldset>
+      <fieldset class="f"><legend>Terminación</legend><div class="chips"><label><input type="checkbox" id="i-ani" checked>Anillado con tapas</label><label><input type="checkbox" id="i-por">Portada aparte</label></div><small class="imp-n">Portada aparte: la primera página va sola, en una hoja A4 completa.</small></fieldset>
+      <div class="imp-prev" id="i-prev" hidden></div>
+    </section>
+    <div class="f imp-ej"><label for="i-ej">Ejemplares</label><input id="i-ej" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
+    <div class="imp-pres" id="i-pres" aria-live="polite"><p class="imp-n">Cargá tu archivo o la cantidad de páginas para ver el precio.</p></div>
+    <section class="imp-b"><h3>Tus datos</h3>
+      <div class="two"><div class="f"><label for="i-nom">Nombre y apellido *</label><input id="i-nom" autocomplete="name"></div>
+      <div class="f"><label for="i-tel">Teléfono *</label><input id="i-tel" type="tel" autocomplete="tel" placeholder="351 555 0123"></div></div>
+      <div class="f"><label for="i-mail">Mail *</label><input id="i-mail" type="email" autocomplete="email"><small class="imp-n">Te avisamos por acá cuando esté listo. Si no te llega, revisá Spam o Promociones.</small></div>
+      <div class="f"><label for="i-com">Comentario</label><textarea id="i-com" rows="2" placeholder="Algo que tengamos que saber del pedido"></textarea></div>
+    </section>
+    <section class="imp-b"><h3>Pago por transferencia</h3>
+      <div class="imp-pago" id="i-pago"></div>
+      <div class="f"><label for="i-comp">Comprobante de la transferencia * <small style="font-weight:400">(imagen o PDF)</small></label><input id="i-comp" type="file" accept="image/*,application/pdf"></div>
+    </section>
+    <p class="err" id="i-err" role="alert"></p>
+    <button class="btn" type="submit" id="i-btn">Enviar pedido</button>
+  </form>
+  <div class="ok imp-ok" id="i-ok"></div>
+  <h2 class="imp-h2">Preguntas <span class="of">frecuentes</span></h2>
+  <div class="faq">${IMP_FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+</div>`;
+const IMP_CHECK = '<svg class="imp-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>';
+const bindImp = () => {
+  const f = document.getElementById('fimp'); if (!f) return;
+  const $ = id => document.getElementById(id), val = id => $(id).value.trim();
+  const RED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cfg = null, pdfBytes = null, pdfName = '', detect = 0, pre = null, usaLink = false, clave = '', mostrado = 0, armadoTok = 0;
+  const opts = () => ({p: +val('i-pags') || 0, k: +f.querySelector('input[name=i-k]:checked').value, faz: +f.querySelector('input[name=i-faz]:checked').value, anillado: $('i-ani').checked, portada: $('i-por').checked, ej: Math.min(50, Math.max(1, +val('i-ej') || 1))});
+  const cuenta = (el, a, b) => { if (RED || a === b) { el.textContent = pesos(b); return; } const t0 = performance.now(); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    const step = t => { const x = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - x, 3); el.textContent = pesos(a + (b - a) * e); if (x < 1 && el.isConnected) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const pres = () => {
+    if (!cfg) return; const box = $('i-pres');
+    if (pre) { const o = opts(), tot = pre.precio * o.ej, k2 = 'p' + pre.id + o.ej; if (k2 === clave) return; clave = k2;
+      box.innerHTML = `<div class="imp-tot"><span>Total</span><b id="i-tot">${pesos(mostrado)}</b></div><p class="imp-n">${esc(pre.nombre)} · ${pesos(pre.precio)} por ejemplar${pre.al_costo ? ' (al costo)' : ''}</p>`; cuenta($('i-tot'), mostrado, tot); mostrado = tot; return; }
+    const o = opts(); if (!o.p) { clave = ''; mostrado = 0; box.innerHTML = '<p class="imp-n">Cargá tu archivo o la cantidad de páginas para ver el precio.</p>'; return; }
+    const q = cotizar(cfg, o), k2 = JSON.stringify([o, q.total]); if (k2 === clave) return; clave = k2;
+    box.innerHTML = `<div class="imp-tot"><span>Total</span><b id="i-tot">${pesos(mostrado)}</b></div>
+      <ul class="imp-det"><li><b>${q.c}</b> carillas</li><li><b>${q.h}</b> hojas</li>${o.anillado ? `<li><b>${q.tomos}</b> ${q.tomos === 1 ? 'tomo anillado' : 'tomos anillados'} (espiral ${q.esp.join(', ')})</li>` : ''}<li><b>${pesos(q.unit)}</b> por ejemplar${q.ej > 1 ? ` × ${q.ej}` : ''}</li></ul>
+      <p class="imp-n">Todo se imprime en blanco y negro.${detect && detect !== o.p ? ` Ojo: el PDF tiene ${detect} páginas.` : ''}</p>`;
+    cuenta($('i-tot'), mostrado, q.total); mostrado = q.total;
+  };
+  const preview = async () => {
+    const box = $('i-prev'), tok = ++armadoTok;
+    if (!pdfBytes || usaLink) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false; box.innerHTML = '<p class="imp-n">Armando la vista previa…</p>';
+    try {
+      const o = opts(), arm = await armarPdf(pdfBytes.slice(0), o); if (tok !== armadoTok) return;
+      const lib = await pdfjs(), doc = await lib.getDocument({data: (arm || pdfBytes).slice(0)}).promise; if (tok !== armadoTok) return;
+      const n = doc.numPages, ver = Math.min(n, 6);
+      box.innerHTML = `<p class="imp-n"><b>Vista previa</b>, tal como se imprime${n > ver ? ` (primeras ${ver} de ${n} carillas)` : ` (${n} ${n === 1 ? 'carilla' : 'carillas'})`}</p><div class="imp-hojas"></div>`;
+      const wrap = box.querySelector('.imp-hojas');
+      for (let i = 1; i <= ver; i++) { const pg = await doc.getPage(i), v0 = pg.getViewport({scale: 1}), v = pg.getViewport({scale: 150 / Math.max(v0.width, v0.height) * 1.5});
+        const cv = document.createElement('canvas'); cv.width = v.width; cv.height = v.height; await pg.render({canvasContext: cv.getContext('2d'), viewport: v}).promise; if (tok !== armadoTok) return;
+        if (!RED) cv.style.animationDelay = (i - 1) * 70 + 'ms'; wrap.appendChild(cv); }
+    } catch (e) { if (tok === armadoTok) box.innerHTML = '<p class="imp-n">No pudimos armar la vista previa, pero tu pedido se puede enviar igual.</p>'; }
+  };
+  const onOpt = () => { pres(); clearTimeout(f.__pv); f.__pv = setTimeout(preview, 250); };
+  f.addEventListener('input', e => { if (e.target.type === 'file' || ['i-nom', 'i-tel', 'i-mail', 'i-com', 'i-mat', 'i-link'].includes(e.target.id)) return; if (e.target.id === 'i-ej' || e.target.id === 'i-pags') pres(); else onOpt(); });
+  f.addEventListener('change', e => { if (e.target.type === 'radio' || e.target.type === 'checkbox') onOpt(); });
+  $('i-tolink').onclick = () => { usaLink = !usaLink; $('i-lk').hidden = !usaLink; $('i-up').hidden = usaLink; $('i-tolink').textContent = usaLink ? 'Prefiero subir el PDF' : 'Prefiero pegar un link de Google Drive'; preview(); };
+  $('i-pdf').onchange = async () => {
+    const file = $('i-pdf').files[0]; pdfBytes = null; detect = 0; $('i-pdfn').textContent = '';
+    if (!file) { preview(); return; }
+    if (file.size > MAX_PDF) { $('i-pdfn').textContent = 'Pesa más de 20 MB: pegá un link de Google Drive.'; $('i-pdf').value = ''; preview(); return; }
+    pdfName = file.name; pdfBytes = new Uint8Array(await file.arrayBuffer()); $('i-pdfn').textContent = 'Contando páginas…';
+    try { const lib = await pdfjs(), doc = await lib.getDocument({data: pdfBytes.slice(0)}).promise; detect = doc.numPages; $('i-pags').value = detect; $('i-pdfn').textContent = `${detect} ${detect === 1 ? 'página' : 'páginas'}`; }
+    catch (e) { $('i-pdfn').textContent = 'No pudimos contar las páginas: escribilas a mano.'; }
+    onOpt();
+  };
+  fotoData().then(d => { cfg = d;
+    $('i-pago').innerHTML = `<div><small>Alias</small><b>${esc(d.pago.alias)}</b><button type="button" class="lnk-b" id="i-cp">Copiar</button></div><div><small>Titular</small><b>${esc(d.pago.titular)}</b></div><p class="imp-n">Transferí el total y adjuntá el comprobante.</p>`;
+    $('i-cp').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(d.pago.alias).then(() => { $('i-cp').textContent = '¡Copiado!'; setTimeout(() => { if ($('i-cp')) $('i-cp').textContent = 'Copiar'; }, 1500); }); };
+    const hoy = new Date().toISOString().slice(0, 10), lista = (d.predefinidos || []).filter(x => x && x.id);
+    if (!lista.length || hoy < (d.apuntes_desde || '')) $('i-pre').innerHTML = `<div class="imp-aviso"><b>Apuntes de cada materia</b><span>${esc(d.apuntes_aviso || 'Pronto vas a poder encargar acá los apuntes del semestre.')}</span>${(d.ejemplos || []).length ? `<details><summary>Mirá qué apuntes tuvimos el semestre pasado</summary><ul>${d.ejemplos.map(x => `<li>${esc(x)}</li>`).join('')}</ul><small>Es solo de referencia: la lista y los precios del primer semestre se publican cuando abra el encargo.</small></details>` : ''}</div>`;
+    else {
+      $('i-pre').innerHTML = `<section class="imp-b"><h3>¿Qué querés imprimir?</h3><div class="imp-ops">${lista.map(x => `<label><input type="radio" name="i-que" value="${esc(x.id)}"><span><b>${esc(x.nombre)}</b><small>${esc(x.detalle || '')}</small></span><em>${pesos(x.precio)}</em></label>`).join('')}<label><input type="radio" name="i-que" value="" checked><span><b>Tu propio apunte</b><small>Subí tu PDF y elegí cómo lo querés</small></span></label></div></section>`;
+      const sel = () => { const v = (f.querySelector('input[name=i-que]:checked') || {}).value; pre = lista.find(x => x.id === v) || null; $('i-propio').hidden = !!pre; clave = ''; pres(); };
+      f.querySelectorAll('input[name=i-que]').forEach(r => r.onchange = sel);
+      const qp = new URLSearchParams((location.hash.split('?')[1] || '')).get('p'); if (qp && lista.some(x => x.id === qp)) { f.querySelector(`input[name=i-que][value="${CSS.escape(qp)}"]`).checked = true; sel(); }
+    }
+    pres();
+  }).catch(() => { $('i-pres').innerHTML = '<p class="err">No pudimos cargar los precios. Actualizá la página.</p>'; });
+  if ('requestIdleCallback' in window) requestIdleCallback(() => { pdfjs().catch(() => {}); pdflib().catch(() => {}); });
+  f.addEventListener('submit', async ev => {
+    ev.preventDefault(); const err = $('i-err'); err.textContent = '';
+    const o = opts(), comp = $('i-comp').files[0];
+    let msg = '';
+    if (!cfg) msg = 'Todavía no cargaron los precios. Esperá un momento.';
+    else if (!pre && !usaLink && !pdfBytes) msg = 'Subí tu PDF (o pegá un link de Drive).';
+    else if (!pre && usaLink && !/^https:\/\/(drive|docs)\.google\.com\//.test(val('i-link'))) msg = 'Pegá un link de Google Drive.';
+    else if (!pre && !o.p) msg = 'Escribí cuántas páginas tiene el archivo.';
+    else if (!val('i-nom') || !val('i-tel') || !val('i-mail')) msg = 'Completá tu nombre, teléfono y mail.';
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('i-mail'))) msg = 'Revisá el mail.';
+    else if (!comp) msg = 'Adjuntá el comprobante de la transferencia.';
+    else if (comp.size > MAX_COMP) msg = 'El comprobante pesa más de 5 MB. Probá con una captura.';
+    if (msg) { err.textContent = msg; return; }
+    const btn = $('i-btn'); btn.disabled = true; btn.textContent = 'Preparando…';
+    try {
+      const q = pre ? {unit: pre.precio, total: pre.precio * o.ej, h: '', c: '', tomos: ''} : cotizar(cfg, o);
+      const archivos = [];
+      if (!pre && !usaLink) {
+        const arm = await armarPdf(pdfBytes.slice(0), o).catch(() => null);
+        if (arm) archivos.push({tipo: 'imprimir', nombre: 'Para imprimir - ' + pdfName, mime: 'application/pdf', b64: await b64(arm)});
+        if (!arm || pdfBytes.length + arm.length < 26 * 1024 * 1024) archivos.push({tipo: 'original', nombre: pdfName, mime: 'application/pdf', b64: await b64(pdfBytes)});
+      }
+      archivos.push({tipo: 'comprobante', nombre: comp.name, mime: comp.type || 'application/octet-stream', b64: await b64(await comp.arrayBuffer())});
+      const d = new Date(), n = 'F-' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      const datos = {accion: 'pedido', n, producto: pre ? pre.id : '', materia: val('i-mat'), paginas: pre ? '' : o.p, detectadas: detect || '', faz: o.faz, k: o.k, anillado: o.anillado, portada: o.portada, ej: o.ej, unit: q.unit, total: q.total,
+        link: usaLink ? val('i-link') : '', nombre: val('i-nom'), mail: val('i-mail'), tel: val('i-tel'), comentario: val('i-com'), archivos};
+      const body = JSON.stringify(datos);
+      if (body.length > 48 * 1024 * 1024) throw new Error('grande');
+      btn.textContent = 'Enviando…';
+      let r = null;
+      try { r = await (await fetch(IMP_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body})).json(); }
+      catch (e) { await fetch(IMP_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body}); r = {ok: true, n, total: q.total}; }
+      if (!r || !r.ok) throw new Error((r && r.error) || 'fallo');
+      try { localStorage.setItem('abm-pedido', JSON.stringify({n: r.n || n, m: datos.mail})); } catch (e) {}
+      gc('imprenta-pedido', 'Imprenta: pedido enviado', 1);
+      f.hidden = true; const ok = $('i-ok'); ok.classList.add('on'); ok.classList.toggle('sin-anim', RED);
+      ok.innerHTML = `${IMP_CHECK}<h3>¡Recibimos tu pedido!</h3><p class="imp-num">${esc(r.n || n)}</p><p>Total: <b>${pesos(r.total || q.total)}</b></p>
+        <p>${r.mail === false ? '<b>Guardá este número de pedido:</b> no pudimos mandarte el mail de confirmación.' : `Te mandamos la confirmación a <b>${esc(datos.mail)}</b>. Si no te llega, revisá Spam o Promociones.`} Cuando esté listo para retirar te avisamos por mail.</p>
+        <div class="imp-acc"><a class="btn" href="#pedido">Seguí tu pedido</a><button type="button" class="btn sec" id="i-otro">Hacer otro pedido</button></div>`;
+      $('i-otro').onclick = () => route();
+      ok.scrollIntoView({block: 'start', behavior: RED ? 'auto' : 'smooth'});
+    } catch (e) {
+      err.textContent = e.message === 'grande' ? 'Los archivos son muy pesados para mandarlos juntos. Pegá un link de Google Drive en lugar de subir el PDF.' : e.message && e.message !== 'fallo' && !/fetch|network/i.test(e.message) ? e.message : FALLO;
+      btn.disabled = false; btn.textContent = 'Enviar pedido';
+    }
+  });
+};
+/* ---- Seguí tu pedido ---- */
+const PEDIDO = () => `<form class="form imp-seg" id="fped" novalidate>
+  <p>Escribí tu número de pedido (empieza con F, por ejemplo F-270301-AB12) y el mail con el que lo hiciste.</p>
+  <div class="two"><div class="f"><label for="p-n">Número de pedido</label><input id="p-n" autocapitalize="characters" placeholder="F-…"></div>
+  <div class="f"><label for="p-m">Mail</label><input id="p-m" type="email" autocomplete="email"></div></div>
+  <p class="err" id="p-err" role="alert"></p><button class="btn" type="submit">Ver mi pedido</button></form><div id="p-res" aria-live="polite"></div>`;
+const PASOS_PED = [['Sin hacer', 'Recibido'], ['Impreso', 'Impreso'], ['Anillado', 'Anillado'], ['Listo para entrega', 'Listo para retirar'], ['Entregado', 'Entregado']];
+const bindPedido = () => {
+  const f = document.getElementById('fped'); if (!f) return;
+  const $ = id => document.getElementById(id);
+  try { const g = JSON.parse(localStorage.getItem('abm-pedido') || 'null'); if (g) { $('p-n').value = g.n || ''; $('p-m').value = g.m || ''; } } catch (e) {}
+  const qn = new URLSearchParams(location.search).get('n') || new URLSearchParams(location.hash.split('?')[1] || '').get('n'); if (qn) $('p-n').value = qn;
+  const ver = async () => {
+    const n = $('p-n').value.trim().toUpperCase(), m = $('p-m').value.trim().toLowerCase(), res = $('p-res'); $('p-err').textContent = '';
+    if (!n || !m) { $('p-err').textContent = 'Completá el número de pedido y el mail.'; return; }
+    if (!IMP_URL) { $('p-err').textContent = 'El seguimiento todavía no está disponible.'; return; }
+    res.innerHTML = '<p class="imp-n">Buscando…</p>';
+    try {
+      const d = await (await fetch(`${IMP_URL}?accion=pedido&n=${encodeURIComponent(n)}&m=${encodeURIComponent(m)}`)).json();
+      if (!d || !d.ok) { res.innerHTML = '<p class="err">No encontramos un pedido con ese número y ese mail. Revisá los dos datos.</p>'; return; }
+      try { localStorage.setItem('abm-pedido', JSON.stringify({n, m})); } catch (e) {}
+      const pasos = PASOS_PED.filter(p => p[0] !== 'Anillado' || d.anillado), i = pasos.findIndex(p => p[0] === d.estado);
+      const lista = d.estado === 'Cancelado' ? '<p class="imp-canc">Este pedido fue cancelado. Si tenés dudas, escribinos por <a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Instagram</a>.</p>'
+        : `<ol class="imp-pasos">${pasos.map((p, j) => `<li class="${j < i ? 'hecho' : j === i ? 'ahora' : ''}"${j === i ? ' aria-current="step"' : ''}><span>${p[1]}</span>${j === i && p[0] === 'Listo para entrega' && d.retiro ? `<small>${esc(d.retiro)}</small>` : ''}</li>`).join('')}</ol>`;
+      res.innerHTML = `<div class="imp-ped"><p class="imp-num">${esc(n)}</p><p>${esc(d.producto || '')}</p><p class="imp-n">${esc(d.fecha || '')} · Total ${pesos(d.total || 0)} · Transferencia</p>${lista}</div>`;
+    } catch (e) { res.innerHTML = `<p class="err">${FALLO}</p>`; }
+  };
+  f.addEventListener('submit', ev => { ev.preventDefault(); ver(); });
+  if ($('p-n').value && $('p-m').value && IMP_URL) ver();
+};
 /* ===== Feria del Libro digital 2.0 · web app en la cuenta feriaabm (feria-apps-script.txt) ===== */
 const FERIA_URL = 'https://script.google.com/macros/s/AKfycbyyf_t15mT0tksozkos8tXfjQ4XeqKdY3uukakNJJ-2zmy10CK8Uzv5rUs1n9VfIgvEAQ/exec'; // URL /exec de la web app de la feria. Vacía = se muestra la feria vieja (planillas por año)
 let _fpubs = null;
@@ -2206,7 +2496,8 @@ const EXTRA = {
   tarjeta: {parent:'vida', t:'Tarjeta <span class="of">de descuentos</span>', d:'Descuentos en comercios para estudiantes de la FCEFyN.', body:TARJETA},
   bicicletero: {parent:'vida', t:'Bicicletero <span class="of">seguro</span>', d:'Dejá tu bici o monopatín en un lugar seguro, gratis todo el año.', body:BICI},
   'becas-unc': {parent:'tramites', t:'Becas <span class="of">de la UNC</span>', d:'Todas las becas de la Universidad, una por una.', body:BECAS_UNC},
-  imprenta: {parent:'vida', t:'Imprenta <span class="of">del centro</span>', d:'Tus apuntes impresos al costo, en 48 horas hábiles.', body:IMPRENTA},
+  imprenta: {parent:'vida', t:'Imprenta <span class="of">del centro</span>', d:'Cotizá e imprimí tus apuntes al costo, listos en 48 horas hábiles.', body:IMPRENTA},
+  pedido: {parent:'imprenta', t:'Seguí <span class="of">tu pedido</span>', d:'Mirá en qué está tu pedido de la imprenta del centro.', body:PEDIDO},
   fotocopiadora: {parent:'vida', t:'Fotocopiadora <span class="of">del centro</span>', d:'Imprimí gratis tus apuntes, todos los días.', body:FOTO},
   'sin-apuntes': {parent:'apunteca', t:'Todavía <span class="of">no hay apuntes</span>', d:'', body:SIN_APUNTES},
   compartir: {parent:'apunteca', t:'Compartí <span class="of">un apunte</span>', d:'Sumá tu material a la Apunteca: lo revisamos y te avisamos cuando esté publicado.', body:COMPARTIR},
@@ -2222,7 +2513,7 @@ const EXTRA = {
   contactos: {parent:'tramites', t:'Contactos <span class="of">de la facu</span>', d:'Mails, teléfonos y horarios de las oficinas que más vas a necesitar.', body:CONTACTOS_HTML},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
-const SE_EXTRA = {contactos:'☎️', mapa:'📍', preguntas:'❓', 'que-puedo-cursar':'🧩', 'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', 'feria-publicar':'📤', 'feria-mia':'🗂️', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
+const SE_EXTRA = {contactos:'☎️', mapa:'📍', preguntas:'❓', 'que-puedo-cursar':'🧩', 'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', 'feria-publicar':'📤', 'feria-mia':'🗂️', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', pedido:'📦', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
 /* Envío a la hoja "Inscripciones página web ABM" (Apps Script) */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyah5KrOFFjgRwKUyeaga684hv7-sjBVNfwbCp2CF3rqgMdXF1izJKK65NN82mEPpX7/exec';
 const enviar = async data => {
@@ -2322,7 +2613,7 @@ const MOMENTO = pf => { const hoy = hoyISO(), verano = hoy <= '2027-02-24';
     {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y prácticos de cada materia.', u:'#apunteca', b:'Buscar apuntes'}];
   return []; };
 const momItem = c => `<a class="mi${c.hi ? ' hi' : ''}" href="${esc(c.u)}"${c.u.startsWith('#') ? '' : ' rel="noopener"'}><span class="pe" aria-hidden="true">${icoDe(c)}</span><span class="mt"><b>${c.t}</b><small>${c.d}</small></span><span class="mb">${c.b} <i aria-hidden="true">${c.u.startsWith('#') ? '→' : '↗'}</i></span></a>`;
-const LINDOS = {"ingreso": "ingreso", "preguntas": "preguntas", "mapa": "mapa", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "contactos": "contactos", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
+const LINDOS = {"ingreso": "ingreso", "preguntas": "preguntas", "mapa": "mapa", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "contactos": "contactos", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "pedido": "pedido", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
 const btnCompartir = k => LINDOS[k] ? `<button class="share" type="button" data-u="https://abmfcefyn.github.io/${LINDOS[k]}/">${svgI('send')} Compartir</button>` : '';
 const bindCompartirLink = () => document.querySelectorAll('.share').forEach(b => b.onclick = async () => { const u = b.dataset.u, t = document.title;
   try { if (navigator.share) { await navigator.share({title:t, url:u}); return; } await navigator.clipboard.writeText(u); b.textContent = '✓ Link copiado'; setTimeout(() => { b.innerHTML = `${svgI('send')} Compartir`; }, 2000); } catch (e) {} });
@@ -2353,7 +2644,7 @@ const route = () => {
     head.innerHTML = `${back}<h1>${s.t}</h1><p>${s.d}</p>${btnCompartir(k)}<span class="hero-ico" aria-hidden="true">${svgI(SEC_ICO[k] || SEC_ICO[rk] || 'graduation-cap')}</span>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch();
+    bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch(); bindImp(); bindPedido();
   } else {
     head.parentElement.classList.remove('sub'); document.querySelector('main').classList.remove('claro');
     const pf = perfil(), mom = MOMENTO(pf); _momU = new Set(mom.map(c => c.u));

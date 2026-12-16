@@ -1,0 +1,98 @@
+{
+  "insumos": {
+    "copia_bn": 18,
+    "hoja_a4": 13.8,
+    "tapa": 170
+  },
+  "espirales": [
+    [
+      50,
+      "9 mm",
+      74
+    ],
+    [
+      100,
+      "17 mm",
+      164
+    ],
+    [
+      160,
+      "25 mm",
+      290
+    ],
+    [
+      250,
+      "29 mm",
+      350
+    ],
+    [
+      400,
+      "45 mm",
+      877.78
+    ],
+    [
+      500,
+      "50 mm",
+      900
+    ]
+  ],
+  "tramos": [
+    [
+      150,
+      490,
+      1.7
+    ],
+    [
+      250,
+      734.27,
+      1.7
+    ],
+    [
+      500,
+      979,
+      1.6
+    ],
+    [
+      null,
+      1469,
+      1.5
+    ]
+  ],
+  "redondeo": 100,
+  "max_hojas_tomo": 500,
+  "pago": {
+    "alias": "libreria.abm",
+    "titular": "German Alberto Schulz"
+  },
+  "retiro": "En nuestro stand de Ciudad Universitaria, de lunes a viernes de 8 a 20 hs. Te avisamos por mail cuando esté listo.",
+  "apuntes_desde": "2027-03-01",
+  "apuntes_aviso": "El encargo de libros, apuntes y cuadernillos del primer semestre se habilita el 1 de marzo.",
+  "predefinidos": [],
+  "ejemplos": [
+    "Análisis Matemático 1: teórico y guía de trabajos prácticos",
+    "Análisis Matemático 2: guía de trabajos prácticos",
+    "Análisis Matemático 3: teórico",
+    "Álgebra Lineal: vectores, recta y plano, matrices",
+    "Probabilidad y Estadística: guía",
+    "Computación y Cálculo Numérico",
+    "Introducción a la Ingeniería",
+    "Física 1: guía de problemas",
+    "Física 2: teórico, guías de práctico y de laboratorio",
+    "Química General",
+    "Fundamentos de los Procesos Químicos: cuadernillos de resolución y de laboratorio",
+    "Ingeniería Económica y Legal: tomos 1 y 2",
+    "Electrónica Digital 2 y 3",
+    "Estructuras Discretas: teórico",
+    "Fenómenos de Transporte: guía",
+    "Química Física: guía",
+    "Introducción a la Biología",
+    "Biología y Ambiente",
+    "Microbiología y Microbiología Ambiental",
+    "Química Biológica: guía",
+    "Diversidad Biológica IV: guía de trabajos prácticos y lista sistemática de cordados",
+    "Morfología Animal: guía de actividades",
+    "Fisiología Humana: guía de trabajos",
+    "Mineralogía: guía sistemática",
+    "Normas IRAM"
+  ]
+}
