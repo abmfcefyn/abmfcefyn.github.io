@@ -155,10 +155,14 @@ table.t select { border-radius: 10px; border: 0; padding: 6px 8px; font-weight: 
 .prev { max-width: 260px; border-radius: 18px; display: block; margin-top: 8px; }
 .lista-docs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 .doc { display: flex; gap: 14px; align-items: flex-start; text-align: left; color: #fff; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.2); border-radius: 20px; padding: 16px 18px; }
-@media (hover: hover) { .doc:hover { background: rgba(255,255,255,.18); } }
 .doc .e { font-size: 26px; }
+.doc .dt { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.doc .dl { text-decoration: none; }
+.doc .dl i { font-style: normal; opacity: .7; }
+@media (hover: hover) { .doc .dl:hover b { text-decoration: underline; } }
+.doc .acciones { margin-top: 0; gap: 8px; }
 .doc b { display: block; font-size: 17px; font-weight: 800; }
-.doc span { display: block; font-size: 14px; opacity: .88; margin-top: 3px; }
+.doc .dl span { display: block; font-size: 14px; opacity: .88; margin-top: 3px; }
 h3.cat { font: 900 18px var(--m); text-transform: uppercase; margin: 28px 0 12px; }
 h3.cat:first-child { margin-top: 0; }
 
@@ -167,7 +171,7 @@ h3.cat:first-child { margin-top: 0; }
 @keyframes ap { from { opacity: 0; } }
 .ventana { width: min(600px, 100%); max-height: 92vh; overflow: auto; }
 .ventana .cerrar { float: right; border: 0; background: var(--vidrio); color: #fff; border-radius: 50%; width: 38px; height: 38px; font-size: 20px; }
-.qr { background: #fff; border-radius: 22px; padding: 16px; width: 260px; margin: 16px auto; }
+.qr { background: #fff; border-radius: 22px; padding: 16px; width: 320px; margin: 16px auto; }
 .qr svg { width: 100%; height: auto; display: block; }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--verde-aprobado); color: #fff; padding: 16px 26px; border-radius: 18px; font-weight: 800; box-shadow: var(--sombra-tarjeta); z-index: 60; animation: ap .2s ease-out; max-width: 90vw; }
 .toast.mal { background: var(--rojo); }
@@ -512,14 +516,14 @@ let BIB = null;
 const EMO_CAT = {'Cambio de plan': '🔁', 'Académicos': '🎓', 'Becas y beneficios': '⭐', 'Práctica y trabajo': '💼', 'Contactos': '☎️', 'Régimen de alumnos': '📘', 'Práctica y egreso': '🎓', 'Vida estudiantil': '💙', 'Por carrera': '🧭'};
 async function biblioteca(k) {
   const esTr = k === 'tramites';
-  app.innerHTML = migas([esTr ? 'Trámites' : 'Documentos y normativas']) + tit(esTr ? 'Trámites' : 'Documentos', esTr ? '' : 'y normativas', esTr ? 'Para responder dudas: tocá un trámite y mostrale el QR a la persona, así lo abre en su celu.' : 'Reglamentos y normas a mano. Tocá uno para ver el QR o abrirlo.') +
+  app.innerHTML = migas([esTr ? 'Trámites' : 'Documentos y normativas']) + tit(esTr ? 'Trámites' : 'Documentos', esTr ? '' : 'y normativas', esTr ? 'Para responder dudas: tocá un trámite para abrir la página oficial, o tocá «Mostrar QR» para que la persona la escanee con su celu.' : 'Reglamentos y normas a mano. Tocá uno para abrirlo, o «Mostrar QR» para que la persona lo escanee.') +
     `<input class="i" id="bq" placeholder="Buscar…" style="margin-bottom:20px" autocomplete="off"><div id="bl">${cargando()}</div>`;
   try {
     if (!BIB) BIB = await api('biblioteca');
     const todo = BIB[k];
     const pinta = q => {
       const l = todo.filter(x => !q || (x.t + ' ' + x.d + ' ' + x.c).toLowerCase().includes(q)), cats = [...new Set(l.map(x => x.c || 'Otros'))];
-      $('#bl').innerHTML = l.length ? cats.map(c => `<h3 class="cat">${esc(c)}</h3><div class="lista-docs">${l.filter(x => (x.c || 'Otros') === c).map(x => `<button class="doc" data-i="${todo.indexOf(x)}"><span class="e">${EMO_CAT[c] || (esTr ? '🗂️' : '📜')}</span><span><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></button>`).join('')}</div>`).join('') : '<div class="vacio">No encontré nada con esa búsqueda.</div>';
+      $('#bl').innerHTML = l.length ? cats.map(c => `<h3 class="cat">${esc(c)}</h3><div class="lista-docs">${l.filter(x => (x.c || 'Otros') === c).map(x => `<div class="doc"><span class="e">${EMO_CAT[c] || (esTr ? '🗂️' : '📜')}</span><span class="dt"><a class="dl" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${esc(x.t)} <i>↗</i></b><span>${esc(x.d)}</span></a><span class="acciones"><a class="btn chico" href="${esc(x.u)}" target="_blank" rel="noopener">${/fcefyn\.unc/.test(x.u) ? 'Página de la facu' : /abmfcefyn/.test(x.u) ? 'Nuestra web' : 'Abrir página'} ↗</a><button class="btn chico vidrio" data-i="${todo.indexOf(x)}">📱 Mostrar QR</button></span></span></div>`).join('')}</div>`).join('') : '<div class="vacio">No encontré nada con esa búsqueda.</div>';
       $('#bl').querySelectorAll('[data-i]').forEach(b => b.onclick = () => verDoc(todo[+b.dataset.i]));
     };
     pinta(''); $('#bq').oninput = () => pinta($('#bq').value.trim().toLowerCase()); $('#bq').focus();
@@ -528,7 +532,7 @@ async function biblioteca(k) {
 function verDoc(x) {
   let qr = '';
   try { const q = qrcode(0, 'M'); q.addData(x.u); q.make(); qr = q.createSvgTag({cellSize: 6, margin: 2, scalable: true}); } catch (e) {}
-  ventana(`<span class="etq">${esc(x.c)}</span><h2 style="margin-top:10px">${esc(x.t)}</h2><p>${esc(x.d)}</p>${x.u ? `${qr ? `<div class="qr">${qr}</div><p style="text-align:center;margin-top:-4px" class="expresion">escaneá acá!</p>` : ''}<div class="acciones" style="justify-content:center"><a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">Abrir ↗</a><button class="btn vidrio" id="cp">Copiar link</button></div>` : ''}`);
+  ventana(`<span class="etq">${esc(x.c)}</span><h2 style="margin-top:10px">${esc(x.t)}</h2><p>${esc(x.d)}</p>${x.u ? `${qr ? `<div class="qr">${qr}</div><p style="text-align:center;margin-top:-4px" class="expresion">escaneá acá!</p>` : ''}<div class="acciones" style="justify-content:center"><a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">Abrir la página ↗</a><button class="btn vidrio" id="cp">Copiar link</button></div>` : ''}`);
   const cp = $('#cp'); if (cp) cp.onclick = () => navigator.clipboard.writeText(x.u).then(() => toast('Link copiado'));
 }
 
