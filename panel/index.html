@@ -599,8 +599,8 @@ function conduccion() {
         const fd = d => { const m = d.match(/(\d+)\/(\d+)\/(\d+)/); return m ? +new Date(+m[3], m[2] - 1, +m[1]) : 0; };
         app.innerHTML = cab() + `<div class="cifras">
           <div class="c"><b>${s.prestamos.total}</b><span>préstamos</span></div><div class="c"><b>${s.prestamos.abiertos}</b><span>prestados ahora</span></div>
-          <div class="c"><b>${s.fotocopias.copias}</b><span>copias gratis</span></div><div class="c"><b>${s.fotocopias.personas}</b><span>personas usaron la fotocopiadora</span></div><div class="c"><b>${s.fotocopias.nuevos}</b><span>beneficiarios nuevos</span></div>
-          <div class="c"><b>${Object.values(s.entregas).reduce((a, b) => a + b, 0)}</b><span>pedidos entregados</span></div><div class="c"><b>${s.perdidos.enCentro}</b><span>objetos en el centro</span></div><div class="c"><b>${s.perdidos.devueltos}</b><span>objetos devueltos</span></div></div>
+          <div class="c"><b>${s.fotocopias.copias}</b><span>copias gratis</span></div><div class="c"><b>${s.fotocopias.personas}</b><span>personas usaron la fotocopiadora</span></div><div class="c"><b>${s.fotocopias.nuevos}</b><span>beneficiarios nuevos de la fotocopiadora</span></div>
+          <div class="c"><b>${(s.entregas['Imprenta'] || 0) + (s.entregas['Cuadernillos del ingreso'] || 0)}</b><span>apuntes entregados</span></div><div class="c"><b>${s.entregas['Bolsón'] || 0}</b><span>bolsones entregados</span></div><div class="c"><b>${s.perdidos.enCentro}</b><span>objetos en el centro</span></div><div class="c"><b>${s.perdidos.devueltos}</b><span>objetos devueltos</span></div></div>
           <div class="dos" style="align-items:start"><div class="tarjeta"><h2>Préstamos por elemento</h2>${bars(s.prestamos.porElemento)}</div><div class="tarjeta"><h2>Entregas por servicio</h2>${bars(s.entregas)}</div></div>
           <div class="tarjeta" style="margin-top:20px"><h2>Copias por día</h2>${bars(s.fotocopias.porDia, true)}</div>
           ${s.planilla ? `<div class="acciones" style="margin-top:20px"><a class="btn vidrio" href="${esc(s.planilla)}" target="_blank" rel="noopener">Abrir la planilla completa ↗</a></div>` : ''}`;
