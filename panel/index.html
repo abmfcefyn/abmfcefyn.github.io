@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel interno · ABM FCEFyN</title>
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Schoolbell&family=Caveat+Brush&display=swap" rel="stylesheet">
+<!--
+  Panel interno del Centro de Estudiantes (ABM FCEFyN). Lo usan las compus del stand.
+  Los datos viven en la planilla "Panel interno ABM" (cuenta abmfotocopiadora) a través
+  de una web app de Apps Script. La contraseña se controla en el servidor: no está acá.
+  PANEL_URL vacía = modo prueba (datos inventados, guardados solo en esta compu).
+-->
+<style>
+@font-face { font-family: Aloja; src: url(aloja-light.woff) format('woff'); font-display: swap; }
+:root {
+  --abm-azul: #4466b2; --abm-azul-oscuro: #3050a8; --abm-azul-claro: #5070b8; --abm-azul-intenso: #2146a1; --abm-azul-logo: #243f96;
+  --blanco: #fff; --tinta: #2e261a; --vidrio: #ffffff2e; --vidrio-borde: #ffffff73; --verde-aprobado: #0eb82c; --rojo: #e5484d;
+  --fondo: #12296a; --sombra-tarjeta: 0 16px 48px rgba(0,0,0,.35);
+  --r-tarjeta: 28px; --r-boton: 16px; --r-pastilla: 999px;
+  --m: Montserrat, "Helvetica Neue", Arial, sans-serif; --aloja: Aloja, "Caveat Brush", cursive; --sb: Schoolbell, cursive;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { font: 500 17px/1.35 var(--m); color: #fff; background: radial-gradient(120% 90% at 20% 0%, #1e48ae 0%, #173a8c 45%, var(--fondo) 100%) fixed; -webkit-font-smoothing: antialiased; }
+body::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: 22vh; background: url(croquis-cu-blanco.svg) center bottom / auto 100% repeat-x; opacity: .07; pointer-events: none; z-index: -1; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+/* encabezado */
+header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 18px; padding: 12px 28px; background: rgba(18,41,106,.88); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.12); }
+header .logo { height: 40px; display: block; }
+header .home { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+header .home b { font-weight: 900; text-transform: uppercase; letter-spacing: .02em; font-size: 15px; opacity: .9; border-left: 2px solid rgba(255,255,255,.4); padding-left: 14px; }
+header .esp { flex: 1; }
+.atiende { display: flex; align-items: center; gap: 8px; background: var(--vidrio); border: 2px solid var(--vidrio-borde); border-radius: var(--r-pastilla); padding: 4px 6px 4px 16px; }
+.atiende span { font-size: 13px; font-weight: 700; text-transform: uppercase; opacity: .85; }
+.atiende input { width: 170px; border: 0; border-radius: var(--r-pastilla); padding: 6px 12px; color: var(--tinta); font-weight: 600; }
+.reloj { font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; }
+.candado { border: 2px solid var(--vidrio-borde); background: var(--vidrio); color: #fff; border-radius: var(--r-pastilla); padding: 6px 14px; font-weight: 700; font-size: 13px; display: none; }
+.candado.on { display: inline-block; }
+.prueba { background: #ffaa00; color: var(--tinta); text-align: center; font-weight: 700; font-size: 14px; padding: 6px; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 28px 28px 120px; }
+
+/* títulos: Montserrat Black + remate en Aloja */
+.tit { margin: 6px 0 22px; line-height: .95; }
+.tit h1 { margin: 0; font: 900 52px/.95 var(--m); text-transform: uppercase; letter-spacing: -.01em; }
+.tit .rem { display: block; font: 400 54px/.85 var(--aloja); margin: 8px 0 0 1.4em; text-transform: none; letter-spacing: 0; }
+.tit p { margin: 14px 0 0; font-weight: 500; line-height: 1.4; opacity: .88; max-width: 720px; }
+.migas { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; text-transform: uppercase; opacity: .85; margin-bottom: 12px; }
+.migas a { text-decoration: none; border-bottom: 2px solid transparent; }
+.migas a:hover { border-color: #fff; }
+
+/* tarjetas y botones grandes */
+.tarjeta { background: linear-gradient(135deg, var(--abm-azul-oscuro), var(--abm-azul) 55%, var(--abm-azul-claro)); border-radius: var(--r-tarjeta); padding: 26px 28px; box-shadow: var(--sombra-tarjeta); }
+.tarjeta + .tarjeta { margin-top: 20px; }
+.dos > .tarjeta { margin-top: 0; }
+.tarjeta h2 { margin: 0 0 14px; font: 800 22px/1.1 var(--m); text-transform: uppercase; }
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.grid.chico { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+.tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 168px; padding: 22px 22px 20px; border: 0; border-radius: var(--r-tarjeta); color: #fff; text-align: left; text-decoration: none; background: linear-gradient(135deg, var(--abm-azul-oscuro), var(--abm-azul) 55%, var(--abm-azul-claro)); box-shadow: var(--sombra-tarjeta); transition: transform .16s ease-out, box-shadow .16s ease-out; }
+.tile:active { transform: scale(.98); }
+@media (hover: hover) { .tile:hover { transform: translateY(-3px); box-shadow: 0 22px 56px rgba(0,0,0,.42); } }
+.tile .emo { font-size: 40px; line-height: 1; }
+.tile b { display: block; font: 900 22px/1.05 var(--m); text-transform: uppercase; margin-top: 18px; }
+.tile small { display: block; margin-top: 6px; font-size: 14px; opacity: .85; font-weight: 500; }
+.tile .lock { position: absolute; top: 16px; right: 18px; font-size: 18px; opacity: .8; }
+.tile.blanco { background: #fff; color: var(--abm-azul-intenso); }
+.tile.vidrio { background: var(--vidrio); border: 2px solid var(--vidrio-borde); box-shadow: none; }
+.tile[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+.tile .estado { display: inline-block; margin-top: 10px; background: #fff; color: var(--tinta); border-radius: var(--r-pastilla); padding: 4px 12px; font-weight: 700; font-size: 13px; }
+.tile.elem { min-height: 140px; }
+.tile.elem b { font-size: 18px; margin-top: 12px; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.dos .tile { min-height: 230px; }
+.dos .tile b { font-size: 34px; }
+.expresion { font: 400 24px/1 var(--sb); }
+
+/* formularios */
+.form { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.form .full { grid-column: 1 / -1; }
+label.c { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .02em; }
+label.c em { font-style: normal; font-weight: 500; text-transform: none; opacity: .8; }
+input.i, select.i, textarea.i { width: 100%; border: 2px solid transparent; border-radius: var(--r-boton); padding: 12px 16px; font-size: 18px; font-weight: 600; color: var(--tinta); background: #fff; outline: none; text-transform: none; letter-spacing: 0; }
+input.i:focus, select.i:focus, textarea.i:focus { border-color: #ffaa00; }
+input.i.grande { font-size: 34px; font-weight: 800; padding: 14px 20px; letter-spacing: .04em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 2px solid var(--vidrio-borde); background: var(--vidrio); color: #fff; border-radius: var(--r-pastilla); padding: 7px 14px; font-weight: 700; font-size: 14px; }
+.chip.on { background: #fff; color: var(--abm-azul-intenso); border-color: #fff; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: var(--r-boton); padding: 14px 26px; font: 800 17px/1 var(--m); text-transform: uppercase; letter-spacing: .02em; background: #fff; color: var(--abm-azul-intenso); text-decoration: none; transition: transform .12s ease-out; }
+.btn:active { transform: scale(.97); }
+.btn.vidrio { background: var(--vidrio); color: #fff; border: 2px solid var(--vidrio-borde); }
+.btn.chico { padding: 9px 14px; font-size: 13px; border-radius: 12px; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.stepper { display: flex; align-items: center; gap: 10px; }
+.stepper button { width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--vidrio-borde); background: var(--vidrio); color: #fff; font-size: 24px; font-weight: 800; }
+.stepper output { min-width: 40px; text-align: center; font: 900 28px var(--m); }
+
+/* datos */
+.pastilla { display: inline-block; background: #fff; color: var(--tinta); border-radius: var(--r-pastilla); padding: 4px 12px; font-weight: 700; font-size: 14px; }
+.etq { display: inline-block; background: var(--abm-azul-intenso); color: #fff; border-radius: var(--r-pastilla); padding: 4px 12px; font: 800 12px/1.2 var(--m); text-transform: uppercase; letter-spacing: .03em; }
+.est { display: inline-block; border-radius: var(--r-pastilla); padding: 4px 12px; font-weight: 800; font-size: 13px; color: var(--tinta); background: #fff; }
+.est.listo { background: #d4f1df; } .est.entregado { background: #e4e4e4; color: #555; } .est.cancelado { background: #f8d7d3; } .est.pend { background: #fde7d3; } .est.medio { background: #dce6fb; }
+.fila { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.18); }
+.fila:first-of-type { border-top: 0; }
+.fila .q { flex: 1; min-width: 240px; }
+.fila .q b { font-size: 18px; }
+.fila .q div { opacity: .92; font-size: 15px; margin-top: 3px; }
+.vacio { text-align: center; padding: 30px; opacity: .85; font-weight: 600; }
+.aviso { border-radius: 18px; padding: 16px 20px; font-weight: 700; margin: 14px 0; }
+.aviso.mal { background: var(--rojo); }
+.aviso.info { background: rgba(255,255,255,.14); border: 2px solid var(--vidrio-borde); }
+.barra { height: 16px; border-radius: 99px; background: rgba(255,255,255,.2); overflow: hidden; }
+.barra i { display: block; height: 100%; background: #fff; border-radius: 99px; }
+.barra.lleno i { background: var(--rojo); }
+.persona { display: flex; gap: 20px; align-items: center; }
+.persona .av { width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--abm-azul-intenso); display: grid; place-items: center; font: 900 26px var(--m); flex: none; }
+.persona h2 { margin: 0; font: 900 30px/1.05 var(--m); text-transform: none; }
+.hist { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.hist .d { background: rgba(255,255,255,.16); border-radius: 14px; padding: 8px 12px; text-align: center; min-width: 84px; }
+.hist .d b { display: block; font-size: 22px; font-weight: 900; }
+.hist .d small { font-size: 12px; font-weight: 700; text-transform: uppercase; opacity: .85; }
+.hist .d.hoy { background: #fff; color: var(--abm-azul-intenso); }
+.nodisp { background: var(--rojo); border-radius: var(--r-tarjeta); padding: 22px 26px; font: 900 28px/1.1 var(--m); text-transform: uppercase; margin-top: 18px; box-shadow: var(--sombra-tarjeta); }
+.nodisp small { display: block; font: 600 16px/1.3 var(--m); text-transform: none; margin-top: 6px; }
+.nuevo { display: inline-block; background: #ffaa00; color: var(--tinta); font: 900 14px var(--m); text-transform: uppercase; padding: 6px 14px; border-radius: var(--r-pastilla); }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th { text-align: left; font: 800 12px var(--m); text-transform: uppercase; letter-spacing: .03em; padding: 10px 10px; background: #fff; color: var(--abm-azul-oscuro); }
+table.t th:first-child { border-radius: 12px 0 0 12px; } table.t th:last-child { border-radius: 0 12px 12px 0; }
+table.t td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,.15); vertical-align: top; }
+table.t select { border-radius: 10px; border: 0; padding: 6px 8px; font-weight: 700; color: var(--tinta); }
+.cifras { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin-bottom: 20px; }
+.cifras .c { background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.25); border-radius: 22px; padding: 16px 18px; }
+.cifras .c b { display: block; font: 900 36px/1 var(--m); }
+.cifras .c span { font-size: 13px; font-weight: 700; text-transform: uppercase; opacity: .85; }
+.barras { display: grid; gap: 8px; }
+.barras .b { display: grid; grid-template-columns: 180px 1fr 50px; gap: 12px; align-items: center; font-weight: 600; font-size: 15px; }
+.barras .b .barra { height: 14px; }
+.barras .b em { font-style: normal; font-weight: 800; text-align: right; }
+.busca { display: flex; gap: 12px; }
+.busca input { flex: 1; }
+.perd { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.perd .o { background: linear-gradient(135deg, var(--abm-azul-oscuro), var(--abm-azul-claro)); border-radius: 24px; overflow: hidden; box-shadow: var(--sombra-tarjeta); display: flex; flex-direction: column; }
+.perd .o .ph { aspect-ratio: 4/3; background: rgba(255,255,255,.12) center/cover no-repeat; display: grid; place-items: center; font-size: 56px; }
+.perd .o .tx { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.perd .o .tx b { font-size: 18px; font-weight: 800; }
+.perd .o .tx small { opacity: .88; }
+.perd .o .acciones { margin-top: auto; padding-top: 8px; }
+.prev { max-width: 260px; border-radius: 18px; display: block; margin-top: 8px; }
+.lista-docs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.doc { display: flex; gap: 14px; align-items: flex-start; text-align: left; color: #fff; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.2); border-radius: 20px; padding: 16px 18px; }
+@media (hover: hover) { .doc:hover { background: rgba(255,255,255,.18); } }
+.doc .e { font-size: 26px; }
+.doc b { display: block; font-size: 17px; font-weight: 800; }
+.doc span { display: block; font-size: 14px; opacity: .88; margin-top: 3px; }
+h3.cat { font: 900 18px var(--m); text-transform: uppercase; margin: 28px 0 12px; }
+h3.cat:first-child { margin-top: 0; }
+
+/* ventana */
+.velo { position: fixed; inset: 0; background: rgba(5,12,40,.72); display: grid; place-items: center; z-index: 50; padding: 20px; animation: ap .15s ease-out; }
+@keyframes ap { from { opacity: 0; } }
+.ventana { width: min(600px, 100%); max-height: 92vh; overflow: auto; }
+.ventana .cerrar { float: right; border: 0; background: var(--vidrio); color: #fff; border-radius: 50%; width: 38px; height: 38px; font-size: 20px; }
+.qr { background: #fff; border-radius: 22px; padding: 16px; width: 260px; margin: 16px auto; }
+.qr svg { width: 100%; height: auto; display: block; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--verde-aprobado); color: #fff; padding: 16px 26px; border-radius: 18px; font-weight: 800; box-shadow: var(--sombra-tarjeta); z-index: 60; animation: ap .2s ease-out; max-width: 90vw; }
+.toast.mal { background: var(--rojo); }
+.cargando { text-align: center; padding: 40px; font: 400 30px var(--sb); opacity: .9; }
+
+/* activar */
+.activar { max-width: 520px; margin: 8vh auto 0; }
+.activar .logo { height: 70px; display: block; margin-bottom: 26px; }
+@media (max-width: 760px) { .form, .dos { grid-template-columns: 1fr; } header { flex-wrap: wrap; } .tit h1 { font-size: 38px; } .tit .rem { font-size: 42px; } }
+</style>
+</head>
+<body>
+<div id="prueba" class="prueba" hidden>MODO PRUEBA · todavía no está conectado a la planilla: los datos son inventados y quedan solo en esta compu</div>
+<header id="head" hidden>
+  <a class="home" href="#"><img class="logo" src="logo-abm-blanco.svg" alt="ABM FCEFyN"><b>Panel interno</b></a>
+  <div class="esp"></div>
+  <label class="atiende"><span>Atiende</span><input id="atiende" placeholder="Tu nombre" autocomplete="off"></label>
+  <button id="candado" class="candado" title="Cerrar las secciones con contraseña">🔓 Cerrar control interno</button>
+  <div class="reloj" id="reloj"></div>
+</header>
+<main id="app"></main>
+<script src="qrcode.js"></script>
+<script>
+const PANEL_URL = ''; // URL /exec de la web app del panel (cuenta abmfotocopiadora). Vacía = modo prueba
+const DEMO = !PANEL_URL;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const app = $('#app');
+const LS = {get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: (k, v) => localStorage.setItem(k, JSON.stringify(v))};
+
+/* ---------- quién atiende y contraseña de control interno ---------- */
+const atiendeIn = $('#atiende');
+atiendeIn.value = sessionStorage.getItem('abm-panel-atiende') || '';
+atiendeIn.addEventListener('input', () => { sessionStorage.setItem('abm-panel-atiende', atiendeIn.value.trim()); document.querySelectorAll('input[data-atiende]').forEach(i => { if (!i.dataset.tocado) i.value = atiendeIn.value.trim(); }); });
+const atiende = () => atiendeIn.value.trim();
+let ADMIN = null, adminHasta = 0;
+try { const a = JSON.parse(sessionStorage.getItem('abm-panel-admin') || 'null'); if (a && a.hasta > Date.now()) { ADMIN = a.p; adminHasta = a.hasta; } } catch (e) {}
+function guardarAdmin(p) { ADMIN = p; adminHasta = Date.now() + 20 * 60e3; sessionStorage.setItem('abm-panel-admin', JSON.stringify({p, hasta: adminHasta})); $('#candado').classList.add('on'); }
+function cerrarAdmin() { ADMIN = null; sessionStorage.removeItem('abm-panel-admin'); $('#candado').classList.remove('on'); if (/interno|stock|conduccion/.test(location.hash)) location.hash = ''; }
+$('#candado').onclick = cerrarAdmin;
+setInterval(() => { if (ADMIN && Date.now() > adminHasta) cerrarAdmin(); }, 30e3);
+['click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (ADMIN) { adminHasta = Date.now() + 20 * 60e3; sessionStorage.setItem('abm-panel-admin', JSON.stringify({p: ADMIN, hasta: adminHasta})); } }));
+const reloj = () => { $('#reloj').textContent = new Date().toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit'}); };
+reloj(); setInterval(reloj, 15e3);
+
+/* ---------- conexión con la planilla ---------- */
+async function api(accion, datos = {}, conAdmin) {
+  const body = Object.assign({accion, token: LS.get('abm-panel-token', ''), admin: conAdmin ? ADMIN : ''}, datos);
+  let r;
+  if (DEMO) r = await demo(body);
+  else {
+    try { r = await (await fetch(PANEL_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body)})).json(); }
+    catch (e) { r = {ok: false, error: 'No hay conexión con la planilla. Revisá internet y probá de nuevo.'}; }
+  }
+  if (!r.ok && r.activar) { LS.set('abm-panel-token', ''); pantallaActivar(); throw new Error('activar'); }
+  if (!r.ok && r.admin && conAdmin) cerrarAdmin();
+  if (!r.ok) throw new Error(r.error || 'Algo salió mal.');
+  return r;
+}
+function toast(t, mal) { const d = document.createElement('div'); d.className = 'toast' + (mal ? ' mal' : ''); d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), mal ? 5000 : 3200); }
+const fallo = e => { if (e.message !== 'activar') toast(e.message, true); };
+const cargando = (t = 'cargando…') => `<div class="cargando">${t}</div>`;
+
+/* pide la contraseña (control interno) y sigue */
+function pedirAdmin(sigue) {
+  if (ADMIN) return sigue();
+  app.innerHTML = '';
+  ventana(`<h2>🔒 Control interno</h2><p>Esta parte es solo para la conducción. Escribí la contraseña del centro.</p>
+    <form id="fa" class="form"><label class="c full">Contraseña<input class="i" type="password" id="pa" autocomplete="off" required></label>
+    <div class="acciones full"><button class="btn">Entrar</button></div></form>`, () => { if (!ADMIN) history.back(); });
+  setTimeout(() => $('#pa').focus(), 50);
+  $('#fa').onsubmit = async ev => {
+    ev.preventDefault(); const p = $('#pa').value; ADMIN = p;
+    try { const r = await api('hola', {}, true); if (!r.admin) throw new Error('La contraseña no es correcta.'); guardarAdmin(p); cerrarVentana(true); sigue(); }
+    catch (e) { ADMIN = null; fallo(e); }
+  };
+}
+let alCerrar = null;
+function ventana(html, cb) { cerrarVentana(true); alCerrar = cb || null; const v = document.createElement('div'); v.className = 'velo'; v.id = 'velo'; v.innerHTML = `<div class="tarjeta ventana"><button class="cerrar" aria-label="Cerrar">×</button>${html}</div>`; v.onclick = e => { if (e.target === v || e.target.classList.contains('cerrar')) cerrarVentana(); }; document.body.appendChild(v); }
+function cerrarVentana(sinAviso) { const v = $('#velo'); if (v) v.remove(); const cb = alCerrar; alCerrar = null; if (cb && !sinAviso) cb(); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarVentana(); });
+
+/* ---------- activar la compu ---------- */
+function pantallaActivar() {
+  $('#head').hidden = true;
+  app.innerHTML = `<div class="activar"><img class="logo" src="logo-abm-blanco.svg" alt="ABM FCEFyN">
+    <div class="tit"><h1>Panel <span class="rem">interno</span></h1><p>Esta compu todavía no está activada. Se hace una sola vez, con la contraseña del centro.</p></div>
+    <form id="fact" class="tarjeta form"><label class="c full">Nombre de esta compu<input class="i" id="anom" placeholder="Compu 1 del stand" required></label>
+    <label class="c full">Contraseña<input class="i" id="apass" type="password" required autocomplete="off"></label>
+    <div class="acciones full"><button class="btn">Activar esta compu</button></div></form></div>`;
+  $('#fact').onsubmit = async ev => {
+    ev.preventDefault();
+    try { const r = await api('activar', {nombre: $('#anom').value, pass: $('#apass').value}); LS.set('abm-panel-token', r.token); $('#head').hidden = false; route(); }
+    catch (e) { fallo(e); }
+  };
+}
+
+/* ---------- pantallas ---------- */
+const SECC = [
+  {k: 'prestamos', e: '🧉', t: 'Préstamos', d: 'Retiro y devolución de guardapolvos, calculadoras, termos y más.'},
+  {k: 'fotocopiadora', e: '🖨️', t: 'Fotocopiadora solidaria', d: '10 copias gratis por día. Buscá por DNI.'},
+  {k: 'imprenta', e: '📚', t: 'Imprenta', d: 'Entregas de apuntes y cuadernillos del ingreso.'},
+  {k: 'bolson', e: '✏️', t: 'Bolsón Económico Estudiantil', d: 'Entregas de combos de útiles.'},
+  {k: 'tramites', e: '🗂️', t: 'Trámites', d: 'Explicaciones, links y QR para responder dudas.'},
+  {k: 'normativas', e: '📜', t: 'Documentos y normativas', d: 'Reglamentos y régimen de alumnos a mano.'},
+  {k: 'perdidos', e: '🔎', t: 'Objetos perdidos', d: 'Registrá lo que llega y lo que se devuelve.'}
+];
+const tit = (a, b, p) => `<div class="tit"><h1>${a}${b ? ` <span class="rem">${b}</span>` : ''}</h1>${p ? `<p>${p}</p>` : ''}</div>`;
+const migas = (...m) => `<nav class="migas"><a href="#">Inicio</a>${m.map(x => ` › ${x[1] ? `<a href="#${x[1]}">${x[0]}</a>` : `<span>${x[0]}</span>`}`).join('')}</nav>`;
+const campoAtiende = (lab = 'Atiende') => `<label class="c">${lab}<em>quién lo registra</em><input class="i" name="atiende" data-atiende value="${esc(atiende())}" oninput="this.dataset.tocado=1" required></label>`;
+
+function inicio() {
+  const h = new Date().getHours(), saludo = h < 13 ? 'buen día' : h < 20 ? 'buenas tardes' : 'buenas noches';
+  app.innerHTML = tit('Panel', 'interno', `Hola, ${saludo}. Elegí qué vas a hacer.${atiende() ? '' : ' Antes, escribí tu nombre arriba en «Atiende».'}`) +
+    `<div class="grid">${SECC.map(s => `<a class="tile" href="#${s.k}"><span class="emo">${s.e}</span><span><b>${s.t}</b><small>${s.d}</small></span></a>`).join('')}
+    <a class="tile vidrio" href="#conduccion"><span class="lock">🔒</span><span class="emo">📊</span><span><b>Conducción</b><small>Estadísticas de todos los servicios.</small></span></a></div>`;
+}
+
+/* ----- préstamos ----- */
+let ELEM = null;
+async function elementos() { if (!ELEM) ELEM = (await api('elementos')).elementos; return ELEM; }
+function prestamos() {
+  app.innerHTML = migas(['Préstamos']) + tit('Préstamos', '', 'Elegí si alguien se lleva algo o lo trae de vuelta.') +
+    `<div class="dos"><a class="tile" href="#prestamos/retiro"><span class="emo">📤</span><span><b>Retiro</b><small>Alguien se lleva algo prestado.</small></span></a>
+    <a class="tile blanco" href="#prestamos/devolucion"><span class="emo">📥</span><span><b>Devolución</b><small>Alguien trae lo que se llevó.</small></span></a></div>
+    <div class="grid" style="margin-top:20px"><a class="tile vidrio" href="#prestamos/stock" style="min-height:120px"><span class="lock">🔒</span><span><b>Stock y registro</b><small>Cargar stock, sumar elementos y ver el historial.</small></span></a></div>`;
+}
+async function retiro() {
+  const cab = migas(['Préstamos', 'prestamos'], ['Retiro']) + tit('Retiro', '', '¿Qué se lleva?');
+  app.innerHTML = cab + cargando();
+  try {
+    const els = (await elementos()).filter(e => e.activo);
+    app.innerHTML = cab + `<div class="grid chico">${els.map(e => { const sin = e.stock !== '' && e.disponibles <= 0; return `<button class="tile elem" data-el="${esc(e.nombre)}" ${sin ? 'disabled' : ''}><span class="emo">${esc(e.emoji || '📦')}</span><span><b>${esc(e.nombre)}</b><span class="estado">${e.stock === '' ? (e.prestados ? e.prestados + ' prestados' : 'sin stock cargado') : sin ? 'No queda' : e.disponibles + ' disponibles'}</span></span></button>`; }).join('')}</div>`;
+    app.querySelectorAll('[data-el]').forEach(b => b.onclick = () => formRetiro(els.find(e => e.nombre === b.dataset.el)));
+  } catch (e) { fallo(e); }
+}
+function formRetiro(el) {
+  const otros = /^Otros/.test(el.nombre), max = el.stock === '' ? 20 : el.disponibles;
+  ventana(`<h2>${esc(el.emoji)} ${esc(el.nombre)}</h2>${el.stock !== '' ? `<p>Quedan <b>${el.disponibles}</b> de ${el.stock}.</p>` : ''}
+  <form id="fr" class="form">
+    ${otros ? `<label class="c full">¿Qué se lleva?<input class="i" name="detalle" required placeholder="Ej.: tijera, regla, cargador…"></label>` : `<label class="c full">Detalle <em>opcional (n.º de guardapolvo, talle, color…)</em><input class="i" name="detalle"></label>`}
+    <div class="full"><label class="c">Cantidad</label><div class="stepper"><button type="button" data-d="-1">−</button><output id="cant">1</output><button type="button" data-d="1">+</button></div></div>
+    <label class="c full">Nombre y apellido<input class="i" name="nombre" required autocomplete="off"></label>
+    <label class="c">DNI o n.º de BEG<input class="i" name="dni" required inputmode="numeric" autocomplete="off"></label>
+    <label class="c">Teléfono<input class="i" name="tel" inputmode="tel" autocomplete="off"></label>
+    <div class="c full"><label class="c">Deja como constancia</label><div class="chips" id="consChips">${['DNI', 'Credencial BEG', 'Carnet universitario', 'Licencia de conducir'].map(x => `<button type="button" class="chip" data-c="${x}">${x}</button>`).join('')}</div><input class="i" name="constancia" placeholder="O escribí otra cosa" required style="margin-top:8px"></div>
+    ${campoAtiende('Entrega')}
+    <div class="acciones full"><button class="btn">Registrar préstamo</button></div>
+  </form>`);
+  let cant = 1;
+  document.querySelectorAll('.stepper button').forEach(b => b.onclick = () => { cant = Math.max(1, Math.min(max, cant + +b.dataset.d)); $('#cant').textContent = cant; });
+  const ci = $('#fr [name=constancia]');
+  document.querySelectorAll('#consChips .chip').forEach(c => c.onclick = () => { ci.value = c.dataset.c; document.querySelectorAll('#consChips .chip').forEach(x => x.classList.toggle('on', x === c)); });
+  $('#fr [name=nombre]').focus();
+  $('#fr').onsubmit = async ev => {
+    ev.preventDefault(); const f = new FormData(ev.target), btn = ev.target.querySelector('.btn'); btn.disabled = true;
+    try {
+      const r = await api('prestar', {elemento: el.nombre, cantidad: cant, detalle: f.get('detalle'), nombre: f.get('nombre'), dni: f.get('dni'), tel: f.get('tel'), constancia: f.get('constancia'), atendio: f.get('atiende')});
+      ELEM = r.elementos; cerrarVentana(); toast(`✅ Préstamo registrado a las ${r.hora}: ${el.nombre.toLowerCase()} para ${f.get('nombre')}`); retiro();
+    } catch (e) { fallo(e); btn.disabled = false; }
+  };
+}
+async function devolucion() {
+  const cab = migas(['Préstamos', 'prestamos'], ['Devolución']) + tit('Devolución', '', '¿Qué trae? También podés buscar por nombre o DNI.');
+  app.innerHTML = cab + cargando();
+  try {
+    ELEM = null; const els = await elementos();
+    app.innerHTML = cab + `<div class="busca" style="margin-bottom:20px"><input class="i" id="bq" placeholder="Buscar por nombre o DNI entre todo lo prestado" autocomplete="off"><button class="btn vidrio" id="bb">Buscar</button></div>
+      <div class="grid chico">${els.filter(e => e.prestados || e.activo).map(e => `<button class="tile elem" data-el="${esc(e.nombre)}" ${e.prestados ? '' : 'disabled'}><span class="emo">${esc(e.emoji || '📦')}</span><span><b>${esc(e.nombre)}</b><span class="estado">${e.prestados ? e.prestados + (e.prestados === 1 ? ' prestado' : ' prestados') : 'nada prestado'}</span></span></button>`).join('')}</div>`;
+    app.querySelectorAll('[data-el]').forEach(b => b.onclick = () => listaAbiertos(b.dataset.el));
+    const buscar = () => { const q = $('#bq').value.trim(); if (q.length >= 2) listaAbiertos('', q); };
+    $('#bb').onclick = buscar; $('#bq').onkeydown = e => { if (e.key === 'Enter') buscar(); };
+  } catch (e) { fallo(e); }
+}
+async function listaAbiertos(elemento, q) {
+  ventana(cargando());
+  try {
+    let l = (await api('abiertos', {elemento})).lista;
+    if (q) { const s = q.toLowerCase(), sd = s.replace(/\D/g, ''); l = l.filter(p => p.nombre.toLowerCase().includes(s) || (sd && p.dni.includes(sd))); }
+    ventana(`<h2>${elemento ? esc(elemento) + ': prestados' : 'Resultados'}</h2>${l.length ? l.map(p => `<div class="fila"><div class="q"><b>${esc(p.nombre)}</b> ${p.cantidad > 1 ? `<span class="pastilla">× ${p.cantidad}</span>` : ''}
+      <div>${elemento ? '' : esc(p.elemento) + ' · '}${p.detalle ? esc(p.detalle) + ' · ' : ''}DNI ${esc(p.dni)}${p.tel ? ' · ' + esc(p.tel) : ''}</div><div>Desde el ${esc(p.fecha)} a las ${esc(p.hora)} · dejó: <b>${esc(p.constancia)}</b> · entregó ${esc(p.entrego)}</div></div>
+      <button class="btn chico" data-id="${esc(p.id)}">Devolver</button></div>`).join('') : '<div class="vacio">No hay nada prestado con esos datos.</div>'}`);
+    document.querySelectorAll('#velo [data-id]').forEach(b => b.onclick = () => formDevolver(l.find(p => p.id === b.dataset.id)));
+  } catch (e) { cerrarVentana(); fallo(e); }
+}
+function formDevolver(p) {
+  ventana(`<h2>Devolución</h2><p><b>${esc(p.nombre)}</b> devuelve ${p.cantidad > 1 ? p.cantidad + ' × ' : ''}<b>${esc(p.elemento.toLowerCase())}</b>${p.detalle ? ' (' + esc(p.detalle) + ')' : ''}. Devolvele: <b>${esc(p.constancia)}</b>.</p>
+  <form id="fd" class="form">${campoAtiende('Recibe')}<label class="c">Nota <em>opcional</em><input class="i" name="nota" placeholder="Ej.: volvió sin tapa"></label>
+  <label class="full" style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="perdido" style="width:22px;height:22px"> No lo devuelve: se perdió o se rompió</label>
+  <div class="acciones full"><button class="btn">Registrar devolución</button></div></form>`);
+  $('#fd').onsubmit = async ev => {
+    ev.preventDefault(); const f = new FormData(ev.target);
+    try { const r = await api('devolver', {id: p.id, atendio: f.get('atiende'), nota: f.get('nota'), perdido: !!f.get('perdido')}); ELEM = r.elementos; cerrarVentana(); toast(`✅ Devuelto: ${p.elemento.toLowerCase()} de ${p.nombre}`); devolucion(); }
+    catch (e) { fallo(e); }
+  };
+}
+function stock() {
+  pedirAdmin(async () => {
+    const cab = migas(['Préstamos', 'prestamos'], ['Stock y registro']) + tit('Stock', 'y registro', 'Cargá cuántos hay de cada cosa. Si dejás el stock vacío, no se controla (por ejemplo «Otros»).');
+    app.innerHTML = cab + cargando();
+    try {
+      ELEM = null; const els = await elementos(), h = (await api('prestamosHistorial', {dias: 30}, true)).lista;
+      const fila = e => `<tr><td><input class="i" style="width:70px;font-size:22px;padding:6px" value="${esc(e.emoji)}" data-k="emoji"></td><td><input class="i" value="${esc(e.nombre)}" data-k="nombre"></td><td><input class="i" style="width:100px" type="number" min="0" value="${e.stock}" data-k="stock"></td><td style="font-weight:800;font-size:18px">${e.prestados || 0}</td><td style="font-weight:800;font-size:18px">${e.disponibles === '' ? '—' : e.disponibles}</td><td><input type="checkbox" data-k="activo" ${e.activo ? 'checked' : ''} style="width:22px;height:22px"></td></tr>`;
+      app.innerHTML = cab + `<div class="tarjeta"><table class="t" id="tst"><thead><tr><th></th><th>Elemento</th><th>Stock</th><th>Prestados</th><th>Disponibles</th><th>Se muestra</th></tr></thead><tbody>${els.map(fila).join('')}</tbody></table>
+        <div class="acciones" style="margin-top:16px"><button class="btn vidrio" id="mas">+ Sumar elemento</button><button class="btn" id="gst">Guardar stock</button></div></div>
+        <div class="tarjeta"><h2>Prestado ahora y últimos 30 días</h2>${h.length ? `<table class="t"><thead><tr><th>Retiro</th><th>Qué</th><th>Quién</th><th>Constancia</th><th>Entregó</th><th>Estado</th></tr></thead><tbody>${h.map(p => `<tr><td>${esc(p.fecha)} ${esc(p.hora)}</td><td>${esc(p.elemento)}${p.cantidad > 1 ? ' × ' + p.cantidad : ''}${p.detalle ? '<br><small>' + esc(p.detalle) + '</small>' : ''}</td><td>${esc(p.nombre)}<br><small>DNI ${esc(p.dni)} ${p.tel ? '· ' + esc(p.tel) : ''}</small></td><td>${esc(p.constancia)}</td><td>${esc(p.entrego)}</td><td><span class="est ${p.estado === 'Prestado' ? 'pend' : p.estado === 'Perdido' ? 'cancelado' : 'entregado'}">${esc(p.estado)}</span>${p.devuelto ? `<br><small>${esc(p.devuelto)} · recibió ${esc(p.recibio)}</small>` : ''}${p.nota ? '<br><small>' + esc(p.nota) + '</small>' : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="vacio">Todavía no hay préstamos.</div>'}</div>`;
+      $('#mas').onclick = () => { $('#tst tbody').insertAdjacentHTML('beforeend', fila({emoji: '📦', nombre: '', stock: '', prestados: 0, disponibles: '', activo: true})); };
+      $('#gst').onclick = async () => {
+        const lista = [...document.querySelectorAll('#tst tbody tr')].map(tr => { const g = k => tr.querySelector(`[data-k=${k}]`); return {emoji: g('emoji').value, nombre: g('nombre').value.trim(), stock: g('stock').value === '' ? '' : +g('stock').value, activo: g('activo').checked}; }).filter(x => x.nombre);
+        try { ELEM = (await api('stockGuardar', {elementos: lista}, true)).elementos; toast('✅ Stock guardado'); stock(); } catch (e) { fallo(e); }
+      };
+    } catch (e) { fallo(e); }
+  });
+}
+
+/* ----- fotocopiadora solidaria ----- */
+function fotocopiadora() {
+  app.innerHTML = migas(['Fotocopiadora solidaria']) + tit('Fotocopiadora', 'solidaria', 'Escribí el DNI de la persona. El límite es de 10 copias por día.') +
+    `<form id="fdni" class="busca"><input class="i grande" id="dni" inputmode="numeric" placeholder="DNI" autocomplete="off" required><button class="btn">Buscar</button></form><div id="res"></div>
+    <div class="grid" style="margin-top:28px"><a class="tile vidrio" href="#fotocopiadora/interno" style="min-height:110px"><span class="lock">🔒</span><span><b>Control interno</b><small>Registro de copias y estadísticas.</small></span></a></div>`;
+  $('#dni').focus();
+  $('#fdni').onsubmit = ev => { ev.preventDefault(); buscarDni($('#dni').value); };
+}
+async function buscarDni(dni) {
+  const res = $('#res'); res.innerHTML = cargando('buscando…');
+  try { pintarFoto(await api('fotoBuscar', {dni})); } catch (e) { res.innerHTML = ''; fallo(e); }
+}
+function pintarFoto(s) {
+  const res = $('#res'), dias = [];
+  for (let i = 0; i < s.dias; i++) dias.push(new Date(Date.now() - i * 864e5).toLocaleDateString('es-AR', {day: '2-digit', month: '2-digit', year: 'numeric'}));
+  const porDia = {}; s.historial.forEach(h => porDia[h.fecha] = h.copias);
+  const usados = dias.filter(d => porDia[d]), lleno = s.quedan <= 0;
+  res.innerHTML = `<div class="tarjeta" style="margin-top:20px">${s.persona ? `<div class="persona"><div class="av">${esc(s.persona.nombre.split(' ').map(x => x[0]).slice(0, 2).join(''))}</div><div><small style="font-weight:700;text-transform:uppercase;opacity:.85">DNI ${esc(s.dni)} · ¿sos…?</small><h2>${esc(s.persona.nombre)}</h2></div></div>` :
+    `<span class="nuevo">Nuevo beneficiario</span><p style="margin:10px 0 0">El DNI <b>${esc(s.dni)}</b> no tiene registro. Cargá sus datos para darlo de alta.</p>`}
+    <div style="margin-top:20px"><div style="display:flex;justify-content:space-between;font-weight:800"><span>HOY: ${s.hoy} de ${s.limite} copias</span><span>${lleno ? 'sin copias' : 'le quedan ' + s.quedan}</span></div><div class="barra ${lleno ? 'lleno' : ''}" style="margin-top:8px"><i style="width:${Math.min(100, s.hoy / s.limite * 100)}%"></i></div></div>
+    ${s.persona ? `<div style="margin-top:18px"><b style="font-size:13px;text-transform:uppercase">Últimos ${s.dias} días</b>${usados.length ? `<div class="hist">${usados.map(d => `<div class="d ${d === dias[0] ? 'hoy' : ''}"><b>${porDia[d]}</b><small>${d === dias[0] ? 'hoy' : d.slice(0, 5)}</small></div>`).join('')}</div>` : `<p style="margin:6px 0 0">No sacó copias en los últimos ${s.dias} días.</p>`}</div>` : ''}
+  </div>
+  ${lleno ? `<div class="nodisp">⛔ No disponible hoy<small>Ya usó las ${s.limite} copias del día. Puede volver mañana.</small></div>` :
+  `<form id="fcop" class="tarjeta form">
+    ${s.persona ? '' : `<label class="c">Nombre y apellido<input class="i" name="nombre" required autocomplete="off"></label><label class="c">Teléfono <em>opcional</em><input class="i" name="tel" inputmode="tel" autocomplete="off"></label>`}
+    <div class="c full"><label class="c">¿Cuántas copias?</label><div class="chips" id="ncop">${Array.from({length: s.quedan}, (_, i) => `<button type="button" class="chip" data-n="${i + 1}" style="min-width:52px;font-size:18px">${i + 1}</button>`).join('')}</div></div>
+    ${campoAtiende()}
+    <div class="acciones full" style="align-self:end"><button class="btn" id="bcop" disabled>Registrar copias</button></div>
+  </form>`}`;
+  if (lleno) return;
+  let n = 0;
+  document.querySelectorAll('#ncop .chip').forEach(c => c.onclick = () => { n = +c.dataset.n; document.querySelectorAll('#ncop .chip').forEach(x => x.classList.toggle('on', x === c)); $('#bcop').disabled = false; $('#bcop').textContent = `Registrar ${n} ${n === 1 ? 'copia' : 'copias'}`; });
+  $('#fcop').onsubmit = async ev => {
+    ev.preventDefault(); const f = new FormData(ev.target); if (!n) return;
+    try { const r = await api('fotoRegistrar', {dni: s.dni, copias: n, nombre: f.get('nombre'), tel: f.get('tel'), atendio: f.get('atiende')}); toast(`✅ ${n} ${n === 1 ? 'copia registrada' : 'copias registradas'} para ${r.persona.nombre}`); pintarFoto(r); $('#dni').value = ''; $('#dni').focus(); }
+    catch (e) { fallo(e); }
+  };
+}
+function fotoInterno() {
+  pedirAdmin(async () => {
+    const cab = migas(['Fotocopiadora solidaria', 'fotocopiadora'], ['Control interno']) + tit('Control', 'interno', 'Copias registradas en los últimos 30 días. Si alguien se equivocó al cargar, borrá ese registro.');
+    app.innerHTML = cab + cargando();
+    try {
+      const r = await api('fotocopias', {dias: 30}, true), porDia = {}, gente = {};
+      r.lista.forEach(x => { porDia[x.fecha] = (porDia[x.fecha] || 0) + (+x.copias || 0); gente[x.dni] = 1; });
+      const total = r.lista.reduce((a, x) => a + (+x.copias || 0), 0), dias = Object.keys(porDia).slice(0, 14), mx = Math.max(1, ...Object.values(porDia));
+      app.innerHTML = cab + `<div class="cifras"><div class="c"><b>${total}</b><span>copias en 30 días</span></div><div class="c"><b>${Object.keys(gente).length}</b><span>personas</span></div><div class="c"><b>${r.beneficiarios}</b><span>beneficiarios registrados</span></div></div>
+      ${dias.length ? `<div class="tarjeta"><h2>Copias por día</h2><div class="barras">${dias.map(d => `<div class="b"><span>${d}</span><div class="barra"><i style="width:${porDia[d] / mx * 100}%"></i></div><em>${porDia[d]}</em></div>`).join('')}</div></div>` : ''}
+      <div class="tarjeta"><h2>Registro</h2>${r.lista.length ? `<table class="t"><thead><tr><th>Fecha</th><th>DNI</th><th>Nombre</th><th>Copias</th><th>Atendió</th><th></th></tr></thead><tbody>${r.lista.map(x => `<tr><td>${esc(x.fecha)} ${esc(x.hora)}</td><td>${esc(x.dni)}</td><td>${esc(x.nombre)}</td><td><b>${esc(x.copias)}</b></td><td>${esc(x.atendio)}</td><td><button class="btn chico vidrio" data-b="${esc(x.id)}">Borrar</button></td></tr>`).join('')}</tbody></table>` : '<div class="vacio">Todavía no hay copias registradas.</div>'}</div>`;
+      app.querySelectorAll('[data-b]').forEach(b => b.onclick = () => {
+        ventana(`<h2>¿Borrar este registro?</h2><p>Se saca de la planilla y esas copias vuelven a estar disponibles para la persona.</p><div class="acciones"><button class="btn" id="sib">Sí, borrar</button><button class="btn vidrio" id="nob">No</button></div>`);
+        $('#nob').onclick = () => cerrarVentana();
+        $('#sib').onclick = async () => { try { await api('fotoBorrar', {id: b.dataset.b}, true); cerrarVentana(); toast('Registro borrado'); fotoInterno(); } catch (e) { fallo(e); } };
+      });
+    } catch (e) { fallo(e); }
+  });
+}
+
+/* ----- imprenta y bolsón ----- */
+const SRV = {imprenta: {t: 'Imprenta', e: '📚', d: 'apuntes de la imprenta y cuadernillos del ingreso'}, bolson: {t: 'Bolsón', rem: 'económico estudiantil', e: '✏️', d: 'combos del Bolsón Económico Estudiantil'}};
+const claseEst = e => /^Listo/.test(e) ? 'listo' : e === 'Entregado' ? 'entregado' : e === 'Cancelado' ? 'cancelado' : /^(Sin hacer|Recibido|)$/.test(e) ? 'pend' : 'medio';
+const pesos = n => n === '' || n == null || isNaN(+n) ? '' : '$' + Math.round(+n).toLocaleString('es-AR');
+function servicio(k) {
+  const s = SRV[k];
+  app.innerHTML = migas([s.t]) + tit(s.t, s.rem || '', `Entregas y control de los ${s.d}.`) +
+    `<div class="dos"><a class="tile" href="#${k}/entregas"><span class="emo">🤝</span><span><b>Entregas</b><small>Buscá el pedido por DNI, nombre, mail o n.º de pedido y entregalo.</small></span></a>
+    <a class="tile vidrio" href="#${k}/interno"><span class="lock">🔒</span><span class="emo">🗂️</span><span><b>Información interna</b><small>Todas las respuestas del formulario y sus estados.</small></span></a></div>`;
+}
+function entregas(k) {
+  const s = SRV[k];
+  app.innerHTML = migas([s.t, k], ['Entregas']) + tit('Entregas', '', 'Buscá por DNI, nombre, mail o número de pedido.') +
+    `<form id="fe" class="busca"><input class="i grande" id="eq" placeholder="DNI, nombre, mail o n.º" autocomplete="off" required style="font-size:26px"><button class="btn">Buscar</button></form><div id="res"></div>`;
+  $('#eq').focus();
+  $('#fe').onsubmit = async ev => {
+    ev.preventDefault(); const res = $('#res'); res.innerHTML = cargando('buscando…');
+    try {
+      const l = (await api('entregasBuscar', {servicio: k, q: $('#eq').value})).lista;
+      res.innerHTML = l.length ? `<div class="tarjeta" style="margin-top:20px">${l.map((p, i) => `<div class="fila"><div class="q"><span class="etq">${esc(p.etiqueta)}</span> <span class="est ${claseEst(p.estado)}">${esc(p.estado || 'Sin estado')}</span> ${p.n ? `<span class="pastilla">${esc(p.n)}</span>` : ''}
+        <div style="margin-top:8px"><b>${esc(p.nombre)}</b></div><div>${[p.dni && 'DNI ' + p.dni, p.mail, p.tel].filter(Boolean).map(esc).join(' · ')}</div><div><b>${esc(p.que)}</b>${p.total !== '' ? ' · ' + pesos(p.total) : ''} · pedido el ${esc(p.fecha)}</div>${p.ojo ? `<div>⚠️ ${esc(p.ojo)}</div>` : ''}</div>
+        ${p.estado === 'Entregado' || p.estado === 'Cancelado' ? '' : p.listo ? `<button class="btn" data-i="${i}">Entregar</button>` : `<div style="text-align:right"><div style="font-weight:700;margin-bottom:6px">Todavía no está listo</div><button class="btn chico vidrio" data-i="${i}" data-igual="1">Entregar igual</button></div>`}</div>`).join('')}</div>` :
+        `<div class="aviso info">No encontré pedidos con «${esc($('#eq').value)}». Probá con el mail, el n.º de pedido o parte del nombre.</div>`;
+      res.querySelectorAll('[data-i]').forEach(b => b.onclick = () => formEntregar(k, l[+b.dataset.i], b.dataset.igual));
+    } catch (e) { res.innerHTML = ''; fallo(e); }
+  };
+}
+function formEntregar(k, p, igual) {
+  ventana(`<h2>Entregar pedido</h2><p><b>${esc(p.nombre)}</b> retira <b>${esc(p.que)}</b>${p.n ? ' (' + esc(p.n) + ')' : ''}.</p>${igual ? `<div class="aviso mal">Este pedido figura como «${esc(p.estado || 'sin estado')}». Entregalo solo si está armado de verdad.</div>` : ''}
+  <form id="fen" class="form">${campoAtiende('Entrega')}<div class="acciones full"><button class="btn">Marcar como entregado</button></div></form>`);
+  $('#fen').onsubmit = async ev => {
+    ev.preventDefault(); const f = new FormData(ev.target);
+    try { await api('entregar', {servicio: k, origen: p.origen, fila: p.fila, n: p.n, nombre: p.nombre, atendio: f.get('atiende')}); cerrarVentana(); toast(`✅ Entregado a ${p.nombre}`); $('#fe').requestSubmit(); }
+    catch (e) { fallo(e); }
+  };
+}
+function interno(k) {
+  pedirAdmin(async () => {
+    const s = SRV[k], cab = migas([s.t, k], ['Información interna']) + tit('Información', 'interna', `Todos los pedidos de ${s.d}. Cambiá el estado desde acá: al pasar a «Listo…», el mail de aviso le llega solo a la persona dentro de la hora.`);
+    app.innerHTML = cab + cargando();
+    try {
+      const r = await api('pedidos', {servicio: k}, true), est = r.estados;
+      const conteo = {}; r.lista.forEach(p => conteo[p.estado || 'Sin estado'] = (conteo[p.estado || 'Sin estado'] || 0) + 1);
+      const orden = [...new Set([].concat(...(k === 'bolson' ? [est.bolson] : [est.imprenta, est.cuadernillos])))];
+      let filtro = LS.get('abm-panel-filtro-' + k, 'pendientes'), q = '';
+      const pinta = () => {
+        const l = r.lista.filter(p => (filtro === 'todos' || (filtro === 'pendientes' ? !/^(Entregado|Cancelado)$/.test(p.estado) : p.estado === filtro)) && (!q || [p.nombre, p.mail, p.dni, p.n, p.tel].join(' ').toLowerCase().includes(q)));
+        $('#tp').innerHTML = l.length ? `<table class="t"><thead><tr><th>Fecha</th><th>Pedido</th><th>Persona</th><th>Qué</th><th>Total</th><th>Estado</th></tr></thead><tbody>${l.map(p => `<tr><td>${esc(p.fecha)}</td><td><span class="etq">${esc(p.etiqueta)}</span><br><b>${esc(p.n)}</b></td><td><b>${esc(p.nombre)}</b><br><small>${[p.dni && 'DNI ' + p.dni, p.mail, p.tel].filter(Boolean).map(esc).join('<br>')}</small></td>
+          <td>${esc(p.que)}${p.comentario ? `<br><small>💬 ${esc(p.comentario)}</small>` : ''}${p.ojo ? `<br><small>⚠️ ${esc(p.ojo)}</small>` : ''}<br>${[/^https?:/.test(p.comprobante) ? ['Comprobante', p.comprobante] : null].concat(p.archivos || []).filter(Boolean).map(a => `<a href="${esc(a[1])}" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;margin-right:8px">${esc(a[0])} ↗</a>`).join('')}</td>
+          <td><b>${pesos(p.total)}</b></td><td><select data-p="${r.lista.indexOf(p)}">${est[p.origen].map(e => `<option ${e === p.estado ? 'selected' : ''}>${e}</option>`).join('')}${est[p.origen].includes(p.estado) ? '' : `<option selected>${esc(p.estado)}</option>`}</select>${p.aviso ? `<br><small>✉️ ${esc(p.aviso)}</small>` : ''}</td></tr>`).join('')}</tbody></table>` : '<div class="vacio">No hay pedidos con ese filtro.</div>';
+        $('#tp').querySelectorAll('select').forEach(sel => sel.onchange = async () => {
+          const p = r.lista[+sel.dataset.p], nuevo = sel.value;
+          try { await api('cambiarEstado', {origen: p.origen, fila: p.fila, n: p.n, nombre: p.nombre, estado: nuevo, atendio: atiende()}, true); p.estado = nuevo; toast(`✅ ${p.n || p.nombre}: ${nuevo}`); }
+          catch (e) { sel.value = p.estado; fallo(e); }
+        });
+        document.querySelectorAll('#fil .chip').forEach(c => c.classList.toggle('on', c.dataset.f === filtro));
+      };
+      app.innerHTML = cab + `<div class="cifras">${orden.filter(e => conteo[e]).map(e => `<div class="c"><b>${conteo[e]}</b><span>${esc(e)}</span></div>`).join('') || '<div class="c"><b>0</b><span>pedidos</span></div>'}</div>
+        <div class="tarjeta"><div class="chips" id="fil" style="margin-bottom:12px">${['pendientes', 'todos'].concat(orden).map(e => `<button class="chip" data-f="${esc(e)}">${e === 'pendientes' ? 'Sin entregar' : e === 'todos' ? 'Todos' : esc(e)}</button>`).join('')}</div>
+        <input class="i" id="iq" placeholder="Filtrar por nombre, DNI, mail o n.º" style="margin-bottom:14px"><div id="tp"></div></div>`;
+      document.querySelectorAll('#fil .chip').forEach(c => c.onclick = () => { filtro = c.dataset.f; LS.set('abm-panel-filtro-' + k, filtro); pinta(); });
+      $('#iq').oninput = () => { q = $('#iq').value.trim().toLowerCase(); pinta(); };
+      pinta();
+    } catch (e) { fallo(e); }
+  });
+}
+
+/* ----- trámites y normativas ----- */
+let BIB = null;
+const EMO_CAT = {'Cambio de plan': '🔁', 'Académicos': '🎓', 'Becas y beneficios': '⭐', 'Práctica y trabajo': '💼', 'Contactos': '☎️', 'Régimen de alumnos': '📘', 'Práctica y egreso': '🎓', 'Vida estudiantil': '💙', 'Por carrera': '🧭'};
+async function biblioteca(k) {
+  const esTr = k === 'tramites';
+  app.innerHTML = migas([esTr ? 'Trámites' : 'Documentos y normativas']) + tit(esTr ? 'Trámites' : 'Documentos', esTr ? '' : 'y normativas', esTr ? 'Para responder dudas: tocá un trámite y mostrale el QR a la persona, así lo abre en su celu.' : 'Reglamentos y normas a mano. Tocá uno para ver el QR o abrirlo.') +
+    `<input class="i" id="bq" placeholder="Buscar…" style="margin-bottom:20px" autocomplete="off"><div id="bl">${cargando()}</div>`;
+  try {
+    if (!BIB) BIB = await api('biblioteca');
+    const todo = BIB[k];
+    const pinta = q => {
+      const l = todo.filter(x => !q || (x.t + ' ' + x.d + ' ' + x.c).toLowerCase().includes(q)), cats = [...new Set(l.map(x => x.c || 'Otros'))];
+      $('#bl').innerHTML = l.length ? cats.map(c => `<h3 class="cat">${esc(c)}</h3><div class="lista-docs">${l.filter(x => (x.c || 'Otros') === c).map(x => `<button class="doc" data-i="${todo.indexOf(x)}"><span class="e">${EMO_CAT[c] || (esTr ? '🗂️' : '📜')}</span><span><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span></button>`).join('')}</div>`).join('') : '<div class="vacio">No encontré nada con esa búsqueda.</div>';
+      $('#bl').querySelectorAll('[data-i]').forEach(b => b.onclick = () => verDoc(todo[+b.dataset.i]));
+    };
+    pinta(''); $('#bq').oninput = () => pinta($('#bq').value.trim().toLowerCase()); $('#bq').focus();
+  } catch (e) { fallo(e); }
+}
+function verDoc(x) {
+  let qr = '';
+  try { const q = qrcode(0, 'M'); q.addData(x.u); q.make(); qr = q.createSvgTag({cellSize: 6, margin: 2, scalable: true}); } catch (e) {}
+  ventana(`<span class="etq">${esc(x.c)}</span><h2 style="margin-top:10px">${esc(x.t)}</h2><p>${esc(x.d)}</p>${x.u ? `${qr ? `<div class="qr">${qr}</div><p style="text-align:center;margin-top:-4px" class="expresion">escaneá acá!</p>` : ''}<div class="acciones" style="justify-content:center"><a class="btn" href="${esc(x.u)}" target="_blank" rel="noopener">Abrir ↗</a><button class="btn vidrio" id="cp">Copiar link</button></div>` : ''}`);
+  const cp = $('#cp'); if (cp) cp.onclick = () => navigator.clipboard.writeText(x.u).then(() => toast('Link copiado'));
+}
+
+/* ----- objetos perdidos ----- */
+function perdidos() {
+  const cab = migas(['Objetos perdidos']) + tit('Objetos', 'perdidos', 'Lo que está en el centro. Los que dicen «En la web» se ven en abmfcefyn.github.io/perdidos, sin datos de nadie.');
+  app.innerHTML = cab + cargando();
+  api('perdidos').then(r => {
+    let ver = 'En el centro';
+    const pinta = () => {
+      const l = r.lista.filter(o => ver === 'todos' || o.estado === ver);
+      $('#pl').innerHTML = l.length ? `<div class="perd">${l.map(o => `<div class="o"><div class="ph" style="${o.foto ? `background-image:url('${esc(o.foto)}')` : ''}">${o.foto ? '' : '📦'}</div><div class="tx">
+        <div>${o.estado === 'En el centro' ? (o.publicar ? '<span class="est listo">En la web</span>' : '<span class="est medio">Solo acá</span>') : `<span class="est entregado">${esc(o.estado)}</span>`}</div>
+        <b>${esc(o.objeto)}</b>${o.detalle ? `<small>${esc(o.detalle)}</small>` : ''}<small>📍 ${esc(o.lugar || 'sin dato')} · llegó el ${esc(o.fecha)}</small>${o.devueltoA ? `<small>Lo retiró ${esc(o.devueltoA)} el ${esc(o.devuelto)} · entregó ${esc(o.entrego)}</small>` : ''}
+        ${o.estado === 'En el centro' ? `<div class="acciones"><button class="btn chico" data-dev="${esc(o.id)}">Devolver</button><button class="btn chico vidrio" data-pub="${esc(o.id)}">${o.publicar ? 'Sacar de la web' : 'Publicar'}</button></div>` : ''}</div></div>`).join('')}</div>` : '<div class="vacio">No hay objetos acá.</div>';
+      $('#pl').querySelectorAll('[data-dev]').forEach(b => b.onclick = () => formDevolverObj(r.lista.find(o => o.id === b.dataset.dev)));
+      $('#pl').querySelectorAll('[data-pub]').forEach(b => b.onclick = async () => { const o = r.lista.find(x => x.id === b.dataset.pub); try { await api('perdidoPublicar', {id: o.id, publicar: !o.publicar}); o.publicar = !o.publicar; pinta(); toast(o.publicar ? '✅ Publicado en la web' : 'Sacado de la web'); } catch (e) { fallo(e); } });
+      document.querySelectorAll('#pf .chip').forEach(c => c.classList.toggle('on', c.dataset.v === ver));
+    };
+    app.innerHTML = cab + `<div class="acciones" style="margin-bottom:20px;justify-content:space-between"><div class="chips" id="pf">${['En el centro', 'Devuelto', 'todos'].map(v => `<button class="chip" data-v="${v}">${v === 'todos' ? 'Todos' : v === 'Devuelto' ? 'Devueltos' : v}</button>`).join('')}</div><button class="btn" id="nuevoObj">+ Llegó un objeto</button></div><div id="pl"></div>`;
+    document.querySelectorAll('#pf .chip').forEach(c => c.onclick = () => { ver = c.dataset.v; pinta(); });
+    $('#nuevoObj').onclick = formObjeto; pinta();
+  }).catch(fallo);
+}
+function achicar(file) {
+  return new Promise((ok, mal) => { const img = new Image(); img.onload = () => { const m = 1200, k = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', .82)); URL.revokeObjectURL(img.src); }; img.onerror = mal; img.src = URL.createObjectURL(file); });
+}
+function formObjeto() {
+  const hoy = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  ventana(`<h2>🔎 Llegó un objeto</h2><form id="fo" class="form">
+    <label class="c full">¿Qué es?<input class="i" name="objeto" required placeholder="Ej.: campera azul inflable"></label>
+    <label class="c full">Detalle <em>sin nombres ni datos personales si se publica</em><input class="i" name="detalle" placeholder="Marca, color, algo que lo distinga"></label>
+    <label class="c">¿Dónde se encontró?<input class="i" name="lugar" placeholder="Ej.: aula 109, peceras"></label>
+    <label class="c">Fecha<input class="i" type="date" name="fecha" value="${hoy}"></label>
+    <label class="c full">Foto <em>opcional</em><input class="i" type="file" accept="image/*" capture="environment" id="ofoto"><img id="oprev" class="prev" hidden alt=""></label>
+    <label class="full" style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" name="publicar" checked style="width:22px;height:22px"> Publicarlo en la web para que la persona lo encuentre</label>
+    ${campoAtiende('Recibe')}
+    <div class="acciones full"><button class="btn">Guardar objeto</button></div></form>`);
+  let foto = '';
+  $('#ofoto').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { foto = await achicar(f); $('#oprev').src = foto; $('#oprev').hidden = false; } catch (x) { toast('No pude leer esa foto.', true); } };
+  $('#fo').onsubmit = async ev => {
+    ev.preventDefault(); const f = new FormData(ev.target), btn = ev.target.querySelector('.btn'); btn.disabled = true; btn.textContent = 'Guardando…';
+    try { await api('perdidoAlta', {objeto: f.get('objeto'), detalle: f.get('detalle'), lugar: f.get('lugar'), fecha: f.get('fecha'), publicar: !!f.get('publicar'), foto, atendio: f.get('atiende')}); cerrarVentana(); toast('✅ Objeto guardado'); perdidos(); }
+    catch (e) { fallo(e); btn.disabled = false; btn.textContent = 'Guardar objeto'; }
+  };
+}
+function formDevolverObj(o) {
+  ventana(`<h2>Devolver: ${esc(o.objeto)}</h2><p>Antes de entregarlo, pedile que te describa el objeto para confirmar que es suyo.</p><form id="fdo" class="form">
+    <label class="c">Nombre de quien lo retira<input class="i" name="nombre" required autocomplete="off"></label><label class="c">DNI<input class="i" name="dni" inputmode="numeric" autocomplete="off"></label>
+    ${campoAtiende('Entrega')}<div class="acciones full"><button class="btn">Registrar devolución</button></div></form>`);
+  $('#fdo').onsubmit = async ev => { ev.preventDefault(); const f = new FormData(ev.target); try { await api('perdidoDevolver', {id: o.id, nombre: f.get('nombre'), dni: f.get('dni'), atendio: f.get('atiende')}); cerrarVentana(); toast('✅ Devuelto'); perdidos(); } catch (e) { fallo(e); } };
+}
+
+/* ----- conducción ----- */
+function conduccion() {
+  pedirAdmin(async () => {
+    let dias = LS.get('abm-panel-dias', 30);
+    const cab = () => migas(['Conducción']) + tit('Conducción', 'en números', 'Cómo se están usando los servicios del centro.') + `<div class="chips" id="pd" style="margin-bottom:20px">${[7, 30, 90, 365].map(d => `<button class="chip ${d === dias ? 'on' : ''}" data-d="${d}">Últimos ${d} días</button>`).join('')}</div>`;
+    const carga = async () => {
+      app.innerHTML = cab() + cargando();
+      try {
+        const s = (await api('estadisticas', {dias}, true)).stats;
+        const bars = (o, porFecha) => { let ks = Object.keys(o).sort((a, b) => o[b] - o[a]); if (porFecha) ks = ks.sort((a, b) => fd(b) - fd(a)).slice(0, 31); const mx = Math.max(1, ...ks.map(k => o[k])); return ks.length ? `<div class="barras">${ks.map(k => `<div class="b"><span>${esc(k)}</span><div class="barra"><i style="width:${o[k] / mx * 100}%"></i></div><em>${o[k]}</em></div>`).join('')}</div>` : '<div class="vacio">Sin datos en este período.</div>'; };
+        const fd = d => { const m = d.match(/(\d+)\/(\d+)\/(\d+)/); return m ? +new Date(+m[3], m[2] - 1, +m[1]) : 0; };
+        app.innerHTML = cab() + `<div class="cifras">
+          <div class="c"><b>${s.prestamos.total}</b><span>préstamos</span></div><div class="c"><b>${s.prestamos.abiertos}</b><span>prestados ahora</span></div>
+          <div class="c"><b>${s.fotocopias.copias}</b><span>copias gratis</span></div><div class="c"><b>${s.fotocopias.personas}</b><span>personas con copias</span></div><div class="c"><b>${s.fotocopias.nuevos}</b><span>beneficiarios nuevos</span></div>
+          <div class="c"><b>${Object.values(s.entregas).reduce((a, b) => a + b, 0)}</b><span>pedidos entregados</span></div><div class="c"><b>${s.perdidos.enCentro}</b><span>objetos en el centro</span></div><div class="c"><b>${s.perdidos.devueltos}</b><span>objetos devueltos</span></div></div>
+          <div class="dos" style="align-items:start"><div class="tarjeta"><h2>Préstamos por elemento</h2>${bars(s.prestamos.porElemento)}</div><div class="tarjeta"><h2>Entregas por servicio</h2>${bars(s.entregas)}</div></div>
+          <div class="tarjeta" style="margin-top:20px"><h2>Copias por día</h2>${bars(s.fotocopias.porDia, true)}</div>
+          ${s.planilla ? `<div class="acciones" style="margin-top:20px"><a class="btn vidrio" href="${esc(s.planilla)}" target="_blank" rel="noopener">Abrir la planilla completa ↗</a></div>` : ''}`;
+        document.querySelectorAll('#pd .chip').forEach(c => c.onclick = () => { dias = +c.dataset.d; LS.set('abm-panel-dias', dias); carga(); });
+      } catch (e) { fallo(e); }
+    };
+    carga();
+  });
+}
+
+/* ---------- navegación ---------- */
+function route() {
+  if (!DEMO && !LS.get('abm-panel-token', '')) return pantallaActivar();
+  $('#head').hidden = false; cerrarVentana(true); window.scrollTo(0, 0);
+  if (ADMIN) $('#candado').classList.add('on');
+  const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
+  const R = {
+    '': inicio, prestamos: () => b === 'retiro' ? retiro() : b === 'devolucion' ? devolucion() : b === 'stock' ? stock() : prestamos(),
+    fotocopiadora: () => b === 'interno' ? fotoInterno() : fotocopiadora(),
+    imprenta: () => b === 'entregas' ? entregas('imprenta') : b === 'interno' ? interno('imprenta') : servicio('imprenta'),
+    bolson: () => b === 'entregas' ? entregas('bolson') : b === 'interno' ? interno('bolson') : servicio('bolson'),
+    tramites: () => biblioteca('tramites'), normativas: () => biblioteca('normativas'), perdidos, conduccion
+  };
+  (R[a] || inicio)();
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- modo prueba: imita la planilla con datos INVENTADOS ---------- */
+async function demo(d) {
+  await new Promise(r => setTimeout(r, 120));
+  const hoy = new Date(), f = x => x.toLocaleDateString('es-AR', {day: '2-digit', month: '2-digit', year: 'numeric'}), h = x => x.toLocaleTimeString('es-AR', {hour: '2-digit', minute: '2-digit'});
+  const hace = n => f(new Date(Date.now() - n * 864e5));
+  let S = LS.get('abm-panel-demo', null);
+  if (!S || S.v !== 4 || S.dia !== f(hoy)) {
+    S = {v: 4, dia: f(hoy), elementos: [['Guardapolvo', '🥼', 18], ['Calculadora', '🧮', 6], ['Termo', '🫖', 12], ['Mate', '🧉', 8], ['Set de mate', '🧉', 4], ['Bombilla', '🥤', 16], ['Fibrón', '🖊️', 10], ['Borrador', '🧽', 6], ['Cartas', '🃏', 3], ['Ajedrez', '♟️', 2], ['Casco de obra', '⛑️', 5], ['Paleta de ping-pong', '🏓', 16], ['Pelota de ping-pong', '⚪', 8], ['Pelota de metegol', '⚽', 1], ['Otros útiles', '✏️', ''], ['Otros', '📦', '']].map(e => ({nombre: e[0], emoji: e[1], stock: e[2], activo: true})),
+      prestamos: [
+        {id: 'P-1', fecha: f(hoy), hora: '09:12', elemento: 'Guardapolvo', detalle: 'n.º 7, talle M', cantidad: 1, nombre: 'Ana Ejemplo', dni: '11111111', tel: '351 000-0001', constancia: 'DNI', entrego: 'Lucía', estado: 'Prestado'},
+        {id: 'P-2', fecha: f(hoy), hora: '10:40', elemento: 'Calculadora', detalle: 'Casio fx-991', cantidad: 1, nombre: 'Bruno Prueba', dni: '22222222', tel: '', constancia: 'Credencial BEG', entrego: 'Lucía', estado: 'Prestado'},
+        {id: 'P-3', fecha: hace(1), hora: '16:05', elemento: 'Termo', detalle: '', cantidad: 2, nombre: 'Carla Muestra', dni: '33333333', tel: '351 000-0003', constancia: 'Carnet universitario', entrego: 'Nico', estado: 'Prestado'},
+        {id: 'P-4', fecha: hace(2), hora: '11:30', elemento: 'Mate', detalle: '', cantidad: 1, nombre: 'Diego Ficticio', dni: '44444444', tel: '', constancia: 'DNI', entrego: 'Nico', estado: 'Devuelto', devuelto: hace(2) + ' 13:10', recibio: 'Lucía'}],
+      benef: [{dni: '11111111', nombre: 'Ana Ejemplo'}, {dni: '55555555', nombre: 'Elena Inventada'}, {dni: '66666666', nombre: 'Fede Demo'}],
+      fotos: [{id: 'F-1', fecha: f(hoy), hora: '09:30', dni: '11111111', nombre: 'Ana Ejemplo', copias: 6, atendio: 'Lucía'}, {id: 'F-2', fecha: hace(2), hora: '12:00', dni: '11111111', nombre: 'Ana Ejemplo', copias: 10, atendio: 'Nico'}, {id: 'F-3', fecha: hace(5), hora: '15:20', dni: '11111111', nombre: 'Ana Ejemplo', copias: 4, atendio: 'Nico'}, {id: 'F-4', fecha: f(hoy), hora: '11:02', dni: '66666666', nombre: 'Fede Demo', copias: 10, atendio: 'Lucía'}, {id: 'F-5', fecha: hace(1), hora: '10:10', dni: '55555555', nombre: 'Elena Inventada', copias: 8, atendio: 'Lucía'}],
+      pedidos: [
+        {origen: 'imprenta', fila: 2, n: 'F-261216-AB12', fecha: hace(3) + ' 18:22', estado: 'Listo para entrega', nombre: 'Gabi Ejemplo', mail: 'gabi@ejemplo.com', tel: '351 000-0007', dni: '', total: 10500, que: 'Apunte propio de Análisis Matemático I, anillado', comprobante: 'https://drive.google.com', comentario: '', aviso: 'Enviado 16/12 10:02', ojo: '', archivos: [['Para imprimir', 'https://drive.google.com']]},
+        {origen: 'imprenta', fila: 3, n: 'F-261217-CD34', fecha: hace(0) + ' 08:15', estado: 'Sin hacer', nombre: 'Hugo Prueba', mail: 'hugo@ejemplo.com', tel: '351 000-0008', dni: '', total: 4200, que: 'Apunte propio de Química General', comprobante: 'https://drive.google.com', comentario: 'Doble faz por favor', aviso: '', ojo: '', archivos: []},
+        {origen: 'cuadernillos', fila: 40, n: 'C-261217-EF56', fecha: hace(0) + ' 09:40', estado: 'Listo para retirar', nombre: 'Ines Muestra', mail: 'ines@ejemplo.com', tel: '351 000-0009', dni: '77777777', total: 19500, que: 'Pack Ingeniería o Geología', comprobante: 'https://drive.google.com', comentario: '', aviso: '', ojo: '', archivos: []},
+        {origen: 'bolson', fila: 2, n: 'B-261217-GH78', fecha: hace(1) + ' 17:30', estado: 'En preparación', nombre: 'Ana Ejemplo', mail: 'ana@ejemplo.com', tel: '351 000-0001', dni: '', total: 15000, que: 'Combo completo (armado a gusto)', comprobante: 'https://drive.google.com', comentario: '', aviso: '', ojo: '', archivos: []}],
+      perdidos: [{id: 'O-1', fecha: hace(1), objeto: 'Campera inflable azul', detalle: 'Talle M, tiene un llavero', lugar: 'Peceras', foto: '', publicar: true, estado: 'En el centro', recibio: 'Nico'}, {id: 'O-2', fecha: hace(3), objeto: 'Auriculares blancos', detalle: 'En estuche', lugar: 'Aula 109', foto: '', publicar: true, estado: 'En el centro', recibio: 'Lucía'}, {id: 'O-4', fecha: hace(2), objeto: 'Botella térmica verde', detalle: 'Con stickers', lugar: 'Biblioteca', foto: '', publicar: false, estado: 'En el centro', recibio: 'Lucía'}, {id: 'O-3', fecha: hace(6), objeto: 'Libreta con espiral', detalle: '', lugar: 'Frente de la facu', foto: '', publicar: false, estado: 'Devuelto', recibio: 'Lucía', devueltoA: 'Juli P.', devuelto: hace(4), entrego: 'Nico'}],
+      entregas: []};
+    LS.set('abm-panel-demo', S);
+  }
+  const save = () => LS.set('abm-panel-demo', S), mal = e => ({ok: false, error: e});
+  const els = () => S.elementos.map(e => { const p = S.prestamos.filter(x => x.estado === 'Prestado' && x.elemento === e.nombre).reduce((a, x) => a + x.cantidad, 0); return Object.assign({}, e, {prestados: p, disponibles: e.stock === '' ? '' : e.stock - p}); });
+  const foto = dni => { const b = S.benef.find(x => x.dni === dni), pd = {}; S.fotos.filter(x => x.dni === dni).forEach(x => pd[x.fecha] = (pd[x.fecha] || 0) + x.copias); const u = pd[f(hoy)] || 0; return {ok: true, dni, persona: b ? {nombre: b.nombre} : null, limite: 10, dias: 15, hoy: u, quedan: Math.max(0, 10 - u), historial: Object.keys(pd).map(k => ({fecha: k, copias: pd[k]}))}; };
+  const ESTD = {imprenta: ['Sin hacer', 'Impreso', 'Anillado', 'Listo para entrega', 'Entregado', 'Cancelado'], cuadernillos: ['Recibido', 'Listo para retirar', 'Entregado', 'Cancelado'], bolson: ['Recibido', 'En preparación', 'Listo para retirar', 'Entregado', 'Cancelado']};
+  const ETQ = {imprenta: 'Imprenta', cuadernillos: 'Cuadernillos del ingreso', bolson: 'Bolsón'};
+  const pub = p => Object.assign({}, p, {etiqueta: ETQ[p.origen], listo: /^Listo/.test(p.estado)});
+  const del = s => s === 'bolson' ? ['bolson'] : ['imprenta', 'cuadernillos'];
+  const adminOk = !!d.admin;   // en modo prueba cualquier contraseña sirve
+  switch (d.accion) {
+    case 'activar': return {ok: true, token: 'demo'};
+    case 'hola': return {ok: true, admin: adminOk};
+    case 'elementos': return {ok: true, elementos: els()};
+    case 'prestar': { const e = els().find(x => x.nombre === d.elemento); if (!d.nombre || !d.dni || !d.atendio) return mal('Faltan nombre, DNI o quién atiende.'); if (e.stock !== '' && e.disponibles < d.cantidad) return mal('No quedan disponibles.'); S.prestamos.push({id: 'P-' + Date.now(), fecha: f(hoy), hora: h(hoy), elemento: d.elemento, detalle: d.detalle || '', cantidad: d.cantidad, nombre: d.nombre, dni: d.dni, tel: d.tel || '', constancia: d.constancia, entrego: d.atendio, estado: 'Prestado'}); save(); return {ok: true, hora: h(hoy), elementos: els()}; }
+    case 'abiertos': return {ok: true, lista: S.prestamos.filter(x => x.estado === 'Prestado' && (!d.elemento || x.elemento === d.elemento)).reverse()};
+    case 'devolver': { const p = S.prestamos.find(x => x.id === d.id); if (!d.atendio) return mal('Escribí quién recibe.'); Object.assign(p, {estado: d.perdido ? 'Perdido' : 'Devuelto', devuelto: f(hoy) + ' ' + h(hoy), recibio: d.atendio, nota: d.nota}); save(); return {ok: true, elementos: els()}; }
+    case 'fotoBuscar': { const dni = String(d.dni).replace(/\D/g, ''); if (dni.length < 6) return mal('El DNI no es válido.'); return foto(dni); }
+    case 'fotoRegistrar': { const dni = String(d.dni); let s = foto(dni); if (!d.atendio) return mal('Escribí quién atiende.'); if (!s.persona) { if (!d.nombre) return mal('Es un beneficiario nuevo: escribí su nombre.'); S.benef.push({dni, nombre: d.nombre}); s = foto(dni); } if (d.copias > s.quedan) return mal('Hoy le quedan ' + s.quedan + ' copias.'); S.fotos.push({id: 'F-' + Date.now(), fecha: f(hoy), hora: h(hoy), dni, nombre: s.persona.nombre, copias: d.copias, atendio: d.atendio}); save(); return foto(dni); }
+    case 'entregasBuscar': { const q = String(d.q).toLowerCase().trim(), qd = q.replace(/\D/g, ''); if (q.length < 3) return mal('Escribí al menos 3 letras o números.'); return {ok: true, lista: S.pedidos.filter(p => del(d.servicio).includes(p.origen) && ((qd.length >= 6 && (p.dni === qd || p.tel.replace(/\D/g, '').endsWith(qd))) || p.n.toLowerCase() === q || p.mail === q || (qd.length < 3 && p.nombre.toLowerCase().includes(q)))).map(pub)}; }
+    case 'entregar': case 'cambiarEstado': { const p = S.pedidos.find(x => x.origen === d.origen && x.fila === d.fila); if (d.accion === 'entregar' && !d.atendio) return mal('Escribí quién entrega.'); p.estado = d.estado || 'Entregado'; S.entregas.push({fecha: f(hoy), servicio: ETQ[p.origen], mov: p.estado}); save(); return {ok: true}; }
+    case 'pedidos': return adminOk ? {ok: true, lista: S.pedidos.filter(p => del(d.servicio).includes(p.origen)).map(pub), estados: ESTD} : {ok: false, admin: true, error: 'Hace falta la contraseña.'};
+    case 'perdidos': return {ok: true, lista: S.perdidos.slice().reverse()};
+    case 'perdidoAlta': S.perdidos.push({id: 'O-' + Date.now(), fecha: d.fecha ? d.fecha.split('-').reverse().join('/') : f(hoy), objeto: d.objeto, detalle: d.detalle, lugar: d.lugar, foto: d.foto, publicar: d.publicar, estado: 'En el centro', recibio: d.atendio}); try { save(); } catch (e) { S.perdidos[S.perdidos.length - 1].foto = ''; save(); } return {ok: true};
+    case 'perdidoDevolver': Object.assign(S.perdidos.find(x => x.id === d.id), {estado: 'Devuelto', devueltoA: d.nombre, devuelto: f(hoy), entrego: d.atendio, foto: ''}); save(); return {ok: true};
+    case 'perdidoPublicar': S.perdidos.find(x => x.id === d.id).publicar = d.publicar; save(); return {ok: true};
+    case 'biblioteca': return {ok: true, normativas: SEED.normativas, tramites: SEED.tramites};
+    case 'stockGuardar': S.elementos = d.elementos; save(); return {ok: true, elementos: els()};
+    case 'prestamosHistorial': return {ok: true, lista: S.prestamos.slice().reverse()};
+    case 'fotocopias': return {ok: true, lista: S.fotos.slice().reverse(), beneficiarios: S.benef.length};
+    case 'fotoBorrar': S.fotos = S.fotos.filter(x => x.id !== d.id); save(); return {ok: true};
+    case 'estadisticas': { const pe = {}, pd = {}, en = {}; S.prestamos.forEach(p => pe[p.elemento] = (pe[p.elemento] || 0) + p.cantidad); S.fotos.forEach(x => pd[x.fecha] = (pd[x.fecha] || 0) + x.copias); S.entregas.filter(x => x.mov === 'Entregado').forEach(x => en[x.servicio] = (en[x.servicio] || 0) + 1); if (!S.entregas.length) Object.assign(en, {'Imprenta': 12, 'Cuadernillos del ingreso': 31, 'Bolsón': 7});
+      return {ok: true, stats: {prestamos: {total: S.prestamos.length, porElemento: pe, abiertos: S.prestamos.filter(p => p.estado === 'Prestado').length}, fotocopias: {copias: S.fotos.reduce((a, x) => a + x.copias, 0), personas: new Set(S.fotos.map(x => x.dni)).size, nuevos: 1, porDia: pd}, entregas: en, perdidos: {enCentro: S.perdidos.filter(x => x.estado === 'En el centro').length, devueltos: S.perdidos.filter(x => x.estado === 'Devuelto').length}}}; }
+  }
+  return mal('Acción desconocida.');
+}
+const SEED = {"normativas":[{"c":"Régimen de alumnos","t":"Régimen de alumnos (texto ordenado)","d":"Regularidad, promoción, exámenes y condiciones. Con la reforma 2022 (PROYECTO ABM), para rendir el final alcanza con tener regular la correlativa.","u":"https://fcefyn.unc.edu.ar/documents/659/Regimen_Alumnos_Texto_Ordenado.pdf"},{"c":"Régimen de alumnos","t":"Régimen de alumnos de Ciencias Naturales","d":"Biología, Geología y Profesorado tienen su propio régimen.","u":"https://fcefyn.unc.edu.ar/documents/657/Regimen_Alumnos_Cs_Naturales.pdf"},{"c":"Régimen de alumnos","t":"Rendimiento académico mínimo","d":"Ordenanza 004-HCD-2006: qué hay que aprobar para seguir siendo estudiante.","u":"https://fcefyn.unc.edu.ar/documents/658/Ord_004_HCD_2006_Regimen_Rend_Acad_Min.pdf"},{"c":"Régimen de alumnos","t":"Régimen de estudiantes trabajadores","d":"Para quienes trabajan, tienen personas a cargo o son deportistas federados.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/asuntos-estudiantiles/regimen-de-alumnos-trabajadores-o-con-estudiantes-cargo/"},{"c":"Práctica y egreso","t":"Régimen general de la PPS","d":"Resolución 389-HCD-2004: reglas comunes de la Práctica Profesional Supervisada.","u":"https://fcefyn.unc.edu.ar/documents/2984/R%C3%A9gimen-general-PPS-Res.-389-HCD-2004.pdf"},{"c":"Práctica y egreso","t":"Compromiso Social Estudiantil","d":"Ordenanza 4/2016 de la UNC: horas de extensión para recibirse.","u":"https://www.unc.edu.ar/sites/default/files/OHCS_4_2016.pdf"},{"c":"Práctica y egreso","t":"Prácticas en docencia de pregrado","d":"Resolución 652-HCD-2005: cómo ser practicante en una materia.","u":"https://fcefyn.unc.edu.ar/documents/713/Reglamento_Practica_Docencia_Pregrado.pdf"},{"c":"Vida estudiantil","t":"Violencias de género y discriminación","d":"Espacio de asesoramiento y prevención de la facultad.","u":"https://fcefyn.unc.edu.ar/facultad/general/espacio-de-asesoramiento-y-prevencion-de-violencias-de-genero-situaciones-discriminatorias-y-maltrato/"},{"c":"Por carrera","t":"Planes, correlativas y reglamentos de cada carrera","d":"Plan nuevo y viejo, correlativas, contingencia, transición, equivalencias y reglamentos de la escuela.","u":"https://abmfcefyn.github.io/carreras"}],"tramites":[{"c":"Cambio de plan","t":"Cambio al plan nuevo: cómo hacerlo","d":"Información oficial de la facultad sobre la etapa de cambios de plan.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/academica/noticias/-nueva-etapa-de-cambios-de-plan-enterate-como-hacerlo-2/"},{"c":"Cambio de plan","t":"Formulario de cambio de plan","d":"El formulario oficial para pedir el cambio.","u":"https://docs.google.com/forms/d/e/1FAIpQLSekrhfhILf_lte1WuXK1CU_Ie5eu3pDRnXHLx0GJ50iNJKj6g/viewform"},{"c":"Cambio de plan","t":"Preguntas frecuentes sobre los nuevos planes","d":"Las dudas más comunes, respondidas por la facultad.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/academica/nuevos-planes-de-estudio/preguntas-frecuentes-sobre-los-nuevos-planes/"},{"c":"Cambio de plan","t":"¿Qué puedo cursar?","d":"Herramienta del centro: correlativas y qué materias se pueden cursar.","u":"https://abmfcefyn.github.io/que-puedo-cursar"},{"c":"Académicos","t":"Equivalencias internas","d":"Si se cambia de carrera o de plan dentro de la FCEFyN.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/academica/area-apoyo-funcion-docente/equivalencias-internas/"},{"c":"Académicos","t":"Equivalencias externas","d":"Si viene de otra facultad o universidad.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/academica/area-apoyo-funcion-docente/equivalencias-externas/"},{"c":"Académicos","t":"Equivalencias de idiomas","d":"Acreditar el idioma con un certificado.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/academica/area-apoyo-funcion-docente/noticias-aafd/equivalencias-de-idiomas/"},{"c":"Académicos","t":"Licencia estudiantil","d":"Pedir licencia para frenar la cursada por un tiempo.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/academica/licencia-estudiantil/"},{"c":"Académicos","t":"Certificado de examen rendido","d":"Formulario en línea para pedirlo.","u":"https://forms.gle/K62Ln3EriXv4B8MaA"},{"c":"Académicos","t":"Baja de la matrícula","d":"Si decide dejar la carrera.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/asuntos-estudiantiles/baja-de-la-matricula/"},{"c":"Académicos","t":"Títulos y colaciones","d":"Cómo tramitar el título y anotarse en la colación.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/secretaria-de-graduados/oficialia/actos-de-colacion/"},{"c":"Becas y beneficios","t":"Becas de la UNC","d":"Comedor, residencia, económicas, deportiva, conectividad y más.","u":"https://abmfcefyn.github.io/becas-unc"},{"c":"Becas y beneficios","t":"Becas Progresar","d":"Beca nacional para estudiantes de nivel superior.","u":"https://www.argentina.gob.ar/inscribirse-en-becas-progresar"},{"c":"Becas y beneficios","t":"Boleto Educativo Gratuito","d":"Cómo tramitar el transporte gratis.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/asuntos-estudiantiles/boleto-educativo-gratuito/"},{"c":"Becas y beneficios","t":"PASOS, obra social estudiantil","d":"La cobertura de salud de la UNC para estudiantes.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/asuntos-estudiantiles/pasos-la-obra-social-de-la-unc-para-estudiantes/"},{"c":"Práctica y trabajo","t":"Práctica Profesional Supervisada","d":"Cómo hacer la PPS. En verano se reciben acuerdos hasta el 15 de enero.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/extension/practica-profesional-supervisada/"},{"c":"Práctica y trabajo","t":"Pasantías rentadas","d":"Programa de pasantías remuneradas de la FCEFyN.","u":"https://fcefyn.unc.edu.ar/facultad/secretarias/extension/pasantias-rentadas/"},{"c":"Contactos","t":"Contactos de la facu","d":"Mails, teléfonos y horarios de SAE, Académica, Mesa de Entradas y bibliotecas.","u":"https://abmfcefyn.github.io/contactos"},{"c":"Contactos","t":"Mapa de la facu","d":"Buscador de aulas y planos de cada piso.","u":"https://abmfcefyn.github.io/mapa"}]};
+
+if (DEMO) $('#prueba').hidden = false;
+route();
+</script>
+</body>
+</html>

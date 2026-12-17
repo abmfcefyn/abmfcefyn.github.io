@@ -1143,6 +1143,7 @@ vida: {t:'Vida <span class="of">en la facu</span>', i:'heart', d:'Servicios del 
     {e:'📖', t:'Feria del Libro digital', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', u:'#feria', b:'Entrar'},
     {e:'💳', t:'Tarjeta de descuentos ABM', d:'Descuentos en comercios para estudiantes de la FCEFyN.', u:'#tarjeta', b:'Cómo pedirla'},
     {e:'✏️', t:'Bolsón Económico Estudiantil', d:'Combos de cuadernos y útiles para la cursada. Elegí el tuyo, armalo a tu gusto y retiralo en nuestro stand.', u:'#bolson', b:'Elegir mi combo', s: BOL_URL ? '' : 'pronto'},
+    {e:'🔎', t:'Objetos perdidos', d:'¿Perdiste algo en la facu? Mirá lo que nos dejaron en el stand y pasá a buscarlo.', u:'#perdidos', b:'Ver objetos'},
     {i:'bag', t:'Preventa de buzos y remeras', d:'La segunda tanda cerró. Avisamos por Instagram cuando abra la próxima.', u:'https://forms.gle/5mzcY7u3v4iStakUA', s:'cerrado'}
   ]) +
   group('Bienestar', [
@@ -2027,6 +2028,7 @@ const bindPedido = () => {
 };
 /* ===== Bolsón estudiantil: combos, stock y precios desde la planilla · web app en la cuenta de la tienda (bolson-apps-script.txt) ===== */
 const BOL_URL = 'https://script.google.com/macros/s/AKfycbwv3JPmAy59ypTc-jqHFRlvAg3jlm9JJyRF9AORcR_cMw0z1THYBbHmUJOEMG_d19-NAg/exec'; // URL /exec de la web app del bolsón. Vacía = se muestra "No habilitado por el momento"
+const PANEL_URL = ''; // URL /exec del panel interno (cuenta abmfotocopiadora). Solo se lee la lista pública de objetos perdidos. Vacía = la página de objetos perdidos dice que pronto estará
 /* Lo que se muestra mientras la venta no está habilitada (sin la web app): los mismos combos, sin precio y sin poder pedir */
 const BOL_MUESTRA = {ok: true, abierto: false, mensaje: 'Estamos preparando la venta del bolsón. Mirá cómo van a ser los combos y te avisamos por Instagram cuando abra.', pago: {alias: '', titular: ''}, retiro: '', demora: '', combos: [
   {id: 'BOLSON', nombre: 'Bolsón Económico Estudiantil', trae: 'Todo para arrancar la cursada: 3 cuadernos A4, 2 resaltadores, portaminas o lápices, goma, corrector y regla.', precio: null, quedan: null, items: [
@@ -2296,6 +2298,29 @@ const fCard = (x, mini) => `<article class="libro fl">${x.foto ? `<img src="${es
   ${mini ? '' : `${x.est ? `<p>${esc(x.est)}</p>` : ''}${(fAnio(x).length || (x.car && !FANIO_V[x.car] && x.car !== 'Tableros')) ? `<p class="fc2">${[fAnio(x).join(' / '), FANIO_V[x.car] || x.car === 'Tableros' ? '' : x.car].filter(Boolean).map(esc).join(' · ')}</p>` : ''}${x.nom ? `<p>Vende: ${esc(x.nom)}</p>` : ''}`}
   ${fWa(x) ? `<a href="${fWa(x)}" rel="noopener">Escribile por WhatsApp</a>` : ''}
   ${mini ? '' : `<button type="button" class="rep" data-id="${esc(x.id)}">Reportar</button><div class="repf" hidden></div>`}</div></article>`;
+/* Objetos perdidos: los carga el stand desde el panel interno; acá solo se ve lo publicado (sin datos de nadie) */
+const PERDIDOS = () => `<div class="fc">
+  <div class="big"><span class="em">🔎</span><div><b>¿Perdiste algo?</b><span>lo que nos dejaron en el stand del centro</span></div></div>
+  <p>Si encontrás algo en la facu, traelo al stand y lo publicamos acá. Si es tuyo, pasá a buscarlo: te vamos a pedir que nos cuentes cómo es para confirmar que es tuyo. 💙</p>
+  <p class="note" style="color:#C9D6F5">Nos encontrás en el stand azul: Av. Vélez Sarsfield 1611, Ciudad Universitaria.</p>
+</div>
+<section class="cat" aria-labelledby="per-h"><h2 id="per-h">En el <span class="of">stand</span></h2>
+  <div class="search"><input id="pq" type="search" placeholder="Buscá: campera, auriculares, llaves…" aria-label="Buscar entre los objetos perdidos"></div>
+  <div id="perd" class="libros"><p class="note">${PANEL_URL ? 'Cargando…' : 'Muy pronto vas a ver acá lo que nos dejan en el stand.'}</p></div>
+</section>`;
+const bindPerdidos = () => {
+  const box = document.getElementById('perd'); if (!box || !PANEL_URL) return;
+  const q = document.getElementById('pq');
+  fetch(PANEL_URL + '?accion=perdidos').then(r => r.json()).then(d => {
+    const all = (d && d.lista) || [];
+    const pinta = () => {
+      const t = sinT(q.value.trim()), r = all.filter(x => !t || sinT([x.objeto, x.detalle, x.lugar].join(' ')).includes(t));
+      box.innerHTML = r.length ? r.map(x => `<article class="libro fl">${x.foto ? `<img src="${esc(x.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<div class="nofoto" aria-hidden="true">📦</div>'}<div class="fb"><span class="tg">Llegó el ${esc(x.fecha)}</span><h3>${esc(x.objeto)}</h3>${x.detalle ? `<p>${esc(x.detalle)}</p>` : ''}${x.lugar ? `<p>📍 Se encontró en: ${esc(x.lugar)}</p>` : ''}</div></article>`).join('')
+        : `<p class="note">${all.length ? 'No encontramos nada con esa búsqueda. Probá con otra palabra o pasá por el stand.' : 'Ahora no hay objetos perdidos en el stand.'}</p>`;
+    };
+    q.oninput = pinta; pinta();
+  }).catch(() => { box.innerHTML = '<p class="note">No pudimos cargar la lista. Probá de nuevo en un rato o pasá por el stand.</p>'; });
+};
 const FERIA_N = () => `<div class="fc">
   <div class="big"><span class="em">📖</span><div><b>Feria del Libro digital</b><span>libros, apuntes y tableros de estudiante a estudiante</span></div></div>
   <p>Un lugar para que los libros, apuntes y tableros que ya no usás le sirvan a otro estudiante de la FCEFyN. Los materiales de la carrera son caros: reutilizarlos cuida el bolsillo de todos y también el ambiente. 💙</p>
@@ -2778,6 +2803,7 @@ const EXTRA = {
   bolson: {parent:'vida', t:'Bolsón <span class="of">Económico Estudiantil</span>', d:'Elegí tu combo de útiles, armalo a tu gusto y retiralo en nuestro stand de Ciudad Universitaria.', body:BOLSON},
   imprenta: {parent:'vida', t:'Imprenta <span class="of">del centro</span>', d:'Cotizá e imprimí tus apuntes al costo, listos en 48 horas hábiles.', body:IMPRENTA},
   pedido: {parent:'vida', t:'Seguí <span class="of">tu pedido</span>', d:'Mirá en qué está tu pedido de la imprenta, del bolsón o de los cuadernillos.', body:PEDIDO},
+  perdidos: {parent:'vida', t:'Objetos <span class="of">perdidos</span>', d:'¿Perdiste algo en la facu? Fijate si lo tenemos en el stand del centro.', body:PERDIDOS},
   fotocopiadora: {parent:'vida', t:'Fotocopiadora <span class="of">del centro</span>', d:'Imprimí gratis tus apuntes, todos los días.', body:FOTO},
   'sin-apuntes': {parent:'apunteca', t:'Todavía <span class="of">no hay apuntes</span>', d:'', body:SIN_APUNTES},
   compartir: {parent:'apunteca', t:'Compartí <span class="of">un apunte</span>', d:'Sumá tu material a la Apunteca: lo revisamos y te avisamos cuando esté publicado.', body:COMPARTIR},
@@ -2794,7 +2820,7 @@ const EXTRA = {
   cuadernillos: {parent:'material', t:'Cuadernillos <span class="of">impresos</span>', d:'Los cuadernillos del ingreso impresos por el Centro de Estudiantes. Se entregan a partir del 25 de enero en nuestro stand.', body:CUADERNILLOS},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
-const SE_EXTRA = {contactos:'☎️', mapa:'📍', preguntas:'❓', 'que-puedo-cursar':'🧩', 'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', 'feria-publicar':'📤', 'feria-mia':'🗂️', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', bolson:'✏️', cuadernillos:'📘', pedido:'📦', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
+const SE_EXTRA = {contactos:'☎️', mapa:'📍', preguntas:'❓', 'que-puedo-cursar':'🧩', 'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', 'feria-publicar':'📤', 'feria-mia':'🗂️', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', bolson:'✏️', cuadernillos:'📘', pedido:'📦', fotocopiadora:'🖨️', perdidos:'🔎', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
 /* Envío a la hoja "Inscripciones página web ABM" (Apps Script) */
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyah5KrOFFjgRwKUyeaga684hv7-sjBVNfwbCp2CF3rqgMdXF1izJKK65NN82mEPpX7/exec';
 const enviar = async data => {
@@ -2856,7 +2882,7 @@ const BUSCA_UNICA = [[/^bols/, '#bolson']];
 const buscar = q => { const t = sinT(q.trim()).split(' ').filter(Boolean); if (!t.length) return []; const unica = (BUSCA_UNICA.find(([re]) => t.some(w => re.test(w))) || [])[1];
   if (unica) return indice().filter(x => x.u === unica).slice(0, 1); return indice().filter(x => t.every(w => x.n.includes(w))).sort((a, b) => (sinT(b.t).includes(t[0]) - sinT(a.t).includes(t[0])) || (a.u.startsWith('#') ? -1 : 1)).slice(0, 8); };
 const pintaRes = (q, box) => { const r = buscar(q); if (q.trim() && !r.length) gcBusca(q, 'buscador'); box.innerHTML = !q.trim() ? '' : r.length ? r.map(x => `<a href="${esc(x.u)}" ${x.u.startsWith('#') ? '' : 'rel="noopener"'}><span>${esc(x.sec)}</span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('') : '<p>No encontramos nada con esa búsqueda. Probá con otra palabra o escribinos por Instagram.</p>'; };
-const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','preguntas','ayuda','cronograma'], cursado:['carreras','que-puedo-cursar','apunteca','intensivos-verano','nuevos-planes'], tramites:['becas-unc','contactos'], vida:['mapa','imprenta','fotocopiadora','feria','feria-publicar','tarjeta','bicicletero','deportes'], centro:['sumate']};
+const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','preguntas','ayuda','cronograma'], cursado:['carreras','que-puedo-cursar','apunteca','intensivos-verano','nuevos-planes'], tramites:['becas-unc','contactos'], vida:['mapa','imprenta','fotocopiadora','perdidos','feria','feria-publicar','tarjeta','bicicletero','deportes'], centro:['sumate']};
 const menuInit = () => {
   const btn = document.getElementById('mbtn'), m = document.getElementById('menu'), q = document.getElementById('mq'), res = document.getElementById('mres');
   document.getElementById('mgrid').innerHTML = ORDER.map(k => `<div class="mg"><h4><a href="#${k}">${sinHTML(S[k].t)}</a></h4>${(MENU_SUB[k] || []).filter(x => EXTRA[x] || S[x]).map(x => `<a class="sub" href="#${x}">${sinHTML((EXTRA[x] || S[x]).t)}</a>`).join('')}</div>`).join('') + `<div class="mg"><h4><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Contactanos</a></h4><a class="sub" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram</a></div>`;
@@ -2897,7 +2923,7 @@ const MOMENTO = pf => { const hoy = hoyISO(), verano = hoy <= '2027-02-24';
     {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y prácticos de cada materia.', u:'#apunteca', b:'Buscar apuntes'}];
   return []; };
 const momItem = c => `<a class="mi${c.hi ? ' hi' : ''}" href="${esc(c.u)}"${c.u.startsWith('#') ? '' : ' rel="noopener"'}><span class="pe" aria-hidden="true">${icoDe(c)}</span><span class="mt"><b>${c.t}</b><small>${c.d}</small></span><span class="mb">${c.b} <i aria-hidden="true">${c.u.startsWith('#') ? '→' : '↗'}</i></span></a>`;
-const LINDOS = {"ingreso": "ingreso", "preguntas": "preguntas", "mapa": "mapa", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "contactos": "contactos", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "bolson": "bolson", "cuadernillos": "cuadernillos", "pedido": "pedido", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
+const LINDOS = {"ingreso": "ingreso", "preguntas": "preguntas", "mapa": "mapa", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "contactos": "contactos", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "bolson": "bolson", "cuadernillos": "cuadernillos", "pedido": "pedido", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "perdidos": "perdidos", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
 const btnCompartir = k => LINDOS[k] ? `<button class="share" type="button" data-u="https://abmfcefyn.github.io/${LINDOS[k]}/">${svgI('send')} Compartir</button>` : '';
 const bindCompartirLink = () => document.querySelectorAll('.share').forEach(b => b.onclick = async () => { const u = b.dataset.u, t = document.title;
   try { if (navigator.share) { await navigator.share({title:t, url:u}); return; } await navigator.clipboard.writeText(u); b.textContent = '✓ Link copiado'; setTimeout(() => { b.innerHTML = `${svgI('send')} Compartir`; }, 2000); } catch (e) {} });
@@ -2928,7 +2954,7 @@ const route = () => {
     head.innerHTML = `${back}<h1>${s.t}</h1><p>${s.d}</p>${btnCompartir(k)}<span class="hero-ico" aria-hidden="true">${svgI(SEC_ICO[k] || SEC_ICO[rk] || 'graduation-cap')}</span>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch(); bindImp(); bindBolson(); bindCua(); bindPedido();
+    bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch(); bindImp(); bindBolson(); bindCua(); bindPedido(); bindPerdidos();
   } else {
     head.parentElement.classList.remove('sub'); document.querySelector('main').classList.remove('claro');
     const pf = perfil(), mom = MOMENTO(pf); _momU = new Set(mom.map(c => c.u));
