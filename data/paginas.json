@@ -178,6 +178,15 @@
   "img": "imprenta"
  },
  {
+  "path": "bolson",
+  "hash": "bolson",
+  "t": "Bolsón estudiantil",
+  "d": "Elegí tu combo de útiles, armalo a tu gusto y retiralo en el centro.",
+  "img": "bolson",
+  "gt": "Bolsón estudiantil del Centro de Estudiantes ABM FCEFyN",
+  "gd": "Combos de útiles para la cursada en la FCEFyN (UNC): elegí tu combo, cuadernos cuadriculados o rayados, pagá por transferencia y retiralo en el centro."
+ },
+ {
   "path": "pedido",
   "hash": "pedido",
   "t": "Seguí tu pedido",
