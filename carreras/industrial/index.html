@@ -1658,7 +1658,7 @@ const bindTop = () => { const box = document.getElementById('top-l'); if (!box |
     const ix = indice(), cards = [];
     d.top.filter(x => x.n >= 3).forEach(x => { if (cards.length >= 6) return;
       const k = x.u.startsWith('#') ? x.u.slice(1) : '', s2 = k && (S[k] || EXTRA[k]), car = k.startsWith('carrera-') && CAR.find(c => 'carrera-' + c.k === k), f = ix.find(y => y.u === x.u);
-      if (k && !s2 && !car) return;
+      if ((k && !s2 && !car) || /empretienda/.test(x.u)) return;
       if (_momU.has(x.u)) return; cards.push({e:k ? (SE[k] || SE_EXTRA[k] || (car ? '🎓' : '') || '') : '🔗', i:s2 && s2.i, t:esc(s2 ? sinHTML(s2.t) : car ? car.n : (f ? f.t : x.t)), d:esc(s2 ? sinHTML(s2.d) : car ? 'Plan, correlativas y contingencia.' : (f ? f.d : '')), u:x.u}); });
     TOP_FIJO.forEach(c => { if (cards.length < 5 && !_momU.has(c.u) && !cards.some(x => x.u === c.u)) cards.push(c); });
     box.innerHTML = group('', cards.slice(0, 6));
@@ -2850,7 +2850,10 @@ const indice = () => {
     try { tmp.innerHTML = carPage(c); tmp.querySelectorAll('a.card').forEach(a => add((a.querySelector('h3') || a).innerHTML + ' · ' + c.n, (a.querySelector('p') || {}).innerHTML || '', a.getAttribute('href'), c.n)); } catch (e) {} });
   return _idx = out;
 };
-const buscar = q => { const t = sinT(q.trim()).split(' ').filter(Boolean); if (!t.length) return []; return indice().filter(x => t.every(w => x.n.includes(w))).sort((a, b) => (sinT(b.t).includes(t[0]) - sinT(a.t).includes(t[0])) || (a.u.startsWith('#') ? -1 : 1)).slice(0, 8); };
+/* Búsquedas que llevan a una sola sección (pedido de Jimena: "bolsón" solo al Bolsón Económico Estudiantil) */
+const BUSCA_UNICA = [[/^bols/, '#bolson']];
+const buscar = q => { const t = sinT(q.trim()).split(' ').filter(Boolean); if (!t.length) return []; const unica = (BUSCA_UNICA.find(([re]) => t.some(w => re.test(w))) || [])[1];
+  if (unica) return indice().filter(x => x.u === unica).slice(0, 1); return indice().filter(x => t.every(w => x.n.includes(w))).sort((a, b) => (sinT(b.t).includes(t[0]) - sinT(a.t).includes(t[0])) || (a.u.startsWith('#') ? -1 : 1)).slice(0, 8); };
 const pintaRes = (q, box) => { const r = buscar(q); if (q.trim() && !r.length) gcBusca(q, 'buscador'); box.innerHTML = !q.trim() ? '' : r.length ? r.map(x => `<a href="${esc(x.u)}" ${x.u.startsWith('#') ? '' : 'rel="noopener"'}><span>${esc(x.sec)}</span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('') : '<p>No encontramos nada con esa búsqueda. Probá con otra palabra o escribinos por Instagram.</p>'; };
 const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','preguntas','ayuda','cronograma'], cursado:['carreras','que-puedo-cursar','apunteca','intensivos-verano','nuevos-planes'], tramites:['becas-unc','contactos'], vida:['mapa','imprenta','fotocopiadora','feria','feria-publicar','tarjeta','bicicletero','deportes'], centro:['sumate']};
 const menuInit = () => {
