@@ -37,7 +37,7 @@ header .logo { height: 40px; display: block; }
 header .home { display: flex; align-items: center; gap: 14px; text-decoration: none; }
 header .home b { font-weight: 900; text-transform: uppercase; letter-spacing: .02em; font-size: 15px; opacity: .9; border-left: 2px solid rgba(255,255,255,.4); padding-left: 14px; }
 header .esp { flex: 1; }
-.atiende { display: flex; align-items: center; gap: 8px; background: var(--vidrio); border: 2px solid var(--vidrio-borde); border-radius: var(--r-pastilla); padding: 4px 6px 4px 16px; }
+/* .atiende sin uso */ .x-atiende { display: flex; align-items: center; gap: 8px; background: var(--vidrio); border: 2px solid var(--vidrio-borde); border-radius: var(--r-pastilla); padding: 4px 6px 4px 16px; }
 .atiende span { font-size: 13px; font-weight: 700; text-transform: uppercase; opacity: .85; }
 .atiende input { width: 170px; border: 0; border-radius: var(--r-pastilla); padding: 6px 12px; color: var(--tinta); font-weight: 600; }
 .reloj { font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; min-width: 64px; text-align: right; }
@@ -184,7 +184,6 @@ h3.cat:first-child { margin-top: 0; }
 <header id="head" hidden>
   <a class="home" href="#"><img class="logo" src="logo-abm-blanco.svg" alt="ABM FCEFyN"><b>Panel interno</b></a>
   <div class="esp"></div>
-  <label class="atiende"><span>Atiende</span><input id="atiende" placeholder="Tu nombre" autocomplete="off"></label>
   <button id="candado" class="candado" title="Cerrar las secciones con contraseña">🔓 Cerrar control interno</button>
   <div class="reloj" id="reloj"></div>
 </header>
@@ -199,10 +198,10 @@ const app = $('#app');
 const LS = {get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set: (k, v) => localStorage.setItem(k, JSON.stringify(v))};
 
 /* ---------- quién atiende y contraseña de control interno ---------- */
-const atiendeIn = $('#atiende');
-atiendeIn.value = sessionStorage.getItem('abm-panel-atiende') || '';
-atiendeIn.addEventListener('input', () => { sessionStorage.setItem('abm-panel-atiende', atiendeIn.value.trim()); document.querySelectorAll('input[data-atiende]').forEach(i => { if (!i.dataset.tocado) i.value = atiendeIn.value.trim(); }); });
-const atiende = () => atiendeIn.value.trim();
+/* quién atiende: se escribe en cada carga; la compu recuerda los nombres para sugerirlos */
+const NOMBRES = () => LS.get('abm-panel-nombres', []);
+const atiende = () => '';
+document.addEventListener('submit', e => { const i = e.target.querySelector('input[data-atiende]'); if (!i || !i.value.trim()) return; const n = i.value.trim(); LS.set('abm-panel-nombres', [n].concat(NOMBRES().filter(x => x.toLowerCase() !== n.toLowerCase())).slice(0, 30)); }, true);
 let ADMIN = null, adminHasta = 0;
 try { const a = JSON.parse(sessionStorage.getItem('abm-panel-admin') || 'null'); if (a && a.hasta > Date.now()) { ADMIN = a.p; adminHasta = a.hasta; } } catch (e) {}
 function guardarAdmin(p) { ADMIN = p; adminHasta = Date.now() + 20 * 60e3; sessionStorage.setItem('abm-panel-admin', JSON.stringify({p, hasta: adminHasta})); $('#candado').classList.add('on'); }
@@ -267,7 +266,7 @@ function pantallaActivar() {
 
 /* ---------- pantallas ---------- */
 const SECC = [
-  {k: 'prestamos', e: '🧉', t: 'Préstamos', d: 'Retiro y devolución de guardapolvos, calculadoras, termos y más.'},
+  {k: 'prestamos', e: '🥼🧉', t: 'Préstamos', d: 'Retiro y devolución de guardapolvos, calculadoras, termos y más.'},
   {k: 'fotocopiadora', e: '🖨️', t: 'Fotocopiadora solidaria', d: '10 copias gratis por día. Buscá por DNI.'},
   {k: 'imprenta', e: '📚', t: 'Imprenta', d: 'Entregas de apuntes y cuadernillos del ingreso.'},
   {k: 'bolson', e: '✏️', t: 'Bolsón Económico Estudiantil', d: 'Entregas de combos de útiles.'},
@@ -277,11 +276,11 @@ const SECC = [
 ];
 const tit = (a, b, p) => `<div class="tit"><h1>${a}${b ? ` <span class="rem">${b}</span>` : ''}</h1>${p ? `<p>${p}</p>` : ''}</div>`;
 const migas = (...m) => `<nav class="migas"><a href="#">Inicio</a>${m.map(x => ` › ${x[1] ? `<a href="#${x[1]}">${x[0]}</a>` : `<span>${x[0]}</span>`}`).join('')}</nav>`;
-const campoAtiende = (lab = 'Atiende') => `<label class="c">${lab}<em>quién lo registra</em><input class="i" name="atiende" data-atiende value="${esc(atiende())}" oninput="this.dataset.tocado=1" required></label>`;
+const campoAtiende = (lab = 'Atiende') => `<label class="c">${lab}<em>tu nombre, quién lo registra</em><input class="i" name="atiende" data-atiende list="nombres-stand" autocomplete="off" required></label><datalist id="nombres-stand">${NOMBRES().map(n => `<option value="${esc(n)}">`).join('')}</datalist>`;
 
 function inicio() {
   const h = new Date().getHours(), saludo = h < 13 ? 'buen día' : h < 20 ? 'buenas tardes' : 'buenas noches';
-  app.innerHTML = tit('Panel', 'interno', `Hola, ${saludo}. Elegí qué vas a hacer.${atiende() ? '' : ' Antes, escribí tu nombre arriba en «Atiende».'}`) +
+  app.innerHTML = tit('Panel', 'interno', `Hola, ${saludo}. Elegí qué vas a hacer.`) +
     `<div class="grid">${SECC.map(s => `<a class="tile" href="#${s.k}"><span class="emo">${s.e}</span><span><b>${s.t}</b><small>${s.d}</small></span></a>`).join('')}
     <a class="tile vidrio" href="#conduccion"><span class="lock">🔒</span><span class="emo">📊</span><span><b>Conducción</b><small>Estadísticas de todos los servicios.</small></span></a></div>`;
 }
