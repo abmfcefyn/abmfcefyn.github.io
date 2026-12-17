@@ -902,6 +902,9 @@ footer .fact{margin:18px auto 0;max-width:1240px;font-size:13px;color:#A9B8E0;te
 #b-items{display:grid;gap:12px}
 .bol .chips label.sin{opacity:.5;cursor:not-allowed}.bol .chips label small{color:var(--mute)}
 .bol-fijos{margin-top:4px}
+.cua-intro{display:grid;gap:10px}.cua-intro p{margin:0}.cua-lead{font-size:18px}
+.cua-pasos{margin:0;padding:14px 16px;list-style:none;display:grid;gap:8px;border-radius:12px;background:var(--sky)}
+.cua-cierre{margin:8px 0 0;text-align:center;color:var(--abm2);line-height:1.5}
 .cua-sub{font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:12px;margin-top:4px}
 .imp-ops label.agot{opacity:.55;cursor:not-allowed}
 .imp-ops .bol-tag{margin-top:4px}
@@ -1849,7 +1852,7 @@ const IMPRENTA_VIEJA = () => `<div class="fc">
   <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1iHn5DoSNUQa0MRRnhjjrVcJRUIhbtH-em-2NRDXeeoY/viewform" rel="noopener">Hacé tu pedido acá <b>→</b></a><div><small>¿Querés imprimir pocas hojas?</small><div><a href="#fotocopiadora" class="lnk-cal" style="font-weight:700">Usá la fotocopiadora gratis →</a></div></div></div>
 </div>`;
 const IMPRENTA = () => !IMP_URL ? IMPRENTA_VIEJA() : `<div class="imp">
-  <div class="imp-top"><p>Imprimimos tus apuntes <b>al costo</b>, en blanco y negro y listos en unas 48 horas hábiles. Subí tu PDF, elegí cómo lo querés y mirá el precio al instante.</p><a class="imp-chip" href="#pedido">Seguí tu pedido →</a></div>
+  <div class="imp-top"><p>Imprimimos tus apuntes <b>al costo</b>, en blanco y negro y listos en unas 48 horas hábiles. Sabemos que el costo de los apuntes muchas veces es una dificultad más: por eso la imprenta es una forma concreta de acompañarte durante toda la carrera, cuidando tu bolsillo. 💙 Subí tu PDF, elegí cómo lo querés y mirá el precio al instante.</p><a class="imp-chip" href="#pedido">Seguí tu pedido →</a></div>
   <form class="form" id="fimp" novalidate>
     <div id="i-pre"></div>
     <section class="imp-b" id="i-propio">
@@ -2163,16 +2166,26 @@ const CUA_URL = ''; // URL /exec de la web app. Vacía = se muestra el formulari
 const CUA_FORM = 'https://forms.gle/hY8tMwVbSzJNWxU88';
 const CUA_FAQ = [
   ['¿Qué pack me conviene?', 'Ingeniería y Geología cursan Matemática, Física-Química y Ambientación Universitaria. Biología cursa Matemática, Química, Ambientación Universitaria y Biología. El pack sale más barato que comprarlos por separado.'],
-  ['¿Cómo pago?', 'Por transferencia al alias que aparece en el formulario. Antes de enviar el pedido adjuntás el comprobante.'],
+  ['¿Cómo pago?', 'Por transferencia al alias que aparece en el formulario. La reserva se confirma abonando el 100 % del valor: antes de enviar el pedido adjuntás el comprobante.'],
+  ['¿Cuánto tarda?', 'La producción tarda de 48 a 72 horas hábiles. La confirmación te llega por mail.'],
   ['¿Dónde lo retiro?', 'En nuestro stand de Ciudad Universitaria. Te mandamos un mail cuando esté listo para retirar.'],
   ['¿Cómo sé en qué está mi pedido?', 'Entrá a <a href="#pedido">Seguí tu pedido</a> con tu número de pedido (empieza con C) y tu mail.'],
   ['¿Puedo descargarlos gratis?', 'Sí: los cuadernillos oficiales están en la <a href="#material">página del material</a>. Comprarlos impresos es opcional.']
 ];
+const CUA_INTRO = `<div class="cua-intro">
+  <p class="cua-lead">🖨️ <b>¡Ya podés reservar tu apunte para el ingreso en la Imprenta de la FCEFyN!</b></p>
+  <p>Desde ABM pusimos en marcha esta herramienta para que puedas acceder a los materiales del ingreso impresos a un precio más económico, de forma simple y ordenada.</p>
+  <p>Sabemos que iniciar la universidad implica un gran esfuerzo, y que muchas veces el costo de los apuntes termina siendo una dificultad más. Por eso la imprenta es una propuesta concreta para acompañarte desde el primer día: que cada ingresante tenga los cuadernillos, guías y material de estudio para comenzar su trayectoria académica, cuidando su bolsillo. 💙</p>
+  <ul class="cua-pasos"><li>📄 <b>Reservá tu apunte.</b> La producción tarda de 48 a 72 horas hábiles y la confirmación te llega por mail.</li><li>💰 <b>La reserva se confirma abonando el 100 % del valor</b> por transferencia.</li><li>📬 Te avisamos por mail cuando puedas pasar a retirarlo por nuestro stand de Ciudad Universitaria.</li></ul>
+</div>`;
+const CUA_CIERRE = `<p class="cua-cierre"><b>¡Bienvenidos y bienvenidas a la Facultad de Ciencias Exactas, Físicas y Naturales! ¡Vivamos la FCEFyN!</b><br>💙 ABM FCEFyN · Conducción del Centro de Estudiantes</p>`;
 const CUADERNILLOS = () => !CUA_URL ? `<div class="fc">
-  <p>Encargá tus cuadernillos impresos del ingreso en la imprenta del Centro de Estudiantes y retiralos en nuestro stand de Ciudad Universitaria.</p>
-  <div class="cta"><a class="btn" href="${CUA_FORM}" rel="noopener">Hacé tu pedido acá <b>→</b></a></div>
+  ${CUA_INTRO}
+  <div class="cta"><a class="btn" href="${CUA_FORM}" rel="noopener">Reservá tu apunte acá <b>→</b></a></div>
+  ${CUA_CIERRE}
 </div>` : `<div class="imp cua">
-  <div class="imp-top"><p>Elegí tus cuadernillos impresos, pagá por transferencia y retiralos en nuestro stand de Ciudad Universitaria. <b>El pack te sale más barato.</b></p><a class="imp-chip" href="#pedido">Seguí tu pedido →</a></div>
+  ${CUA_INTRO}
+  <div class="imp-top"><p><b>Elegí tu pack o los cuadernillos que necesites:</b> el pack te sale más barato.</p><a class="imp-chip" href="#pedido">Seguí tu pedido →</a></div>
   <div id="c-cat" aria-live="polite"><p class="imp-n">Cargando los cuadernillos…</p></div>
   <form class="form" id="fcua" novalidate hidden>
     <section class="imp-b"><h3>1. ¿Qué querés?</h3><div id="c-ops"></div></section>
@@ -2195,6 +2208,7 @@ const CUADERNILLOS = () => !CUA_URL ? `<div class="fc">
   <div class="ok imp-ok" id="c-ok"></div>
   <h2 class="imp-h2">Preguntas <span class="of">frecuentes</span></h2>
   <div class="faq">${CUA_FAQ.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  ${CUA_CIERRE}
 </div>`;
 const bindCua = () => {
   const f = document.getElementById('fcua'); if (!f || !CUA_URL) return;
