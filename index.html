@@ -1737,7 +1737,7 @@ const formHTML = () => intro() + `<form class="form" id="form" novalidate>
 </form>`;
 const MATERIAL = () => group('', [
   {i:'folder', e:'⬇️', t:'Descargar el material', d:'Cuadernillos oficiales del CINEU en la página de la facultad.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/material-de-estudio/', b:'Descargar', hi:1},
-  {i:'print', e:'📘', t:'Comprá tus cuadernillos impresos', d:'Elegí tu pack o los que necesites, pagá por transferencia y retiralos en nuestro stand.', u:'#cuadernillos', b:'Comprar'},
+  {i:'print', e:'📘', t:'Comprá tus cuadernillos impresos', d:'Elegí tu pack o los que necesites y pagá por transferencia. Se entregan a partir del 25 de enero en nuestro stand.', u:'#cuadernillos', b:'Comprar'},
   {e:'📚', t:'Material de estudio ABM', d:'Resúmenes y guías que armamos desde el centro.', u:'https://docs.google.com/document/d/1zxWwWU-PCaKN8jSWsEB56nkySP9v8ORqKXX8dncMc_M/edit?usp=sharing', b:'Abrir'},
   {e:'✍🏻', t:'Simulacros de parcial', d:'Practicá antes de cada parcial.', u:'https://drive.google.com/drive/folders/14jvNjkVxfpX8Ew2wtP4JjIi0JL3IVynQ', b:'Practicar'},
   {e:'🎥', t:'Clases grabadas', d:'Las clases paralelas, para verlas cuando quieras.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'}
@@ -2162,12 +2162,13 @@ const bindBolson = () => {
 };
 /* ===== Cuadernillos del ingreso: compra con stock · web app en la cuenta abmfotocopiadora (cuadernillos-ingreso-apps-script.txt), escribe en la planilla "IMPRENTA FCEFYN-CINEU 2027" ===== */
 const CUA_URL = 'https://script.google.com/macros/s/AKfycbxBhPgFpzUYHOgVs6YcXOYuUIpB7vcvBKGtlDTbt81PcWpAQjpjHD_AUqni8frgRp8/exec'; // URL /exec de la web app. Vacía = se muestra el formulario viejo
+const CUA_ENTREGA = 'Los cuadernillos se entregan a partir del 25 de enero.';
 const CUA_FORM = 'https://forms.gle/hY8tMwVbSzJNWxU88';
 const CUA_FAQ = [
   ['¿Qué pack me conviene?', 'Ingeniería y Geología cursan Matemática, Física-Química y Ambientación Universitaria. Biología cursa Matemática, Química, Ambientación Universitaria y Biología. El pack sale más barato que comprarlos por separado.'],
   ['¿Cómo pago?', 'Por transferencia al alias que aparece en el formulario. La reserva se confirma abonando el 100 % del valor: antes de enviar el pedido adjuntás el comprobante.'],
   ['¿Cuánto tarda?', 'La producción tarda de 48 a 72 horas hábiles. La confirmación te llega por mail.'],
-  ['¿Dónde lo retiro?', 'En nuestro stand de Ciudad Universitaria. Te mandamos un mail cuando esté listo para retirar.'],
+  ['¿Cuándo y dónde lo retiro?', 'Los cuadernillos se entregan a partir del 25 de enero, en nuestro stand de Ciudad Universitaria. Te mandamos un mail cuando esté listo para retirar.'],
   ['¿Cómo sé en qué está mi pedido?', 'Entrá a <a href="#pedido">Seguí tu pedido</a> con tu número de pedido (empieza con C) y tu mail.'],
   ['¿Puedo descargarlos gratis?', 'Sí: los cuadernillos oficiales están en la <a href="#material">página del material</a>. Comprarlos impresos es opcional.']
 ];
@@ -2175,7 +2176,7 @@ const CUA_INTRO = `<div class="cua-intro">
   <p class="cua-lead">🖨️ <b>¡Ya podés reservar tu apunte para el ingreso en la Imprenta de la FCEFyN!</b></p>
   <p>Desde ABM pusimos en marcha esta herramienta para que puedas acceder a los materiales del ingreso impresos a un precio más económico, de forma simple y ordenada.</p>
   <p>Sabemos que iniciar la universidad implica un gran esfuerzo, y que muchas veces el costo de los apuntes termina siendo una dificultad más. Por eso la imprenta es una propuesta concreta para acompañarte desde el primer día: que cada ingresante tenga los cuadernillos, guías y material de estudio para comenzar su trayectoria académica, cuidando su bolsillo. 💙</p>
-  <ul class="cua-pasos"><li>📄 <b>Reservá tu apunte.</b> La producción tarda de 48 a 72 horas hábiles y la confirmación te llega por mail.</li><li>💰 <b>La reserva se confirma abonando el 100 % del valor</b> por transferencia.</li><li>📬 Te avisamos por mail cuando puedas pasar a retirarlo por nuestro stand de Ciudad Universitaria.</li></ul>
+  <ul class="cua-pasos"><li>📄 <b>Reservá tu apunte.</b> La producción tarda de 48 a 72 horas hábiles y la confirmación te llega por mail.</li><li>💰 <b>La reserva se confirma abonando el 100 % del valor</b> por transferencia.</li><li>📬 <b>Se entregan a partir del 25 de enero</b> en nuestro stand de Ciudad Universitaria. Te avisamos por mail cuando puedas pasar a retirarlo.</li></ul>
 </div>`;
 const CUA_CIERRE = `<p class="cua-cierre"><b>¡Bienvenidos y bienvenidas a la Facultad de Ciencias Exactas, Físicas y Naturales! ¡Vivamos la FCEFyN!</b><br>💙 ABM FCEFyN · Conducción del Centro de Estudiantes</p>`;
 const CUADERNILLOS = () => !CUA_URL ? `<div class="fc">
@@ -2223,7 +2224,7 @@ const bindCua = () => {
     /* avisa si eligió un pack y además algo que el pack ya trae */
     const enPack = new Set(sel.filter(x => x.pack).flatMap(x => x.trae)), rep = sel.filter(x => !x.pack && enPack.has(x.nombre));
     if (!box.querySelector('#c-tot')) box.innerHTML = `<div class="imp-tot"><span>Total</span><b id="c-tot">${pesos(mostrado)}</b></div><p class="imp-n" id="c-det"></p>`;
-    $('c-det').innerHTML = sel.map(x => esc(x.nombre)).join(' + ') + (rep.length ? `<br><b>Ojo:</b> ${rep.map(x => esc(x.nombre)).join(', ')} ya ${rep.length > 1 ? 'vienen' : 'viene'} en el pack.` : '');
+    $('c-det').innerHTML = sel.map(x => esc(x.nombre)).join(' + ') + `<br><b>${CUA_ENTREGA}</b>` + (rep.length ? `<br><b>Ojo:</b> ${rep.map(x => esc(x.nombre)).join(', ')} ya ${rep.length > 1 ? 'vienen' : 'viene'} en el pack.` : '');
     cuenta($('c-tot'), mostrado, tot); mostrado = tot;
   };
   const fila = x => { const agot = x.hay === 0;
@@ -2267,6 +2268,7 @@ const bindCua = () => {
       f.hidden = true; const ok = $('c-ok'); ok.classList.add('on'); ok.classList.toggle('sin-anim', RED);
       ok.innerHTML = `${IMP_CHECK}<h3>¡Recibimos tu pedido!</h3><p class="imp-num">${esc(r.n || n)}</p><p>Total: <b>${pesos(r.total || total)}</b></p>
         <p>${r.mail === false ? '<b>Guardá este número de pedido:</b> no pudimos mandarte el mail de confirmación.' : `Te mandamos la confirmación a <b>${esc(datos.mail)}</b>. Si no te llega, revisá Spam o Promociones.`} Cuando esté listo para retirar te avisamos por mail.</p>
+        <p class="imp-aviso bol-ent"><b>📦 ${CUA_ENTREGA}</b></p>
         <div class="imp-acc"><a class="btn" href="#pedido">Seguí tu pedido</a><a class="btn sec" href="#ingreso">Volver al ingreso</a></div>`;
       ok.scrollIntoView({block: 'start', behavior: RED ? 'auto' : 'smooth'});
     } catch (e) {
@@ -2789,7 +2791,7 @@ const EXTRA = {
   preguntas: {parent:'ingreso', t:'Preguntas <span class="of">frecuentes</span>', d:'Lo que más nos preguntan los ingresantes, respondido en corto.', body:PREGUNTAS},
   'no-encontrada': {t:'Esta página <span class="of">no existe</span>', d:'Puede que el link esté mal escrito o que la página se haya movido. Buscá lo que necesitás o elegí una sección.', body:() => `<div class="sbox hsearch nf"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div><nav class="portal" aria-label="Secciones" style="margin-top:24px">${ORDER.map((k, i) => tile(k, i === 0)).join('')}</nav>`},
   contactos: {parent:'tramites', t:'Contactos <span class="of">de la facu</span>', d:'Mails, teléfonos y horarios de las oficinas que más vas a necesitar.', body:CONTACTOS_HTML},
-  cuadernillos: {parent:'material', t:'Cuadernillos <span class="of">impresos</span>', d:'Los cuadernillos del ingreso impresos por el Centro de Estudiantes, listos para retirar.', body:CUADERNILLOS},
+  cuadernillos: {parent:'material', t:'Cuadernillos <span class="of">impresos</span>', d:'Los cuadernillos del ingreso impresos por el Centro de Estudiantes. Se entregan a partir del 25 de enero en nuestro stand.', body:CUADERNILLOS},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
 const SE_EXTRA = {contactos:'☎️', mapa:'📍', preguntas:'❓', 'que-puedo-cursar':'🧩', 'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', 'feria-publicar':'📤', 'feria-mia':'🗂️', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', bolson:'✏️', cuadernillos:'📘', pedido:'📦', fotocopiadora:'🖨️', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
