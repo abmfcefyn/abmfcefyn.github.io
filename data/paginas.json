@@ -180,11 +180,20 @@
  {
   "path": "bolson",
   "hash": "bolson",
-  "t": "Bolsón estudiantil",
-  "d": "Elegí tu combo de útiles, armalo a tu gusto y retiralo en el centro.",
+  "t": "Bolsón Económico Estudiantil",
+  "d": "Combos de cuadernos y útiles: elegí el tuyo y retiralo en nuestro stand.",
   "img": "bolson",
-  "gt": "Bolsón estudiantil del Centro de Estudiantes ABM FCEFyN",
+  "gt": "Bolsón Económico Estudiantil · ABM FCEFyN",
   "gd": "Combos de útiles para la cursada en la FCEFyN (UNC): elegí tu combo, cuadernos cuadriculados o rayados, pagá por transferencia y retiralo en el centro."
+ },
+ {
+  "path": "cuadernillos",
+  "hash": "cuadernillos",
+  "t": "Cuadernillos impresos del ingreso",
+  "d": "Elegí tu pack, pagá por transferencia y retiralo en nuestro stand.",
+  "img": "cuadernillos",
+  "gt": "Cuadernillos impresos del ingreso a la FCEFyN · ABM",
+  "gd": "Comprá los cuadernillos impresos del CINEU (Matemática, Física-Química, Química, Ambientación Universitaria y Biología) en la imprenta del Centro de Estudiantes."
  },
  {
   "path": "pedido",
