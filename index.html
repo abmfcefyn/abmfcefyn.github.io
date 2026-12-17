@@ -905,6 +905,7 @@ footer .fact{margin:18px auto 0;max-width:1240px;font-size:13px;color:#A9B8E0;te
 .imp-ops label.agot{opacity:.55;cursor:not-allowed}
 .imp-ops .bol-tag{margin-top:4px}
 .bol-off{margin-bottom:4px}
+.bol-ent{text-align:left;margin:6px 0 0}
 #fbol.cerrado #b-resto{opacity:.6}
 #fbol.cerrado #b-btn{cursor:not-allowed}
 .imp-pres{padding:16px;border-radius:14px;background:var(--sky);display:grid;gap:8px}
@@ -2029,6 +2030,8 @@ const BOL_MUESTRA = {ok: true, abierto: false, mensaje: 'Estamos preparando la v
     {nombre: 'Cuaderno A4', cant: 3, porUnidad: true, ops: [{nombre: 'Cuadriculado', hay: 1}, {nombre: 'Rayado', hay: 1}]}, {nombre: 'Resaltador', cant: 2, ops: [{nombre: 'Resaltador', hay: 1}]},
     {nombre: 'Para escribir', cant: 1, ops: [{nombre: 'Portaminas', hay: 1}, {nombre: '3 × Lápiz negro', hay: 1}]}, {nombre: 'Goma', cant: 1, ops: [{nombre: 'Goma', hay: 1}]}, {nombre: 'Corrector', cant: 1, ops: [{nombre: 'Lápiz corrector', hay: 1}]}, {nombre: 'Regla', cant: 1, ops: [{nombre: 'Regla', hay: 1}]}]},
   {id: 'KIT-CUAD', nombre: 'Kit cuadernos', trae: '3 cuadernos A4 de 80 hojas, cuadriculados o rayados: vos elegís cada uno.', precio: null, quedan: null, items: [{nombre: 'Cuaderno A4', cant: 3, porUnidad: true, ops: [{nombre: 'Cuadriculado', hay: 1}, {nombre: 'Rayado', hay: 1}]}]}]};
+/* Aviso de entrega durante el ingreso (pedido de Jimena 17/12) */
+const BOL_ENTREGA = () => hoyISO() <= '2027-02-24' ? 'Durante el ingreso, los bolsones se empiezan a entregar a partir del 25 de enero.' : '';
 const bolEmo = c => /cuaderno/i.test(c.nombre) && !/bols/i.test(c.nombre) ? '📓' : '✏️';
 const BOL_FAQ = [
   ['¿Cómo pago?', 'Por transferencia al alias que aparece en el formulario. Antes de enviar el pedido adjuntás el comprobante.'],
@@ -2078,10 +2081,10 @@ const bindBolson = () => {
   const pres = () => {
     const box = $('b-pres');
     if (!combo) { mostrado = 0; box.innerHTML = '<p class="imp-n">Elegí tu combo para ver el precio.</p>'; $('b-resto').hidden = true; return; }
-    if (!cat.abierto || !(combo.precio > 0)) { box.innerHTML = `<p class="imp-n">${combo.precio > 0 ? `<b>${pesos(combo.precio)}</b> por combo. ` : 'El precio se publica cuando abra la venta. '}Por ahora no se pueden hacer pedidos.</p>`; $('b-resto').hidden = false; return; }
+    if (!cat.abierto || !(combo.precio > 0)) { box.innerHTML = `<p class="imp-n">${combo.precio > 0 ? `<b>${pesos(combo.precio)}</b> por combo. ` : 'El precio se publica cuando abra la venta. '}Por ahora no se pueden hacer pedidos.${BOL_ENTREGA() ? `<br>${BOL_ENTREGA()}` : ''}</p>`; $('b-resto').hidden = false; return; }
     const n = cant(), tot = combo.precio * n;
     if (!box.querySelector('#b-tot')) box.innerHTML = `<div class="imp-tot"><span>Total</span><b id="b-tot">${pesos(mostrado)}</b></div><p class="imp-n" id="b-det"></p>`;
-    $('b-det').innerHTML = `${esc(combo.nombre)} · ${pesos(combo.precio)} por combo${n > 1 ? ` × ${n}` : ''}${cat.demora ? `<br>Está listo en ${esc(cat.demora)}${cat.retiro ? ` y lo retirás en ${esc(cat.retiro)}` : ''}.` : ''}`;
+    $('b-det').innerHTML = `${esc(combo.nombre)} · ${pesos(combo.precio)} por combo${n > 1 ? ` × ${n}` : ''}${cat.demora ? `<br>Está listo en ${esc(cat.demora)}${cat.retiro ? ` y lo retirás en ${esc(cat.retiro)}` : ''}.` : ''}${BOL_ENTREGA() ? `<br><b>${BOL_ENTREGA()}</b>` : ''}`;
     cuenta($('b-tot'), mostrado, tot); mostrado = tot; $('b-resto').hidden = false;
   };
   const opcion = (it, i, u) => `<fieldset class="f bol-it" data-it="${i}"><legend>${esc(it.nombre)}${it.porUnidad && it.cant > 1 ? ` ${u + 1}` : ''}</legend><div class="chips">${it.ops.map((o, j) =>
@@ -2144,6 +2147,7 @@ const bindBolson = () => {
       f.hidden = true; const ok = $('b-ok'); ok.classList.add('on'); ok.classList.toggle('sin-anim', RED);
       ok.innerHTML = `${IMP_CHECK}<h3>¡Recibimos tu pedido!</h3><p class="imp-num">${esc(r.n || n)}</p><p>Total: <b>${pesos(r.total || datos.total)}</b></p>
         <p>${r.mail === false ? '<b>Guardá este número de pedido:</b> no pudimos mandarte el mail de confirmación.' : `Te mandamos la confirmación a <b>${esc(datos.mail)}</b>. Si no te llega, revisá Spam o Promociones.`} Cuando esté listo para retirar te avisamos por mail.</p>
+        ${BOL_ENTREGA() ? `<p class="imp-aviso bol-ent"><b>📦 ${BOL_ENTREGA()}</b></p>` : ''}
         <div class="imp-acc"><a class="btn" href="#pedido">Seguí tu pedido</a><button type="button" class="btn sec" id="b-otro">Hacer otro pedido</button></div>`;
       $('b-otro').onclick = () => route();
       ok.scrollIntoView({block: 'start', behavior: RED ? 'auto' : 'smooth'});
