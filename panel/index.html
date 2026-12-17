@@ -432,7 +432,7 @@ function fotoInterno() {
       const r = await api('fotocopias', {dias: 30}, true), porDia = {}, gente = {};
       r.lista.forEach(x => { porDia[x.fecha] = (porDia[x.fecha] || 0) + (+x.copias || 0); gente[x.dni] = 1; });
       const total = r.lista.reduce((a, x) => a + (+x.copias || 0), 0), dias = Object.keys(porDia).slice(0, 14), mx = Math.max(1, ...Object.values(porDia));
-      app.innerHTML = cab + `<div class="cifras"><div class="c"><b>${total}</b><span>copias en 30 días</span></div><div class="c"><b>${Object.keys(gente).length}</b><span>personas</span></div><div class="c"><b>${r.beneficiarios}</b><span>beneficiarios registrados</span></div></div>
+      app.innerHTML = cab + `<div class="cifras"><div class="c"><b>${total}</b><span>copias en 30 días</span></div><div class="c"><b>${Object.keys(gente).length}</b><span>personas usaron la fotocopiadora</span></div><div class="c"><b>${r.beneficiarios}</b><span>beneficiarios registrados</span></div></div>
       ${dias.length ? `<div class="tarjeta"><h2>Copias por día</h2><div class="barras">${dias.map(d => `<div class="b"><span>${d}</span><div class="barra"><i style="width:${porDia[d] / mx * 100}%"></i></div><em>${porDia[d]}</em></div>`).join('')}</div></div>` : ''}
       <div class="tarjeta"><h2>Registro</h2>${r.lista.length ? `<table class="t"><thead><tr><th>Fecha</th><th>DNI</th><th>Nombre</th><th>Copias</th><th>Atendió</th><th></th></tr></thead><tbody>${r.lista.map(x => `<tr><td>${esc(x.fecha)} ${esc(x.hora)}</td><td>${esc(x.dni)}</td><td>${esc(x.nombre)}</td><td><b>${esc(x.copias)}</b></td><td>${esc(x.atendio)}</td><td><button class="btn chico vidrio" data-b="${esc(x.id)}">Borrar</button></td></tr>`).join('')}</tbody></table>` : '<div class="vacio">Todavía no hay copias registradas.</div>'}</div>`;
       app.querySelectorAll('[data-b]').forEach(b => b.onclick = () => {
@@ -599,7 +599,7 @@ function conduccion() {
         const fd = d => { const m = d.match(/(\d+)\/(\d+)\/(\d+)/); return m ? +new Date(+m[3], m[2] - 1, +m[1]) : 0; };
         app.innerHTML = cab() + `<div class="cifras">
           <div class="c"><b>${s.prestamos.total}</b><span>préstamos</span></div><div class="c"><b>${s.prestamos.abiertos}</b><span>prestados ahora</span></div>
-          <div class="c"><b>${s.fotocopias.copias}</b><span>copias gratis</span></div><div class="c"><b>${s.fotocopias.personas}</b><span>personas con copias</span></div><div class="c"><b>${s.fotocopias.nuevos}</b><span>beneficiarios nuevos</span></div>
+          <div class="c"><b>${s.fotocopias.copias}</b><span>copias gratis</span></div><div class="c"><b>${s.fotocopias.personas}</b><span>personas usaron la fotocopiadora</span></div><div class="c"><b>${s.fotocopias.nuevos}</b><span>beneficiarios nuevos</span></div>
           <div class="c"><b>${Object.values(s.entregas).reduce((a, b) => a + b, 0)}</b><span>pedidos entregados</span></div><div class="c"><b>${s.perdidos.enCentro}</b><span>objetos en el centro</span></div><div class="c"><b>${s.perdidos.devueltos}</b><span>objetos devueltos</span></div></div>
           <div class="dos" style="align-items:start"><div class="tarjeta"><h2>Préstamos por elemento</h2>${bars(s.prestamos.porElemento)}</div><div class="tarjeta"><h2>Entregas por servicio</h2>${bars(s.entregas)}</div></div>
           <div class="tarjeta" style="margin-top:20px"><h2>Copias por día</h2>${bars(s.fotocopias.porDia, true)}</div>
