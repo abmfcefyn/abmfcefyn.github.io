@@ -1056,7 +1056,7 @@ ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la informac
     {e:'📅', t:'Clases paralelas', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero.', u:'#paralelas', b:'Ver fechas'},
     {i:'print', t:'Comprá tu material del ingreso', d:'Descargalo o compralo impreso en la imprenta del Centro de Estudiantes.', u:'#material', b:'Ver opciones'},
     {e:'✏️', t:'Bolsón Económico Estudiantil', d:'Cuadernos y útiles para arrancar la cursada, en combos armados a tu gusto.', u:'#bolson', b:'Elegir mi combo', s: BOL_URL ? '' : 'pronto'},
-    {e:'💬', t:'Grupo oficial Ingreso 2027', d:'Medio de comunicación oficial y único del Centro de Estudiantes de la FCEFyN.', u:'https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu', b:'Unirme'},
+    {e:'💬', t:'Grupo oficial Ingreso 2027', d:'Medio de comunicación oficial y único del Centro de Estudiantes de la FCEFyN.', u:'https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh', b:'Unirme'},
     {e:'🎥', t:'Clases grabadas', d:'Mirá de nuevo las clases paralelas del ABM.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'},
     {e:'✍🏻', t:'Simulacros de parcial', d:'Practicá con simulacros de cada materia.', u:'https://drive.google.com/drive/folders/14jvNjkVxfpX8Ew2wtP4JjIi0JL3IVynQ', b:'Practicar'},
     {e:'🤝🏼', t:'Sumate al Centro de Estudiantes', d:'Participá desde el primer día: ingreso, Academia, eventos y más.', u:'#sumate', b:'Quiero sumarme'},
@@ -2771,7 +2771,7 @@ const FAQ_ING = [
   ['¿Puedo viajar gratis a la facu?', `Sí, con el Boleto Educativo Gratuito. <a href="${F}/facultad/secretarias/asuntos-estudiantiles/boleto-educativo-gratuito/" rel="noopener">Cómo tramitarlo</a>.`],
   ['¿Dónde queda cada aula?', 'Buscala en el <a href="#mapa">mapa de la facu</a>: escribís el número y te decimos en qué piso está.'],
   ['¿Puedo imprimir gratis?', 'Sí: la fotocopiadora solidaria del centro te da 10 hojas gratis por día. <a href="#fotocopiadora">Cómo funciona</a>.'],
-  ['¿Cómo me entero de todo?', 'Por el <a href="https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu" rel="noopener">grupo oficial de WhatsApp del Ingreso 2027</a> y por Instagram en <a href="https://www.instagram.com/ingreso_fcefyn/" rel="noopener">@ingreso_fcefyn</a>.'],
+  ['¿Cómo me entero de todo?', 'Por el <a href="https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh" rel="noopener">grupo oficial de WhatsApp del Ingreso 2027</a> y por Instagram en <a href="https://www.instagram.com/ingreso_fcefyn/" rel="noopener">@ingreso_fcefyn</a>.'],
   ['Me trabé con la inscripción, ¿qué hago?', 'Seguí el <a href="#ayuda">checklist paso a paso</a>. Si igual no sale, escribinos por Instagram.']
 ];
 const PREGUNTAS = () => `<div class="faq">${FAQ_ING.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div><p class="faq-n">¿Tenés otra duda? Escribinos por Instagram a <a href="https://www.instagram.com/ingreso_fcefyn/" rel="noopener">@ingreso_fcefyn</a>.</p>`;
@@ -2848,7 +2848,7 @@ const bindForm = () => {
       await enviar(data);
       const ok = document.getElementById('ok');
       gc('inscripcion-enviada', 'Inscripción a clases de apoyo enviada', 1);
-      ok.innerHTML = `<b>¡Listo, ${esc(data.nombre.split(' ')[0])}! Ya quedaste inscripto/a.</b> Te vamos a enviar por mail toda la info de las clases. Si todavía no estás en el grupo de WhatsApp del ingreso, sumate acá:<p style="margin:12px 0"><a class="btn" href="https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu" rel="noopener" target="_blank">Unirme al grupo de WhatsApp</a></p><b>¡Bienvenido/a a la universidad! 💙</b>`;
+      ok.innerHTML = `<b>¡Listo, ${esc(data.nombre.split(' ')[0])}! Ya quedaste inscripto/a.</b> Te vamos a enviar por mail toda la info de las clases. Si todavía no estás en el grupo de WhatsApp del ingreso, sumate acá:<p style="margin:12px 0"><a class="btn" href="https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh" rel="noopener" target="_blank">Unirme al grupo de WhatsApp</a></p><b>¡Bienvenido/a a la universidad! 💙</b>`;
       ok.classList.add('on'); form.reset();
     } catch(e) { err.textContent = FALLO; }
     btn.disabled = false; btn.textContent = 'Inscribirme';
@@ -2856,7 +2856,7 @@ const bindForm = () => {
 };
 
 const waIcon = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm5 13.6c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
-const WA = [['Ingreso 2027','Grupo oficial de ingresantes','https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu'],['Avisos del ABM','Solo anuncios · falta link']];
+const WA = [['Ingreso 2027','Grupo oficial de ingresantes','https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh'],['Avisos del ABM','Solo anuncios · falta link']];
 
 const head = document.getElementById('head'), body = document.getElementById('body');
 const tile = (k, big) => { const s = S[k]; return `<a class="tile${big?' big':''}" href="#${k}"><span class="emo" aria-hidden="true">${svgI(SEC_ICO[k] || I_ICO[s.i])}</span><div><h3>${s.t}</h3><p>${s.d}</p></div><span class="arr" aria-hidden="true">→</span></a>`; };
@@ -2912,7 +2912,7 @@ const MOMENTO = pf => { const hoy = hoyISO(), verano = hoy <= '2027-02-24';
   if (pf === 'ing') return verano ? [
     {e:'✍️', t:'Inscribite a las clases de apoyo', d:'Academia ABM: gratuitas, presenciales y virtuales.', u:'#inscripcion', b:'Inscribirme', hi:1},
     {e:'📅', t:'Calendario de las clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#cronograma', b:'Ver fechas'},
-    {e:'💬', t:'Grupo oficial Ingreso 2027', d:'El único medio oficial del centro para ingresantes.', u:'https://chat.whatsapp.com/ESIk5E20r7T8Nc366s9nuu', b:'Unirme'}] : [
+    {e:'💬', t:'Grupo oficial Ingreso 2027', d:'El único medio oficial del centro para ingresantes.', u:'https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh', b:'Unirme'}] : [
     {e:'🎓', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras', b:'Ver', hi:1},
     {e:'📚', t:'Apunteca', d:'Apuntes de cada materia.', u:'#apunteca', b:'Buscar apuntes'},
     {e:'💬', t:'Grupos de WhatsApp', d:'Los grupos de cada materia.', u:'#cursado', b:'Ver grupos'}];
