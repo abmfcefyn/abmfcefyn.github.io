@@ -226,6 +226,15 @@
   "img": "bicicletero"
  },
  {
+  "path": "perdidos",
+  "hash": "perdidos",
+  "t": "Objetos perdidos",
+  "d": "¿Perdiste algo en la facu? Fijate si lo tenemos en el stand del centro.",
+  "img": "perdidos",
+  "gt": "Objetos perdidos en la FCEFyN (UNC) · Centro de Estudiantes",
+  "gd": "Lo que se encontró en la facultad y está en el stand del Centro de Estudiantes, en Ciudad Universitaria. Mirá si está lo tuyo y pasá a buscarlo."
+ },
+ {
   "path": "carreras/aeroespacial",
   "hash": "carrera-aeroespacial",
   "t": "Ingeniería Aeroespacial",
