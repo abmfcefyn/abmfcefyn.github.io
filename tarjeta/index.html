@@ -475,7 +475,20 @@ a,button,label,summary,select{-webkit-tap-highlight-color:transparent;touch-acti
 .puertas.elegida b{font-size:14px}
 @media(hover:hover) and (pointer:fine){.puertas button:hover{border-color:#fff;background:rgba(255,255,255,.16)}.puertas button[aria-pressed=true]:hover{background:#fff}}
 .puertas button:active{transform:scale(.97)}
+.sbtn{display:inline-flex;align-items:center;gap:6px}.sbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.sbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sbtn{padding:9px 11px}}
+.navr{gap:8px}
+.tucar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;max-width:720px;font:700 13px Montserrat,sans-serif;color:#DCE5FA;text-transform:uppercase;letter-spacing:.03em}
+.tucar select{flex:1;min-width:200px;font:600 15px Montserrat,sans-serif;color:var(--abm);background:#fff;border:0;border-radius:12px;padding:10px 12px;text-transform:none;letter-spacing:0}
+.tucar.elegida{margin-top:8px}.tucar.elegida select{flex:0 1 auto;min-width:0;font-size:13px;padding:6px 10px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}.tucar.elegida option{color:#12296A}
 .mom{display:grid;gap:10px;margin:14px 0 0;max-width:720px}
+.compra{margin:34px 0 0}.compra .cp-d{margin:6px 0 0;color:#DCE5FA;font-size:15px;max-width:720px}.compra .mom{max-width:none}
+@media(min-width:900px){.compra .mom{grid-template-columns:repeat(3,1fr)}.compra .mi{grid-template-columns:auto 1fr;align-content:start}.compra .mi .mb{grid-column:1/-1;justify-self:start}}
+.cpb{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin:0 0 18px;padding:14px 16px;border-radius:16px;background:#fff;border:2px solid #F28C28;color:#12296A;text-decoration:none}
+.cpb .pe{font-size:28px}.cpb b{display:block;font:900 15px/1.2 Montserrat,sans-serif;text-transform:uppercase}.cpb small{display:block;margin-top:3px;font-size:13.5px;color:#3A4A78}.cpb .mb{font:800 14px Montserrat,sans-serif;color:#1A409E;white-space:nowrap}
+.cpb:active{transform:scale(.98)}
+@media(max-width:480px){.cpb{grid-template-columns:auto 1fr}.cpb .mb{grid-column:2}}
+.cp-ok{margin:14px 0;padding:12px 14px;border-radius:12px;background:#FFF4E8;border:2px solid #F28C28;color:#14192B}
 .mi{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--abm);border:2px solid #4A78E0;color:#fff;text-decoration:none;transition:transform .18s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease)}
 .mi .pe{font-size:26px;line-height:1}
 .mi b{display:block;font:900 15px/1.15 Montserrat,sans-serif;text-transform:uppercase}
@@ -920,6 +933,7 @@ footer .fact{margin:18px auto 0;max-width:1240px;font-size:13px;color:#A9B8E0;te
 .bol .chips label.sin{opacity:.5;cursor:not-allowed}.bol .chips label small{color:var(--mute)}
 .bol-fijos{margin-top:4px}
 .mcomp{display:inline-block;text-transform:uppercase;font-weight:900;letter-spacing:.04em;padding:0 7px;border-radius:6px;background:#fff;color:var(--abm)}
+.mi.hi .mcomp{background:#F28C28;color:#fff}
 .cua-intro{display:grid;gap:10px}.cua-intro p{margin:0}.cua-lead{font-size:18px}
 .cua-pasos{margin:0;padding:14px 16px;list-style:none;display:grid;gap:8px;border-radius:12px;background:var(--sky)}
 .cua-cierre{margin:8px 0 0;text-align:center;color:var(--abm2);line-height:1.5}
@@ -1009,6 +1023,7 @@ if (window.ABM_GC && !/[?&]noabm/.test(location.search)) { const s = document.cr
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="ABM, inicio"><img src="img/logo-abm-blanco.svg" alt="ABM FCEFyN" width="78" height="33"><span class="lock">Centro de<br>Estudiantes</span></a>
     <div class="navr">
+      <button class="mbtn sbtn" id="sbtn" type="button" aria-label="Buscar" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></button>
       <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
       <a class="cta" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Contactanos</a>
     </div>
@@ -1084,7 +1099,8 @@ const esFila = c => esExt(c.u) && !c.hi;
 const card = c => { const s = c.s || (c.u===P?'falta':''), tag = s ? `<span class="tag${s==='nuevo'?' new':''}">${TAG[s]}</span>` : '';
   if (esFila(c)) return `<a class="card lk${s==='cerrado'?' off':''}" href="${c.u}" rel="noopener"><span class="ico" aria-hidden="true">${icoDe(c)}</span><span class="lt">${tag}<h3>${c.t}</h3>${c.d ? `<p>${c.d}</p>` : ''}</span><span class="ld"><span class="dn">${dominio(c.u)}</span> ↗</span></a>`;
   return `<a class="card${c.hi?' hi':''}${s==='cerrado'?' off':''}" href="${c.u}"${esExt(c.u) ? ' rel="noopener"' : ''}><div class="ico" aria-hidden="true">${icoDe(c)}</div>${tag}<h3>${c.t}</h3><p>${c.d}</p><span class="go">${c.b||'Abrir'}</span></a>`; };
-const group = (t, arr) => { const cs = arr.filter(c => !esFila(c)), fs = arr.filter(esFila); return `<div class="group">${t?`<h2>${t}</h2>`:''}${cs.length ? `<div class="grid">${cs.map(card).join('')}</div>` : ''}${fs.length ? `<div class="lks">${fs.map(card).join('')}</div>` : ''}</div>`; };
+const gid = t => 's-' + sinT(String(t || '').replace(/<[^>]+>/g, '')).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const group = (t, arr) => { const cs = arr.filter(c => !esFila(c)), fs = arr.filter(esFila); return `<div class="group">${t?`<h2 id="${gid(t)}">${t}</h2>`:''}${cs.length ? `<div class="grid">${cs.map(card).join('')}</div>` : ''}${fs.length ? `<div class="lks">${fs.map(card).join('')}</div>` : ''}</div>`; };
 
 const S = {
 ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la información necesaria para ingresantes.', body:() =>
@@ -1104,7 +1120,7 @@ ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la informac
   ]) + MODALIDADES + group('Información <span class="of">importante</span>', [
     {i:'book', t:'Guía para el Ingreso 2027', d:'Todo lo que necesitás saber para ingresar a la FCEFyN.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/guia-para-el-ingreso/'},
     {i:'doc', t:'Cómo inscribirte al CINEU', d:'Instructivos paso a paso de la inscripción.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/instructivos-de-inscripcion-cineu/'},
-    {i:'folder', t:'Material de estudio CINEU', d:'Descargá los cuadernillos o compralos impresos en el centro.', u:'#material'},
+    {i:'folder', t:'Material de estudio CINEU', d:'Descargá los cuadernillos o compralos impresos en la imprenta ABM.', u:'#material'},
     {i:'doc', t:'Manual del ingresante 2027', d:'Paso a paso de la inscripción y todo lo que necesitás para arrancar.', u:'https://bit.ly/ManualdelIngresante2027'},
     {i:'cal', t:'Fechas importantes Ingreso 2027', d:'Inscripciones, clases, parciales y finales en un solo lugar.', u:'https://bit.ly/FechasImportantesIngreso2027'},
     {i:'cal', t:'Calendario CINEU 2027', d:'Fechas oficiales del ciclo de ingreso.', u:'https://docs.google.com/document/d/1h-FRuucFll_01KPqk2SNJRNmRWFblc0ysvb2uwyTnSs/edit'}
@@ -1114,7 +1130,7 @@ cursado: {t:'Para tu <span class="of">cursado</span>', i:'cap', d:'Tu carrera, c
     {i:'cap', t:'Tu carrera', d:'Las 19 carreras: plan viejo y nuevo, correlativas, contingencia y reglamentos.', u:'#carreras', b:'Ver carreras', hi:1},
     {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá tus materias y mirá qué podés cursar y qué finales rendir según las correlativas.', u:'#que-puedo-cursar', b:'Probar'},
     {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y finales de cada materia, compartidos por estudiantes.', u:'#apunteca', b:'Buscar apuntes'}
-  ].concat(hoyISO() <= '2027-02-22' ? [{e:'☀️', t:'Intensivos de verano 2027 <span class="pabm">PROYECTO ABM</span>', d:'Redictados y reparcializados. La inscripción abre el 16/12 y el 21/12.', u:'#intensivos-verano', b:'Ver materias'}] : [])) + CAL_HTML() + group('Calendario <span class="of">y exámenes</span>', [
+  ].concat(hoyISO() <= '2027-02-22' ? [{e:'☀️', t:'Intensivos de verano 2027 <span class="pabm">PROYECTO ABM</span>', d:'Redictados y reparcializados. La inscripción abre el 16/12 y el 21/12.', u:'#intensivos-verano', b:'Ver materias'}] : [])) + group('Comprá <span class="of">en ABM</span>', COMPRA().map(c => Object.assign({}, c, {t:sinHTML(c.t), hi:1}))) + CAL_HTML() + group('Calendario <span class="of">y exámenes</span>', [
     {e:'📝', t:'Cronograma de exámenes finales', d:'Fechas de los finales de cada materia.', u:'https://docs.google.com/document/d/1XosXeq4XRsyV9oxpa-px-o4ycYT0Qwcxs1RNpcG1BBA/edit'},
     {i:'cal', t:'Calendario académico 2027', d:'Inicio de clases, turnos de examen y recesos.', u:F+'/documents/6833/Calendario_Academico_Administrativo_2027.pdf', b:'Ver PDF'},
     {i:'cal', t:'Horarios de cursado', d:'Horarios de cada carrera en el sitio de la facultad.', u:'https://fcefyn.unc.edu.ar/search/?query=informacion+academica'}
@@ -1180,10 +1196,8 @@ tramites: {t:'Trámites <span class="of">y becas</span>', i:'stamp', d:'Becas, e
 vida: {t:'Vida <span class="of">en la facu</span>', i:'heart', d:'Servicios del centro, comedor, boleto, salud, deportes y el edificio.', body:() =>
   group('Servicios <span class="of">del centro</span>', [
     {i:'mail', e:'🖨️', t:'Fotocopiadora del centro', d:'10 hojas gratis por día para estudiantes de la FCEFyN. Enviá tu archivo por mail.', u:'#fotocopiadora', b:'Cómo funciona', hi:1},
-    {i:'print', t:'Imprenta: cotizá tus apuntes', d:'Subí tu PDF, mirá el precio al instante y encargalo al costo.', u:'#imprenta', b:'Cotizar'},
     {e:'📖', t:'Feria del Libro digital', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', u:'#feria', b:'Entrar'},
     {e:'💳', t:'Tarjeta de descuentos ABM', d:'Descuentos en comercios para estudiantes de la FCEFyN.', u:'#tarjeta', b:'Cómo pedirla'},
-    {e:'✏️', t:'Bolsón Económico Estudiantil', d:'Combos de cuadernos y útiles para la cursada. Elegí el tuyo, armalo a tu gusto y retiralo en nuestro stand.', u:'#bolson', b:'Elegir mi combo', s: BOL_URL ? '' : 'pronto'},
     {e:'🔎', t:'Objetos perdidos', d:'¿Perdiste algo en la facu? Mirá lo que nos dejaron en el stand y pasá a buscarlo.', u:'#perdidos', b:'Ver objetos'},
     {i:'bag', t:'Preventa de buzos y remeras', d:'La segunda tanda cerró. Avisamos por Instagram cuando abra la próxima.', u:'https://forms.gle/5mzcY7u3v4iStakUA', s:'cerrado'}
   ]) +
@@ -1586,6 +1600,7 @@ const bindAgenda = () => {
     nuevoBanner();
   };
   const prev = leeL('abm-agenda'); if (prev) pinta(prev); // lo último que vimos, para que la página no salte
+  else setTimeout(() => { if (box.isConnected && box.hasAttribute('aria-busy')) pinta(null); }, 6000); // si la planilla tarda, no dejamos el "Cargando" colgado
   agendaData().then(all => { if (all) { guardaL('abm-agenda', all); pinta(all); marcaVisto('a', all.map(e => e.t + '|' + e.a)); } else if (!prev) pinta(null); });
 };
 let _bec = null;
@@ -1775,7 +1790,7 @@ const chips = (name, arr, type) => arr.map((x,i) => `<label><input type="${type}
 const TURNOS = ['10 hs, presencial','14 hs, presencial','20 hs, virtual'];
 const MATS = [['fisica','Física','25 al 30 de enero'],['quimica','Química','1 al 6 de febrero'],['matematica','Matemática','8 al 20 de febrero']];
 const intro = () => `<div class="intro"><h2>Clases de apoyo <span class="of">del ingreso</span></h2><p>Del <b>18 de enero al 24 de febrero</b>, 100% gratuitas. Primero el intensivo de Física y Química y después las clases paralelas de cada materia.</p></div>` + FECHAS();
-const formHTML = () => intro() + `<form class="form" id="form" novalidate>
+const formHTML = () => COMPRA_INSC() + intro() + `<form class="form" id="form" novalidate>
   <h3 style="font:900 22px Montserrat,sans-serif;text-transform:uppercase">Inscripción a las clases de apoyo</h3>
   <div class="two"><div class="f"><label for="nombre">Nombre y apellido *</label><input id="nombre" autocomplete="name"></div>
   <div class="f"><label for="dni">DNI *</label><input id="dni" inputmode="numeric"></div></div>
@@ -1901,7 +1916,7 @@ const IMP_FAQ = [
 ];
 const IMPRENTA_VIEJA = () => `<div class="fc">
   <div class="big"><span class="n">48</span><div><b>hs hábiles y listo</b><span>tus apuntes impresos, al costo</span></div></div>
-  <p>La imprenta del Centro de Estudiantes imprime tus apuntes <b>al costo</b>: no buscamos ganancia, solo cubrir lo que cuesta imprimir.</p>
+  <p>La imprenta ABM imprime tus apuntes <b>al costo</b>: no buscamos ganancia, solo cubrir lo que cuesta imprimir.</p>
   <p>Lo hacemos porque creemos que estudiar no tiene que ser un gasto extra, y queremos cuidar el bolsillo de cada estudiante de la FCEFyN y acompañarlo durante toda la carrera. 💙</p>
   <p>Los pedidos tardan <b>48 horas hábiles</b> en estar listos.</p>
   <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/1iHn5DoSNUQa0MRRnhjjrVcJRUIhbtH-em-2NRDXeeoY/viewform" rel="noopener">Hacé tu pedido acá <b>→</b></a><div><small>¿Querés imprimir pocas hojas?</small><div><a href="#fotocopiadora" class="lnk-cal" style="font-weight:700">Usá la fotocopiadora gratis →</a></div></div></div>
@@ -2819,7 +2834,7 @@ const FAQ_ING = [
   ['¿Las clases de apoyo del centro reemplazan al CINEU?', 'No. Son clases <b>paralelas</b> de la Academia ABM para acompañarte mientras cursás el CINEU. Las clases y los parciales oficiales los dicta la facultad.'],
   ['¿Cuánto cuestan las clases de apoyo?', 'Nada: son <b>100 % gratuitas</b>. Hay turnos presenciales a las 10 y a las 14 hs en Ciudad Universitaria y uno virtual a las 20 hs. <a href="#inscripcion">Inscribite acá</a>.'],
   ['¿Cuándo empiezan?', 'El intensivo de Física y Química va del 18 al 22 de enero de 2027, y las clases paralelas de Física, Química y Matemática del 25 de enero al 24 de febrero. <a href="#cronograma">Mirá todas las fechas</a>.'],
-  ['¿Dónde consigo el material de estudio?', 'Podés descargar los cuadernillos gratis o comprarlos impresos en la imprenta del centro. <a href="#material">Ver opciones</a>.'],
+  ['¿Dónde consigo el material de estudio?', 'Podés descargar los cuadernillos gratis o comprarlos impresos en la imprenta ABM. <a href="#material">Ver opciones</a>.'],
   ['¿Hay becas para ingresantes?', 'Sí. La UNC tiene una beca económica para ingresantes (ayuda mensual de febrero a diciembre) y becas de comedor, residencia y más. <a href="#becas-unc">Ver todas las becas</a>.'],
   ['¿Puedo viajar gratis a la facu?', `Sí, con el Boleto Educativo Gratuito. <a href="${F}/facultad/secretarias/asuntos-estudiantiles/boleto-educativo-gratuito/" rel="noopener">Cómo tramitarlo</a>.`],
   ['¿Dónde queda cada aula?', 'Buscala en el <a href="#mapa">mapa de la facu</a>: escribís el número y te decimos en qué piso está.'],
@@ -2854,9 +2869,9 @@ const EXTRA = {
   tarjeta: {parent:'vida', t:'Tarjeta <span class="of">de descuentos</span>', d:'Descuentos en comercios para estudiantes de la FCEFyN.', body:TARJETA},
   bicicletero: {parent:'vida', t:'Bicicletero <span class="of">seguro</span>', d:'Dejá tu bici o monopatín en un lugar seguro, gratis todo el año.', body:BICI},
   'becas-unc': {parent:'tramites', t:'Becas <span class="of">de la UNC</span>', d:'Todas las becas de la Universidad, una por una.', body:BECAS_UNC},
-  bolson: {parent:'vida', t:'Bolsón <span class="of">Económico Estudiantil</span>', d:'Elegí tu combo de útiles, armalo a tu gusto y retiralo en nuestro stand de Ciudad Universitaria.', body:BOLSON},
-  imprenta: {parent:'vida', t:'Imprenta <span class="of">del centro</span>', d:'Cotizá e imprimí tus apuntes al costo, listos en 48 horas hábiles.', body:IMPRENTA},
-  pedido: {parent:'vida', t:'Seguí <span class="of">tu pedido</span>', d:'Mirá en qué está tu pedido de la imprenta, del bolsón o de los cuadernillos.', body:PEDIDO},
+  bolson: {parent:'cursado', t:'Bolsón <span class="of">Económico Estudiantil</span>', d:'Elegí tu combo de útiles, armalo a tu gusto y retiralo en nuestro stand de Ciudad Universitaria.', body:BOLSON},
+  imprenta: {parent:'cursado', t:'Imprenta <span class="of">ABM FCEFyN</span>', d:'Cotizá e imprimí tus apuntes al costo, listos en 48 horas hábiles.', body:IMPRENTA},
+  pedido: {parent:'cursado', t:'Seguí <span class="of">tu pedido</span>', d:'Mirá en qué está tu pedido de la imprenta, del bolsón o de los cuadernillos.', body:PEDIDO},
   perdidos: {parent:'vida', t:'Objetos <span class="of">perdidos</span>', d:'¿Perdiste algo en la facu? Fijate si lo tenemos en el stand del centro.', body:PERDIDOS},
   fotocopiadora: {parent:'vida', t:'Fotocopiadora <span class="of">del centro</span>', d:'Imprimí gratis tus apuntes, todos los días.', body:FOTO},
   'sin-apuntes': {parent:'apunteca', t:'Todavía <span class="of">no hay apuntes</span>', d:'', body:SIN_APUNTES},
@@ -2871,8 +2886,8 @@ const EXTRA = {
   preguntas: {parent:'ingreso', t:'Preguntas <span class="of">frecuentes</span>', d:'Lo que más nos preguntan los ingresantes, respondido en corto.', body:PREGUNTAS},
   'no-encontrada': {t:'Esta página <span class="of">no existe</span>', d:'Puede que el link esté mal escrito o que la página se haya movido. Buscá lo que necesitás o elegí una sección.', body:() => `<div class="sbox hsearch nf"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div><nav class="portal" aria-label="Secciones" style="margin-top:24px">${ORDER.map((k, i) => tile(k, i === 0)).join('')}</nav>`},
   contactos: {parent:'tramites', t:'Contactos <span class="of">de la facu</span>', d:'Mails, teléfonos y horarios de las oficinas que más vas a necesitar.', body:CONTACTOS_HTML},
-  cuadernillos: {parent:'material', t:'Cuadernillos <span class="of">impresos</span>', d:'Los cuadernillos del ingreso impresos por el Centro de Estudiantes. Se retiran a partir del 25 de enero, primer día de clases presenciales del CINEU.', body:CUADERNILLOS},
-  material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
+  cuadernillos: {parent:'material', t:'Cuadernillos <span class="of">impresos</span>', d:'Los cuadernillos del ingreso impresos por ABM FCEFyN. Se retiran a partir del 25 de enero, primer día de clases presenciales del CINEU.', body:CUADERNILLOS},
+  material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta ABM.', body:MATERIAL}
 };
 const SE_EXTRA = {contactos:'☎️', mapa:'📍', preguntas:'❓', 'que-puedo-cursar':'🧩', 'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', 'feria-publicar':'📤', 'feria-mia':'🗂️', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', bolson:'✏️', cuadernillos:'📘', pedido:'📦', fotocopiadora:'🖨️', perdidos:'🔎', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
 /* Envío a la hoja "Inscripciones página web ABM" (Apps Script) */
@@ -2901,7 +2916,7 @@ const bindForm = () => {
       await enviar(data);
       const ok = document.getElementById('ok');
       gc('inscripcion-enviada', 'Inscripción a clases de apoyo enviada', 1);
-      ok.innerHTML = `<b>¡Listo, ${esc(data.nombre.split(' ')[0])}! Ya quedaste inscripto/a.</b> Te vamos a enviar por mail toda la info de las clases. Si todavía no estás en el grupo de WhatsApp del ingreso, sumate acá:<p style="margin:12px 0"><a class="btn" href="https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh" rel="noopener" target="_blank">Unirme al grupo de WhatsApp</a></p><b>¡Bienvenido/a a la universidad! 💙</b>`;
+      ok.innerHTML = `<b>¡Listo, ${esc(data.nombre.split(' ')[0])}! Ya quedaste inscripto/a.</b> Te vamos a enviar por mail toda la info de las clases. Si todavía no estás en el grupo de WhatsApp del ingreso, sumate acá:<p style="margin:12px 0"><a class="btn" href="https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh" rel="noopener" target="_blank">Unirme al grupo de WhatsApp</a></p>${hoyISO() <= '2027-02-24' ? `<div class="cp-ok"><b>📘 Ahora asegurá tu material:</b> comprá los cuadernillos impresos y retiralos el primer día presencial.<p style="margin:10px 0 0"><a class="btn" href="#cuadernillos">Comprar mis cuadernillos →</a></p></div>` : ''}<b>¡Bienvenido/a a la universidad! 💙</b>`;
       ok.classList.add('on'); form.reset();
     } catch(e) { err.textContent = FALLO; }
     btn.disabled = false; btn.textContent = 'Inscribirme';
@@ -2936,12 +2951,19 @@ const BUSCA_UNICA = [[/^bols/, '#bolson']];
 const buscar = q => { const t = sinT(q.trim()).split(' ').filter(Boolean); if (!t.length) return []; const unica = (BUSCA_UNICA.find(([re]) => t.some(w => re.test(w))) || [])[1];
   if (unica) return indice().filter(x => x.u === unica).slice(0, 1); return indice().filter(x => t.every(w => x.n.includes(w))).sort((a, b) => (sinT(b.t).includes(t[0]) - sinT(a.t).includes(t[0])) || (a.u.startsWith('#') ? -1 : 1)).slice(0, 8); };
 const pintaRes = (q, box) => { const r = buscar(q); if (q.trim() && !r.length) gcBusca(q, 'buscador'); box.innerHTML = !q.trim() ? '' : r.length ? r.map(x => `<a href="${esc(x.u)}" ${x.u.startsWith('#') ? '' : 'rel="noopener"'}><span>${esc(x.sec)}</span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('') : '<p>No encontramos nada con esa búsqueda. Probá con otra palabra o escribinos por Instagram.</p>'; };
-const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','preguntas','ayuda','cronograma'], cursado:['carreras','que-puedo-cursar','apunteca','intensivos-verano','nuevos-planes'], tramites:['becas-unc','contactos'], vida:['mapa','imprenta','fotocopiadora','perdidos','feria','feria-publicar','tarjeta','bicicletero','deportes'], centro:['sumate']};
+// Menú: 'clave' = página; ['clave', 'id del título', 'texto'] = un bloque dentro de una sección
+const MENU_SUB = {ingreso:['inscripcion','cuadernillos','intensivo','paralelas','preguntas','ayuda','cronograma'],
+  cursado:['carreras','imprenta','bolson','que-puedo-cursar',['cursado','cal-h','Calendario y mesas'],'apunteca',['cursado','s-grupos-de-whatsapp','Grupos de WhatsApp'],'intensivos-verano','nuevos-planes'],
+  tramites:['becas-unc',['tramites','s-tramites-academicos','Equivalencias, regímenes y certificados'],['tramites','s-reglamentos-de-la-vida-estudiantil','Reglamentos'],['tramites','s-comedor-y-boleto','Comedor y boleto'],['tramites','s-experiencia-y-trabajo','Pasantías y ayudantías'],'contactos'],
+  vida:['mapa','fotocopiadora','feria','perdidos',['vida','s-bienestar','Salud y bienestar'],'bicicletero','deportes','tarjeta'],
+  centro:[['centro','qs-h','Quiénes somos'],['centro','s-donde-encontrarnos','Dónde encontrarnos'],'sumate']};
+const subLink = x => Array.isArray(x) ? `<a class="sub" href="#${x[0]}?g=${x[1]}">${esc(x[2])}</a>` : (EXTRA[x] || S[x]) ? `<a class="sub" href="#${x}">${sinHTML((EXTRA[x] || S[x]).t)}</a>` : '';
 const menuInit = () => {
   const btn = document.getElementById('mbtn'), m = document.getElementById('menu'), q = document.getElementById('mq'), res = document.getElementById('mres');
-  document.getElementById('mgrid').innerHTML = ORDER.map(k => `<div class="mg"><h4><a href="#${k}">${sinHTML(S[k].t)}</a></h4>${(MENU_SUB[k] || []).filter(x => EXTRA[x] || S[x]).map(x => `<a class="sub" href="#${x}">${sinHTML((EXTRA[x] || S[x]).t)}</a>`).join('')}</div>`).join('') + `<div class="mg"><h4><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Contactanos</a></h4><a class="sub" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram</a></div>`;
+  document.getElementById('mgrid').innerHTML = ORDER.map(k => `<div class="mg"><h4><a href="#${k}">${sinHTML(S[k].t)}</a></h4>${(MENU_SUB[k] || []).map(subLink).join('')}${k === 'centro' ? '<a class="sub" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram ↗</a>' : ''}</div>`).join('');
   const abrir = v => { m.hidden = !v; btn.setAttribute('aria-expanded', v); btn.textContent = v ? '✕ Cerrar' : '☰ Menú'; if (v) setTimeout(() => q.focus(), 30); };
   btn.onclick = () => abrir(m.hidden);
+  document.getElementById('sbtn').onclick = () => abrir(true);
   m.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) abrir(false); });
   q.oninput = () => pintaRes(q.value, res);
@@ -2964,19 +2986,29 @@ const PUERTAS = pf => `<div class="puertas${pf ? ' elegida' : ''}" role="group" 
 const MOMENTO = pf => { const hoy = hoyISO(), verano = hoy <= '2027-02-24';
   if (pf === 'ing') return verano ? [
     {e:'✍️', t:'Inscribite a las clases de apoyo', d:'Academia ABM: gratuitas, presenciales y virtuales.', u:'#inscripcion', b:'Inscribirme', hi:1},
-    {e:'📘', t:'<span class="mcomp">Comprá</span> tu material del ingreso', d:'Cuadernillos impresos y packs. Se retiran desde el 25 de enero, primer día presencial del CINEU.', u:'#cuadernillos', b:'Comprar'},
+    {e:'📘', t:'<span class="mcomp">Comprá</span> tu material del ingreso', d:'Cuadernillos impresos y packs. Se retiran desde el 25 de enero, primer día presencial del CINEU.', u:'#cuadernillos', b:'Comprar', hi:1},
     {e:'📅', t:'Calendario de las clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#cronograma', b:'Ver fechas'},
     {e:'💬', t:'Grupo oficial Ingreso 2027', d:'El único medio oficial del centro para ingresantes.', u:'https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh', b:'Unirme'}] : [
-    {e:'🎓', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras', b:'Ver', hi:1},
+    {i:'print', t:'<span class="mcomp">Imprimí</span> tus apuntes', d:'Imprenta ABM: cotizá al instante y encargalo al costo.', u:'#imprenta', b:'Cotizar', hi:1},
+    {e:'✏️', t:'<span class="mcomp">Armá</span> tu Bolsón de útiles', d:'Cuadernos y útiles en combos, la opción más económica.', u:'#bolson', b:'Elegir mi combo', hi:1},
+    {e:'🎓', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras', b:'Ver'},
     {e:'📚', t:'Apunteca', d:'Apuntes de cada materia.', u:'#apunteca', b:'Buscar apuntes'},
     {e:'💬', t:'Grupos de WhatsApp', d:'Los grupos de cada materia.', u:'#cursado', b:'Ver grupos'}];
-  if (pf === 'cur') return [
-    verano ? {e:'☀️', t:'Intensivos de verano 2027', d:'Redictados y reparcializados de Álgebra, Física y Análisis.', u:'#intensivos-verano', b:'Ver materias', hi:1}
-           : {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá lo que tenés y te decimos qué podés cursar y rendir.', u:'#que-puedo-cursar', b:'Probar', hi:1},
-    verano ? {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá lo que tenés y te decimos qué podés cursar y rendir.', u:'#que-puedo-cursar', b:'Probar'}
-           : {e:'⭐', t:'Becas abiertas', d:'Becas, pasantías y ayudantías vigentes.', u:'#tramites', b:'Ver becas'},
-    {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y prácticos de cada materia.', u:'#apunteca', b:'Buscar apuntes'}];
+  if (pf === 'cur') return verano ? [
+    {e:'☀️', t:'Intensivos de verano 2027', d:'Redictados y reparcializados de Álgebra, Física y Análisis.', u:'#intensivos-verano', b:'Ver materias', hi:1},
+    {i:'print', t:'<span class="mcomp">Imprimí</span> tus apuntes', d:'Imprenta ABM: cotizá al instante y encargalo al costo.', u:'#imprenta', b:'Cotizar', hi:1}, {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá lo que tenés y te decimos qué podés cursar y rendir.', u:'#que-puedo-cursar', b:'Probar'}, {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y prácticos de cada materia.', u:'#apunteca', b:'Buscar apuntes'}] : [
+    {i:'print', t:'<span class="mcomp">Imprimí</span> tus apuntes', d:'Imprenta ABM: cotizá al instante y encargalo al costo.', u:'#imprenta', b:'Cotizar', hi:1}, {e:'✏️', t:'<span class="mcomp">Armá</span> tu Bolsón de útiles', d:'Cuadernos y útiles en combos, la opción más económica.', u:'#bolson', b:'Elegir mi combo', hi:1}, {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá lo que tenés y te decimos qué podés cursar y rendir.', u:'#que-puedo-cursar', b:'Probar'},
+    {e:'⭐', t:'Becas abiertas', d:'Becas, pasantías y ayudantías vigentes.', u:'#tramites', b:'Ver becas'}, {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y prácticos de cada materia.', u:'#apunteca', b:'Buscar apuntes'}];
   return []; };
+const tuCarrera = () => { try { const k = localStorage.getItem('abm-carrera'); return CAR.find(c => c.k === k) || null; } catch (e) { return null; } };
+const TU_CAR = () => { const c = tuCarrera(); return `<div class="tucar${c ? ' elegida' : ''}"><span id="tucar-l">${c ? 'Tu carrera' : 'Elegí tu carrera'}</span><select id="tucar" aria-labelledby="tucar-l"><option value="">${c ? 'Sacar mi carrera' : '¿Qué estudiás?'}</option>${CAR.map(x => `<option value="${x.k}"${c && c.k === x.k ? ' selected' : ''}>${esc(x.n)}</option>`).join('')}</select></div>`; };
+// Lo que vende el centro: siempre a mano. Durante el ingreso primero los cuadernillos; después, imprenta y bolsón.
+const COMPRA = () => { const imp = {i:'print', t:'<span class="mcomp">Imprimí</span> tus apuntes', d:'Imprenta ABM: subí tu PDF, mirá el precio al instante y encargalo al costo.', u:'#imprenta', b:'Cotizar', hi:1},
+    bol = {e:'✏️', t:'<span class="mcomp">Armá</span> tu Bolsón de útiles', d:'Bolsón Económico Estudiantil: cuadernos y útiles en combos, la opción más económica.', u:'#bolson', b:'Elegir mi combo', hi:1},
+    cua = {e:'📘', t:'<span class="mcomp">Comprá</span> tus cuadernillos', d:'Los cuadernillos del ingreso impresos por ABM. Se retiran desde el 25 de enero.', u:'#cuadernillos', b:'Comprar', hi:1};
+  return hoyISO() <= '2027-02-24' ? [cua, imp, bol] : [imp, bol]; };
+const COMPRA_HTML = () => { const l = COMPRA().filter(c => !_momU.has(c.u)); return !l.length ? '' : `<section class="compra" aria-labelledby="cp-h"><h2 id="cp-h">Comprá <span class="of">en ABM</span></h2><p class="cp-d">${l.length < COMPRA().length ? 'Y además, al costo y para retirar en nuestro stand:' : 'Todo al costo, para que estudiar te salga menos. Lo retirás en nuestro stand.'}</p><div class="mom">${l.map(c => momItem(c)).join('')}</div></section>`; };
+const COMPRA_INSC = () => hoyISO() <= '2027-02-24' ? `<a class="cpb" href="#cuadernillos"><span class="pe" aria-hidden="true">📘</span><span><b>¿Ya tenés tus cuadernillos?</b><small>Compralos impresos en la imprenta ABM y retiralos desde el 25 de enero.</small></span><span class="mb">Comprar →</span></a>` : '';
 const momItem = c => `<a class="mi${c.hi ? ' hi' : ''}" href="${esc(c.u)}"${c.u.startsWith('#') ? '' : ' rel="noopener"'}><span class="pe" aria-hidden="true">${icoDe(c)}</span><span class="mt"><b>${c.t}</b><small>${c.d}</small></span><span class="mb">${c.b} <i aria-hidden="true">${c.u.startsWith('#') ? '→' : '↗'}</i></span></a>`;
 const LINDOS = {"ingreso": "ingreso", "preguntas": "preguntas", "mapa": "mapa", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "contactos": "contactos", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "bolson": "bolson", "cuadernillos": "cuadernillos", "pedido": "pedido", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "perdidos": "perdidos", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
 const btnCompartir = k => LINDOS[k] ? `<button class="share" type="button" data-u="https://abmfcefyn.github.io/${LINDOS[k]}/">${svgI('send')} Compartir</button>` : '';
@@ -3012,21 +3044,23 @@ const route = () => {
     bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch(); bindImp(); bindBolson(); bindCua(); bindPedido(); bindPerdidos();
   } else {
     head.parentElement.classList.remove('sub'); document.querySelector('main').classList.remove('claro');
-    const pf = perfil(), mom = MOMENTO(pf); _momU = new Set(mom.map(c => c.u));
+    const pf = perfil(), tc = pf === 'cur' ? tuCarrera() : null, mom = (tc ? [{e:'🎓', t:'Tu carrera: ' + esc(tc.n), d:'Plan, correlativas, contingencia y materias.', u:'#carrera-' + tc.k, b:'Ver', hi:1}] : []).concat(MOMENTO(pf).map(c => tc && !/^#(imprenta|bolson|cuadernillos)$/.test(c.u) ? Object.assign({}, c, {hi:0}) : c)); _momU = new Set(mom.map(c => c.u));
     const orden = pf === 'cur' ? ORDEN_CUR : ORDER;
     const cta = CUENTA(); head.classList.toggle('home', true); head.classList.toggle('con-cuenta', !!cta);
-    head.innerHTML = `<div class="h-izq"><h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span></h1><p class="hp">Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div><div class="ult" id="ult"></div></div>${PUERTAS(pf)}${mom.length ? `<div class="mom">${mom.map(momItem).join('')}</div>` : ''}</div>${cta}`;
-    body.innerHTML = `${HOME_TOP()}${AGENDA_HTML()}${pf !== 'ing' ? MESAS() : ''}<section class="secs" aria-labelledby="sx-h"><h2 id="sx-h">Todas <span class="of">las secciones</span></h2><nav class="portal" aria-label="Secciones">${orden.map((k, i) => tile(k, i === 0)).join('')}</nav></section>${IG_HTML()}${FERIA_HOME()}<div class="centro">${QUIENES_CORTO}<a class="join" href="#sumate"><div><span class="k">Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a></div>`;
+    head.innerHTML = `<div class="h-izq"><h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span></h1><p class="hp">Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div><div class="ult" id="ult"></div></div>${PUERTAS(pf)}${pf === 'cur' ? TU_CAR() : ''}${mom.length ? `<div class="mom">${mom.map(momItem).join('')}</div>` : ''}</div>${cta}`;
+    body.innerHTML = `${HOME_TOP()}${COMPRA_HTML()}${AGENDA_HTML()}${pf !== 'ing' ? MESAS() : ''}<section class="secs" aria-labelledby="sx-h"><h2 id="sx-h">Todas <span class="of">las secciones</span></h2><nav class="portal" aria-label="Secciones">${orden.map((k, i) => tile(k, i === 0)).join('')}</nav></section>${IG_HTML()}${FERIA_HOME()}<div class="centro">${QUIENES_CORTO}<a class="join" href="#sumate"><div><span class="k">Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a></div>`;
     document.querySelectorAll('.puertas button').forEach(b => b.onclick = () => { const v = b.dataset.p; try { localStorage.setItem('abm-perfil', v === perfil() ? '' : v); } catch (e) {} route(); });
+    { const sc = document.getElementById('tucar'); if (sc) sc.onchange = () => { try { localStorage.setItem('abm-carrera', sc.value); } catch (e) {} route(); }; }
     bindHSearch(); bindAgenda(); bindFeriaHome(); bindNovedades(); bindIG();
   }
   window.scrollTo(0, 0);
 };
-addEventListener('hashchange', route);
+const irBloque = () => { const g = ((H() || '').split('?g=')[1] || '').replace(/[^a-z0-9-]/g, ''); const el = g && document.getElementById(g); if (el) { const y = el.getBoundingClientRect().top + scrollY - (document.querySelector('.nav').offsetHeight || 0) - 12; window.scrollTo(0, y); } };
+addEventListener('hashchange', () => { route(); irBloque(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { const m = document.querySelector('main'); if (m && head.parentElement.classList.contains('sub')) m.classList.toggle('claro', !OSCURO()); });
 menuInit();
 { const f = document.getElementById('fact'), d = new Date(document.lastModified); if (f) { if (isNaN(d)) f.parentElement.hidden = true; else f.textContent = d.toLocaleDateString('es-AR', {day:'2-digit', month:'2-digit', year:'numeric'}); } }
-route();
+route(); irBloque();
 }
 </script>
 <script>
