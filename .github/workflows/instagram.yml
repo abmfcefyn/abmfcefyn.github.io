@@ -1,0 +1,25 @@
+name: Instagram en el inicio
+on:
+  schedule:
+    - cron: '15 11,17,23 * * *'   # 8:15, 14:15 y 20:15 de Argentina
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  instagram:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/instagram.py
+        env:
+          BEHOLD_FEED: ${{ vars.BEHOLD_FEED || 'https://feeds.behold.so/RC7ZxToG2FfB7ntDjPm6' }}
+      - name: Guardar publicaciones
+        run: |
+          if [ -n "$(git status --porcelain data/instagram.json img/ig)" ]; then
+            git config user.name "ABM FCEFyN (automático)"
+            git config user.email "abmfcefyn@users.noreply.github.com"
+            git add data/instagram.json img/ig
+            git commit -m "Instagram: últimas publicaciones $(date +%F)"
+            git pull --rebase
+            git push
+          fi
