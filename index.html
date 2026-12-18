@@ -2028,7 +2028,7 @@ const bindPedido = () => {
 };
 /* ===== Bolsón estudiantil: combos, stock y precios desde la planilla · web app en la cuenta de la tienda (bolson-apps-script.txt) ===== */
 const BOL_URL = 'https://script.google.com/macros/s/AKfycbwv3JPmAy59ypTc-jqHFRlvAg3jlm9JJyRF9AORcR_cMw0z1THYBbHmUJOEMG_d19-NAg/exec'; // URL /exec de la web app del bolsón. Vacía = se muestra "No habilitado por el momento"
-const PANEL_URL = ''; // URL /exec del panel interno (cuenta abmfotocopiadora). Solo se lee la lista pública de objetos perdidos. Vacía = la página de objetos perdidos dice que pronto estará
+const PANEL_URL = 'https://script.google.com/macros/s/AKfycbx1fJ52d7QQyixq-znPEmOIpQNTIugt7OpkQLlMdY7XuIF9SQXKYwX1M7Naw7LtS6c_3Q/exec'; // URL /exec del panel interno (cuenta abmfotocopiadora). Solo se lee la lista pública de objetos perdidos. Vacía = la página de objetos perdidos dice que pronto estará
 /* Lo que se muestra mientras la venta no está habilitada (sin la web app): los mismos combos, sin precio y sin poder pedir */
 const BOL_MUESTRA = {ok: true, abierto: false, mensaje: 'Estamos preparando la venta del bolsón. Mirá cómo van a ser los combos y te avisamos por Instagram cuando abra.', pago: {alias: '', titular: ''}, retiro: '', demora: '', combos: [
   {id: 'BOLSON', nombre: 'Bolsón Económico Estudiantil', trae: 'Todo para arrancar la cursada: 3 cuadernos A4, 2 resaltadores, portaminas o lápices, goma, corrector y regla.', precio: null, quedan: null, items: [
