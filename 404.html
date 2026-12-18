@@ -901,6 +901,7 @@ footer .fact{margin:18px auto 0;max-width:1240px;font-size:13px;color:#A9B8E0;te
 #b-items{display:grid;gap:12px}
 .bol .chips label.sin{opacity:.5;cursor:not-allowed}.bol .chips label small{color:var(--mute)}
 .bol-fijos{margin-top:4px}
+.mcomp{display:inline-block;text-transform:uppercase;font-weight:900;letter-spacing:.04em;padding:0 7px;border-radius:6px;background:#fff;color:var(--abm)}
 .cua-intro{display:grid;gap:10px}.cua-intro p{margin:0}.cua-lead{font-size:18px}
 .cua-pasos{margin:0;padding:14px 16px;list-style:none;display:grid;gap:8px;border-radius:12px;background:var(--sky)}
 .cua-cierre{margin:8px 0 0;text-align:center;color:var(--abm2);line-height:1.5}
@@ -2910,6 +2911,7 @@ const PUERTAS = pf => `<div class="puertas${pf ? ' elegida' : ''}" role="group" 
 const MOMENTO = pf => { const hoy = hoyISO(), verano = hoy <= '2027-02-24';
   if (pf === 'ing') return verano ? [
     {e:'✍️', t:'Inscribite a las clases de apoyo', d:'Academia ABM: gratuitas, presenciales y virtuales.', u:'#inscripcion', b:'Inscribirme', hi:1},
+    {e:'📘', t:'<span class="mcomp">Comprá</span> tu material del ingreso', d:'Cuadernillos impresos y packs. Se entregan a partir del 25 de enero.', u:'#cuadernillos', b:'Comprar'},
     {e:'📅', t:'Calendario de las clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#cronograma', b:'Ver fechas'},
     {e:'💬', t:'Grupo oficial Ingreso 2027', d:'El único medio oficial del centro para ingresantes.', u:'https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh', b:'Unirme'}] : [
     {e:'🎓', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras', b:'Ver', hi:1},
