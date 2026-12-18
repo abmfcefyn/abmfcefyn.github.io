@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/instagram.py
         env:
-          BEHOLD_FEED: ${{ vars.BEHOLD_FEED }}
+          BEHOLD_FEED: ${{ vars.BEHOLD_FEED || 'https://feeds.behold.so/RC7ZxToG2FfB7ntDjPm6' }}
       - name: Guardar publicaciones
         run: |
           if [ -n "$(git status --porcelain data/instagram.json img/ig)" ]; then
