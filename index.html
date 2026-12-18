@@ -474,6 +474,19 @@ a,button,label,summary,select{-webkit-tap-highlight-color:transparent;touch-acti
 .puertas.elegida b{font-size:14px}
 @media(hover:hover) and (pointer:fine){.puertas button:hover{border-color:#fff;background:rgba(255,255,255,.16)}.puertas button[aria-pressed=true]:hover{background:#fff}}
 .puertas button:active{transform:scale(.97)}
+.sbtn{display:inline-flex;align-items:center;gap:6px}.sbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.sbtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sbtn{padding:9px 11px}}
+.navr{gap:8px}
+.tucar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;max-width:720px;font:700 13px Montserrat,sans-serif;color:#DCE5FA;text-transform:uppercase;letter-spacing:.03em}
+.tucar select{flex:1;min-width:200px;font:600 15px Montserrat,sans-serif;color:var(--abm);background:#fff;border:0;border-radius:12px;padding:10px 12px;text-transform:none;letter-spacing:0}
+.tucar.elegida{margin-top:8px}.tucar.elegida select{flex:0 1 auto;min-width:0;font-size:13px;padding:6px 10px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}.tucar.elegida option{color:#12296A}
+.atajos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;max-width:720px}
+@media(min-width:720px){.atajos{grid-template-columns:repeat(6,1fr)}}
+.atajos a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:9px 6px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;text-align:center;font:800 12.5px/1.15 Montserrat,sans-serif;transition:transform .18s var(--ease),background-color .18s var(--ease)}
+.atajos a i{font-style:normal;opacity:.7;font-weight:600}
+.atajos svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.atajos a:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.atajos a:hover{background:rgba(255,255,255,.2)}}
 .mom{display:grid;gap:10px;margin:14px 0 0;max-width:720px}
 .mi{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--abm);border:2px solid #4A78E0;color:#fff;text-decoration:none;transition:transform .18s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease)}
 .mi .pe{font-size:26px;line-height:1}
@@ -1008,6 +1021,7 @@ if (window.ABM_GC && !/[?&]noabm/.test(location.search)) { const s = document.cr
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="ABM, inicio"><img src="img/logo-abm-blanco.svg" alt="ABM FCEFyN" width="78" height="33"><span class="lock">Centro de<br>Estudiantes</span></a>
     <div class="navr">
+      <button class="mbtn sbtn" id="sbtn" type="button" aria-label="Buscar" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Buscar</span></button>
       <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu">☰ Menú</button>
       <a class="cta" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Contactanos</a>
     </div>
@@ -1083,7 +1097,8 @@ const esFila = c => esExt(c.u) && !c.hi;
 const card = c => { const s = c.s || (c.u===P?'falta':''), tag = s ? `<span class="tag${s==='nuevo'?' new':''}">${TAG[s]}</span>` : '';
   if (esFila(c)) return `<a class="card lk${s==='cerrado'?' off':''}" href="${c.u}" rel="noopener"><span class="ico" aria-hidden="true">${icoDe(c)}</span><span class="lt">${tag}<h3>${c.t}</h3>${c.d ? `<p>${c.d}</p>` : ''}</span><span class="ld"><span class="dn">${dominio(c.u)}</span> ↗</span></a>`;
   return `<a class="card${c.hi?' hi':''}${s==='cerrado'?' off':''}" href="${c.u}"${esExt(c.u) ? ' rel="noopener"' : ''}><div class="ico" aria-hidden="true">${icoDe(c)}</div>${tag}<h3>${c.t}</h3><p>${c.d}</p><span class="go">${c.b||'Abrir'}</span></a>`; };
-const group = (t, arr) => { const cs = arr.filter(c => !esFila(c)), fs = arr.filter(esFila); return `<div class="group">${t?`<h2>${t}</h2>`:''}${cs.length ? `<div class="grid">${cs.map(card).join('')}</div>` : ''}${fs.length ? `<div class="lks">${fs.map(card).join('')}</div>` : ''}</div>`; };
+const gid = t => 's-' + sinT(String(t || '').replace(/<[^>]+>/g, '')).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const group = (t, arr) => { const cs = arr.filter(c => !esFila(c)), fs = arr.filter(esFila); return `<div class="group">${t?`<h2 id="${gid(t)}">${t}</h2>`:''}${cs.length ? `<div class="grid">${cs.map(card).join('')}</div>` : ''}${fs.length ? `<div class="lks">${fs.map(card).join('')}</div>` : ''}</div>`; };
 
 const S = {
 ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la información necesaria para ingresantes.', body:() =>
@@ -1585,6 +1600,7 @@ const bindAgenda = () => {
     nuevoBanner();
   };
   const prev = leeL('abm-agenda'); if (prev) pinta(prev); // lo último que vimos, para que la página no salte
+  else setTimeout(() => { if (box.isConnected && box.hasAttribute('aria-busy')) pinta(null); }, 6000); // si la planilla tarda, no dejamos el "Cargando" colgado
   agendaData().then(all => { if (all) { guardaL('abm-agenda', all); pinta(all); marcaVisto('a', all.map(e => e.t + '|' + e.a)); } else if (!prev) pinta(null); });
 };
 let _bec = null;
@@ -2935,12 +2951,19 @@ const BUSCA_UNICA = [[/^bols/, '#bolson']];
 const buscar = q => { const t = sinT(q.trim()).split(' ').filter(Boolean); if (!t.length) return []; const unica = (BUSCA_UNICA.find(([re]) => t.some(w => re.test(w))) || [])[1];
   if (unica) return indice().filter(x => x.u === unica).slice(0, 1); return indice().filter(x => t.every(w => x.n.includes(w))).sort((a, b) => (sinT(b.t).includes(t[0]) - sinT(a.t).includes(t[0])) || (a.u.startsWith('#') ? -1 : 1)).slice(0, 8); };
 const pintaRes = (q, box) => { const r = buscar(q); if (q.trim() && !r.length) gcBusca(q, 'buscador'); box.innerHTML = !q.trim() ? '' : r.length ? r.map(x => `<a href="${esc(x.u)}" ${x.u.startsWith('#') ? '' : 'rel="noopener"'}><span>${esc(x.sec)}</span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('') : '<p>No encontramos nada con esa búsqueda. Probá con otra palabra o escribinos por Instagram.</p>'; };
-const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','preguntas','ayuda','cronograma'], cursado:['carreras','que-puedo-cursar','apunteca','intensivos-verano','nuevos-planes'], tramites:['becas-unc','contactos'], vida:['mapa','imprenta','fotocopiadora','perdidos','feria','feria-publicar','tarjeta','bicicletero','deportes'], centro:['sumate']};
+// Menú: 'clave' = página; ['clave', 'id del título', 'texto'] = un bloque dentro de una sección
+const MENU_SUB = {ingreso:['inscripcion','intensivo','paralelas','preguntas','ayuda','cronograma'],
+  cursado:['carreras','que-puedo-cursar',['cursado','cal-h','Calendario y mesas'],'apunteca',['cursado','s-grupos-de-whatsapp','Grupos de WhatsApp'],'intensivos-verano','nuevos-planes'],
+  tramites:['becas-unc',['tramites','s-tramites-academicos','Equivalencias, regímenes y certificados'],['tramites','s-reglamentos-de-la-vida-estudiantil','Reglamentos'],['tramites','s-comedor-y-boleto','Comedor y boleto'],['tramites','s-experiencia-y-trabajo','Pasantías y ayudantías'],'contactos'],
+  vida:['mapa','imprenta','fotocopiadora','feria','perdidos',['vida','s-bienestar','Salud y bienestar'],'bicicletero','deportes','tarjeta'],
+  centro:[['centro','qs-h','Quiénes somos'],['centro','s-donde-encontrarnos','Dónde encontrarnos'],'sumate']};
+const subLink = x => Array.isArray(x) ? `<a class="sub" href="#${x[0]}?g=${x[1]}">${esc(x[2])}</a>` : (EXTRA[x] || S[x]) ? `<a class="sub" href="#${x}">${sinHTML((EXTRA[x] || S[x]).t)}</a>` : '';
 const menuInit = () => {
   const btn = document.getElementById('mbtn'), m = document.getElementById('menu'), q = document.getElementById('mq'), res = document.getElementById('mres');
-  document.getElementById('mgrid').innerHTML = ORDER.map(k => `<div class="mg"><h4><a href="#${k}">${sinHTML(S[k].t)}</a></h4>${(MENU_SUB[k] || []).filter(x => EXTRA[x] || S[x]).map(x => `<a class="sub" href="#${x}">${sinHTML((EXTRA[x] || S[x]).t)}</a>`).join('')}</div>`).join('') + `<div class="mg"><h4><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Contactanos</a></h4><a class="sub" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram</a></div>`;
+  document.getElementById('mgrid').innerHTML = ORDER.map(k => `<div class="mg"><h4><a href="#${k}">${sinHTML(S[k].t)}</a></h4>${(MENU_SUB[k] || []).map(subLink).join('')}${k === 'centro' ? '<a class="sub" href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram ↗</a>' : ''}</div>`).join('');
   const abrir = v => { m.hidden = !v; btn.setAttribute('aria-expanded', v); btn.textContent = v ? '✕ Cerrar' : '☰ Menú'; if (v) setTimeout(() => q.focus(), 30); };
   btn.onclick = () => abrir(m.hidden);
+  document.getElementById('sbtn').onclick = () => abrir(true);
   m.addEventListener('click', e => { if (e.target.closest('a')) abrir(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) abrir(false); });
   q.oninput = () => pintaRes(q.value, res);
@@ -2976,6 +2999,16 @@ const MOMENTO = pf => { const hoy = hoyISO(), verano = hoy <= '2027-02-24';
            : {e:'⭐', t:'Becas abiertas', d:'Becas, pasantías y ayudantías vigentes.', u:'#tramites', b:'Ver becas'},
     {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y prácticos de cada materia.', u:'#apunteca', b:'Buscar apuntes'}];
   return []; };
+const tuCarrera = () => { try { const k = localStorage.getItem('abm-carrera'); return CAR.find(c => c.k === k) || null; } catch (e) { return null; } };
+const TU_CAR = () => { const c = tuCarrera(); return `<div class="tucar${c ? ' elegida' : ''}"><span id="tucar-l">${c ? 'Tu carrera' : 'Elegí tu carrera'}</span><select id="tucar" aria-labelledby="tucar-l"><option value="">${c ? 'Sacar mi carrera' : '¿Qué estudiás?'}</option>${CAR.map(x => `<option value="${x.k}"${c && c.k === x.k ? ' selected' : ''}>${esc(x.n)}</option>`).join('')}</select></div>`; };
+const ATAJOS = [
+  ['user', 'SIU Guaraní', 'https://autogestion.guarani.unc.edu.ar/'],
+  ['laptop', 'Aula Virtual', 'https://fcefyn.aulavirtual.unc.edu.ar/'],
+  ['calendar', 'Calendario', '#cursado?g=cal-h'],
+  ['book-open', 'Apunteca', '#apunteca'],
+  ['utensils', 'Comedor', 'https://www.unc.edu.ar/vida-estudiantil/comedor-universitario-2026'],
+  ['bus', 'Boleto', F + '/facultad/secretarias/asuntos-estudiantiles/boleto-educativo-gratuito/']];
+const ATAJOS_HTML = () => `<nav class="atajos" aria-label="Atajos">${ATAJOS.map(([i, t, u]) => `<a href="${esc(u)}"${u.startsWith('#') ? '' : ' rel="noopener"'}>${svgI(i)}<span>${t}${u.startsWith('#') ? '' : ' <i aria-hidden="true">↗</i>'}</span></a>`).join('')}</nav>`;
 const momItem = c => `<a class="mi${c.hi ? ' hi' : ''}" href="${esc(c.u)}"${c.u.startsWith('#') ? '' : ' rel="noopener"'}><span class="pe" aria-hidden="true">${icoDe(c)}</span><span class="mt"><b>${c.t}</b><small>${c.d}</small></span><span class="mb">${c.b} <i aria-hidden="true">${c.u.startsWith('#') ? '→' : '↗'}</i></span></a>`;
 const LINDOS = {"ingreso": "ingreso", "preguntas": "preguntas", "mapa": "mapa", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "contactos": "contactos", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "bolson": "bolson", "cuadernillos": "cuadernillos", "pedido": "pedido", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "perdidos": "perdidos", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
 const btnCompartir = k => LINDOS[k] ? `<button class="share" type="button" data-u="https://abmfcefyn.github.io/${LINDOS[k]}/">${svgI('send')} Compartir</button>` : '';
@@ -3011,21 +3044,23 @@ const route = () => {
     bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch(); bindImp(); bindBolson(); bindCua(); bindPedido(); bindPerdidos();
   } else {
     head.parentElement.classList.remove('sub'); document.querySelector('main').classList.remove('claro');
-    const pf = perfil(), mom = MOMENTO(pf); _momU = new Set(mom.map(c => c.u));
+    const pf = perfil(), tc = pf === 'cur' ? tuCarrera() : null, mom = (tc ? [{e:'🎓', t:'Tu carrera: ' + esc(tc.n), d:'Plan, correlativas, contingencia y materias.', u:'#carrera-' + tc.k, b:'Ver', hi:1}] : []).concat(MOMENTO(pf).map(c => tc ? Object.assign({}, c, {hi:0}) : c)); _momU = new Set(mom.map(c => c.u));
     const orden = pf === 'cur' ? ORDEN_CUR : ORDER;
     const cta = CUENTA(); head.classList.toggle('home', true); head.classList.toggle('con-cuenta', !!cta);
-    head.innerHTML = `<div class="h-izq"><h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span></h1><p class="hp">Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div><div class="ult" id="ult"></div></div>${PUERTAS(pf)}${mom.length ? `<div class="mom">${mom.map(momItem).join('')}</div>` : ''}</div>${cta}`;
+    head.innerHTML = `<div class="h-izq"><h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span></h1><p class="hp">Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div><div class="ult" id="ult"></div></div>${PUERTAS(pf)}${pf === 'cur' ? TU_CAR() : ''}${pf !== 'ing' ? ATAJOS_HTML() : ''}${mom.length ? `<div class="mom">${mom.map(momItem).join('')}</div>` : ''}</div>${cta}`;
     body.innerHTML = `${HOME_TOP()}${AGENDA_HTML()}${pf !== 'ing' ? MESAS() : ''}<section class="secs" aria-labelledby="sx-h"><h2 id="sx-h">Todas <span class="of">las secciones</span></h2><nav class="portal" aria-label="Secciones">${orden.map((k, i) => tile(k, i === 0)).join('')}</nav></section>${IG_HTML()}${FERIA_HOME()}<div class="centro">${QUIENES_CORTO}<a class="join" href="#sumate"><div><span class="k">Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a></div>`;
     document.querySelectorAll('.puertas button').forEach(b => b.onclick = () => { const v = b.dataset.p; try { localStorage.setItem('abm-perfil', v === perfil() ? '' : v); } catch (e) {} route(); });
+    { const sc = document.getElementById('tucar'); if (sc) sc.onchange = () => { try { localStorage.setItem('abm-carrera', sc.value); } catch (e) {} route(); }; }
     bindHSearch(); bindAgenda(); bindFeriaHome(); bindNovedades(); bindIG();
   }
   window.scrollTo(0, 0);
 };
-addEventListener('hashchange', route);
+const irBloque = () => { const g = ((H() || '').split('?g=')[1] || '').replace(/[^a-z0-9-]/g, ''); const el = g && document.getElementById(g); if (el) { const y = el.getBoundingClientRect().top + scrollY - (document.querySelector('.nav').offsetHeight || 0) - 12; window.scrollTo(0, y); } };
+addEventListener('hashchange', () => { route(); irBloque(); });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { const m = document.querySelector('main'); if (m && head.parentElement.classList.contains('sub')) m.classList.toggle('claro', !OSCURO()); });
 menuInit();
 { const f = document.getElementById('fact'), d = new Date(document.lastModified); if (f) { if (isNaN(d)) f.parentElement.hidden = true; else f.textContent = d.toLocaleDateString('es-AR', {day:'2-digit', month:'2-digit', year:'numeric'}); } }
-route();
+route(); irBloque();
 }
 </script>
 <script>
