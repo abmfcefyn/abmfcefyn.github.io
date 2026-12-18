@@ -1194,7 +1194,7 @@ tramites: {t:'Trámites <span class="of">y becas</span>', i:'stamp', d:'Becas, e
   ])},
 vida: {t:'Vida <span class="of">en la facu</span>', i:'heart', d:'Servicios del centro, comedor, boleto, salud, deportes y el edificio.', body:() =>
   group('Servicios <span class="of">del centro</span>', [
-    {i:'mail', e:'🖨️', t:'Fotocopiadora del centro', d:'10 hojas gratis por día para estudiantes de la FCEFyN. Enviá tu archivo por mail.', u:'#fotocopiadora', b:'Cómo funciona', hi:1},
+    {i:'mail', e:'🖨️', t:'Fotocopiadora ABM', d:'10 hojas gratis por día para estudiantes de la FCEFyN. Enviá tu archivo por mail.', u:'#fotocopiadora', b:'Cómo funciona', hi:1},
     {e:'📖', t:'Feria del Libro digital', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', u:'#feria', b:'Entrar'},
     {e:'💳', t:'Tarjeta de descuentos ABM', d:'Descuentos en comercios para estudiantes de la FCEFyN.', u:'#tarjeta', b:'Cómo pedirla'},
     {e:'🔎', t:'Objetos perdidos', d:'¿Perdiste algo en la facu? Mirá lo que nos dejaron en el stand y pasá a buscarlo.', u:'#perdidos', b:'Ver objetos'},
@@ -1854,7 +1854,7 @@ const bindSumate = () => {
 };
 const FOTO = () => `<div class="fc">
   <div class="big"><span class="n">10</span><div><b>hojas gratis por día</b><span>para cada estudiante de la FCEFyN</span></div></div>
-  <p>La fotocopiadora del Centro de Estudiantes es un servicio <b>exclusivo para estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales</b>. Cada estudiante puede imprimir hasta <b>10 hojas por día sin costo</b>.</p>
+  <p>La fotocopiadora ABM es un servicio <b>exclusivo para estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales</b>. Cada estudiante puede imprimir hasta <b>10 hojas por día sin costo</b>.</p>
   <p>Es una iniciativa que sostenemos desde 2024 porque creemos que es importante cuidar el bolsillo de cada estudiante y acompañarlo durante toda la carrera. 💙</p>
   <div class="cta"><a class="btn" href="mailto:abmfotocopiadora@gmail.com?subject=Impresi%C3%B3n%20-%20Fotocopiadora%20ABM">Enviá tu archivo acá <b>→</b></a><div><small>O escribinos a</small><div class="mail">abmfotocopiadora@gmail.com</div></div></div>
 </div>`;
@@ -1911,7 +1911,7 @@ const IMP_FAQ = [
   ['¿Puedo pedir varias copias?', 'Sí: elegí la cantidad de ejemplares y el presupuesto se actualiza solo.'],
   ['¿Cómo sé en qué está mi pedido?', 'Entrá a <a href="#pedido">Seguí tu pedido</a> con tu número de pedido y tu mail.'],
   ['No me llegó el mail', 'Revisá Spam o Promociones y marcalo como "No es spam". Si igual no aparece, guardá tu número de pedido y escribinos por <a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Instagram</a>.'],
-  ['Quiero imprimir pocas hojas', 'Usá la <a href="#fotocopiadora">fotocopiadora del centro</a>: 10 hojas gratis por día.']
+  ['Quiero imprimir pocas hojas', 'Usá la <a href="#fotocopiadora">fotocopiadora ABM</a>: 10 hojas gratis por día.']
 ];
 const IMPRENTA_VIEJA = () => `<div class="fc">
   <div class="big"><span class="n">48</span><div><b>hs hábiles y listo</b><span>tus apuntes impresos, al costo</span></div></div>
@@ -2788,7 +2788,7 @@ const AULAS_NOMBRES = [
   ['anfiteatro anf a b c d', 'p1', 'anf', 'Los anfiteatros A, B, C y D están en el <b>primer piso</b>, sobre el patio central.'],
   ['biblioteca', 'pb', 'biblioteca', 'La <b>biblioteca</b> está en el extremo derecho del edificio (aparece en los dos planos).'],
   ['abm centro estudiantes', 'pb', 'abm', 'El <b>Centro de Estudiantes</b> está marcado como <b>ABM</b> en el plano de planta baja: la flecha señala el lugar, cerca de las aulas 104 y 203.'],
-  ['fotocopiadora fotocopias', 'p1', 'fotocopiadora', 'La <b>fotocopiadora</b> de la facultad está en el primer piso (en el plano dice "Fotoc."). Para la fotocopiadora solidaria del centro, mirá <a href="#fotocopiadora">cómo funciona</a>.'],
+  ['fotocopiadora fotocopias', 'p1', 'fotocopiadora', 'La <b>fotocopiadora</b> de la facultad está en el primer piso (en el plano dice "Fotoc."). Para la fotocopiadora solidaria ABM, mirá <a href="#fotocopiadora">cómo funciona</a>.'],
   ['despacho alumnos', 'pb', 'despacho', 'El <b>Despacho de Alumnos</b> está en planta baja, entre el bar y el aula 215.'],
   ['bar', 'pb', 'bar', 'Hay dos <b>bares</b>, los dos en planta baja junto al patio central.'],
   ['bicicletero bici', 'pb', 'bicicletero', 'El <b>bicicletero</b> está en planta baja, al lado del Laboratorio de Materiales.'],
@@ -2837,7 +2837,7 @@ const FAQ_ING = [
   ['¿Hay becas para ingresantes?', 'Sí. La UNC tiene una beca económica para ingresantes (ayuda mensual de febrero a diciembre) y becas de comedor, residencia y más. <a href="#becas-unc">Ver todas las becas</a>.'],
   ['¿Puedo viajar gratis a la facu?', `Sí, con el Boleto Educativo Gratuito. <a href="${F}/facultad/secretarias/asuntos-estudiantiles/boleto-educativo-gratuito/" rel="noopener">Cómo tramitarlo</a>.`],
   ['¿Dónde queda cada aula?', 'Buscala en el <a href="#mapa">mapa de la facu</a>: escribís el número y te decimos en qué piso está.'],
-  ['¿Puedo imprimir gratis?', 'Sí: la fotocopiadora solidaria del centro te da 10 hojas gratis por día. <a href="#fotocopiadora">Cómo funciona</a>.'],
+  ['¿Puedo imprimir gratis?', 'Sí: la fotocopiadora solidaria ABM te da 10 hojas gratis por día. <a href="#fotocopiadora">Cómo funciona</a>.'],
   ['¿Cómo me entero de todo?', 'Por el <a href="https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh" rel="noopener">grupo oficial de WhatsApp del Ingreso 2027</a> y por Instagram en <a href="https://www.instagram.com/ingreso_fcefyn/" rel="noopener">@ingreso_fcefyn</a>.'],
   ['Me trabé con la inscripción, ¿qué hago?', 'Seguí el <a href="#ayuda">checklist paso a paso</a>. Si igual no sale, escribinos por Instagram.']
 ];
@@ -2872,7 +2872,7 @@ const EXTRA = {
   imprenta: {parent:'cursado', t:'Imprenta <span class="of">ABM FCEFyN</span>', d:'Cotizá e imprimí tus apuntes al costo, listos en 48 horas hábiles.', body:IMPRENTA},
   pedido: {parent:'cursado', t:'Seguí <span class="of">tu pedido</span>', d:'Mirá en qué está tu pedido de la imprenta, del bolsón o de los cuadernillos.', body:PEDIDO},
   perdidos: {parent:'vida', t:'Objetos <span class="of">perdidos</span>', d:'¿Perdiste algo en la facu? Fijate si lo tenemos en el stand del centro.', body:PERDIDOS},
-  fotocopiadora: {parent:'vida', t:'Fotocopiadora <span class="of">del centro</span>', d:'Imprimí gratis tus apuntes, todos los días.', body:FOTO},
+  fotocopiadora: {parent:'vida', t:'Fotocopiadora <span class="of">ABM FCEFyN</span>', d:'Imprimí gratis tus apuntes, todos los días.', body:FOTO},
   'sin-apuntes': {parent:'apunteca', t:'Todavía <span class="of">no hay apuntes</span>', d:'', body:SIN_APUNTES},
   compartir: {parent:'apunteca', t:'Compartí <span class="of">un apunte</span>', d:'Sumá tu material a la Apunteca: lo revisamos y te avisamos cuando esté publicado.', body:COMPARTIR},
   sumate: {parent:'centro', t:'Sumate <span class="of">al centro</span>', d:'El centro lo hacemos entre todos. Contanos quién sos y en qué te gustaría participar.', body:SUMATE},
