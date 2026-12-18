@@ -493,6 +493,23 @@ a,button,label,summary,select{-webkit-tap-highlight-color:transparent;touch-acti
 .secs h2{color:#fff;font-size:clamp(24px,3.6vw,40px)}
 .secs .portal{margin-top:14px}
 .centro{margin-top:clamp(34px,5vw,56px);display:grid;gap:18px}
+.ig{display:grid;gap:14px}
+.ig-l{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.ig-l a,.ig-l i{position:relative;display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.12)}
+.ig-l img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s ease-out}
+.ig-l .tp{position:absolute;top:8px;right:8px;width:22px;height:22px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.ig-l .cp{position:absolute;inset:auto 0 0 0;padding:28px 10px 9px;font:600 12px/1.3 Inter,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(10,20,50,.85));opacity:0;transition:opacity .2s ease-out;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+@media(hover:hover) and (pointer:fine){.ig-l a:hover img{transform:scale(1.04)}.ig-l a:hover .cp{opacity:1}}
+.ig-l a:active{transform:scale(.98)}
+.ig-l a:focus-visible{outline:3px solid #FF8A00;outline-offset:2px}
+.ig-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ig-cta a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#1A409E;font:800 15px Montserrat,sans-serif;text-decoration:none}
+.ig-cta a.o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.ig-cta .br{width:20px;height:20px}
+.ig-cta a:active{transform:scale(.97)}
+.ig-n{margin:0;color:#C9D6F5;font-size:15px}
+@media(max-width:700px){.ig-l{grid-template-columns:repeat(3,1fr);gap:6px}.ig-cta{gap:8px}.ig-cta a{font-size:14px;padding:0 13px;gap:6px}.ig-cta .br{width:18px;height:18px}.ig-l a,.ig-l i{border-radius:10px}.ig-l .tp{width:18px;height:18px;top:6px;right:6px}}
+@media(prefers-reduced-motion:reduce){.ig-l img,.ig-l .cp{transition:none}.ig-l a:active,.ig-cta a:active{transform:none}}
 .centro .qs,.centro .join{margin:0}
 @media(max-width:600px){
  .hero .hp{display:none}
@@ -1694,6 +1711,20 @@ const QUIENES = `<section class="qs" aria-labelledby="qs-h"><h2 id="qs-h">¿Qui�
 const YA = h => h < hoyISO();
 const YAP = '<span class="yap">Ya pasó</span>';
 const REVISADO = '10/12/2026';
+/* Instagram en el inicio: data/instagram.json lo actualiza solo la acción "Instagram" (scripts/instagram.py). Si está vacío, quedan solo los botones. */
+const IG_TP = {VIDEO: '<svg class="tp" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>', CAROUSEL_ALBUM: '<svg class="tp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2.5" fill="currentColor" fill-opacity=".25"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>'};
+const IG_HTML = () => `<section class="secs ig" aria-labelledby="ig-h"><h2 id="ig-h">Seguinos <span class="of">en Instagram</span></h2><div id="ig-l" class="ig-l" aria-busy="true">${'<i aria-hidden="true"></i>'.repeat(6)}</div><div class="ig-cta"><a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">${svgBR('instagram')}@abm_fcefyn</a><a class="o" href="https://www.instagram.com/ingreso_fcefyn/" rel="noopener">@ingreso_fcefyn</a></div></section>`;
+const bindIG = () => {
+  const box = document.getElementById('ig-l'); if (!box) return;
+  const sin = () => { box.outerHTML = '<p class="ig-n">Avisos, novedades y todo lo que pasa en el centro, primero en Instagram.</p>'; };
+  fetch('data/instagram.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : null).then(d => {
+    const ps = (d && d.posts || []).slice(0, 6);
+    if (!ps.length) return sin();
+    box.removeAttribute('aria-busy');
+    box.innerHTML = ps.map(p => { const f = p.fecha ? new Date(p.fecha).toLocaleDateString('es-AR', {day: 'numeric', month: 'long'}) : ''; const t = (p.texto || '').replace(/\s+/g, ' ').trim();
+      return `<a href="${esc(p.u)}" rel="noopener" aria-label="${esc(`Publicación de Instagram${f ? ' del ' + f : ''}${t ? ': ' + t.slice(0, 120) : ''}`)}"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" width="${p.w || 400}" height="${p.h || 400}">${IG_TP[p.tipo] || ''}${t ? `<span class="cp" aria-hidden="true">${esc(t.slice(0, 140))}</span>` : ''}</a>`; }).join('');
+  }).catch(sin);
+};
 const QUIENES_CORTO = `<section class="qs corto" aria-labelledby="qs-h"><h2 id="qs-h">¿Quiénes <span class="of">somos?</span></h2><p>Somos un grupo de estudiantes que trabajamos día a día para mejorar nuestra facultad. Hoy conducimos el Centro de Estudiantes con el acompañamiento de las 19 carreras.</p><a class="qs-link" href="#centro">Conocé al equipo <b aria-hidden="true">→</b></a></section>`;
 const FOTO_EQUIPO = `<figure class="equipo"><img src="img/equipo.jpg" width="1170" height="740" alt="Foto grupal del equipo del ABM, la Conducción del Centro de Estudiantes, con buzos de la UNC" loading="lazy" decoding="async"></figure>`;
 const DONDE = [
@@ -2985,9 +3016,9 @@ const route = () => {
     const orden = pf === 'cur' ? ORDEN_CUR : ORDER;
     const cta = CUENTA(); head.classList.toggle('home', true); head.classList.toggle('con-cuenta', !!cta);
     head.innerHTML = `<div class="h-izq"><h1>Todo lo que necesitás de la FCEFyN <span class="of">en un solo lugar</span></h1><p class="hp">Página oficial de la conducción del Centro de Estudiantes de la Facultad de Ciencias Exactas, Físicas y Naturales.</p><div class="sbox hsearch"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div><div class="ult" id="ult"></div></div>${PUERTAS(pf)}${mom.length ? `<div class="mom">${mom.map(momItem).join('')}</div>` : ''}</div>${cta}`;
-    body.innerHTML = `${HOME_TOP()}${AGENDA_HTML()}${pf !== 'ing' ? MESAS() : ''}<section class="secs" aria-labelledby="sx-h"><h2 id="sx-h">Todas <span class="of">las secciones</span></h2><nav class="portal" aria-label="Secciones">${orden.map((k, i) => tile(k, i === 0)).join('')}</nav></section>${FERIA_HOME()}<div class="centro">${QUIENES_CORTO}<a class="join" href="#sumate"><div><span class="k">Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a></div>`;
+    body.innerHTML = `${HOME_TOP()}${AGENDA_HTML()}${pf !== 'ing' ? MESAS() : ''}<section class="secs" aria-labelledby="sx-h"><h2 id="sx-h">Todas <span class="of">las secciones</span></h2><nav class="portal" aria-label="Secciones">${orden.map((k, i) => tile(k, i === 0)).join('')}</nav></section>${IG_HTML()}${FERIA_HOME()}<div class="centro">${QUIENES_CORTO}<a class="join" href="#sumate"><div><span class="k">Activá con nosotros</span><h2>Sumate <span class="of">al centro</span> de estudiantes</h2><p>Organizamos el ingreso, la Academia, la imprenta, eventos y mucho más. Dejanos tus datos y te contamos cómo participar.</p></div><span class="go">Quiero sumarme <b>→</b></span></a></div>`;
     document.querySelectorAll('.puertas button').forEach(b => b.onclick = () => { const v = b.dataset.p; try { localStorage.setItem('abm-perfil', v === perfil() ? '' : v); } catch (e) {} route(); });
-    bindHSearch(); bindAgenda(); bindFeriaHome(); bindNovedades();
+    bindHSearch(); bindAgenda(); bindFeriaHome(); bindNovedades(); bindIG();
   }
   window.scrollTo(0, 0);
 };
