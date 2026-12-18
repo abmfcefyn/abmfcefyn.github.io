@@ -13,14 +13,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#12296A">
 <meta name="apple-mobile-web-app-title" content="ABM FCEFyN">
-<meta name="description" content="Comprá los cuadernillos impresos del CINEU (Matemática, Física-Química, Química, Ambientación Universitaria y Biología) en la imprenta del Centro de Estudiantes.">
+<meta name="description" content="Comprá los cuadernillos impresos del CINEU (Matemática, Física-Química, Química, Ambientación Universitaria y Biología) en la imprenta del Centro de Estudiantes. Se retiran a partir del 25 de enero en el stand de Ciudad Universitaria.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://abmfcefyn.github.io/cuadernillos/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ABM FCEFyN - Conducción del Centro de Estudiantes">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="Cuadernillos impresos del ingreso">
-<meta property="og:description" content="Elegí tu pack, pagá por transferencia y retiralo en nuestro stand.">
+<meta property="og:description" content="Elegí tu pack y pagá por transferencia. Se retiran a partir del 25 de enero, primer día de clases presenciales del CINEU.">
 <meta property="og:url" content="https://abmfcefyn.github.io/cuadernillos/">
 <meta property="og:image" content="https://abmfcefyn.github.io/img/og/cuadernillos.jpg">
 <meta property="og:image:width" content="1200">
@@ -1055,7 +1055,7 @@ ingreso: {t:'Ingreso <span class="of">2027</span>', i:'cap', d:'Toda la informac
     {e:'🧭', t:'¿Te trabaste con la inscripción?', d:'Checklist paso a paso: te decimos qué hacer si algo no te sale.', u:'#ayuda', b:'Resolverlo'},
     {e:'⚡', t:'Intensivo Física y Química 2027', d:'Del 18 al 22 de enero, antes de que empiece el cursado.', u:'#intensivo', b:'Ver fechas'},
     {e:'📅', t:'Clases paralelas', d:'Física, Química y Matemática, del 25 de enero al 24 de febrero.', u:'#paralelas', b:'Ver fechas'},
-    {i:'print', t:'Comprá tu material del ingreso', d:'Descargalo o compralo impreso en la imprenta del Centro de Estudiantes.', u:'#material', b:'Ver opciones'},
+    {i:'print', t:'Comprá tu material del ingreso', d:'Descargalo gratis o compralo impreso: se retira desde el 25 de enero, primer día presencial del CINEU.', u:'#material', b:'Ver opciones'},
     {e:'✏️', t:'Bolsón Económico Estudiantil', d:'Cuadernos y útiles para arrancar la cursada, en combos armados a tu gusto.', u:'#bolson', b:'Elegir mi combo', s: BOL_URL ? '' : 'pronto'},
     {e:'💬', t:'Grupo oficial Ingreso 2027', d:'Medio de comunicación oficial y único del Centro de Estudiantes de la FCEFyN.', u:'https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh', b:'Unirme'},
     {e:'🎥', t:'Clases grabadas', d:'Mirá de nuevo las clases paralelas del ABM.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'},
@@ -1740,7 +1740,7 @@ const formHTML = () => intro() + `<form class="form" id="form" novalidate>
 </form>`;
 const MATERIAL = () => group('', [
   {i:'folder', e:'⬇️', t:'Descargar el material', d:'Cuadernillos oficiales del CINEU en la página de la facultad.', u:F+'/facultad/secretarias/academica/ciclo-de-introduccion-a-los-estudios-universitarios-cineu/material-de-estudio/', b:'Descargar', hi:1},
-  {i:'print', e:'📘', t:'Comprá tus cuadernillos impresos', d:'Elegí tu pack o los que necesites y pagá por transferencia. Se entregan a partir del 25 de enero en nuestro stand.', u:'#cuadernillos', b:'Comprar'},
+  {i:'print', e:'📘', t:'Comprá tus cuadernillos impresos', d:'Elegí tu pack o los que necesites y pagá por transferencia. Se retiran a partir del 25 de enero, primer día de clases presenciales del CINEU.', u:'#cuadernillos', b:'Comprar'},
   {e:'📚', t:'Material de estudio ABM', d:'Resúmenes y guías que armamos desde el centro.', u:'https://docs.google.com/document/d/1zxWwWU-PCaKN8jSWsEB56nkySP9v8ORqKXX8dncMc_M/edit?usp=sharing', b:'Abrir'},
   {e:'✍🏻', t:'Simulacros de parcial', d:'Practicá antes de cada parcial.', u:'https://drive.google.com/drive/folders/14jvNjkVxfpX8Ew2wtP4JjIi0JL3IVynQ', b:'Practicar'},
   {e:'🎥', t:'Clases grabadas', d:'Las clases paralelas, para verlas cuando quieras.', u:'https://drive.google.com/drive/folders/1trwR-4Vo0iAZnWPAKTXFjpDCktR68hzu', b:'Ver clases'}
@@ -2166,13 +2166,12 @@ const bindBolson = () => {
 };
 /* ===== Cuadernillos del ingreso: compra con stock · web app en la cuenta abmfotocopiadora (cuadernillos-ingreso-apps-script.txt), escribe en la planilla "IMPRENTA FCEFYN-CINEU 2027" ===== */
 const CUA_URL = 'https://script.google.com/macros/s/AKfycbxBhPgFpzUYHOgVs6YcXOYuUIpB7vcvBKGtlDTbt81PcWpAQjpjHD_AUqni8frgRp8/exec'; // URL /exec de la web app. Vacía = se muestra el formulario viejo
-const CUA_ENTREGA = 'Los cuadernillos se entregan a partir del 25 de enero.';
+const CUA_ENTREGA = 'Los cuadernillos se retiran a partir del 25 de enero, el primer día de clases presenciales del CINEU, cuando van a estar listos.';
 const CUA_FORM = 'https://forms.gle/hY8tMwVbSzJNWxU88';
 const CUA_FAQ = [
   ['¿Qué pack me conviene?', 'Ingeniería y Geología cursan Matemática, Física-Química y Ambientación Universitaria. Biología cursa Matemática, Química, Ambientación Universitaria y Biología. El pack sale más barato que comprarlos por separado.'],
   ['¿Cómo pago?', 'Por transferencia al alias que aparece en el formulario. La reserva se confirma abonando el 100 % del valor: antes de enviar el pedido adjuntás el comprobante.'],
-  ['¿Cuánto tarda?', 'La producción tarda de 48 a 72 horas hábiles. La confirmación te llega por mail.'],
-  ['¿Cuándo y dónde lo retiro?', 'Los cuadernillos se entregan a partir del 25 de enero, en nuestro stand de Ciudad Universitaria. Te mandamos un mail cuando esté listo para retirar.'],
+  ['¿Cuándo y dónde lo retiro?', 'A partir del 25 de enero, el primer día de clases presenciales del CINEU, en nuestro stand de Ciudad Universitaria. Para esa fecha van a estar listos todos los pedidos. Apenas hagas el pedido te llega la confirmación por mail.'],
   ['¿Cómo sé en qué está mi pedido?', 'Entrá a <a href="#pedido">Seguí tu pedido</a> con tu número de pedido (empieza con C) y tu mail.'],
   ['¿Puedo descargarlos gratis?', 'Sí: los cuadernillos oficiales están en la <a href="#material">página del material</a>. Comprarlos impresos es opcional.']
 ];
@@ -2180,7 +2179,7 @@ const CUA_INTRO = `<div class="cua-intro">
   <p class="cua-lead">🖨️ <b>¡Ya podés reservar tu apunte para el ingreso en la Imprenta de la FCEFyN!</b></p>
   <p>Desde ABM pusimos en marcha esta herramienta para que puedas acceder a los materiales del ingreso impresos a un precio más económico, de forma simple y ordenada.</p>
   <p>Sabemos que iniciar la universidad implica un gran esfuerzo, y que muchas veces el costo de los apuntes termina siendo una dificultad más. Por eso la imprenta es una propuesta concreta para acompañarte desde el primer día: que cada ingresante tenga los cuadernillos, guías y material de estudio para comenzar su trayectoria académica, cuidando su bolsillo. 💙</p>
-  <ul class="cua-pasos"><li>📄 <b>Reservá tu apunte.</b> La producción tarda de 48 a 72 horas hábiles y la confirmación te llega por mail.</li><li>💰 <b>La reserva se confirma abonando el 100 % del valor</b> por transferencia.</li><li>📬 <b>Se entregan a partir del 25 de enero</b> en nuestro stand de Ciudad Universitaria. Te avisamos por mail cuando puedas pasar a retirarlo.</li></ul>
+  <ul class="cua-pasos"><li>📄 <b>Reservá tu apunte.</b> La confirmación te llega por mail.</li><li>💰 <b>La reserva se confirma abonando el 100 % del valor</b> por transferencia.</li><li>📬 <b>Se retiran a partir del 25 de enero</b>, el primer día de clases presenciales del CINEU, cuando van a estar listos, en nuestro stand de Ciudad Universitaria.</li></ul>
 </div>`;
 const CUA_CIERRE = `<p class="cua-cierre"><b>¡Bienvenidos y bienvenidas a la Facultad de Ciencias Exactas, Físicas y Naturales! ¡Vivamos la FCEFyN!</b><br>💙 ABM FCEFyN · Conducción del Centro de Estudiantes</p>`;
 const CUADERNILLOS = () => !CUA_URL ? `<div class="fc">
@@ -2819,7 +2818,7 @@ const EXTRA = {
   preguntas: {parent:'ingreso', t:'Preguntas <span class="of">frecuentes</span>', d:'Lo que más nos preguntan los ingresantes, respondido en corto.', body:PREGUNTAS},
   'no-encontrada': {t:'Esta página <span class="of">no existe</span>', d:'Puede que el link esté mal escrito o que la página se haya movido. Buscá lo que necesitás o elegí una sección.', body:() => `<div class="sbox hsearch nf"><input id="hq" type="search" placeholder="Buscá: boleto, Guaraní, becas…" aria-label="Buscar en la página" autocomplete="off"><div class="sres" id="hres"></div></div><nav class="portal" aria-label="Secciones" style="margin-top:24px">${ORDER.map((k, i) => tile(k, i === 0)).join('')}</nav>`},
   contactos: {parent:'tramites', t:'Contactos <span class="of">de la facu</span>', d:'Mails, teléfonos y horarios de las oficinas que más vas a necesitar.', body:CONTACTOS_HTML},
-  cuadernillos: {parent:'material', t:'Cuadernillos <span class="of">impresos</span>', d:'Los cuadernillos del ingreso impresos por el Centro de Estudiantes. Se entregan a partir del 25 de enero en nuestro stand.', body:CUADERNILLOS},
+  cuadernillos: {parent:'material', t:'Cuadernillos <span class="of">impresos</span>', d:'Los cuadernillos del ingreso impresos por el Centro de Estudiantes. Se retiran a partir del 25 de enero, primer día de clases presenciales del CINEU.', body:CUADERNILLOS},
   material: {parent:'ingreso', t:'Material <span class="of">del ingreso</span>', d:'Descargalo gratis o compralo impreso en la imprenta del Centro de Estudiantes.', body:MATERIAL}
 };
 const SE_EXTRA = {contactos:'☎️', mapa:'📍', preguntas:'❓', 'que-puedo-cursar':'🧩', 'intensivos-verano':'☀️', compartir:'📤', 'sin-apuntes':'📭', ayuda:'🧭', intensivo:'⚡', paralelas:'📅', deportes:'⚽', feria:'📖', 'feria-publicar':'📤', 'feria-mia':'🗂️', tarjeta:'💳', bicicletero:'🚲', 'becas-unc':'🎓', imprenta:'📚', bolson:'✏️', cuadernillos:'📘', pedido:'📦', fotocopiadora:'🖨️', perdidos:'🔎', sumate:'🤝🏼', 'nuevos-planes':'📝', inscripcion:'✍️', cronograma:'📅', material:'📚'};
@@ -2912,7 +2911,7 @@ const PUERTAS = pf => `<div class="puertas${pf ? ' elegida' : ''}" role="group" 
 const MOMENTO = pf => { const hoy = hoyISO(), verano = hoy <= '2027-02-24';
   if (pf === 'ing') return verano ? [
     {e:'✍️', t:'Inscribite a las clases de apoyo', d:'Academia ABM: gratuitas, presenciales y virtuales.', u:'#inscripcion', b:'Inscribirme', hi:1},
-    {e:'📘', t:'<span class="mcomp">Comprá</span> tu material del ingreso', d:'Cuadernillos impresos y packs. Se entregan a partir del 25 de enero.', u:'#cuadernillos', b:'Comprar'},
+    {e:'📘', t:'<span class="mcomp">Comprá</span> tu material del ingreso', d:'Cuadernillos impresos y packs. Se retiran desde el 25 de enero, primer día presencial del CINEU.', u:'#cuadernillos', b:'Comprar'},
     {e:'📅', t:'Calendario de las clases de apoyo', d:'Intensivo de Física y Química y clases paralelas.', u:'#cronograma', b:'Ver fechas'},
     {e:'💬', t:'Grupo oficial Ingreso 2027', d:'El único medio oficial del centro para ingresantes.', u:'https://chat.whatsapp.com/Ey27J4Nu2Zq4nvLTnkMmYh', b:'Unirme'}] : [
     {e:'🎓', t:'Tu carrera', d:'Plan, correlativas y contingencia.', u:'#carreras', b:'Ver', hi:1},
