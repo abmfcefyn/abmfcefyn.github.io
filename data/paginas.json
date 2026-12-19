@@ -62,6 +62,15 @@
   "gd": "Mails, teléfonos internos y horarios de atención de la Secretaría de Asuntos Estudiantiles, Secretaría Académica, Mesa de Entradas, bibliotecas y más oficinas de la FCEFyN."
  },
  {
+  "path": "certificados",
+  "hash": "certificados",
+  "t": "Certificados de estudiante",
+  "d": "Alumno regular (gratis, desde Guaraní) y analítico de materias aprobadas.",
+  "img": "certificados",
+  "gt": "Certificado de alumno regular y analítico en la FCEFyN · ABM",
+  "gd": "Cómo sacar el certificado de alumno regular gratis desde SIU Guaraní y cómo pedir el analítico de materias aprobadas en la FCEFyN (UNC)."
+ },
+ {
   "path": "titulo",
   "hash": "titulo",
   "t": "Pedí tu título",
@@ -119,6 +128,15 @@
   "img": "apunteca",
   "gt": "Apunteca: apuntes, parciales y resúmenes de la FCEFyN",
   "gd": "Resúmenes, parciales, prácticos y libros de cada materia de la FCEFyN (UNC), compartidos por estudiantes."
+ },
+ {
+  "path": "inscripcion-materias",
+  "hash": "cursadas",
+  "t": "Inscripción a materias",
+  "d": "Del 25 de febrero al 5 de marzo de 2027: cómo se ordenan, horarios y formularios.",
+  "img": "cursadas",
+  "gt": "Inscripción a materias 2027 en la FCEFyN: fechas y horarios · ABM",
+  "gd": "Inscripciones a cursar del primer semestre 2027 en la FCEFyN (UNC): del 25/2 al 5/3, orden escalonado, agenda de clases y formularios de superposición y equivalencias pendientes."
  },
  {
   "path": "que-puedo-cursar",

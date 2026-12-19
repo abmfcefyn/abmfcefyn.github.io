@@ -493,6 +493,8 @@ a,button,label,summary,select{-webkit-tap-highlight-color:transparent;touch-acti
 .tcap{margin:0 14px 14px 60px}.tcap summary{cursor:pointer;font:700 14px Montserrat,sans-serif;color:#1A409E}.tcap img{display:block;width:100%;height:auto;margin-top:10px;border-radius:10px;border:1px solid #D9DEEA}
 @media(max-width:480px){.tcap{margin-left:14px}}
 @media(prefers-reduced-motion:reduce){.tbar i,.tpasos li,.tn{transition:none}}
+.btn.off{opacity:.45;cursor:not-allowed;pointer-events:none;filter:grayscale(1)}
+.aviso-off{padding:12px 14px;border-radius:12px;background:#FFF4E8;border:2px solid #F28C28;color:#14192B}
 .mom{display:grid;gap:10px;margin:14px 0 0;max-width:720px}
 .compra{margin:34px 0 0}.compra .cp-d{margin:6px 0 0;color:#DCE5FA;font-size:15px;max-width:720px}.compra .mom{max-width:none}
 @media(min-width:900px){.compra .mom{grid-template-columns:repeat(3,1fr)}.compra .mi{grid-template-columns:auto 1fr;align-content:start}.compra .mi .mb{grid-column:1/-1;justify-self:start}}
@@ -1141,6 +1143,7 @@ cursado: {t:'Para tu <span class="of">cursado</span>', i:'cap', d:'Tu carrera, c
   group('', [
     {i:'cap', t:'Tu carrera', d:'Las 19 carreras: plan viejo y nuevo, correlativas, contingencia y reglamentos.', u:'#carreras', b:'Ver carreras', hi:1},
     {e:'🧩', t:'¿Qué puedo cursar?', d:'Marcá tus materias y mirá qué podés cursar y qué finales rendir según las correlativas.', u:'#que-puedo-cursar', b:'Probar'},
+    {i:'cal', t:'Inscripción a materias', d:'Del 25/2 al 5/3/2027: cómo se ordenan, horarios de cursada y formularios.', u:'#cursadas', b:'Ver fechas'},
     {e:'📚', t:'Apunteca', d:'Resúmenes, parciales y finales de cada materia, compartidos por estudiantes.', u:'#apunteca', b:'Buscar apuntes'}
   ].concat(hoyISO() <= '2027-02-22' ? [{e:'☀️', t:'Intensivos de verano 2027 <span class="pabm">PROYECTO ABM</span>', d:'Redictados y reparcializados. La inscripción abre el 16/12 y el 21/12.', u:'#intensivos-verano', b:'Ver materias'}] : [])) + group('Comprá <span class="of">en ABM</span>', COMPRA().map(c => Object.assign({}, c, {t:sinHTML(c.t), hi:1}))) + CAL_HTML() + group('Calendario <span class="of">y exámenes</span>', [
     {e:'📝', t:'Cronograma de exámenes finales', d:'Fechas de los finales de cada materia.', u:'https://docs.google.com/document/d/1XosXeq4XRsyV9oxpa-px-o4ycYT0Qwcxs1RNpcG1BBA/edit'},
@@ -1175,6 +1178,7 @@ tramites: {t:'Trámites <span class="of">y becas</span>', i:'stamp', d:'Becas, e
     {e:'🌎', t:'Equivalencias externas', d:'Si venís de otra facultad o universidad.', u:F+'/facultad/secretarias/academica/area-apoyo-funcion-docente/equivalencias-externas/'},
     {e:'🗣️', t:'Equivalencias de idiomas', d:'Acreditá el idioma con un certificado.', u:F+'/facultad/secretarias/academica/area-apoyo-funcion-docente/noticias-aafd/equivalencias-de-idiomas/'},
     {e:'⏸️', t:'Licencia estudiantil', d:'Pedí licencia si tenés que frenar la cursada por un tiempo.', u:F+'/facultad/secretarias/academica/licencia-estudiantil/'},
+    {i:'doc', t:'Certificados: alumno regular y analítico', d:'El de alumno regular es gratis desde Guaraní; el analítico se pide con un formulario.', u:'#certificados', b:'Ver cómo'},
     {i:'doc', t:'Certificado de examen rendido', d:'Formulario en línea para pedirlo.', u:'https://forms.gle/K62Ln3EriXv4B8MaA'},
     {i:'cap', t:'Pedí tu título o el Bachiller', d:'Título de grado y Bachiller Universitario (con el 50% de la carrera): paso a paso por Guaraní.', u:'#titulo', b:'Ver cómo'},
     {i:'doc', t:'Baja de la matrícula', d:'Si decidís dejar la carrera.', u:F+'/facultad/secretarias/asuntos-estudiantiles/baja-de-la-matricula/'},
@@ -1198,6 +1202,7 @@ tramites: {t:'Trámites <span class="of">y becas</span>', i:'stamp', d:'Becas, e
   group('Experiencia <span class="of">y trabajo</span>', [
     {e:'💼', t:'Portal de empleo FCEFyN', d:'Búsquedas laborales y pasantías para estudiantes y graduados.', u:F+'/facultad/secretarias/secretaria-de-graduados/portal-de-empleo/'},
     {i:'bag', t:'Pasantías rentadas', d:'Programa de pasantías remuneradas de la FCEFyN.', u:F+'/facultad/secretarias/extension/pasantias-rentadas/'},
+    {e:'💸', t:'Becas de promoción', d:'Tareas pagas para estudiantes en laboratorios, centros de vinculación y oficinas de la facultad.', u:F+'/facultad/secretarias/extension/becas-de-promocion/'},
     {i:'doc', t:'Práctica Profesional Supervisada', d:'Cómo hacer tu PPS. En verano se reciben acuerdos hasta el 15 de enero.', u:F+'/facultad/secretarias/extension/practica-profesional-supervisada/'},
     {e:'👩🏻‍🏫', t:'Ayudantías de docencia de pregrado', d:'Llamados para ser practicante en la docencia de una materia.', u:F+'/facultad/secretarias/asuntos-estudiantiles/llamado-seleccion-de-practicantes-en-docencia-de-pregrado/'},
     {i:'lap', t:'Ayudantías de investigación', d:'Sumate a un proyecto de investigación de la facultad.', u:F+'/facultad/secretarias/investigacion-y-desarrollo/ayudantias-de-investigacion/'},
@@ -2568,6 +2573,50 @@ const FERIA = () => `<div class="fc">
     {e:'📐', t:'Tableros', d:'Publicá tu tablero.', u:'https://docs.google.com/forms/d/1cijQOdILfXUX_F8Ufhr1ew-h0zeQxO7VsYJHadrsAC8/viewform', b:'Publicar'}
   ]);
 const OFI = F + '/facultad/secretarias/secretaria-de-graduados/oficialia/';
+// Inscripción a materias: cuando la facu publique horarios y formularios del período, cargar los links y poner INSC_ABIERTA = true
+const INSC_ABIERTA = false;
+const INSC_LINKS = {agenda:'', superpos:'https://forms.gle/HxSyuvJySH7z6podA', equiv:'https://forms.gle/RVve4B6tQXeC77L67'};
+const btnInsc = (u, t) => INSC_ABIERTA && u ? `<a class="btn" href="${u}" rel="noopener">${t} <b>↗</b></a>` : `<span class="btn off" aria-disabled="true">${t}</span>`;
+const CURSADAS = () => `<div class="fc">
+  <div class="big"><span class="em">🗓️</span><div><b>Inscripción a materias</b><span>primer semestre 2027</span></div></div>
+  ${INSC_ABIERTA ? '' : '<p class="aviso-off"><b>El próximo período de inscripciones arranca a fines de febrero:</b> del 25 de febrero al 5 de marzo de 2027. Las clases empiezan el 1 de marzo. Los horarios y los formularios se habilitan cuando la facultad los publique.</p>'}
+  <h3>Antes de inscribirte</h3>
+  <ul><li><b>Rematriculate</b> en Guaraní (está disponible todo el año).</li>
+  <li>Completá las <b>encuestas pendientes</b> de Guaraní: si no, no te deja inscribirte.</li>
+  <li>Mirá <b>qué podés cursar</b> según tus correlativas con nuestra herramienta <a href="#que-puedo-cursar">¿Qué puedo cursar?</a>.</li></ul>
+  <h3>Cómo se ordenan las inscripciones</h3>
+  <p>Son escalonadas, todo por <b>SIU Guaraní</b>:</p>
+  <ol><li><b>Inscripción prioritaria</b> para estudiantes trabajadores, deportistas y con personas a cargo (si tenés el <a href="${F}/facultad/secretarias/asuntos-estudiantiles/regimen-de-alumnos-trabajadores-o-con-estudiantes-cargo/" rel="noopener">régimen especial</a>).</li>
+  <li><b>Por primera vez</b>, en horarios distintos según el año de la materia.</li>
+  <li><b>Redictados y recursantes.</b></li>
+  <li><b>Reparcializados</b>, unos días después de que arrancan las clases.</li></ol>
+  <p class="note">Las fechas y horas exactas de cada tramo las publica la facultad unos días antes; las vamos a subir acá.</p>
+  <h3>Horarios de cursada</h3>
+  <p>La <b>agenda de clases</b> tiene los horarios de cada comisión, ordenados por carrera. Se abre con tu mail @mi.unc.edu.ar.</p>
+  <div class="cta">${btnInsc(INSC_LINKS.agenda, 'Ver la agenda de clases')}</div>
+  <h3>Si algo sale mal</h3>
+  <p><b>¿Se te superponen horarios?</b> Primero intentá acomodar tus comisiones. Si no podés, completá el formulario de la facultad y te contestan por mail.</p>
+  <div class="cta">${btnInsc(INSC_LINKS.superpos, 'Formulario de superposición')}</div>
+  <p><b>¿Tenés equivalencias pendientes?</b> Si las pediste y todavía no están cargadas, podés pedir inscripción condicional a las materias. Adjuntá lo que tengas: el formulario de presentación, la respuesta de la escuela y tu historia académica.</p>
+  <div class="cta">${btnInsc(INSC_LINKS.equiv, 'Formulario de equivalencias pendientes')}</div>
+  ${INSC_ABIERTA ? '' : '<p class="note">Los botones se habilitan durante las inscripciones.</p>'}
+  <p class="note">Fuente: <a href="${F}/facultad/secretarias/academica/noticias/calendario-academico-2027/" rel="noopener">Calendario Académico 2027</a> e <a href="${F}/facultad/secretarias/academica/noticias/informacion-academica/" rel="noopener">información de inscripciones</a> de la FCEFyN. Revisado el 19/12/2026.</p>
+</div>`;
+const CERTIFICADOS = () => `<div class="fc" style="overflow-wrap:anywhere">
+  <div class="big"><span class="em">📄</span><div><b>Certificados</b><span>alumno regular y analítico</span></div></div>
+  <h3>Certificado de alumno regular</h3>
+  <p><b>Gratis y al instante</b>, lo sacás vos desde Guaraní. Trae un código de validación para que quien te lo pide compruebe que es real.</p>
+  <ol><li>Tenés que estar <b>rematriculado/a</b> en el año en curso (se hace en Guaraní, todo el año).</li>
+  <li>En Guaraní: <b>Trámites → Solicitar constancias y certificados → Nueva solicitud</b> y elegí el de alumno regular.</li>
+  <li>Descargalo en PDF y listo.</li></ol>
+  <div class="cta"><a class="btn" href="https://autogestion.guarani.unc.edu.ar/" rel="noopener">Ir a SIU Guaraní <b>↗</b></a></div>
+  <p class="note">¿Te lo piden con firma y sello? Ese trámite cuesta $5.000: transferís el arancel y mandás el comprobante y el certificado de Guaraní a <a href="mailto:estudiantiles@fcefyn.unc.edu.ar">estudiantiles@fcefyn.unc.edu.ar</a>. <a href="${F}/facultad/secretarias/asuntos-estudiantiles/certificado-de-alumno-regular-sellado/" rel="noopener">Ver los pasos en la web de la facu</a>.</p>
+  <h3>Analítico de materias aprobadas</h3>
+  <p>Es el certificado con <b>todas las materias que aprobaste</b>, con nota y fecha. Si sos estudiante de la FCEFyN, lo pedís con el formulario de la facultad.</p>
+  <div class="cta"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdwTm4dkBGiiOMK4e-7S8GAixMXNhlUCHpNsJS2jexX3lSq5A/viewform" rel="noopener">Pedir mi analítico <b>↗</b></a></div>
+  <p class="note">Si ya te recibiste, el analítico se pide por el <a href="${F}/facultad/secretarias/secretaria-de-graduados/tramites-y-certificados/" rel="noopener">Portal de Trámites de la Comunidad Graduada</a>. ¿Necesitás tu título? Mirá <a href="#titulo">Pedí tu título</a>.</p>
+  <p class="note">Fuente: <a href="${F}/facultad/secretarias/academica/certificado-de-alumnoa-regular/" rel="noopener">certificado de alumno regular</a> y <a href="${F}/facultad/secretarias/academica/noticias/certificado-analitico/" rel="noopener">certificado analítico</a> de la FCEFyN. Revisado el 19/12/2026.</p>
+</div>`;
 const TIT_PASOS = [
   {t:'Solicitá la certificación', d:'En Guaraní: <b>Trámites → Solicitar certificación → Nueva solicitud</b>. Revisá tus datos, elegí tu carrera <b>o el Bachiller</b> y la colación habilitada, y tocá Confirmar.', img:1, alt:'Menú Trámites de Guaraní con la opción Solicitar Certificación y el botón Nueva solicitud'},
   {t:'Cargá la documentación', d:'En la lista de solicitudes tocá <b>Cargar documentación</b>.', img:2, alt:'Listado de solicitudes con el botón Cargar Documentación'},
@@ -2917,6 +2966,8 @@ const EXTRA = {
   feria: {parent:'vida', t:'Feria del Libro <span class="of">digital</span>', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', body:() => FERIA_URL ? FERIA_N() : FERIA()},
   'feria-publicar': {parent:'feria', t:'Publicá en <span class="of">la feria</span>', d:'Vendé tu libro, apunte o tablero: sale al toque y con foto.', body:FERIA_PUB},
   'feria-mia': {parent:'feria', t:'Mis <span class="of">publicaciones</span>', d:'Marcala como vendida, cambiá el precio, renovala o bajala.', body:FERIA_MIA},
+  certificados: {parent:'tramites', t:'Certificados <span class="of">de estudiante</span>', d:'Alumno regular (gratis, desde Guaraní) y analítico de materias aprobadas.', body:CERTIFICADOS},
+  cursadas: {parent:'cursado', t:'Inscripción <span class="of">a materias</span>', d:'Fechas del próximo período, cómo se ordenan, horarios de cursada y formularios.', body:CURSADAS},
   titulo: {parent:'tramites', t:'Pedí tu <span class="of">título</span>', d:'Título de grado y Bachiller Universitario: requisitos y paso a paso por Guaraní.', body:TITULO},
   tarjeta: {parent:'vida', t:'Tarjeta <span class="of">de descuentos</span>', d:'Descuentos en comercios para estudiantes de la FCEFyN.', body:TARJETA},
   bicicletero: {parent:'vida', t:'Bicicletero <span class="of">seguro</span>', d:'Dejá tu bici o monopatín en un lugar seguro, gratis todo el año.', body:BICI},
@@ -3005,8 +3056,8 @@ const buscar = q => { const t = sinT(q.trim()).split(' ').filter(Boolean); if (!
 const pintaRes = (q, box) => { const r = buscar(q); if (q.trim() && !r.length) gcBusca(q, 'buscador'); box.innerHTML = !q.trim() ? '' : r.length ? r.map(x => `<a href="${esc(x.u)}" ${x.u.startsWith('#') ? '' : 'rel="noopener"'}><span>${esc(x.sec)}</span><b>${esc(x.t)}</b>${x.d ? `<small>${esc(x.d)}</small>` : ''}</a>`).join('') : '<p>No encontramos nada con esa búsqueda. Probá con otra palabra o escribinos por Instagram.</p>'; };
 // Menú: 'clave' = página; ['clave', 'id del título', 'texto'] = un bloque dentro de una sección
 const MENU_SUB = {ingreso:['inscripcion','cuadernillos','intensivo','paralelas','preguntas','ayuda','cronograma'],
-  cursado:['carreras','imprenta','bolson','que-puedo-cursar',['cursado','cal-h','Calendario y mesas'],'apunteca',['cursado','s-grupos-de-whatsapp','Grupos de WhatsApp'],'intensivos-verano','nuevos-planes'],
-  tramites:['becas-unc',['tramites','s-tramites-academicos','Equivalencias, regímenes y certificados'],['tramites','s-reglamentos-de-la-vida-estudiantil','Reglamentos'],['tramites','s-comedor-y-boleto','Comedor y boleto'],['tramites','s-experiencia-y-trabajo','Pasantías y ayudantías'],'titulo','contactos'],
+  cursado:['carreras','imprenta','bolson','cursadas','que-puedo-cursar',['cursado','cal-h','Calendario y mesas'],'apunteca',['cursado','s-grupos-de-whatsapp','Grupos de WhatsApp'],'intensivos-verano','nuevos-planes'],
+  tramites:['becas-unc',['tramites','s-tramites-academicos','Equivalencias, regímenes y certificados'],['tramites','s-reglamentos-de-la-vida-estudiantil','Reglamentos'],['tramites','s-comedor-y-boleto','Comedor y boleto'],['tramites','s-experiencia-y-trabajo','Pasantías y ayudantías'],'certificados','titulo','contactos'],
   vida:['mapa','fotocopiadora','feria','perdidos',['vida','s-bienestar','Salud y bienestar'],'bicicletero','deportes','tarjeta'],
   centro:[['centro','qs-h','Quiénes somos'],['centro','s-donde-encontrarnos','Dónde encontrarnos'],'sumate']};
 const subLink = x => Array.isArray(x) ? `<a class="sub" href="#${x[0]}?g=${x[1]}">${esc(x[2])}</a>` : (EXTRA[x] || S[x]) ? `<a class="sub" href="#${x}">${sinHTML((EXTRA[x] || S[x]).t)}</a>` : '';
@@ -3062,7 +3113,7 @@ const COMPRA = () => { const imp = {i:'print', t:'<span class="mcomp">Imprimí</
 const COMPRA_HTML = () => { const l = COMPRA().filter(c => !_momU.has(c.u)); return !l.length ? '' : `<section class="compra" aria-labelledby="cp-h"><h2 id="cp-h">Comprá <span class="of">en ABM</span></h2><p class="cp-d">${l.length < COMPRA().length ? 'Y además, al costo y para retirar en nuestro stand:' : 'Todo al costo, para que estudiar te salga menos. Lo retirás en nuestro stand.'}</p><div class="mom">${l.map(c => momItem(c)).join('')}</div></section>`; };
 const COMPRA_INSC = () => hoyISO() <= '2027-02-24' ? `<a class="cpb" href="#cuadernillos"><span class="pe" aria-hidden="true">📘</span><span><b>¿Ya tenés tus cuadernillos?</b><small>Compralos impresos en la imprenta ABM y retiralos desde el 25 de enero.</small></span><span class="mb">Comprar →</span></a>` : '';
 const momItem = c => `<a class="mi${c.hi ? ' hi' : ''}" href="${esc(c.u)}"${c.u.startsWith('#') ? '' : ' rel="noopener"'}><span class="pe" aria-hidden="true">${icoDe(c)}</span><span class="mt"><b>${c.t}</b><small>${c.d}</small></span><span class="mb">${c.b} <i aria-hidden="true">${c.u.startsWith('#') ? '→' : '↗'}</i></span></a>`;
-const LINDOS = {"ingreso": "ingreso", "preguntas": "preguntas", "mapa": "mapa", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "contactos": "contactos", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "bolson": "bolson", "cuadernillos": "cuadernillos", "pedido": "pedido", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "perdidos": "perdidos", "titulo": "titulo", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
+const LINDOS = {"ingreso": "ingreso", "preguntas": "preguntas", "mapa": "mapa", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "contactos": "contactos", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "bolson": "bolson", "cuadernillos": "cuadernillos", "pedido": "pedido", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "perdidos": "perdidos", "titulo": "titulo", "certificados": "certificados", "cursadas": "inscripcion-materias", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
 const btnCompartir = k => LINDOS[k] ? `<button class="share" type="button" data-u="https://abmfcefyn.github.io/${LINDOS[k]}/">${svgI('send')} Compartir</button>` : '';
 const bindCompartirLink = () => document.querySelectorAll('.share').forEach(b => b.onclick = async () => { const u = b.dataset.u, t = document.title;
   try { if (navigator.share) { await navigator.share({title:t, url:u}); return; } await navigator.clipboard.writeText(u); b.textContent = '✓ Link copiado'; setTimeout(() => { b.innerHTML = `${svgI('send')} Compartir`; }, 2000); } catch (e) {} });
