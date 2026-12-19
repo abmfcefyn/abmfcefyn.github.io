@@ -480,6 +480,19 @@ a,button,label,summary,select{-webkit-tap-highlight-color:transparent;touch-acti
 .tucar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;max-width:720px;font:700 13px Montserrat,sans-serif;color:#DCE5FA;text-transform:uppercase;letter-spacing:.03em}
 .tucar select{flex:1;min-width:200px;font:600 15px Montserrat,sans-serif;color:var(--abm);background:#fff;border:0;border-radius:12px;padding:10px 12px;text-transform:none;letter-spacing:0}
 .tucar.elegida{margin-top:8px}.tucar.elegida select{flex:0 1 auto;min-width:0;font-size:13px;padding:6px 10px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}.tucar.elegida option{color:#12296A}
+.tprog{display:flex;align-items:center;gap:12px;margin:10px 0 14px}.tbar{flex:1;height:10px;border-radius:99px;background:#E3E9F7;overflow:hidden}.tbar i{display:block;height:100%;width:0;background:#1A409E;border-radius:99px;transition:width .3s var(--ease)}.tprog span{font:800 13px Montserrat,sans-serif;color:#1A409E;white-space:nowrap}
+.tpasos{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.tpasos li{border:2px solid #D9DEEA;border-radius:16px;background:#fff;overflow:hidden;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.tchk{display:grid;grid-template-columns:auto 1fr;gap:12px;width:100%;padding:14px;border:0;background:none;text-align:left;font:inherit;color:#14192B;cursor:pointer}
+.tchk:active{transform:scale(.99)}
+.tn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#E8EEFB;color:#1A409E;font:900 15px Montserrat,sans-serif;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.tt>b{display:block;font:800 16px/1.25 Montserrat,sans-serif;color:#12296A}.tt small b{color:#14192B}.tt small{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:#3A4560}
+.tok{grid-column:2;justify-self:start;font:800 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#5A6278;border:1.5px solid #C9D0E0;border-radius:99px;padding:5px 10px}
+.tpasos li.hecho{border-color:#1A409E;background:#F3F6FD}.tpasos li.hecho .tn{background:#1A409E;color:#fff}.tpasos li.hecho .tok{background:#1A409E;border-color:#1A409E;color:#fff}
+.tpasos li:not(.hecho) .tok::after{content:''}.tpasos li:not(.hecho) .tok{font-size:0}.tpasos li:not(.hecho) .tok::before{content:'Marcar como hecho';font-size:12px}
+.tcap{margin:0 14px 14px 60px}.tcap summary{cursor:pointer;font:700 14px Montserrat,sans-serif;color:#1A409E}.tcap img{display:block;width:100%;height:auto;margin-top:10px;border-radius:10px;border:1px solid #D9DEEA}
+@media(max-width:480px){.tcap{margin-left:14px}}
+@media(prefers-reduced-motion:reduce){.tbar i,.tpasos li,.tn{transition:none}}
 .mom{display:grid;gap:10px;margin:14px 0 0;max-width:720px}
 .compra{margin:34px 0 0}.compra .cp-d{margin:6px 0 0;color:#DCE5FA;font-size:15px;max-width:720px}.compra .mom{max-width:none}
 @media(min-width:900px){.compra .mom{grid-template-columns:repeat(3,1fr)}.compra .mi{grid-template-columns:auto 1fr;align-content:start}.compra .mi .mb{grid-column:1/-1;justify-self:start}}
@@ -2555,6 +2568,24 @@ const FERIA = () => `<div class="fc">
     {e:'📐', t:'Tableros', d:'Publicá tu tablero.', u:'https://docs.google.com/forms/d/1cijQOdILfXUX_F8Ufhr1ew-h0zeQxO7VsYJHadrsAC8/viewform', b:'Publicar'}
   ]);
 const OFI = F + '/facultad/secretarias/secretaria-de-graduados/oficialia/';
+const TIT_PASOS = [
+  {t:'Solicitá la certificación', d:'En Guaraní: <b>Trámites → Solicitar certificación → Nueva solicitud</b>. Revisá tus datos, elegí tu carrera <b>o el Bachiller</b> y la colación habilitada, y tocá Confirmar.', img:1, alt:'Menú Trámites de Guaraní con la opción Solicitar Certificación y el botón Nueva solicitud'},
+  {t:'Cargá la documentación', d:'En la lista de solicitudes tocá <b>Cargar documentación</b>.', img:2, alt:'Listado de solicitudes con el botón Cargar Documentación'},
+  {t:'Subí DNI y analítico', d:'Con <b>Documento digital</b> subí el DNI de ambos lados y el analítico del secundario legalizado por la UNC. Después, <b>Finalizar solicitud</b>.', img:3, alt:'Pantalla Carga de Documentación de Egreso con los botones Documento digital y Finalizar Solicitud'},
+  {t:'Mandá el mail a Oficialía', d:'A <a href="mailto:oficialia@fcefyn.unc.edu.ar">oficialia@fcefyn.unc.edu.ar</a>, con el DNI y el analítico en PDF (cada uno por separado) y el asunto <b>"COMENCÉ LA SOLICITUD DE TÍTULO - NOMBRE Y APELLIDO - DNI Y CARRERA"</b>.'},
+  {t:'Completá la encuesta', d:'En <b>Encuestas → Encuestas pendientes</b>, la de Recién Egresado de tu carrera.'},
+  {t:'Pagá el cupón', d:'Descargalo en <b>Trámites → Revisión y confirmación de solicitud</b> y pagalo en cualquier Rapipago (no en Baterías D). La acreditación puede demorar.'},
+  {t:'Revisá y confirmá', d:'Chequeá total de materias, nombre, apellido, DNI y fecha de egreso. <b>El diploma sale tal cual</b> y después no se puede volver atrás: si ves un error, escribí a Oficialía antes de confirmar.', img:4, alt:'Pantalla Revisión y confirmación de solicitud con el aviso de revisar los datos y el botón Confirmar'},
+  {t:'Seguí el trámite y descargá tu diploma', d:'En <b>Reportes → Seguimiento de trámite de egreso</b>. Cuando esté listo, aceptás el juramento y descargás el diploma digital y el analítico desde Guaraní.'}];
+const bindTitulo = () => { const l = document.querySelector('.tpasos'); if (!l) return;
+  const pinta = () => { const h = leeL('abm-titulo') || [], n = TIT_PASOS.length, c = h.filter(k => k < n).length;
+    l.querySelectorAll('li').forEach(li => { const on = h.includes(+li.dataset.k); li.classList.toggle('hecho', on); li.querySelector('.tchk').setAttribute('aria-pressed', on); });
+    document.getElementById('t-bar').style.width = (c / n * 100) + '%';
+    document.getElementById('t-cnt').textContent = c === n ? '¡Terminaste! 🎓 Ahora queda esperar tu diploma.' : c ? `Vas ${c} de ${n} pasos` : `${n} pasos`; };
+  l.querySelectorAll('.tchk').forEach(b => b.onclick = e => { if (e.target.closest('a')) return; const k = +b.parentElement.dataset.k, h = leeL('abm-titulo') || [];
+    guardaL('abm-titulo', h.includes(k) ? h.filter(x => x !== k) : h.concat(k)); pinta(); });
+  document.getElementById('t-reset').onclick = () => { guardaL('abm-titulo', []); pinta(); };
+  pinta(); };
 const TITULO = () => `<div class="fc" style="overflow-wrap:anywhere">
   <div class="big"><span class="em">🎓</span><div><b>Pedí tu título</b><span>grado, pregrado o Bachiller Universitario</span></div></div>
   <p>El trámite es <b>todo por SIU Guaraní</b>, no tenés que llevar papeles. Es el mismo para el título de tu carrera y para el Bachiller: lo que cambia es qué elegís en el paso 1.</p>
@@ -2565,13 +2596,10 @@ const TITULO = () => `<div class="fc" style="overflow-wrap:anywhere">
   <li><b>Compromiso Social Estudiantil:</b> si ingresaste en 2015 o después, para el título de grado necesitás las horas de CSE acreditadas. Si te falta o querés pedir la eximición, escribí a <a href="mailto:vinculacion.social@fcefyn.unc.edu.ar">vinculacion.social@fcefyn.unc.edu.ar</a>.</li>
   <li><b>Tu mail:</b> te escriben al mail principal de Guaraní, desde oficialia@fcefyn.unc.edu.ar y administraciongraduados@fcefyn.edu.ar. Agendalos.</li></ul>
   <h3>Paso a paso</h3>
-  <ol><li><b>Solicitar certificación:</b> en Guaraní, menú <b>Trámites → Solicitar certificación → Nueva solicitud</b>. Revisá tus datos, elegí tu carrera <b>o el Bachiller</b> y la colación habilitada, y tocá Confirmar.</li>
-  <li><b>Cargar documentación:</b> en la lista de solicitudes, <b>Cargar documentación</b>: DNI escaneado de ambos lados y analítico del secundario legalizado por la UNC. Después, <b>Finalizar solicitud</b>.</li>
-  <li><b>Mandar el mail a Oficialía:</b> a <a href="mailto:oficialia@fcefyn.unc.edu.ar">oficialia@fcefyn.unc.edu.ar</a>, con el DNI y el analítico en PDF (cada uno por separado) y el asunto <b>"COMENCÉ LA SOLICITUD DE TÍTULO - NOMBRE Y APELLIDO - DNI Y CARRERA"</b>.</li>
-  <li><b>Encuesta:</b> en <b>Encuestas → Encuestas pendientes</b>, completá la de Recién Egresado de tu carrera.</li>
-  <li><b>Pagar el cupón:</b> descargalo en <b>Trámites → Revisión y confirmación de solicitud</b> y pagalo en cualquier Rapipago (no en Baterías D). La acreditación puede demorar.</li>
-  <li><b>Revisar y confirmar:</b> en la misma opción, chequeá total de materias, nombre, apellido, DNI y fecha de egreso. <b>El diploma sale tal cual</b> y después no se puede volver atrás: si ves un error, escribí a Oficialía antes de confirmar.</li>
-  <li><b>Seguimiento y diploma digital:</b> en <b>Reportes → Seguimiento de trámite de egreso</b>. Cuando esté listo, aceptás el juramento y descargás el diploma y el analítico desde Guaraní.</li></ol>
+  <p>Tocá cada paso cuando lo termines: queda guardado en tu celu para que sepas por dónde vas.</p>
+  <div class="tprog" aria-live="polite"><div class="tbar"><i id="t-bar"></i></div><span id="t-cnt"></span></div>
+  <ol class="tpasos">${TIT_PASOS.map((x, k) => `<li data-k="${k}"><button type="button" class="tchk" aria-pressed="false"><span class="tn" aria-hidden="true">${k + 1}</span><span class="tt"><b>${x.t}</b><small>${x.d}</small></span><span class="tok">Listo ✓</span></button>${x.img ? `<details class="tcap"><summary>Ver cómo se ve en Guaraní</summary><img src="img/titulo/guarani-${x.img}.webp" alt="${x.alt}" loading="lazy"></details>` : ''}</li>`).join('')}</ol>
+  <p class="note"><button type="button" class="lnk-b" id="t-reset">Empezar de nuevo</button> · Capturas: Oficialía FCEFyN.</p>
   <p class="note">Si mandás la documentación después del tope de la colación, tenés que anotarte a una nueva (si ya pagaste, no pagues de nuevo). Un mes antes de la colación te llega un mail con los detalles del acto.</p>
   <div class="cta"><a class="btn" href="https://autogestion.guarani.unc.edu.ar/" rel="noopener">Ir a SIU Guaraní <b>↗</b></a> <a class="btn" href="https://view.genially.com/6981fd005e7a3acadd29caea" rel="noopener">Instructivo interactivo de la facu <b>↗</b></a></div>
   <h3>Oficialía de la FCEFyN</h3>
@@ -3065,7 +3093,7 @@ const route = () => {
     head.innerHTML = `${back}<h1>${s.t}</h1><p>${s.d}</p>${btnCompartir(k)}<span class="hero-ico" aria-hidden="true">${svgI(SEC_ICO[k] || SEC_ICO[rk] || 'graduation-cap')}</span>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch(); bindImp(); bindBolson(); bindCua(); bindPedido(); bindPerdidos();
+    bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindTitulo(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch(); bindImp(); bindBolson(); bindCua(); bindPedido(); bindPerdidos();
   } else {
     head.parentElement.classList.remove('sub'); document.querySelector('main').classList.remove('claro');
     const pf = perfil(), tc = pf === 'cur' ? tuCarrera() : null, mom = (tc ? [{e:'🎓', t:'Tu carrera: ' + esc(tc.n), d:'Plan, correlativas, contingencia y materias.', u:'#carrera-' + tc.k, b:'Ver', hi:1}] : []).concat(MOMENTO(pf).map(c => tc && !/^#(imprenta|bolson|cuadernillos)$/.test(c.u) ? Object.assign({}, c, {hi:0}) : c)); _momU = new Set(mom.map(c => c.u));
