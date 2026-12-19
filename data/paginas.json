@@ -62,6 +62,15 @@
   "gd": "Mails, teléfonos internos y horarios de atención de la Secretaría de Asuntos Estudiantiles, Secretaría Académica, Mesa de Entradas, bibliotecas y más oficinas de la FCEFyN."
  },
  {
+  "path": "titulo",
+  "hash": "titulo",
+  "t": "Pedí tu título",
+  "d": "Título de grado y Bachiller Universitario: requisitos y paso a paso por Guaraní.",
+  "img": "titulo",
+  "gt": "Cómo pedir el título y el Bachiller Universitario en la FCEFyN · ABM",
+  "gd": "Paso a paso para solicitar el título de grado o el Bachiller Universitario (50% de la carrera) en la FCEFyN (UNC) por SIU Guaraní: documentación, mail a Oficialía, cupón, CSE y diploma digital."
+ },
+ {
   "path": "vida",
   "hash": "vida",
   "t": "Vida en la facu",

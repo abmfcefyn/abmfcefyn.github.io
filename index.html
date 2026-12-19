@@ -480,6 +480,19 @@ a,button,label,summary,select{-webkit-tap-highlight-color:transparent;touch-acti
 .tucar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0;max-width:720px;font:700 13px Montserrat,sans-serif;color:#DCE5FA;text-transform:uppercase;letter-spacing:.03em}
 .tucar select{flex:1;min-width:200px;font:600 15px Montserrat,sans-serif;color:var(--abm);background:#fff;border:0;border-radius:12px;padding:10px 12px;text-transform:none;letter-spacing:0}
 .tucar.elegida{margin-top:8px}.tucar.elegida select{flex:0 1 auto;min-width:0;font-size:13px;padding:6px 10px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}.tucar.elegida option{color:#12296A}
+.tprog{display:flex;align-items:center;gap:12px;margin:10px 0 14px}.tbar{flex:1;height:10px;border-radius:99px;background:#E3E9F7;overflow:hidden}.tbar i{display:block;height:100%;width:0;background:#1A409E;border-radius:99px;transition:width .3s var(--ease)}.tprog span{font:800 13px Montserrat,sans-serif;color:#1A409E;white-space:nowrap}
+.tpasos{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.tpasos li{border:2px solid #D9DEEA;border-radius:16px;background:#fff;overflow:hidden;transition:border-color .2s var(--ease),background-color .2s var(--ease)}
+.tchk{display:grid;grid-template-columns:auto 1fr;gap:12px;width:100%;padding:14px;border:0;background:none;text-align:left;font:inherit;color:#14192B;cursor:pointer}
+.tchk:active{transform:scale(.99)}
+.tn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#E8EEFB;color:#1A409E;font:900 15px Montserrat,sans-serif;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.tt>b{display:block;font:800 16px/1.25 Montserrat,sans-serif;color:#12296A}.tt small b{color:#14192B}.tt small{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:#3A4560}
+.tok{grid-column:2;justify-self:start;font:800 12px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#5A6278;border:1.5px solid #C9D0E0;border-radius:99px;padding:5px 10px}
+.tpasos li.hecho{border-color:#1A409E;background:#F3F6FD}.tpasos li.hecho .tn{background:#1A409E;color:#fff}.tpasos li.hecho .tok{background:#1A409E;border-color:#1A409E;color:#fff}
+.tpasos li:not(.hecho) .tok::after{content:''}.tpasos li:not(.hecho) .tok{font-size:0}.tpasos li:not(.hecho) .tok::before{content:'Marcar como hecho';font-size:12px}
+.tcap{margin:0 14px 14px 60px}.tcap summary{cursor:pointer;font:700 14px Montserrat,sans-serif;color:#1A409E}.tcap img{display:block;width:100%;height:auto;margin-top:10px;border-radius:10px;border:1px solid #D9DEEA}
+@media(max-width:480px){.tcap{margin-left:14px}}
+@media(prefers-reduced-motion:reduce){.tbar i,.tpasos li,.tn{transition:none}}
 .mom{display:grid;gap:10px;margin:14px 0 0;max-width:720px}
 .compra{margin:34px 0 0}.compra .cp-d{margin:6px 0 0;color:#DCE5FA;font-size:15px;max-width:720px}.compra .mom{max-width:none}
 @media(min-width:900px){.compra .mom{grid-template-columns:repeat(3,1fr)}.compra .mi{grid-template-columns:auto 1fr;align-content:start}.compra .mi .mb{grid-column:1/-1;justify-self:start}}
@@ -1163,7 +1176,7 @@ tramites: {t:'Trámites <span class="of">y becas</span>', i:'stamp', d:'Becas, e
     {e:'🗣️', t:'Equivalencias de idiomas', d:'Acreditá el idioma con un certificado.', u:F+'/facultad/secretarias/academica/area-apoyo-funcion-docente/noticias-aafd/equivalencias-de-idiomas/'},
     {e:'⏸️', t:'Licencia estudiantil', d:'Pedí licencia si tenés que frenar la cursada por un tiempo.', u:F+'/facultad/secretarias/academica/licencia-estudiantil/'},
     {i:'doc', t:'Certificado de examen rendido', d:'Formulario en línea para pedirlo.', u:'https://forms.gle/K62Ln3EriXv4B8MaA'},
-    {i:'cap', t:'Títulos y colaciones', d:'Cómo tramitar tu título y anotarte en la colación.', u:F+'/facultad/secretarias/secretaria-de-graduados/oficialia/actos-de-colacion/'},
+    {i:'cap', t:'Pedí tu título o el Bachiller', d:'Título de grado y Bachiller Universitario (con el 50% de la carrera): paso a paso por Guaraní.', u:'#titulo', b:'Ver cómo'},
     {i:'doc', t:'Baja de la matrícula', d:'Si decidís dejar la carrera.', u:F+'/facultad/secretarias/asuntos-estudiantiles/baja-de-la-matricula/'},
     {i:'stamp', t:'Certificado para Work and Travel', d:'Constancia de matrícula para el programa.', u:F+'/facultad/secretarias/asuntos-estudiantiles/certificado-de-matriculacion-para-work-and-travel/'}
   ]) +
@@ -2554,6 +2567,45 @@ const FERIA = () => `<div class="fc">
     {e:'4️⃣', t:'Cuarto y quinto año', d:'Publicá tu libro o apunte.', u:'https://docs.google.com/forms/d/1dvapKruVUQkLFTiHDN91gygoeNEnNuclpRzyWlULL-E/viewform', b:'Publicar'},
     {e:'📐', t:'Tableros', d:'Publicá tu tablero.', u:'https://docs.google.com/forms/d/1cijQOdILfXUX_F8Ufhr1ew-h0zeQxO7VsYJHadrsAC8/viewform', b:'Publicar'}
   ]);
+const OFI = F + '/facultad/secretarias/secretaria-de-graduados/oficialia/';
+const TIT_PASOS = [
+  {t:'Solicitá la certificación', d:'En Guaraní: <b>Trámites → Solicitar certificación → Nueva solicitud</b>. Revisá tus datos, elegí tu carrera <b>o el Bachiller</b> y la colación habilitada, y tocá Confirmar.', img:1, alt:'Menú Trámites de Guaraní con la opción Solicitar Certificación y el botón Nueva solicitud'},
+  {t:'Cargá la documentación', d:'En la lista de solicitudes tocá <b>Cargar documentación</b>.', img:2, alt:'Listado de solicitudes con el botón Cargar Documentación'},
+  {t:'Subí DNI y analítico', d:'Con <b>Documento digital</b> subí el DNI de ambos lados y el analítico del secundario legalizado por la UNC. Después, <b>Finalizar solicitud</b>.', img:3, alt:'Pantalla Carga de Documentación de Egreso con los botones Documento digital y Finalizar Solicitud'},
+  {t:'Mandá el mail a Oficialía', d:'A <a href="mailto:oficialia@fcefyn.unc.edu.ar">oficialia@fcefyn.unc.edu.ar</a>, con el DNI y el analítico en PDF (cada uno por separado) y el asunto <b>"COMENCÉ LA SOLICITUD DE TÍTULO - NOMBRE Y APELLIDO - DNI Y CARRERA"</b>.'},
+  {t:'Completá la encuesta', d:'En <b>Encuestas → Encuestas pendientes</b>, la de Recién Egresado de tu carrera.'},
+  {t:'Pagá el cupón', d:'Descargalo en <b>Trámites → Revisión y confirmación de solicitud</b> y pagalo en cualquier Rapipago (no en Baterías D). La acreditación puede demorar.'},
+  {t:'Revisá y confirmá', d:'Chequeá total de materias, nombre, apellido, DNI y fecha de egreso. <b>El diploma sale tal cual</b> y después no se puede volver atrás: si ves un error, escribí a Oficialía antes de confirmar.', img:4, alt:'Pantalla Revisión y confirmación de solicitud con el aviso de revisar los datos y el botón Confirmar'},
+  {t:'Seguí el trámite y descargá tu diploma', d:'En <b>Reportes → Seguimiento de trámite de egreso</b>. Cuando esté listo, aceptás el juramento y descargás el diploma digital y el analítico desde Guaraní.'}];
+const bindTitulo = () => { const l = document.querySelector('.tpasos'); if (!l) return;
+  const pinta = () => { const h = leeL('abm-titulo') || [], n = TIT_PASOS.length, c = h.filter(k => k < n).length;
+    l.querySelectorAll('li').forEach(li => { const on = h.includes(+li.dataset.k); li.classList.toggle('hecho', on); li.querySelector('.tchk').setAttribute('aria-pressed', on); });
+    document.getElementById('t-bar').style.width = (c / n * 100) + '%';
+    document.getElementById('t-cnt').textContent = c === n ? '¡Terminaste! 🎓 Ahora queda esperar tu diploma.' : c ? `Vas ${c} de ${n} pasos` : `${n} pasos`; };
+  l.querySelectorAll('.tchk').forEach(b => b.onclick = e => { if (e.target.closest('a')) return; const k = +b.parentElement.dataset.k, h = leeL('abm-titulo') || [];
+    guardaL('abm-titulo', h.includes(k) ? h.filter(x => x !== k) : h.concat(k)); pinta(); });
+  document.getElementById('t-reset').onclick = () => { guardaL('abm-titulo', []); pinta(); };
+  pinta(); };
+const TITULO = () => `<div class="fc" style="overflow-wrap:anywhere">
+  <div class="big"><span class="em">🎓</span><div><b>Pedí tu título</b><span>grado, pregrado o Bachiller Universitario</span></div></div>
+  <p>El trámite es <b>todo por SIU Guaraní</b>, no tenés que llevar papeles. Es el mismo para el título de tu carrera y para el Bachiller: lo que cambia es qué elegís en el paso 1.</p>
+  <h3>¿Qué es el Bachiller Universitario?</h3>
+  <p>Es un <b>título intermedio</b> que da la UNC cuando aprobaste el <b>50% de las materias de tu plan</b> (incluidos los módulos de idioma e informática o sus equivalentes). No habilita para ejercer la profesión, pero suma a tu CV. También lo puede pedir quien ya se recibió.</p>
+  <h3>Antes de empezar</h3>
+  <ul><li><b>Materias cargadas:</b> todas las que corresponden tienen que estar en tu historia académica de Guaraní, ninguna en "actuación provisoria".</li>
+  <li><b>Compromiso Social Estudiantil:</b> si ingresaste en 2015 o después, para el título de grado necesitás las horas de CSE acreditadas. Si te falta o querés pedir la eximición, escribí a <a href="mailto:vinculacion.social@fcefyn.unc.edu.ar">vinculacion.social@fcefyn.unc.edu.ar</a>.</li>
+  <li><b>Tu mail:</b> te escriben al mail principal de Guaraní, desde oficialia@fcefyn.unc.edu.ar y administraciongraduados@fcefyn.edu.ar. Agendalos.</li></ul>
+  <h3>Paso a paso</h3>
+  <p>Tocá cada paso cuando lo termines: queda guardado en tu celu para que sepas por dónde vas.</p>
+  <div class="tprog" aria-live="polite"><div class="tbar"><i id="t-bar"></i></div><span id="t-cnt"></span></div>
+  <ol class="tpasos">${TIT_PASOS.map((x, k) => `<li data-k="${k}"><button type="button" class="tchk" aria-pressed="false"><span class="tn" aria-hidden="true">${k + 1}</span><span class="tt"><b>${x.t}</b><small>${x.d}</small></span><span class="tok">Listo ✓</span></button>${x.img ? `<details class="tcap"><summary>Ver cómo se ve en Guaraní</summary><img src="img/titulo/guarani-${x.img}.webp" alt="${x.alt}" loading="lazy"></details>` : ''}</li>`).join('')}</ol>
+  <p class="note"><button type="button" class="lnk-b" id="t-reset">Empezar de nuevo</button> · Capturas: Oficialía FCEFyN.</p>
+  <p class="note">Si mandás la documentación después del tope de la colación, tenés que anotarte a una nueva (si ya pagaste, no pagues de nuevo). Un mes antes de la colación te llega un mail con los detalles del acto.</p>
+  <div class="cta"><a class="btn" href="https://autogestion.guarani.unc.edu.ar/" rel="noopener">Ir a SIU Guaraní <b>↗</b></a> <a class="btn" href="https://view.genially.com/6981fd005e7a3acadd29caea" rel="noopener">Instructivo interactivo de la facu <b>↗</b></a></div>
+  <h3>Oficialía de la FCEFyN</h3>
+  <p><a href="mailto:oficialia@fcefyn.unc.edu.ar">oficialia@fcefyn.unc.edu.ar</a> · (0351) 5353800 interno 29366<br>Av. Vélez Sarsfield 1611, Ciudad Universitaria · lunes a viernes de 9 a 12 h</p>
+  <p class="note">Fuente: <a href="${OFI}actos-de-colacion/" rel="noopener">título de grado/pregrado</a> y <a href="${OFI}informacion-de-requisitos-y-tramites-para-gestionar-el-bachiller-universitario/" rel="noopener">Bachiller Universitario</a> (Oficialía FCEFyN, inscripción 2026 del 5/1 al 26/12) y <a href="https://www.unc.edu.ar/sites/default/files/RR%201691-2018%20T%C3%ADtulo%20intermedio%20Bachiller%20Universitario.pdf" rel="noopener">RR 1691/2018 UNC</a>. Revisado el 19/12/2026. Ante cualquier diferencia, vale lo que publique la facultad.</p>
+</div>`;
 const TARJETA = () => `<div class="fc">
   <div class="big"><span class="em">💳</span><div><b>Tarjeta de descuentos ABM</b><span>beneficios para estudiantes de la FCEFyN</span></div></div>
   <p>La tarjeta de descuentos del centro te da acceso a <b>descuentos en comercios</b> para que tu día a día como estudiante cueste menos.</p>
@@ -2865,6 +2917,7 @@ const EXTRA = {
   feria: {parent:'vida', t:'Feria del Libro <span class="of">digital</span>', d:'Comprá y vendé libros, apuntes y tableros usados entre estudiantes.', body:() => FERIA_URL ? FERIA_N() : FERIA()},
   'feria-publicar': {parent:'feria', t:'Publicá en <span class="of">la feria</span>', d:'Vendé tu libro, apunte o tablero: sale al toque y con foto.', body:FERIA_PUB},
   'feria-mia': {parent:'feria', t:'Mis <span class="of">publicaciones</span>', d:'Marcala como vendida, cambiá el precio, renovala o bajala.', body:FERIA_MIA},
+  titulo: {parent:'tramites', t:'Pedí tu <span class="of">título</span>', d:'Título de grado y Bachiller Universitario: requisitos y paso a paso por Guaraní.', body:TITULO},
   tarjeta: {parent:'vida', t:'Tarjeta <span class="of">de descuentos</span>', d:'Descuentos en comercios para estudiantes de la FCEFyN.', body:TARJETA},
   bicicletero: {parent:'vida', t:'Bicicletero <span class="of">seguro</span>', d:'Dejá tu bici o monopatín en un lugar seguro, gratis todo el año.', body:BICI},
   'becas-unc': {parent:'tramites', t:'Becas <span class="of">de la UNC</span>', d:'Todas las becas de la Universidad, una por una.', body:BECAS_UNC},
@@ -2953,7 +3006,7 @@ const pintaRes = (q, box) => { const r = buscar(q); if (q.trim() && !r.length) g
 // Menú: 'clave' = página; ['clave', 'id del título', 'texto'] = un bloque dentro de una sección
 const MENU_SUB = {ingreso:['inscripcion','cuadernillos','intensivo','paralelas','preguntas','ayuda','cronograma'],
   cursado:['carreras','imprenta','bolson','que-puedo-cursar',['cursado','cal-h','Calendario y mesas'],'apunteca',['cursado','s-grupos-de-whatsapp','Grupos de WhatsApp'],'intensivos-verano','nuevos-planes'],
-  tramites:['becas-unc',['tramites','s-tramites-academicos','Equivalencias, regímenes y certificados'],['tramites','s-reglamentos-de-la-vida-estudiantil','Reglamentos'],['tramites','s-comedor-y-boleto','Comedor y boleto'],['tramites','s-experiencia-y-trabajo','Pasantías y ayudantías'],'contactos'],
+  tramites:['becas-unc',['tramites','s-tramites-academicos','Equivalencias, regímenes y certificados'],['tramites','s-reglamentos-de-la-vida-estudiantil','Reglamentos'],['tramites','s-comedor-y-boleto','Comedor y boleto'],['tramites','s-experiencia-y-trabajo','Pasantías y ayudantías'],'titulo','contactos'],
   vida:['mapa','fotocopiadora','feria','perdidos',['vida','s-bienestar','Salud y bienestar'],'bicicletero','deportes','tarjeta'],
   centro:[['centro','qs-h','Quiénes somos'],['centro','s-donde-encontrarnos','Dónde encontrarnos'],'sumate']};
 const subLink = x => Array.isArray(x) ? `<a class="sub" href="#${x[0]}?g=${x[1]}">${esc(x[2])}</a>` : (EXTRA[x] || S[x]) ? `<a class="sub" href="#${x}">${sinHTML((EXTRA[x] || S[x]).t)}</a>` : '';
@@ -3009,7 +3062,7 @@ const COMPRA = () => { const imp = {i:'print', t:'<span class="mcomp">Imprimí</
 const COMPRA_HTML = () => { const l = COMPRA().filter(c => !_momU.has(c.u)); return !l.length ? '' : `<section class="compra" aria-labelledby="cp-h"><h2 id="cp-h">Comprá <span class="of">en ABM</span></h2><p class="cp-d">${l.length < COMPRA().length ? 'Y además, al costo y para retirar en nuestro stand:' : 'Todo al costo, para que estudiar te salga menos. Lo retirás en nuestro stand.'}</p><div class="mom">${l.map(c => momItem(c)).join('')}</div></section>`; };
 const COMPRA_INSC = () => hoyISO() <= '2027-02-24' ? `<a class="cpb" href="#cuadernillos"><span class="pe" aria-hidden="true">📘</span><span><b>¿Ya tenés tus cuadernillos?</b><small>Compralos impresos en la imprenta ABM y retiralos desde el 25 de enero.</small></span><span class="mb">Comprar →</span></a>` : '';
 const momItem = c => `<a class="mi${c.hi ? ' hi' : ''}" href="${esc(c.u)}"${c.u.startsWith('#') ? '' : ' rel="noopener"'}><span class="pe" aria-hidden="true">${icoDe(c)}</span><span class="mt"><b>${c.t}</b><small>${c.d}</small></span><span class="mb">${c.b} <i aria-hidden="true">${c.u.startsWith('#') ? '→' : '↗'}</i></span></a>`;
-const LINDOS = {"ingreso": "ingreso", "preguntas": "preguntas", "mapa": "mapa", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "contactos": "contactos", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "bolson": "bolson", "cuadernillos": "cuadernillos", "pedido": "pedido", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "perdidos": "perdidos", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
+const LINDOS = {"ingreso": "ingreso", "preguntas": "preguntas", "mapa": "mapa", "cursado": "cursado", "tramites": "tramites", "becas-unc": "becas-unc", "vida": "vida", "centro": "centro", "sumate": "sumate", "carreras": "carreras", "apunteca": "apunteca", "que-puedo-cursar": "que-puedo-cursar", "intensivos-verano": "intensivos-verano", "contactos": "contactos", "inscripcion": "inscripcion", "cronograma": "cronograma", "ayuda": "ayuda", "feria": "feria", "fotocopiadora": "fotocopiadora", "imprenta": "imprenta", "bolson": "bolson", "cuadernillos": "cuadernillos", "pedido": "pedido", "deportes": "deportes", "tarjeta": "tarjeta", "bicicletero": "bicicletero", "perdidos": "perdidos", "titulo": "titulo", "carrera-aeroespacial": "carreras/aeroespacial", "carrera-agrimensura": "carreras/agrimensura", "carrera-ambiental": "carreras/ambiental", "carrera-biomedica": "carreras/biomedica", "carrera-civil": "carreras/civil", "carrera-computacion": "carreras/computacion", "carrera-electromecanica": "carreras/electromecanica", "carrera-electronica": "carreras/electronica", "carrera-industrial": "carreras/industrial", "carrera-mecanica": "carreras/mecanica", "carrera-quimica": "carreras/quimica", "carrera-biologicas": "carreras/biologicas", "carrera-profesorado-biologia": "carreras/profesorado-biologia", "carrera-geologia": "carreras/geologia", "carrera-hidrometeorologia": "carreras/hidrometeorologia", "carrera-constructor": "carreras/constructor", "carrera-sistemas-digitales": "carreras/sistemas-digitales", "carrera-analisis-quimico": "carreras/analisis-quimico", "carrera-mecanica-electricista": "carreras/mecanica-electricista"}; // hash → link para compartir (scripts/paginas_compartir.py)
 const btnCompartir = k => LINDOS[k] ? `<button class="share" type="button" data-u="https://abmfcefyn.github.io/${LINDOS[k]}/">${svgI('send')} Compartir</button>` : '';
 const bindCompartirLink = () => document.querySelectorAll('.share').forEach(b => b.onclick = async () => { const u = b.dataset.u, t = document.title;
   try { if (navigator.share) { await navigator.share({title:t, url:u}); return; } await navigator.clipboard.writeText(u); b.textContent = '✓ Link copiado'; setTimeout(() => { b.innerHTML = `${svgI('send')} Compartir`; }, 2000); } catch (e) {} });
@@ -3040,7 +3093,7 @@ const route = () => {
     head.innerHTML = `${back}<h1>${s.t}</h1><p>${s.d}</p>${btnCompartir(k)}<span class="hero-ico" aria-hidden="true">${svgI(SEC_ICO[k] || SEC_ICO[rk] || 'graduation-cap')}</span>`;
     body.innerHTML = s.body();
     if (k === 'whatsapp' && document.getElementById('g-wa')) document.getElementById('g-wa').innerHTML = WA.map(([t,d,u]) => `<a href="${u||P}" rel="noopener"><i>${waIcon}</i><span>${esc(t)}<small>${esc(d)}</small></span></a>`).join('');
-    bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch(); bindImp(); bindBolson(); bindCua(); bindPedido(); bindPerdidos();
+    bindCompartirLink(); bindForm(); bindApu(); bindSumate(); bindAyuda(); bindTitulo(); bindCompartir(); (FERIA_URL ? bindFeriaN : bindFeria)(); bindFeriaPub(); bindFeriaMia(); bindCal(); bindBecas(); bindQPC(); bindMapa(); bindHSearch(); bindImp(); bindBolson(); bindCua(); bindPedido(); bindPerdidos();
   } else {
     head.parentElement.classList.remove('sub'); document.querySelector('main').classList.remove('claro');
     const pf = perfil(), tc = pf === 'cur' ? tuCarrera() : null, mom = (tc ? [{e:'🎓', t:'Tu carrera: ' + esc(tc.n), d:'Plan, correlativas, contingencia y materias.', u:'#carrera-' + tc.k, b:'Ver', hi:1}] : []).concat(MOMENTO(pf).map(c => tc && !/^#(imprenta|bolson|cuadernillos)$/.test(c.u) ? Object.assign({}, c, {hi:0}) : c)); _momU = new Set(mom.map(c => c.u));
