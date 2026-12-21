@@ -6,14 +6,14 @@
 <base href="/">
 <script>window.ABM_START="contactos";</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contactos de la FCEFyN (UNC): SAE, Académica, Mesa de Entradas y bibliotecas · ABM FCEFyN</title>
+<title>Contactos de la FCEFyN (UNC): SAE, despachos, bedelía, Oficialía y más · ABM FCEFyN</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#12296A">
 <meta name="apple-mobile-web-app-title" content="ABM FCEFyN">
-<meta name="description" content="Mails, teléfonos internos y horarios de atención de la Secretaría de Asuntos Estudiantiles, Secretaría Académica, Mesa de Entradas, bibliotecas y más oficinas de la FCEFyN.">
+<meta name="description" content="Mails, teléfonos y horarios de la SAE, los despachos de estudiantes, bedelía, Oficialía, Extensión, PPS, SOP, PASOS, becas y bibliotecas de la FCEFyN y la UNC.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://abmfcefyn.github.io/contactos/">
 <meta property="og:type" content="website">
@@ -1169,7 +1169,7 @@ cursado: {t:'Para tu <span class="of">cursado</span>', i:'cap', d:'Tu carrera, c
     {i:'doc', t:'Preguntas frecuentes', d:'Dudas comunes sobre los planes nuevos.', u:FAQ}
   ])},
 tramites: {t:'Trámites <span class="of">y becas</span>', i:'stamp', d:'Becas, equivalencias, regímenes, certificados, pasantías y ayudantías.', body:() =>
-  `<div id="becas-nov"></div>` + group('', [{e:'☎️', t:'Contactos de la facu', d:'Mails, teléfonos y horarios de SAE, Académica, Mesa de Entradas, bibliotecas y más.', u:'#contactos', b:'Ver contactos'}]) + group('Becas', [
+  `<div id="becas-nov"></div>` + group('', [{e:'☎️', t:'Contactos de la facu', d:'Mails, teléfonos y horarios de SAE, despachos, equivalencias, bedelía, Oficialía, SOP y más.', u:'#contactos', b:'Ver contactos'}]) + group('Becas', [
     {i:'star', t:'Becas de la UNC', d:'Comedor, residencia, económicas, deportiva, conectividad y más, una por una.', u:'#becas-unc', b:'Ver todas'},
     {e:'🇦🇷', t:'Becas Progresar', d:'Beca nacional para estudiantes de nivel superior.', u:'https://www.argentina.gob.ar/inscribirse-en-becas-progresar'},
     {e:'🎖️', t:'Becas Manuel Belgrano', d:'Beca nacional para carreras estratégicas, como las ingenierías.', u:'https://argentina.gob.ar/becas-manuel-belgrano'}
@@ -2945,20 +2945,44 @@ const FAQ_ING = [
 ];
 const PREGUNTAS = () => `<div class="faq">${FAQ_ING.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div><p class="faq-n">¿Tenés otra duda? Escribinos por Instagram a <a href="https://www.instagram.com/ingreso_fcefyn/" rel="noopener">@ingreso_fcefyn</a>.</p>`;
 
-/* Contactos útiles: solo datos publicados por la FCEFyN (fcefyn.unc.edu.ar, relevados el 11/12/2026) */
-const TEL_F = '+543515353800';
+/* Contactos útiles: solo datos publicados por la FCEFyN y la UNC (relevados el 21/12/2026).
+   ti: teléfono ya armado [texto, número]; a: acceso directo a una sección de la web [texto, link];
+   q: a qué carreras atiende (se ve); p: palabras para el buscador (NO se muestra); m2: segundo mail [para quién, mail] */
+const TEL_F = '+543515353800', TEL_U = '+543515353761';
+const APOYO_DOC = F+'/facultad/secretarias/academica/area-apoyo-funcion-docente/';
 const CONTACTOS = [
-  {e:'🎓', t:'Secretaría de Asuntos Estudiantiles (SAE)', p:'Becas, comedor, boleto educativo, salud, deportes y trámites de estudiantes.', h:'Lunes a viernes de 8 a 17 hs, en Ciudad Universitaria.', m:'estudiantiles@fcefyn.unc.edu.ar', i:'26', u:F+'/facultad/secretarias/asuntos-estudiantiles/'},
-  {e:'📚', t:'Secretaría Académica', p:'Calendario, planes de estudio, cambios de plan, pases y equivalencias.', m:'academicas@fcefyn.unc.edu.ar', i:'201', u:F+'/facultad/secretarias/academica/'},
-  {e:'📂', t:'Mesa de Entradas', p:'Presentar notas y seguir expedientes.', m:'mesadeentradas@fcefyn.unc.edu.ar', i:'368', u:F+'/facultad/general/area-operativa/mesa-de-entrada/'},
-  {e:'🧭', t:'Servicio de Orientación Psicopedagógico', p:'Acompañamiento y orientación durante la carrera. Atienden de forma presencial y virtual.', h:'Turnos por mail.', m:'serviciopsicopedagogico@fcefyn.unc.edu.ar', u:F+'/facultad/secretarias/academica/servicio-de-orientacion-psicopedagogico-/'},
-  {e:'🙋', t:'Tutorías estudiantiles', p:'Estudiantes avanzados que te acompañan en los primeros años.', m:'tutorias@fcefyn.unc.edu.ar', u:F+'/facultad/secretarias/academica/tutorias-estudiantiles/'},
-  {e:'📖', t:'Biblioteca Ingenieros Ríos y Achaval', p:'Biblioteca de Ciudad Universitaria (Av. Vélez Sarsfield 1611).', h:'Lunes a viernes de 8:30 a 20:45 hs.', m:'bib.ingenierosrioyachaval@gmail.com', u:F+'/facultad/secretarias/academica/bibliotecas/'},
-  {e:'📖', t:'Biblioteca Dr. Ricardo Luti', p:'Biblioteca del edificio centro (Av. Vélez Sarsfield 299).', h:'Lunes a viernes de 9 a 18 hs. Hemeroteca de 9 a 14 hs.', m:'bibliotecaluti@fcefyn.unc.edu.ar', u:F+'/facultad/secretarias/academica/bibliotecas/'},
-  {e:'⚽', t:'Deportes y Bienestar', p:'Equipos y actividades deportivas de la facultad.', m:'deportes@fcefyn.unc.edu.ar', u:F+'/facultad/secretarias/asuntos-estudiantiles/pro-secretaria-de-deportes-y-recreacion/'}
+  ['Trámites <span class="of">y cursado</span>', [
+    {e:'🎓', t:'Secretaría de Asuntos Estudiantiles (SAE)', p:'Becas, comedor, boleto educativo, salud, deportes y trámites de estudiantes.', h:'Lunes a viernes de 8 a 17 hs, en Ciudad Universitaria.', m:'estudiantiles@fcefyn.unc.edu.ar', i:'26', u:F+'/facultad/secretarias/asuntos-estudiantiles/'},
+    {e:'🗂️', t:'Despacho de Estudiantes, Ciudad Universitaria', q:'Ingenierías, Geología, Constructor y tecnicaturas.', p:'alumnos', h:'Lunes a viernes de 8 a 12 hs, en Av. Vélez Sarsfield 1611.', m:'despacho@fcefyn.unc.edu.ar', i:'363', u:APOYO_DOC},
+    {e:'🗂️', t:'Despacho de Estudiantes, Sede Centro', q:'Ciencias Biológicas y Profesorado.', p:'alumnos', h:'Lunes a viernes de 8 a 12 hs, en Av. Vélez Sarsfield 299.', m:'despachocentro@fcefyn.unc.edu.ar', ti:['(0351) 433-2106', '+543514332106'], u:APOYO_DOC},
+    {e:'📅', t:'Bedelía', p:'Horarios de clases. Funciona junto con el Despacho y comparten el mail.', m:'despacho@fcefyn.unc.edu.ar', i:'364', u:APOYO_DOC},
+    {e:'🔁', t:'Equivalencias', p:'pases cambio de plan de carrera', m:'equivalencias@fcefyn.unc.edu.ar', m2:['Biología', 'equivalenciasbiologia@fcefyn.unc.edu.ar'], u:APOYO_DOC+'equivalencias-internas/'},
+    {e:'📄', t:'Oficialía', p:'Títulos de grado, pregrado y Bachiller Universitario.', h:'Lunes a viernes de 9 a 12 hs, en Ciudad Universitaria.', m:'oficialia@fcefyn.unc.edu.ar', i:'29366', a:['Pedí tu título paso a paso', '#titulo'], u:F+'/facultad/secretarias/secretaria-de-graduados/oficialia/'},
+    {e:'📚', t:'Secretaría Académica', p:'Calendario, planes de estudio, cambios de plan.', m:'academicas@fcefyn.unc.edu.ar', i:'201', u:F+'/facultad/secretarias/academica/'},
+    {e:'📂', t:'Mesa de Entradas', p:'Presentar notas y seguir expedientes.', m:'mesadeentradas@fcefyn.unc.edu.ar', i:'368', u:F+'/facultad/general/area-operativa/mesa-de-entrada/'},
+    {e:'✏️', t:'CINEU (ingreso)', p:'Consultas sobre el ciclo de ingreso: inscripción, comisiones y cursado.', m:'cineu@fcefyn.unc.edu.ar', a:['Ayuda con la inscripción', '#ayuda'], u:F+'/ingresantes/'}
+  ]],
+  ['Extensión <span class="of">y prácticas</span>', [
+    {e:'🤝', t:'Secretaría de Extensión', p:'Cursos, vinculación con empresas y proyectos con la comunidad.', h:'Lunes a viernes de 8 a 18 hs. Edificio Centro Nacional PLM, planta alta, Ciudad Universitaria.', m:'extension@fcefyn.unc.edu.ar', i:'223', u:F+'/facultad/secretarias/extension/'},
+    {e:'💼', t:'Práctica Profesional Supervisada (PPS)', p:'Acuerdos y convenios con empresas para hacer tu práctica.', h:'Lunes a viernes de 9 a 13:30 y de 15 a 18 hs. Edificio Centro Nacional PLM, planta baja.', m:'extension_ps@fcefyn.unc.edu.ar', i:'29223', u:F+'/facultad/secretarias/extension/practica-profesional-supervisada/'}
+  ]],
+  ['Salud, becas <span class="of">y acompañamiento</span>', [
+    {e:'🧭', t:'Servicio de Orientación Psicopedagógico (SOP)', p:'Acompañamiento y orientación durante la carrera. Atienden de forma presencial y virtual.', h:'Turnos por mail.', m:'serviciopsicopedagogico@fcefyn.unc.edu.ar', u:F+'/facultad/secretarias/academica/servicio-de-orientacion-psicopedagogico-/'},
+    {e:'💙', t:'Violencias de género y discriminación', p:'Espacio de asesoramiento y prevención de la facultad. Es gratuito y confidencial.', h:'Martes y jueves de 9 a 12:30 hs. Box 14, segundo piso, Ciudad Universitaria.', m:'generoyviolencias@fcefyn.unc.edu.ar', u:F+'/facultad/general/espacio-de-asesoramiento-y-prevencion-de-violencias-de-genero-situaciones-discriminatorias-y-maltrato/'},
+    {e:'🩺', t:'PASOS, obra social estudiantil', p:'La cobertura médica gratuita de la UNC para estudiantes: afiliación y credencial.', h:'Av. Juan Filloy s/n, Ciudad Universitaria.', m:'pasos@estudiantiles.unc.edu.ar', ti:['(0351) 535-3761, int. 15103', TEL_U + ',15103'], u:'https://www.unc.edu.ar/vida-estudiantil/pasos'},
+    {e:'💸', t:'Becas de la UNC (Servicio Social)', p:'Consultas sobre las becas de la Universidad.', h:'Lunes a viernes de 9 a 16 hs. Juan Filloy s/n, planta alta, detrás del Comedor Universitario.', m:'serviciosocial@estudiantiles.unc.edu.ar', ti:['(0351) 535-3761, int. 15404', TEL_U + ',15404'], a:['Ver todas las becas', '#becas-unc'], u:'https://www.unc.edu.ar/vida-estudiantil/becas-0'},
+    {e:'🙋', t:'Tutorías estudiantiles', p:'Estudiantes avanzados que te acompañan en los primeros años.', m:'tutorias@fcefyn.unc.edu.ar', u:F+'/facultad/secretarias/academica/tutorias-estudiantiles/'},
+    {e:'⚽', t:'Deportes y Bienestar', p:'Equipos y actividades deportivas de la facultad.', m:'deportes@fcefyn.unc.edu.ar', u:F+'/facultad/secretarias/asuntos-estudiantiles/pro-secretaria-de-deportes-y-recreacion/'}
+  ]],
+  ['Bibliotecas', [
+    {e:'📖', t:'Biblioteca Ingenieros Ríos y Achaval', p:'Biblioteca de Ciudad Universitaria (Av. Vélez Sarsfield 1611).', h:'Lunes a viernes de 8:30 a 20:45 hs.', m:'bib.ingenierosrioyachaval@gmail.com', u:F+'/facultad/secretarias/academica/bibliotecas/'},
+    {e:'📖', t:'Biblioteca Dr. Ricardo Luti', p:'Biblioteca del edificio centro (Av. Vélez Sarsfield 299).', h:'Lunes a viernes de 9 a 18 hs. Hemeroteca de 9 a 14 hs.', m:'bibliotecaluti@fcefyn.unc.edu.ar', u:F+'/facultad/secretarias/academica/bibliotecas/'}
+  ]]
 ];
-const CONTACTOS_HTML = () => `<div class="ctc">${CONTACTOS.map(c => `<article><span class="ci" aria-hidden="true">${svgI(EMO_ICO[c.e] || 'phone')}</span><div class="cx"><h3>${c.t}</h3><p>${c.p}</p>${c.h ? `<p class="hh">🕘 ${c.h}</p>` : ''}<div class="cb">${c.m ? `<a href="mailto:${c.m}">✉️ <span>${c.m.replace('@','@<wbr>')}</span></a>` : ''}${c.i ? `<a href="tel:${TEL_F},${c.i}">📞 (0351) 535-3800, int. ${c.i}</a>` : ''}<a class="web" href="${c.u}" rel="noopener">Página oficial ↗</a></div></div></article>`).join('')}</div>
-<p class="note">Datos publicados por la FCEFyN en su <a href="${F}/telefonos-y-mails-institucionales/" rel="noopener">guía de teléfonos y mails</a> y en la página de cada oficina. Si una oficina no muestra horario es porque la facultad no lo publica. ¿Una consulta para el centro? <a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram</a>.</p>`;
+const contacto = c => { const tel = c.ti || (c.i && [`(0351) 535-3800, int. ${c.i}`, `${TEL_F},${c.i}`]);
+  return `<article><span class="ci" aria-hidden="true">${svgI(EMO_ICO[c.e] || 'phone')}</span><div class="cx"><h3>${c.t}</h3>${c.q ? `<p>${c.q}</p>` : ''}${c.h ? `<p class="hh">${/\d hs|Turnos/.test(c.h) ? '🕘' : '📍'} ${c.h}</p>` : ''}<div class="cb">${c.m ? `<a href="mailto:${c.m}">✉️ <span>${c.m.replace('@','@<wbr>')}</span></a>` : ''}${c.m2 ? `<a href="mailto:${c.m2[1]}">✉️ <span>${c.m2[0]}: ${c.m2[1].replace('@','@<wbr>')}</span></a>` : ''}${tel ? `<a href="tel:${tel[1]}">📞 ${tel[0]}</a>` : ''}${c.a ? `<a href="${c.a[1]}">${c.a[0]} →</a>` : ''}<a class="web" href="${c.u}" rel="noopener">Página oficial ↗</a></div></div></article>`; };
+const CONTACTOS_HTML = () => CONTACTOS.map(([t, cs]) => `<div class="group"><h2 id="${gid(t)}">${t}</h2><div class="ctc">${cs.map(contacto).join('')}</div></div>`).join('') + `
+<p class="note">Datos publicados por la FCEFyN en su <a href="${F}/telefonos-y-mails-institucionales/" rel="noopener">guía de teléfonos y mails</a> y en la página de cada oficina, y por la UNC. Si una oficina no muestra horario es porque no lo pudimos confirmar. ¿Una consulta para el centro? <a href="https://www.instagram.com/abm_fcefyn/" rel="noopener">Escribinos por Instagram</a>.</p>`;
 const EXTRA = {
   'que-puedo-cursar': {parent:'cursado', t:'¿Qué puedo <span class="of">cursar</span>?', d:'Marcá tus materias y mirá qué podés cursar y qué finales podés rendir según las correlativas.', body:QPC},
   'intensivos-verano': {parent:'cursado', t:'Intensivos <span class="of">de verano</span>', d:'Redictados y reparcializados en enero y febrero 2027.', body:INTV},
@@ -3038,7 +3062,7 @@ let _idx = null;
 const indice = () => {
   if (_idx) return _idx;
   const out = [], vistos = new Set(), tmp = document.createElement('div');
-  const add = (t, d, u, sec) => { const k = sinT(sinHTML(t)) + '|' + u; if (!t || vistos.has(k)) return; vistos.add(k); out.push({t:sinHTML(t), d:sinHTML(d), u, sec, n:sinT(sinHTML(t) + ' ' + sinHTML(d) + ' ' + sec)}); };
+  const add = (t, d, u, sec, extra = '') => { const k = sinT(sinHTML(t)) + '|' + u; if (!t || vistos.has(k)) return; vistos.add(k); out.push({t:sinHTML(t), d:sinHTML(d), u, sec, n:sinT(sinHTML(t) + ' ' + sinHTML(d) + ' ' + sec + ' ' + extra)}); };
   const secs = Object.entries(S).concat(Object.entries(EXTRA));
   secs.forEach(([k, x]) => {
     if (k === 'no-encontrada') return;
@@ -3046,6 +3070,7 @@ const indice = () => {
     add(x.t, x.d, '#' + k, x.parent ? sinHTML((S[x.parent] || EXTRA[x.parent]).t) : 'Sección');
     try { tmp.innerHTML = x.body(); tmp.querySelectorAll('a.card, .wa-list a, a.tile').forEach(a => add((a.querySelector('h3') || a).innerHTML, (a.querySelector('p') || {}).innerHTML || '', a.getAttribute('href'), sec)); } catch (e) {}
   });
+  CONTACTOS.forEach(([, cs]) => cs.forEach(c => add(c.t, c.q || c.h || '', '#contactos', 'Contactos', c.p)));
   CAR.forEach(c => { add(c.n, c.ti + ' · plan, correlativas y contingencia', '#carrera-' + c.k, 'Carreras');
     try { tmp.innerHTML = carPage(c); tmp.querySelectorAll('a.card').forEach(a => add((a.querySelector('h3') || a).innerHTML + ' · ' + c.n, (a.querySelector('p') || {}).innerHTML || '', a.getAttribute('href'), c.n)); } catch (e) {} });
   return _idx = out;
